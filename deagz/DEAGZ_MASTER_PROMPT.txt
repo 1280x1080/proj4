@@ -1,14 +1,15 @@
-# DEAGZZZSHORTS MASTER PROMPT (v3)
+# DEAGZZZSHORTS MASTER PROMPT (v4)
 
 This prompt combines three sources into one:
 - A. IMPROVEMENTS: rules for every video you make, not just this one.
 - B. Everything in the DEAGZZZSHORTS STYLE folder: the DETAILS doc, 8 reference shorts, and the MISTAKES doc.
 - C. The 1:1 clone prompt (DEAGZ_PROMPT_1to1 v2).
+- D. v4 additions (Part 9): use the resources (SFX, pop-ups, tracking images, colour flashes), keep captions off faces, red tracking circle, curved glowing arrow, smooth in/out on every image.
 
 Where several prompts cover the same area, they are merged into one section here.
 
 When rules conflict, follow this order:
-1. Part A (improvements)
+1. Part A (improvements) and Part 9 (v4 additions)
 2. Part B (DETAILS, MISTAKES, references)
 3. Part C (1:1 spec)
 
@@ -407,3 +408,80 @@ Kept:
    - Cut in point = first word start − 0.08 s. Cut out point = last word end + 0.2 s. Snap both to the nearest frame, rounding outward.
    - Audio: `afade` 15 ms at each edge, or `acrossfade=d=0.015`.
    - J/L-cut: offset the audio and video in/out points by 2–8 frames.
+
+---
+
+## PART 9 — v4 ADDITIONS (ALL VIDEOS, ALWAYS) — SAME PRIORITY AS PART 1
+
+### 9.1 Always use the resources: SFX, pop-ups, colour flashes
+Past edits did not use the pop-ups, SFX and colour flashes that this prompt describes. Every video must use them where they help the moment.
+
+- **Look in the resource folders first** (whop ai v2 drive):
+  - EDITING RESOURCES / EDITING RESOURCES v2: the SFX used in the references are in there.
+    - Confirmed by waveform matching against the refs: shock_sfx (vine boom), camera_flash, rizz_sfx, swoosh, fahhh_sfx, mogged_bp_sfx.
+    - Also available: riser_sfx, sudden-suspense, ceeday-huh, anime-wow, ding, correct, money, typing, loading-meme.
+  - EDITING RESOURCES images: circle.png, circle arrow.png, think.png, rizz.png (flushed), skull.png, laugh.png, crying sob.png, mending-heart, plus the red, green, white and black solids for flashes.
+  - Campaign image folders (e.g. "Trevor Lawrence images / NBA Goat Images", "Matthew Dellevadova"): use these as pop-ups when a name or person is mentioned.
+- **Minimum per video:**
+  - Every name, pick or person mentioned gets a pop-up image or cutout. Add camera-flash SFX when it is a photo-style pop-up.
+  - At least one colour flash (red or green wash) on the biggest reaction, with the vine boom (shock) SFX, peaks synced.
+  - The hook (first 1.5 s) gets at least one effect: colour flash, pop-up, name tag or spotlight + arrow.
+  - Every sus / confused moment gets ??? or an \*ACTION\* word plus a tracking image, with rizz SFX.
+  - Every scene change into a new beat gets a swoosh. Never stack more than 2 SFX at once.
+- **SFX timing rules still apply:**
+  - Peak = visual peak (MISTAKES 1).
+  - An SFX never covers a needed word (Part 4.3). Check the length of the SFX file, not just its start: a 2 s "fahhh" covers the next line.
+- **Use the reference to decide.** Re-watch the reference shorts and copy where each sound or pop-up goes (Part 4.3 map, Part 9.4).
+
+### 9.2 Captions never block faces
+- Speech captions sit **below the faces**: default centre Y = 66–70% of the height (about 1280–1340 px on 1440×1920). The old 45–55% rule is **[OVERRIDE]**.
+- Before rendering, check every caption frame against the face boxes (head-track keyframes or a face detector).
+  - If a caption box overlaps a face, move it down (max 80% Y, inside the 60 px safe margin).
+  - If it must go up, put it above the head, never across eyes or mouth.
+- Pop-ups and tracking images also avoid faces, unless their job is to mark the face (the circle).
+
+### 9.3 Tracking images (images that follow a person, like ??? and \*THINKING\* do)
+- **What they are:** emoji or image stickers from the resources (think, rizz/flushed, skull, laugh, sob, clown, money) that ride the person every frame, same as the action words (Part 3.7).
+  - Example: the clown emoji on the chest in R8qkdlb-CFA 11.4 s.
+- **Placement:** beside the head (shoulder or chest height, never over the face), offset to the side with more free space.
+- **Size:** about 12–18% of frame width.
+- **Tracking:** use the head-track keyframes (Part 8.3), mapped through the shot zoom every frame. Hide the image when the shot cuts to another person.
+- **Look:** soft dark drop shadow `drop-shadow(6px 8px 8px #0009)` plus a light warm glow, like the outro emoji.
+
+### 9.4 Red tracking circle (circle.png look) — measured on P-oQUT-n6Cg 7.2 s and R8qkdlb-CFA 11.4 s
+- **Ring:** a ring around the face. Diameter about 1.3× face height (≈ 20–24% of frame width at a medium shot). Stroke about 2.3% of frame width.
+  - Colours: red #FB1502, or green #1CFB14 to contrast two people (P-oQUT uses one red and one green).
+- **Shadow and glow (clearly visible in the refs):**
+  - Own-colour outer glow `drop-shadow(0 0 10px colour) drop-shadow(0 0 22px colour@55%)`.
+  - A soft dark shadow `drop-shadow(5px 7px 6px #000c)`.
+  - A faint dark halo just inside the ring.
+  - This makes the circle look smooth, never a flat line.
+- **Tracking:** follows the face every frame (head track + face offset) and scales with the shot zoom.
+- **Timing:** comes in on the cut or on the sus moment, together with a red wash or rizz SFX (R8qk), and stays until the shot cuts.
+- If more examples are needed, look up deagzzzshorts edits on YouTube that use the red circle.
+
+### 9.5 Curved arrow with white outline
+- **Look:** a curved red arrow (#EE1B24) with a 6–8 px white outline. The white part **always glows**: `drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ffffffaa)`. Add a dark shadow underneath for depth.
+- **Use:** whenever there is a vignette or spotlight focus (Part 3.9). The arrow points at the exact thing being focused (the face inside the spotlight).
+- **Pointing must be correct:**
+  - Compute the angle from the arrow's tail to the target every frame (target = tracked face).
+  - The arrow tip lands 30–60 px outside the face edge. It never covers the face and never points at empty space.
+  - Verify on a still frame before rendering.
+- **Motion:** a small bob toward the target (8–12 px, about 2 Hz) so it feels alive.
+
+### 9.6 Smooth IN and OUT on every pop-up, tracking image and image
+Based on the references:
+- **IN (0.22–0.30 s):**
+  - Scale pop 0.6 → 1.08 → 1.0 with an ease-out-back curve, opacity 0 → 1 in the first 0.08 s, plus a 4 px blur that clears.
+  - Circles come in at scale 1.25 → 1.0 with opacity 0 → 1 over 0.2 s, ease-out (they tighten onto the face).
+  - The arrow slides in 60 px along its own direction, toward the target, plus an opacity fade over 0.2 s.
+  - When the IN lands on a cut or a flash, the flash may hide the start (deagzzz does this). The IN still finishes smoothly.
+- **OUT (0.15–0.20 s):**
+  - Scale 1.0 → 0.85 and opacity 1 → 0, ease-in.
+  - If the image leaves exactly on a scene cut, a hard cut is allowed (same rule as captions).
+- **No hard pop-on or pop-off in the middle of a shot.** Ever.
+
+### 9.7 Background song choice
+- Pick from EDITING RESOURCES / BGSONGS: slowed phonk or funk (e.g. Ogryzek - EMPIRE slowed, FUNK ABNORMAL slowed, MONTAGEM ALQUIMIA slowed).
+- Measure the song's bass drop (low-pass envelope). Offset the song so the **drop lands exactly on the outro slow-mo start**. Its quiet build should sit under the setup.
+- Level it per Part 4.2. Duck it after the drop so it never drowns the last line.
