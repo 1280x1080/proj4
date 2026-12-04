@@ -1,9 +1,10 @@
-# DEAGZZZSHORTS MASTER PROMPT (v4)
+# DEAGZZZSHORTS MASTER PROMPT (v5)
 
 This prompt combines three sources into one:
 - A. IMPROVEMENTS: rules for every video you make, not just this one.
 - B. Everything in the DEAGZZZSHORTS STYLE folder: the DETAILS doc, 8 reference shorts, and the MISTAKES doc.
 - C. The 1:1 clone prompt (DEAGZ_PROMPT_1to1 v2).
+- E. RENDER (Part 10): the linear workflow (edit → render → send, no loops), why renders were slow, and the CPU/GPU render optimisation rules.
 - D. v4 additions (Part 9): use the resources (SFX, pop-ups, colour flashes), keep captions off faces, emojis on top of captions, red tracking circle, the provided arrow with glowing white outline, smooth in/out on every image, and a better BG song with its drop on the outro.
 
 Where several prompts cover the same area, they are merged into one section here.
@@ -362,9 +363,9 @@ Kept:
 
 ---
 
-## PART 7 — QA (before sending; all must pass)
+## PART 7 — QA (all done BEFORE the render, in step 1 of Part 10; nothing is re-checked after the render)
 
-1. **Transcribe the final render** (word level) and diff it against the source transcript.
+1. **Check the kept words against the cached source word timestamps** (no transcription of the final render, Part 10.5).
    - Every kept sentence must be complete: no missing first word, no missing last word, no clipped syllable.
    - Every dropped part must pass Part 1.2(b).
 2. **Cut audit table** (Part 1.6) filled in, with "Context lost? = no" everywhere.
@@ -505,3 +506,133 @@ Based on the references:
 - Pick from EDITING RESOURCES / BGSONGS: slowed phonk or funk (e.g. Ogryzek - EMPIRE slowed, FUNK ABNORMAL slowed, MONTAGEM ALQUIMIA slowed).
 - Measure the song's bass drop (low-pass envelope). Offset the song so the **drop lands exactly on the outro slow-mo start**. Its quiet build should sit under the setup.
 - Level it per Part 4.2. Duck it after the drop so it never drowns the last line.
+
+---
+
+## PART 10 — RENDER (workflow + speed) — APPLIES TO EVERY VIDEO
+
+### 10.1 The workflow is LINEAR. It never loops.
+
+```
+1. MAKE + EDIT  ──►  2. RENDER (once)  ──►  3. SEND
+```
+
+- **All checking happens in step 1, BEFORE the render.**
+  - After the final render there is NO rechecking, NO re-render and NO "one more fix".
+  - The render is the last thing that happens to the video before the user gets it.
+- **Why:** past videos took far too long because the loop was edit → render → check → fix → render again → check → fix audio → render again. Each full render costs minutes, and each check after a render invites another render.
+- If a mistake is noticed after the render, **send the video anyway**. Report the mistake in one line and fix it in the NEXT video. Never silently re-render.
+  - Exception: the file is broken (wrong length, no audio, black or corrupt frames). Then fix the cause and render once more.
+
+### 10.2 Step 1 — MAKE + EDIT (everything is decided and verified here)
+Do these in order, all cheap, all before the final render:
+
+1. **Plan the cut list from word timestamps** (Part 1).
+   - Transcribe the SOURCE once with word timestamps and cache it as a file.
+   - Write the cut audit table (Part 1.6) from it.
+   - This replaces transcribing the final render.
+2. **Prepare every asset first:**
+   - graded source
+   - slow-mo clip
+   - freeze frames (check they are not black)
+   - cut-out images and emojis
+   - the song with its measured drop time
+   - SFX with their measured peak offsets and lengths
+3. **Write the composition.** Type-check it (`tsc --noEmit`).
+4. **One stills pass:** a single grid of about 8–12 key frames at 25% scale, rendered one after another (not in parallel).
+   - Check: captions below faces, emojis on top of captions, arrow pointing correctly, circle on the face, pop-ups, flashes, outro.
+   - Fix anything wrong, then re-check ONLY the changed frames.
+5. **Audio check without rendering.** On this project an audio-only Remotion pass (`--codec=wav`) still walks every frame and took about 4 min, as long as a full render, so do NOT run it. Instead:
+   - Check from the numbers: list every SFX start, peak and length against the cached word timestamps. No SFX may overlap a needed word.
+   - Compute the music offset from the measured drop time, so the drop = the outro start.
+   - Reuse the previous video's master gain for the same footage and song levels (v4/v5: about −0.9 to −1.6 dB). The loudness of the render output is measured inside the mastering pass (10.3), not with a second render.
+6. **Freeze the edit.** From here the code does not change.
+
+### 10.3 Step 2 — RENDER (once)
+- One command renders the video with the fastest stable settings (10.5).
+- Then ONE fast ffmpeg pass (about 1 s) masters the audio, while copying the video stream (no re-encode).
+  - Use the planned gain, or measure the render's own audio with `ebur128` (about 2 s) and apply `volume=<−11.5 − I>dB, alimiter=limit=0.84`.
+  - This is part of the render step, not a recheck.
+- After rendering, only read the duration, resolution and fps (ffprobe, under 1 s) to confirm the file is valid. No transcription, no loudness re-measure, no scene re-scan.
+- Log the render time (wall clock) and report it to the user.
+
+### 10.4 Step 3 — SEND
+- Copy the file to the deliverable folder, commit and push, and send it ONCE.
+- Then send the title and description in the BYB format.
+
+### 10.5 Why past renders were slow (and the fix for each)
+
+| Cause | Fix |
+|---|---|
+| Edit → render → check → re-render loops (up to 4 full renders per video) | Linear workflow (10.1); all checks before the render |
+| Audio fixes done with a full video re-render (and an audio-only Remotion pass costs about 4 min too) | Plan the audio from numbers before the render (10.2.5); master in the ffmpeg pass with `-c:v copy` |
+| Transcribing the final render (Whisper model re-downloaded, about 460 MB, each time) | Transcribe the source once, cache the words; never transcribe the output |
+| Low free disk (under about 5 GB): Chrome refuses big frames ("Failed to fetch ... disk space is low"), the render crashes, then fallbacks | Keep 5 GB or more free BEFORE rendering: clear the webpack cache, old raw renders, the model cache, `/tmp/remotion-*` |
+| Fallback to `<Video>` (Chrome seeks every frame) made a render hang for over 20 min with no progress output | Never switch to `<Video>`; keep `<OffthreadVideo>` and fix the disk instead. Always log progress so a hang is visible |
+| Default Remotion concurrency = half the cores; default x264 preset `medium` | `--concurrency=<all cores>`, `--x264-preset=veryfast` with CRF 14 (same quality, faster) |
+| Many still renders started in parallel (each starts its own Chrome and bundle) | Render stills one after another, at 25% scale, one grid |
+| Re-bundling webpack for every command | Keep the webpack cache warm (don't delete it between commands of the same edit). `npx remotion bundle` reuse fails on this project (EISDIR while copying `public/`), so don't spend time on it |
+| A source video that is larger than needed (2560×1440 for a 1440×1920 crop) is decoded for every frame | Grade the source once at the needed size (it only ever needs 1.6–2.6× zoom headroom); never more |
+| Waiting on background renders with sleep loops instead of a single blocking command | Run the final render as ONE foreground command (timeout about 10 min) with `--log=info`, so progress is visible |
+
+### 10.6 Render performance optimisation — MAXIMUM SPEED (user's rules, applied)
+**Priority:** render as FAST as physically possible using all available cloud resources, with NO unnecessary quality loss.
+
+**0. Inspect first (one command, no long report):**
+- CPU cores and logical processors: `nproc`
+- RAM: `free -g`
+- GPU: `nvidia-smi -L`, `ls /dev/dri`
+- Hardware encoders: `ffmpeg -encoders | grep -E "nvenc|qsv|vaapi|amf"`. An encoder being listed is NOT the same as hardware being present: verify the device exists.
+- Free disk: `df -h /`
+- Last measured on this cloud: 4 cores, 15 GB RAM, **no GPU** (NVENC/QSV/VAAPI are compiled into ffmpeg, but there is no device), about 5 GB free disk.
+
+**1. Maximise CPU utilisation**
+- Use all available cores and logical processors.
+  - Remotion: `--concurrency=$(nproc)`.
+  - ffmpeg: `-threads 0` (auto = all cores).
+- Avoid oversubscription: never run two full renders at once on 4 cores. Independent light tasks (audio-only render, asset prep) may run in parallel with each other, but not with the final render.
+- Distribute independent work across cores: prepare assets in parallel BEFORE the render (slow-mo clip, freeze frames, cut-outs, audio pass).
+
+**2. Maximise GPU utilisation (only if one really exists)**
+- Detect the GPU and hardware encoders first; never assume.
+- If present and faster:
+  - Encode with NVENC (`h264_nvenc -preset p4 -cq 16`), Quick Sync (`h264_qsv`) or AMF.
+  - Decode with `-hwaccel cuda` / `qsv`.
+  - Use Chrome GPU (`--gl=angle` / `--gl=egl`) for CSS filters.
+- If not present (current cloud): use CPU only. Do not waste time trying GPU flags.
+
+**3. Maximise rendering FPS**
+- Use `<OffthreadVideo>` (Rust decoder, frame-exact). Never `<Video>`.
+- Avoid redundant conversions:
+  - Grade and scale the source ONCE into an intermediate (H.264 CRF 12, keyframe every 30 frames for fast seeking).
+  - Never re-grade or re-scale per render.
+- Keep expensive CSS filters (big `blur()`, many stacked `drop-shadow()`) only on the frames where they are visible: return null outside their time range, and skip a blur when it is under 0.2 px.
+- Pre-render heavy fixed effects (slow-mo, freeze, cut-outs) as files instead of computing them per frame.
+- Reuse one bundle; avoid re-reading assets from disk; keep assets in `public/`.
+
+**4. Encoding optimisation**
+- CPU: x264 `--x264-preset=veryfast`, `--crf=14` (visually lossless at 1440×1920). Not `medium` or `slow`: they cost time for no visible gain at CRF 14.
+- Audio: AAC 192k.
+- Final mastering pass: `-c:v copy` (no video re-encode) with only the audio filter chain (`volume=<gain>dB, alimiter`).
+- Preserve the original resolution (1440×1920), aspect ratio (3:4), fps (60), audio sync and visual quality. Never lower fps or resolution to gain speed.
+
+**5. Resource management**
+- Before the render: free disk to 5 GB or more (webpack cache, old raw renders, `/tmp/remotion-*`, model caches). Keep RAM headroom; Remotion's `--offthreadvideo-cache-size-in-bytes` can be capped if RAM is tight.
+- During the render: watch CPU, RAM and disk.
+- After a successful render: delete raw intermediates, temporary bundles and caches. Keep only the deliverable.
+
+**6. Restrictions (never break these for speed)**
+- Do not lower the output resolution, fps, or important visual detail.
+- Do not remove effects, transitions, overlays or editing elements.
+- Do not change the aspect ratio.
+- More threads are not always faster. Benchmark when practical (e.g. 180 frames at concurrency N vs N−1) and keep the fastest stable setting.
+  - Measured here: concurrency 4 + veryfast renders about 180 frames per 50 s.
+    - BYB v4: about 980 frames in 3 min 22 s.
+    - BYB v5: 979 frames in 4 min 15 s render + 1 s master = 4 min 16 s total, linear, no re-render.
+  - The cost is the browser drawing frames with heavy CSS filters (blur, stacked drop-shadows on every word) at 1440×1920; encoding is a small part. To go faster without quality loss, cut redundant filters: one drop-shadow stack per caption container instead of per word, and no filter when an effect is at 0.
+
+**7. Execution**
+- Inspect the environment, configure, render, and report the render time in one line. No long hardware reports.
+- If several videos are independent and resources allow, render them back to back with the same bundle (not at the same time on 4 cores).
+
+**ULTIMATE OBJECTIVE:** maximum rendering speed, maximum practical CPU/GPU use, the highest render FPS you can get, and no unnecessary quality loss. Linear workflow: **EDIT → RENDER → SEND.**
