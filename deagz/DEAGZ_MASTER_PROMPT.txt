@@ -4,7 +4,7 @@ This prompt combines three sources into one:
 - A. IMPROVEMENTS: rules for every video you make, not just this one.
 - B. Everything in the DEAGZZZSHORTS STYLE folder: the DETAILS doc, 8 reference shorts, and the MISTAKES doc.
 - C. The 1:1 clone prompt (DEAGZ_PROMPT_1to1 v2).
-- D. v4 additions (Part 9): use the resources (SFX, pop-ups, tracking images, colour flashes), keep captions off faces, red tracking circle, curved glowing arrow, smooth in/out on every image.
+- D. v4 additions (Part 9): use the resources (SFX, pop-ups, colour flashes), keep captions off faces, emojis on top of captions, red tracking circle, the provided arrow with glowing white outline, smooth in/out on every image, and a better BG song with its drop on the outro.
 
 Where several prompts cover the same area, they are merged into one section here.
 
@@ -440,13 +440,21 @@ Past edits did not use the pop-ups, SFX and colour flashes that this prompt desc
   - If it must go up, put it above the head, never across eyes or mouth.
 - Pop-ups and tracking images also avoid faces, unless their job is to mark the face (the circle).
 
-### 9.3 Tracking images (images that follow a person, like ??? and \*THINKING\* do)
-- **What they are:** emoji or image stickers from the resources (think, rizz/flushed, skull, laugh, sob, clown, money) that ride the person every frame, same as the action words (Part 3.7).
-  - Example: the clown emoji on the chest in R8qkdlb-CFA 11.4 s.
-- **Placement:** beside the head (shoulder or chest height, never over the face), offset to the side with more free space.
-- **Size:** about 12–18% of frame width.
-- **Tracking:** use the head-track keyframes (Part 8.3), mapped through the shot zoom every frame. Hide the image when the shot cuts to another person.
-- **Look:** soft dark drop shadow `drop-shadow(6px 8px 8px #0009)` plus a light warm glow, like the outro emoji.
+### 9.3 Tracking images and emojis
+- **Tracking images** are image versions of the action words (??? and \*THINKING\*): stickers from the resources that ride the person every frame. Only the red circle (9.4) and the arrow (9.5) are tracked this way now.
+- **Emojis (think, rizz/flushed, skull, laugh, sob, clown, money...) ALWAYS sit ON TOP of their caption or action word:**
+  - Centred directly above the text, about 0.05 em gap, never on the face or body.
+  - They are part of the caption: the same box, the same float, the same pop/shake.
+  - **IN = exactly like the caption:** a 6-frame fade plus scale 90% → 100% over 20 frames (Easy Ease), starting when the emoji's moment starts (it may start a few frames after the first word).
+  - **OUT = exactly like the caption:** hard cut on a scene cut, otherwise the same 17-frame fade.
+  - **Look:** the same shadow stack as the text (tight down-right shadow + surround halo) plus a light warm glow.
+  - **Size:** about 140–220 px at 1440 w (bigger for the outro emoji).
+  - Pairings that work:
+    - \*THINKING\* + think
+    - ??? + flushed (rizz)
+    - OH NO + skull
+    - laughing line + laugh
+    - outro \*ACTION\* + sob / skull / mending heart
 
 ### 9.4 Red tracking circle (circle.png look) — measured on P-oQUT-n6Cg 7.2 s and R8qkdlb-CFA 11.4 s
 - **Ring:** a ring around the face. Diameter about 1.3× face height (≈ 20–24% of frame width at a medium shot). Stroke about 2.3% of frame width.
@@ -460,14 +468,21 @@ Past edits did not use the pop-ups, SFX and colour flashes that this prompt desc
 - **Timing:** comes in on the cut or on the sus moment, together with a red wash or rizz SFX (R8qk), and stays until the shot cuts.
 - If more examples are needed, look up deagzzzshorts edits on YouTube that use the red circle.
 
-### 9.5 Curved arrow with white outline
-- **Look:** a curved red arrow (#EE1B24) with a 6–8 px white outline. The white part **always glows**: `drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px #ffffffaa)`. Add a dark shadow underneath for depth.
+### 9.5 The arrow — use the one PROVIDED in whop ai v2
+- **Source:** EDITING RESOURCES / "circle arrow.png". Cut the red arrow out of it; its tip points down-left. Do NOT draw your own arrow.
+- **Look:**
+  - Add a white outline (a 3 px white drop-shadow on 4 sides) that **always glows**: `drop-shadow(0 0 8px #fff) drop-shadow(0 0 18px #ffffffb3)`.
+  - Add a dark drop shadow under it for depth.
 - **Use:** whenever there is a vignette or spotlight focus (Part 3.9). The arrow points at the exact thing being focused (the face inside the spotlight).
 - **Pointing must be correct:**
-  - Compute the angle from the arrow's tail to the target every frame (target = tracked face).
-  - The arrow tip lands 30–60 px outside the face edge. It never covers the face and never points at empty space.
+  - Every frame, rotate the image by (angle tail→face) − (image's own tail→tip angle).
+  - The tip lands 30–60 px outside the face edge, at eye/nose level.
+  - It never covers the face and never points at the cap, hand or empty space.
   - Verify on a still frame before rendering.
-- **Motion:** a small bob toward the target (8–12 px, about 2 Hz) so it feels alive.
+- **Motion:**
+  - IN: slide 60–70 px along its own direction plus a pop 0.6 → 1.08 → 1 over 0.25–0.3 s.
+  - While on screen: a small bob toward the target (about 9 px, 2 Hz).
+  - OUT: fade over 0.15 s, or cut with the shot.
 
 ### 9.6 Smooth IN and OUT on every pop-up, tracking image and image
 Based on the references:
@@ -481,7 +496,12 @@ Based on the references:
   - If the image leaves exactly on a scene cut, a hard cut is allowed (same rule as captions).
 - **No hard pop-on or pop-off in the middle of a shot.** Ever.
 
-### 9.7 Background song choice
+### 9.7 Footage and render checks learned in v4
+- Check the source's last frames: some clips end in black frames. Never slow-mo or freeze a black frame.
+- Check the length of every SFX file. A long camera flash (1.9 s) or fahhh (2.1 s) muddies the next words, so lower it or move it. Then re-check the final with a transcript.
+- Keep at least about 5 GB of free disk before rendering. Chrome refuses big video frames when the disk is low ("Failed to fetch ... disk space is low").
+
+### 9.8 Background song choice
 - Pick from EDITING RESOURCES / BGSONGS: slowed phonk or funk (e.g. Ogryzek - EMPIRE slowed, FUNK ABNORMAL slowed, MONTAGEM ALQUIMIA slowed).
 - Measure the song's bass drop (low-pass envelope). Offset the song so the **drop lands exactly on the outro slow-mo start**. Its quiet build should sit under the setup.
 - Level it per Part 4.2. Duck it after the drop so it never drowns the last line.
