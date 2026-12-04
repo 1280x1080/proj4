@@ -1,0 +1,409 @@
+# DEAGZZZSHORTS MASTER PROMPT (v3)
+
+This prompt combines three sources into one:
+- A. IMPROVEMENTS: rules for every video you make, not just this one.
+- B. Everything in the DEAGZZZSHORTS STYLE folder: the DETAILS doc, 8 reference shorts, and the MISTAKES doc.
+- C. The 1:1 clone prompt (DEAGZ_PROMPT_1to1 v2).
+
+Where several prompts cover the same area, they are merged into one section here.
+
+When rules conflict, follow this order:
+1. Part A (improvements)
+2. Part B (DETAILS, MISTAKES, references)
+3. Part C (1:1 spec)
+
+Every place where a lower rule was overridden is marked **[OVERRIDE]**.
+
+---
+
+## PART 0 — THE TASK
+
+1. **Tutorial.** Watch https://www.youtube.com/watch?v=rKJALimK9mo and pull out every step. The tutorial uses AE, Topaz and Premiere. Rebuild each step with the Remotion + ffmpeg recipes in Part 8. If a step has no recipe there, write one and add it to Part 8.
+
+2. **Channel study.** Go to https://www.youtube.com/@deagzzzshorts. Pick its 3 most popular recent Shorts, and also all 8 shorts in the folder (Part 2.2). Break each one down frame by frame:
+   - hook
+   - text: font, size, colour, glow, outline, animation, placement
+   - captions
+   - cuts and pacing, including **where each cut lands relative to the speech** (Part 1)
+   - zooms and shakes
+   - transitions
+   - colour grade
+   - SFX: which sound, and the exact timestamp
+   - music and its volume
+   - overlays and memes
+   - how the video ends and loops
+
+   **Measure, don't guess:**
+   - Colours: median of caption pixels on full-res frames.
+   - SFX: waveform cross-correlation against the SFX library, then check what is on screen at each hit.
+   - Loudness: ffmpeg `ebur128`.
+   - Cuts: scene detection.
+   - Speech: word-level timestamps.
+
+3. **Gap list.** Our VVER2 style is an incomplete copy. It lives in:
+   - analysis/VVER2_STYLE.md
+   - tools/xs/build_xsf.py
+   - src/xs/XSF.tsx
+   - src/xs/textStyle.tsx
+
+   Write a gap list. Part 6 is the starting list; add anything new you find. Close every gap in the code, and record the changes in analysis/VVER2_STYLE.md.
+
+4. **Test edit.** Brief: https://docs.google.com/document/d/1b8Y0IhlJqFQN5U90zD6e-x6HaMatyFvu2IA43X4FhqQ/edit?tab=t.0
+   - Use only the footage linked in the brief.
+   - Pick the funniest **action** moment (not storytelling).
+   - Structure: text hook → hook → buildup → payoff.
+
+5. **Send the draft video, the gap list and the cut audit (Part 1.6) before doing any redo.**
+
+---
+
+## PART 1 — IMPROVEMENT RULES (ALL VIDEOS, ALWAYS) — HIGHEST PRIORITY
+
+### 1.1 The problem
+Past edits cut some parts too early. Speakers could not finish their sentences. The video was NOT SMOOTH, the audience got confused, and they skipped. Cutting boring parts is good, but **never at the cost of a finished thought.** This matches HOWTOEDIT's golden rule: NEVER SACRIFICE CONTEXT FOR RETENTION. A short video that confuses people is a failed edit.
+
+### 1.2 When you may cut (the only 2 allowed cases)
+Cut a clip ONLY if one of these is true:
+
+- **(a) The speaker has stopped speaking.**
+  - The sentence is finished, the last word has fully ended (including its trailing sound), and there is a pause.
+- **(b) The speaker keeps talking, but cutting loses NO context.**
+  - The words you drop add nothing the audience needs: filler, repetition, a tangent, "um / like / you know".
+  - The words you keep still form a complete, understandable thought on their own.
+
+If neither is true, **do not cut. Let the sentence finish.** When in doubt, keep it.
+
+### 1.3 How to cut smoothly (mechanics)
+- **Snap to word boundaries.** Get word timestamps (whisper / faster-whisper, word level). Never place a cut inside a word.
+- **Tail padding:** at least 0.15–0.25 s after the last word's end, so its trailing sound, breath and room tone decay naturally.
+  - Ending on a question or a punchline: keep the full intonation drop, plus about 0.2 s.
+- **Head padding:** 0.06–0.12 s before the first word's start, so the first sound is never clipped.
+- **Mid-speech cuts (case b) land on a natural break:**
+  - a clause boundary, a breath, or a pause of 150 ms or more;
+  - never between an article or adjective and its noun, and never mid-phrase;
+  - the kept part must end on a falling or finished intonation.
+- **Audio:**
+  - Use 10–20 ms crossfades on every audio cut, so there are no clicks or pops.
+  - Use J-cuts or L-cuts (audio leads or trails the picture by 2–8 frames) when the picture must change before or after a word ends.
+- **Reactions:** after a punchline, hold the reaction 0.4–1.0 s (or freeze, Part 3.3) before cutting. Never cut the laugh off at its peak.
+- **Pace through shots, not through words.** If you need speed, cut the *picture* (punch-in, angle change, cut to the listener) while the *audio* continues uninterrupted.
+- **Who is talking:** cut or move the picture to whoever is speaking. Lip sync must match on every talking shot.
+- **No stray clips:** no 1–2 frame leftovers or black frames at cuts (planned white flashes excepted).
+
+### 1.4 Context rules (HOWTOEDIT and MISTAKES)
+- Never show a reaction without first showing what caused it, when that cause is needed to understand the moment.
+- Keep the question, then the answer. Keep the setup, then the payoff.
+- Never cut away the one word that makes the joke land (the name, the number, the pick).
+- Re-watch the edit as a stranger with no context. If any moment needs the original video to make sense, add back what was cut.
+
+### 1.5 Lessons from past feedback (apply to every video)
+- **Study the references, aim for 1:1.** Measure every small detail (tracking, glow, shadow, colours, timing). Never invent a style.
+- **Colours:** only colours sampled from the references (Part 3.6). Your own picks looked ugly.
+- **Borders:** only the 2 border styles allowed by DETAILS (Part 2.1). They are drawn as a CSS stroke over the fill, which the user prefers.
+  - **[OVERRIDE]** The inside-clipped SVG border was rejected.
+  - Non-border text (e.g. \*THINKING\*) gets no border or rim at all. The user likes that.
+- **Glow:** makes the letters themselves glow, with only a little aura. Never a big halo.
+- **Shadow:** strong and offset down-right, plus a softer surround shadow that follows the outline and fades out. The surround shadow is lighter than the main text shadow.
+- **Tracking:** the gap between characters keeps widening with an ease-out curve for the caption's whole life.
+- **SFX:** find the real sounds in the references and use them where the references use them (Part 4.3).
+- **Action words** (\*THINKING\*, \*CONFUSED\*, ???): keyframed to sit on top of the person's head and follow it every frame.
+- **End timing:** captions must end at or before the shot they belong to ends. They must never overlap the outro emoji or the outro caption.
+
+### 1.6 Cut audit (deliver with every draft)
+A table with one row per cut:
+
+| Cut time | Last word before | First word after | Reason (a) or (b) | Tail pad (s) | Head pad (s) | Context lost? |
+|---|---|---|---|---|---|---|
+
+The "Context lost?" column must say **no** on every row.
+
+---
+
+## PART 2 — DEAGZZZSHORTS FOLDER
+
+### 2.1 DETAILS (the folder's spec — must be followed)
+
+**Captioning and wording**
+- Punctuation: only `?` `!` `"` `*`.
+- Font: Lemon Milk Bold (in whop ai v2), all caps.
+
+**General colour style**
+- Colour always changes. Group colours by who is talking, or by context.
+- Example transcript:
+  - "WHO ARE YOU?" gets one colour.
+  - "IM JAMAL" gets another colour.
+  - "JAMAL" can differ from its own line, because a name must be emphasised.
+
+**Look**
+- **Glow:** brightness glow with a small spread. Not too much.
+- **Shadow:** toward the bottom-right, not too far from the text.
+
+**Text styles** (all still follow the general colour style)
+- **Normal**
+- **Gradient:** darker shade at the bottom, lighter shade at the top.
+- **Bordered:** the border must not visibly fatten the text. Only 2 kinds:
+  - (i) its colour + a white border;
+  - (ii) transparent fill + its own colour as the border.
+- **Italicized**
+- **Combinations allowed:**
+  - Italicized + Bordered
+  - Italicized + Gradient
+
+**Animation in**
+- Fade in word by word while talking. If the speech is too fast, fade the whole phrase or word at once.
+- While fading in, the character gap increases slowly on an ease-out curve.
+
+**Animation out**
+- The video cuts to another scene: the caption can be cut off.
+- The same scene continues, the caption is finished, and a new caption is about to come: fade out smoothly (ease-out).
+
+### 2.2 References (8 shorts in DEAGZZZSHORTS STYLE/references)
+
+| ID | Title | Study it for |
+|---|---|---|
+| rgeu73E-4e0 | 100m in 10.35 Seconds is just CRAZY 💀🔥 | rizz SFX on ???, camera flash pop-ups, \*NOTE\* + bonk |
+| P-oQUT-n6Cg | Bro leaked his secret game 😭😭 | swoosh lead-ins, white flash + camera SFX, red wash |
+| AyMkHMp-r_U | Bro turned into iShowSplash 💀🔥 | "mogged" black transition |
+| HZSh5WnLx6Y | He even got it cleaned, mad respect ❤️‍🩹 | emoji outro, warm bloom |
+| 5Vh5SU2XL8c | iShowSpeed Finally Fought Back in 2026 💪🔥 | impact shake, colour flashes |
+| R8qkdlb-CFA | iShowSpeed vs Fastest Woman Alive 👀🔥 | name tags, ??? + rizz |
+| nI2CJFjcqyY | "Limes Are Yellow" ~ iShowSpeed 🗣🗣 | green wash + vine boom, caption colour grouping |
+| LN0jwhFDWqk | "He's TWICE your weight, so your good" 😭😭 | fahhh + 808 on a bad pick, caption styles, cut timing around speech |
+
+Also study **how every cut sits on the speech** in these shorts. deagzzz lets the line finish, then cuts on the pause or on the reaction. Copy that.
+
+### 2.3 MISTAKES (never repeat)
+1. **Green/red flash not synced to its SFX.**
+   - The frame where the flash opacity is highest must be the frame where the SFX is loudest.
+   - Check this on every flash, within 1 frame.
+2. **Cutting off context.** The audience must understand what is happening, or the video gets no engagement. See Part 1.
+
+---
+
+## PART 3 — STYLE SPEC (tutorial + verified on the shorts)
+
+### 3.1 Canvas
+- 3:4 portrait, **1440×1920 at 60 fps**. Do NOT adapt to 9:16.
+- Tutorial and Shorts 2–3 are 1080×1440. All px values below are for 1080 width; multiply by 1.333 for 1440 width.
+
+### 3.2 Face tracking, stabilisation, edge fill
+- **X-only stabilisation** on the nose (tutorial 02:34–02:58).
+- **Motion Tile + Mirror Edges** (or a slight over-scale) so shake and zoom never show black edges.
+
+### 3.3 Pacing, freeze, slow-mo
+- **Cut rate:** 0.5–0.85 shots/s, about 1.2–1.9 s per shot.
+  - This is **subordinate to Part 1.** Pace comes from picture cuts over continuous audio, never from cutting words.
+- **Freeze on last frame** to hold a reaction before a callout or punchline.
+- **Outro slow-mo:** 5× (20% speed) with frame blending and motion blur.
+  - ffmpeg: `setpts=5*PTS,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:vsbmc=1`
+  - Mute the clip audio during the slow-mo, and only start it after the last line has finished.
+
+### 3.4 Grade (Topaz + AE stack → ffmpeg)
+```
+scale=2*iw:2*ih:flags=lanczos,hqdn3d=1.5:1.5:3:3,unsharp=7:7:0.35,cas=strength=0.45,
+eq=contrast=1.15:saturation=1.38:gamma=0.96,colorbalance=rs=0.04:bs=-0.05:rm=0.03:bm=-0.04,rgbashift=rh=-3:bh=3
+```
+- The last step (`rgbashift`) adds the slight RGB fringe seen on every short.
+- Always grade from the ORIGINAL source, never re-grade an already graded file.
+
+### 3.5 Typography
+- **Font:** LEMON MILK Bold, all caps, punctuation `? ! " *` only.
+- **Bold Italic** goes on:
+  - \*ACTION\* captions
+  - hype / money words
+  - outlined emphasis words
+- **Size:** 60 px at 1080 w (80 px at 1440 w).
+- **Leading:** 1.02–1.12×.
+- **Placement:**
+  - Speech captions centred at Y 45–55%. Use 60–69% only to clear a face.
+  - Max 2 lines, about 22 characters per line, 2–7 words.
+  - Stay inside a 60 px safe margin, measured at the pop-bounce peak.
+- **Tracking:** `0.125 + 0.06·easeOutCubic(min(1, t/1.1 s))` em, applied to the whole caption so it widens from its centre for its whole life.
+- **Effect stack (bottom → top):**
+  1. **Fill.** Gradient styles use a vertical gradient, light top → saturated bottom (e.g. #FCFE2D → #FCDF15 → dark yellow).
+  2. **Glow** on the letters: `drop-shadow(0 0 1.5px light) drop-shadow(0 0 4px colour@45%)`.
+  3. **Tight shadow:** `drop-shadow(8px 10px 5px #000F)` (135°).
+  4. **Surround halo:** `drop-shadow(0 0 13px #0008)`, softer than the tight shadow.
+  - No hard dark stroke, no 3D extrude, no shine bar.
+  - **[OVERRIDE]** No bevel rim on non-border text (Part 1.5).
+- **Border accent:** colour fill + white stroke about 0.065 em over the fill + own-colour glow.
+- **Hollow accent:** transparent fill + about 0.05 em stroke in its own colour + glow + shadow.
+- **Hue shift on hype words:** 0° → +165° over the caption's life (e.g. yellow → green → cyan).
+
+### 3.6 Palette (sampled; use nothing else)
+
+| Colour | Main | Rim / light | Others seen |
+|---|---|---|---|
+| White | #FFFFFF | — | — |
+| Yellow | #FCDF15 | #FCFE2D | #F9E504, #FDF814 |
+| Green | #72FE08 | #E6FD14 | #1CFB14, #25FB27, lime #00FE01 |
+| Red | #FB1502 | #F46F1B | #FF2E16 |
+| Cyan | #45EBF9 | — | #2CF2FF |
+| Pink | #FD19D3 | — | #FF4DF0 |
+
+### 3.7 Text animations
+- **Word fade:** 6 frames per word, in its final position (the line is laid out for the full caption).
+- **Caption entrance:** scale 90% → 100% over 20 frames, Easy Ease.
+- **Exit:**
+  - Hard cut on a scene cut.
+  - Otherwise a 17-frame easy-ease fade when the scene continues and a new caption follows.
+- **Fade Up Characters:** letter by letter over 0.4–0.6 s, on \*ACTION\* captions and punchlines.
+- **Pop-bounce** on impact words: 40% → 150% → 90% → 100% at 0 / 83 / 183 / 250 ms.
+- **Impact shake:** amplitude 0.30 → 0 over about 1 s, 20 Hz, with motion blur. Apply it to the picture and the impact caption.
+- **Organic float** on all captions: about 2–3 px drift and ±0.35° rotation.
+- **Head-tracked:** name tags, \*ACTION\* words and ??? sit just above the head and follow head + zoom every frame. They hide when the shot cuts to another person.
+
+### 3.8 Transitions, flashes, camera
+- **White flash:** white solid starting 1 frame before the cut, 100% → 0% over 14 frames, `exp(-10t)`. Camera-flash SFX peak on the same frame.
+- **Colour flash** (red / green / yellow / pink wash):
+  - On the hit frame: peak opacity, full saturation, heavy blur on the footage.
+  - Then exponential decay over 0.40–0.50 s.
+  - Peak = SFX peak (MISTAKES 1).
+- **B&W + blur entrance:** back to colour and sharp over 0.55–0.60 s, cubic ease-out.
+- **Push-in:** 102% → 110% over about 1.5 s, front-loaded exponential ease-out, plus float.
+- **VHS glitch bars** on time-skip cuts.
+
+### 3.9 Overlays
+- **Spotlight:** everything outside a head-tracked ellipse drops to 50% brightness.
+- **Curved red sticker arrow** (#EE1B24): 5–7 px white outline, glow, shadow, pop-in. Points at the subject.
+- **Name tag:** glowing yellow italic gradient name, with a glowing 3D ▼ under it, tracked above the head.
+- **Outro:**
+  - 5× slow-mo of the final reaction, with warm bloom and darkening.
+  - A large Apple emoji (😭 💀 ❤️‍🩹 💸) with warm glow.
+  - Above that, the final \*ACTION\* caption (red/orange gradient, Fade Up Characters).
+  - Fade to black over about 0.4 s.
+
+---
+
+## PART 4 — AUDIO
+
+### 4.1 Music
+- Slowed phonk / funk or meme-suspense beds.
+- Sync the beat drop to the start of the outro slow-mo.
+- GUIDEv2: the speech must be clearly audible, and the music must still be noticeable.
+
+### 4.2 Loudness
+- Master at about **−11.5 LUFS** integrated, LRA 4–6, true peak −1 dBTP.
+- Music-only parts sit about 3–4 dB under the speech parts.
+- Measure with `ebur128`.
+
+### 4.3 SFX map (found by cross-correlation in the references)
+
+| SFX | Used with |
+|---|---|
+| vine boom / shock | full-frame red/green colour wash |
+| camera flash | white flash, photo pop-up |
+| rizz | red ???, clown emoji, sus moment |
+| swoosh | scene change, lead-in before a hit, into the outro |
+| meme bonk | \*NOTE\* text pops in |
+| fahhh (+808 boom) | bad pick, fail |
+| mogged | black transition |
+
+- **Levels:** SFX file gain −2 … +4 dB; SFX peaks about level with the voice peaks.
+- **Placement:** targeted, never filler.
+- **No talking over:** an SFX must never cover a word the audience needs to hear.
+
+### 4.4 Export
+H.264, 60 fps, CRF 14 (or 40 Mbps 2-pass), AAC 192k.
+
+---
+
+## PART 5 — OLD PREFERENCES vs 1:1 (what changed)
+
+| Old rule | Now |
+|---|---|
+| No effect in the first second | Hook effects allowed from frame 0 (typed title, tracked name tag, colour flash at ~1.0–1.5 s). |
+| Title on top, captions bottom | Captions centred at 45–55%. |
+| No end card (loop) | Slow-mo + emoji + caption + fade to black. |
+| −14 LUFS | −11.5 LUFS. |
+| 1080×1920 | 1440×1920. |
+
+Kept:
+- no cut-off speech (now expanded in Part 1)
+- lip sync
+- no stray clips
+- text inside the frame
+- CRF 14
+
+---
+
+## PART 6 — GAP LIST (VVER2 vs deagzzz), starting list
+
+1. **Gradient:** left→right pale. **Fix:** vertical, light top → saturated bottom.
+2. **Shadow:** hard 3D block + dark stroke. **Fix:** tight shadow + surround halo + tight glow.
+3. **Shine bar.** **Fix:** remove it.
+4. **Accent words.** **Fix:** add a `border` style (colour + white stroke) and a `hollow` style (transparent + own-colour stroke).
+5. **Italic:** forced off. **Fix:** per-word italic.
+6. **Size and palette:** size 53, pastels. **Fix:** 60 at 1080 w / 80 at 1440 w, the Part 3.6 palette, growing tracking.
+7. **Reveal and exit:** hard pop, no exit. **Fix:** 6-frame word fade, 0.9 → 1.0 entrance, float, cut/fade exit.
+8. **Missing animations.** **Fix:** add `anim: pop | shake | hue | fadeup`.
+9. **White flash:** posterised frame. **Fix:** white solid, `exp(-10t)`, camera SFX on its peak.
+10. **Colour flash:** no blur, 0.7 s tail. **Fix:** blur + saturation on the hit, 0.45 s decay, synced to vine boom.
+11. **B&W entrance:** 0.29 s linear. **Fix:** 0.55 s cubic + push-in + float.
+12. **Spotlight:** none. **Fix:** add a `spotlight` fx.
+13. **Arrow:** thin circle only. **Fix:** add a curved sticker `arrow` fx.
+14. **Name tag:** small, fixed, white. **Fix:** add a head-tracked `label` fx with ▼.
+15. **Freeze / slow-mo:** none. **Fix:** add `freeze` and `slowmo` helpers.
+16. **Grade:** light. **Fix:** the Part 3.4 chain as the default.
+17. **Canvas:** 9:16. **Fix:** 1440×1920 (3:4).
+18. **Caption position:** title bar + lower third. **Fix:** centred 45–55%.
+19. **Outro:** none. **Fix:** slow-mo + bloom + emoji + caption + fade.
+20. **SFX:** few. **Fix:** the Part 4.3 map, peak-synced.
+21. **Loudness:** −14 LUFS. **Fix:** −11.5 LUFS.
+22. **Action words / ???:** fixed position. **Fix:** head-tracked.
+23. **NEW — Cut timing.** No word-boundary snapping or padding rules. **Fix:** implement Part 1.3 in build_xsf.py:
+    - word-timestamp snapping
+    - 0.15–0.25 s tail, 0.06–0.12 s head
+    - 10–20 ms audio crossfades
+    - J/L-cut support
+    - a cut-audit table written out with every build
+24. **NEW — Caption end clamp.** **Fix:** clamp every caption's end to its shot's end and to the outro start.
+
+---
+
+## PART 7 — QA (before sending; all must pass)
+
+1. **Transcribe the final render** (word level) and diff it against the source transcript.
+   - Every kept sentence must be complete: no missing first word, no missing last word, no clipped syllable.
+   - Every dropped part must pass Part 1.2(b).
+2. **Cut audit table** (Part 1.6) filled in, with "Context lost? = no" everywhere.
+3. **Stray frames:** scene-detect every cut. No shot shorter than 3 frames except planned flashes. No black frames.
+4. **Lip sync:** lag.py on every talking shot, offset within 1 frame.
+5. **Flash sync:** every flash/tint peak within 1 frame of its SFX peak.
+6. **Loudness:** ebur128 reads −11.5 ±0.5 LUFS, true peak ≤ −1 dBTP, and music under the speech.
+7. **Text:** inside the 60 px safe margin at the pop peak. No caption overlaps another caption, the emoji, or a face.
+8. **Stranger test:** watch it once as someone with no context. Is every moment understandable, and does every cut feel smooth?
+
+---
+
+## PART 8 — REMOTION / FFMPEG RECIPES
+
+1. **Text:**
+   - **Non-border styles:** an SVG `<text>` per word, with a vertical `linearGradient` fill for gradient styles.
+   - **Border and hollow styles:** a CSS `-webkit-text-stroke` span.
+   - **Glow, tight shadow and halo:** CSS `drop-shadow` filters on the word wrapper.
+   - **Tracking:** `letterSpacing` from the formula in Part 3.5.
+2. **Pop / shake / hue / fade-up:**
+   - Pop: interpolated scale keyframes.
+   - Shake: sin-based translate + `blur()`.
+   - Hue: `hue-rotate()`.
+   - Fade-up: per-character `<tspan>` opacity.
+3. **Head tracking:**
+   - Sample the source at 30 fps.
+   - Find the head top: the top of a person mask, or a dark-cap blob.
+   - Reject outliers, interpolate, then smooth with a 9-tap moving average.
+   - Save keyframes `[t, x, y]` in source px.
+   - Map each output frame through the shot transform: `out = offset + src·scale`.
+4. **Flashes:**
+   - Colour wash: colour layers in `color` + `multiply` + `screen` blend modes, plus `blur()` and `saturate()` on the footage.
+   - White flash: a white solid.
+   - Start each SFX at `peakTime − sfxPeakOffset`, where the offset is measured from the SFX file's envelope.
+5. **B&W entrance:** `grayscale()` + `blur()` + `brightness()` over 33–36 frames, cubic ease-out.
+6. **Slow-mo / freeze:** a minterpolate clip (muted), or an `<Img>` freeze frame.
+7. **Spotlight:** a radial-gradient layer, 50% black outside the tracked ellipse.
+8. **Arrow / ▼:** SVG paths with a white stroke, glow and drop shadow.
+9. **Smooth cuts:**
+   - Get word timestamps with faster-whisper (`word_timestamps=True`).
+   - Cut in point = first word start − 0.08 s. Cut out point = last word end + 0.2 s. Snap both to the nearest frame, rounding outward.
+   - Audio: `afade` 15 ms at each edge, or `acrossfade=d=0.015`.
+   - J/L-cut: offset the audio and video in/out points by 2–8 frames.
