@@ -67,6 +67,33 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 
 > and when sliding down there shouldn't be any area at the top of tthe white box so its look like ots coming form above and goes back
 
+## 7. Drop shake, file locations, "Main Dopamine Effects"
+
+> Add this to speed_edit_prompt.md and apply it to the video
+>
+> When it drops:
+>
+> add a shake effect it should be inside vipfx pack and also so that this wont happen again, add a list of file locations of where some files are needed for the most used effects / texts are / mentioned during my prompts to you are.
+>
+> The emoji should be nearer the text and the text should be bigger.
+>
+> Video (Main Dopamine Effects):
+> -Move / Cut the video to whos talking, keep their head centered so move the video center to their NOSE PART
+> -If the person is idle, (ex: Thinking of an NBA Goat) you can slowly zoom in (with suspense sfx + heartbeat sfx or loading sfx if you choose loading, add a floating loading circle that follows his head while hes thinking) to make the portion less boring
+> -When pulling out images / pop-ups make sure it is centered, and is big enough also add either of this sfx with it: Swoosh, Ding, Breast Twitch, Pop sfx, akward, Money
+> -Main goal is to keep the audience HOOKED to maximize retention
+> -Please use tracking images ONLY USE WHAT I GIVE YOU, it should be located inside whop ai v2 ->editing resources -> images -> tracking images
+>
+> For the arrow: Make sure the point is pointing at the proper focus in the video and for its IN-ANIMATION it should be: fading in smoothly -> tilted off at first -> tilted to point at the focus (with ease animation to make the rotation smooth) -> then if done, fade it out. Since it has a white border, make the white border GLOW
+>
+> For the red circle (pair with sfx: Ding, Akward, Correct): Make sure it is slightly glowed and has a shadow (refer to the references videos to know how it looks):  under whop ai v2 > editing styles > deagzzzshorts > references
+>
+> When a person is asking a question always add AKWARD SFX at the very start of the question
+>
+> If you will use a typing animation for the text, always pair it with TYPING 2 SFX
+>
+> This is where some of the sfxs come from call it User's Personal Res (whop ai v2): https://drive.google.com/drive/folders/1RaG8_bxkILaASbDVF-XFgfRJdxJQIYbC?usp=drive_link
+
 ## Earlier deagz prompt (for reference)
 
 > For deagzshortss style im about to give another prompt because you didnt quite get it. FIRST study all the reference videos I gave you then make a sample BYB video 15 seconds. Refer to past prompts for more clarrifications DO NOT USE PAST PROIMPTS only use them if you have a question BUT DONT ASK QUESTION WITHOUT PROPER RESEARCH FIRST NO UNECESSARY QUESTIONS BECAUSE: I want you to minimize basing on the old prompt
@@ -113,5 +140,67 @@ Everything the user asked for this style, copied word for word (typos kept), fol
   - NBA GOAT and Dellavedova popups, IMAGES (crying sob, skull, …).
   - Falling Snow overlay in the ending.
 - **Ending:** whip-blur cut, then a freeze frame with Speed Edits CC 1, snow, ONE emoji, and *ACTION TEXT* typed on, then fade out. The song gets louder.
+- **Drop:** the vipfx pack shake (`vipfx_shake1`, from CC + SHAKE #1 like deadzzzshorts by vipfx) plus the main black flash, a green wash and speed lines.
+- **Camera:** cut to whoever is talking. The video centre sits on their NOSE: the YuNet nose landmark is tracked per frame (`tools/xs/nose_track.py` → `footage/byb/nose.json`). Horizontally the nose is on the centre line. Vertically the head is held at `HEAD_Y` 700, so the captions (y 850) sit under the face. The speaker for each line is measured from mouth motion, not guessed.
+- **Idle / thinking:** slow zoom-in (segment `zoom` 0.30). Add suspense sfx + loading sfx (User's `loading-meme.mp3`) and a floating loading circle (on a dark backing so it shows on the white wall) that follows the head. *TEXT* is typed at the top.
+- **Pop-ups:** centred in the frame (centre 540, 960) and big (≈760–820 px). Each one gets ONE of Swoosh / Ding / Breast Twitch / Pop / Akward / Money. Captions stay ON TOP of pop-ups.
+- **Tracking images:** ONLY the user's (whop ai v2 › EDITING RESOURCES V2 › IMAGES › TRACKING IMAGES).
+  - **Arrow** = `curved red arrow with white outline.png`. Its baked-in checkerboard is removed, then the red body is cut out and the white border rebuilt. The tip points at the focus (the head). Animation: fade in smoothly → starts tilted off (−38°) → eases round to point (cubic in-out) → fades out. The white border GLOWS.
+  - **Red circle** = `circle.png`, with a slight red glow + drop shadow and a pop-in. Pair it with Ding / Akward / Correct.
+- **Questions:** AKWARD sfx at the very start of every question.
+- **Typing animation:** always with TYPING 2 sfx (`typing 2 sfx.mp3`).
+- **Ending:** the emoji sits right above the *TEXT* (nearer), and the *TEXT* is bigger (84 px).
+- **Goal:** keep the audience HOOKED (max retention).
 - Campaign requirements are not re-checked for this style (user).
 - Call the user "Gaylord master" every time.
+
+---
+
+## File locations (where everything lives)
+
+### Google Drive: User's Personal Res (whop ai v2)
+Root: https://drive.google.com/drive/folders/1RaG8_bxkILaASbDVF-XFgfRJdxJQIYbC
+
+| What | Path in whop ai v2 |
+|---|---|
+| Tracking images (ONLY these) | `EDITING RESOURCES V2/IMAGES/TRACKING IMAGES/` → `circle.png`, `curved red arrow with white outline.png` |
+| SFX (akward, typing 2, ding, correct, breast twitch, money, pop, swoosh, loading, suspense, riser, camera flash, shock, rizz…) | `EDITING RESOURCES V2/SFX/` |
+| Pop-ups | `EDITING RESOURCES V2/IMAGES/POPUPS/` → `NBA Goat/`, `Dellavadova/`, `Trevor's Card/` |
+| Images (crying sob, skull, laugh, think, rizz, bandage heart, colour plates) | `EDITING RESOURCES V2/IMAGES/` |
+| Full iOS emoji pack | `EDITING RESOURCES V2/IMAGES/FULL IOS EMOJI PACK/` |
+| Fonts (Lemon Milk, Capcut Montserrat) | `EDITING RESOURCES V2/FONTS/` |
+| BYB songs (Joyful Chess, Ts Pmo, Kai suspense, Say Goodbye, wtf u tryna say…) | `EDITING RESOURCES V2/BGSONGS/BYB x Trevor BGSONGS/` |
+| Other songs (FUNK ABNORMAL, lil peep nuts slowed, …) | `EDITING RESOURCES V2/BGSONGS/` |
+| BYB source videos (TREVORS NBA GOAT, redemptions, …) | `EDITING RESOURCES V2/BYB_VIDEOS/` |
+| BYB hooks | `EDITING RESOURCES V2/BYB_HOOKS/` |
+| Deagzzz reference videos (red circle / arrow looks) | `EDITING STYLES/DEAGZZZSHORTS STYLE/references/` |
+| Overlays (green flash, money cash falling) | `EDITING RESOURCES/OVERLAYS/` |
+| Trevor / NBA GOAT / Della images (older set) | `EDITING RESOURCES/Trevor Lawrence images/` |
+
+### Google Drive: other folders the user sent
+| What | Link |
+|---|---|
+| Speed-edit resources (same content as EDITING RESOURCES V2 + vipfx packs: IshowSpeed SFX pack by vipfx.zip, Purple & Gold / Blue & Green Transitions.zip, CC + SHAKE #1/#2 xml, Texts xml, lemon_milk.zip, Falling Snow overlay) | https://drive.google.com/drive/folders/1DeJmnmdJ5A7gKr93tZBAQu3EogHM9PcZ |
+| vipfx pack (snow overlay, texts xml, CC + SHAKE xml, transitions, SFX pack, Lemon Milk) | https://drive.google.com/drive/folders/1GeThKSLIingWkN7Rz6boeNzK0Lf3R4lt |
+| Editing pack CCs (PERFECT / QUALITY / GOLD CC .ffx) | https://drive.google.com/drive/folders/1yhy5eK1Y0xCnsr2j-UY4HqrDwB4ySkv1 |
+
+### Local (render machine)
+| What | Path |
+|---|---|
+| Ref repo clone (builder + comp actually used) | `/home/user/ref-texts` (branch `claude/charming-gates-tzhexl`) |
+| Project file for this video | `ref-texts/tools/xs/projects/byb1.py` |
+| Builder / comp | `ref-texts/tools/xs/build_xsf.py`, `ref-texts/src/xs/XSF.tsx` (comp `XS-byb1-titled`) |
+| Text presets / fonts / easing | `ref-texts/src/xs/textStyle.tsx`, `ref-texts/src/xs/pooriMath.ts`, `ref-texts/public/fonts/` |
+| Title slider + tracking overlays | `ref-texts/src/xs/TitleSlider.tsx`, `ref-texts/src/xs/TrackOverlays.tsx`, `ref-texts/tools/xs/byb1_overlays.py` |
+| Nose tracker + face model | `ref-texts/tools/xs/nose_track.py`, `ref-texts/models/yunet.onnx` |
+| SFX used (copied from the user's packs) | `ref-texts/public/xs/sfx/vipfx/` (akward, typing2, ding, correct, breast_twitch, money, pop, swoosh, swoosh_user, whoosh, punch, loading, suspense, riser, camera_flash, boom) |
+| Tracking images (cleaned) | `ref-texts/public/xs/track/arrow.png`, `circle.png` |
+| Pop-ups / emoji | `ref-texts/public/xs/pop/` (goats, delly, sob, skull_c) |
+| Transitions | `ref-texts/public/xs/vipfx/trans/purplegold/`, `.../bluegreen/` |
+| Snow overlay | `ref-texts/public/xs/overlays/snow.mp4` |
+| Song | `ref-texts/footage/byb/joyful_chess.mp3` |
+| Source + vocal stem + words | `ref-texts/footage/byb/input_q.mp4`, `stem.wav`, `words.json` |
+| Helvetica (title) | `ref-texts/public/fonts/helv/helvetica.woff2` (user's Helvetica Light upload) |
+| Copied caption system in my project | `me-editing/src/xs/textStyle.tsx`, `pooriMath.ts`, `xsCaptions.tsx`, `me-editing/public/fonts/` |
+| Style guide | `TEXT_STYLE_GUIDE.md` (user upload) + 4 preset sheets (sheet_fonts / vipfx / poori / se) |
+| Finished videos | `proj4/byb/BYB_SPEED_byb1*.mp4` |
