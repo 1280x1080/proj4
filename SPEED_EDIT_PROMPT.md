@@ -65,6 +65,8 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 
 > and the white slider must tske the whole width of the video and the text mudt be bolder
 
+> and when sliding down there shouldn't be any area at the top of tthe white box so its look like ots coming form above and goes back
+
 ## Earlier deagz prompt (for reference)
 
 > For deagzshortss style im about to give another prompt because you didnt quite get it. FIRST study all the reference videos I gave you then make a sample BYB video 15 seconds. Refer to past prompts for more clarrifications DO NOT USE PAST PROIMPTS only use them if you have a question BUT DONT ASK QUESTION WITHOUT PROPER RESEARCH FIRST NO UNECESSARY QUESTIONS BECAUSE: I want you to minimize basing on the old prompt
@@ -104,7 +106,7 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 - **Main font:** LEMON MILK. Other fonts only on emphasised words and names, with tags like `yellow:italic:poppins`, `green:italic:poppinsblack`, `green:montblack`, `red_outline:italic:poppins`. Never Baloo.
 - **Song:** Joyful Chess (slowed). Its "drop" is where the bass slams back after a short gap (8.40 / 16.90 / 25.40 s). Line one of those up with the payoff word.
 - **Black flashes:** an SE flicker black flash runs over the WHOLE interval before the drop at about 0.24 peak. It is slightly weaker than the drop's black flash (about 0.40), which runs from the drop to the ending.
-- **Title slider:** a FULL-WIDTH white rectangle slides down at the start (ease-out) with the video title in BOLD Helvetica italic capitals plus 💀. It holds about 2.9 s, long enough to read the whole title, then slides back up (ease-out).
+- **Title slider:** a FULL-WIDTH white rectangle, flush with the TOP EDGE of the frame (no gap above it, so it comes from above and goes back up), slides down at the start (ease-out) with the video title in BOLD Helvetica italic capitals plus 💀. It holds about 2.9 s, long enough to read the whole title, then slides back up (ease-out).
 - **Resources:** the user's Drive folder.
   - IshowSpeed SFX pack by vipfx, plus the SFX folder.
   - Purple & Gold / Blue & Green transitions.
