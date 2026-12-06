@@ -143,10 +143,28 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 - **Drop:** the vipfx pack shake (`vipfx_shake1`, from CC + SHAKE #1 like deadzzzshorts by vipfx) plus the main black flash, a green wash and speed lines.
 - **Camera:** cut to whoever is talking. The video centre sits on their NOSE: the YuNet nose landmark is tracked per frame (`tools/xs/nose_track.py` → `footage/byb/nose.json`). Horizontally the nose is on the centre line. Vertically the head is held at `HEAD_Y` 700, so the captions (y 850) sit under the face. The speaker for each line is measured from mouth motion, not guessed.
 - **Idle / thinking:** slow zoom-in (segment `zoom` 0.30). Add suspense sfx + loading sfx (User's `loading-meme.mp3`) and a floating loading circle (on a dark backing so it shows on the white wall) that follows the head. *TEXT* is typed at the top.
-- **Pop-ups:** centred in the frame (centre 540, 960) and big (≈760–820 px). Each one gets ONE of Swoosh / Ding / Breast Twitch / Pop / Akward / Money. Captions stay ON TOP of pop-ups.
-- **Tracking images:** ONLY the user's (whop ai v2 › EDITING RESOURCES V2 › IMAGES › TRACKING IMAGES).
-  - **Arrow** = `curved red arrow with white outline.png`. Its baked-in checkerboard is removed, then the red body is cut out and the white border rebuilt. The tip points at the focus (the head). Animation: fade in smoothly → starts tilted off (−38°) → eases round to point (cubic in-out) → fades out. The white border GLOWS.
-  - **Red circle** = `circle.png`, with a slight red glow + drop shadow and a pop-in. Pair it with Ding / Akward / Correct.
+- **Pop-ups (updated 2026-12-06):** real HIGH-QUALITY images, not only emoji. Use them on words that have a logo (Google, YouTube, AdSense…), on money/objects ($20 bill, phone…) and on words that need emphasis. Search for the image (Wikimedia Commons first), remove the background (`rembg`, model `isnet-general-use`) and save it to `ref-texts/public/xs/pop/<project>/`. If the cut-out is bad (for example a flat banknote scan), use the clean image with rounded corners instead.
+  - **Layer + spot:** BEHIND the captions, horizontally centred, with the centre slightly ABOVE the caption line (`y` ≈ 790 when `CAP_Y` is 850). They must never cover the campaign logo. Send thumbnails (`aspire/thumbs/`) so the user can say higher or lower.
+  - **Animation (`mode='float'`):** ONLY float in and float out, both with an ease-out (cubic). In = rises about 110 px + fades in + scale 0.9→1 over 0.38 s. Out = rises about 80 px + fades out over 0.32 s. While on screen it floats smoothly up and down (sine, about 9 px). NO shake, NO rotation, NO overshoot pop.
+  - **Sizes:** wide logos ≈ 520–560 box, round or square images ≈ 330–400.
+  - **Sound:** one soft swoosh (`swoosh_user.mp3`) per pop.
+- **Tracking images (updated 2026-12-06):** ONLY the user's (whop ai v2 › EDITING RESOURCES V2 › IMAGES › TRACKING IMAGES).
+  - **Arrow = `curved red arrow with white outline v2.png`** (the new one).
+    - It is BIG: width about 400–440 px.
+    - The red part can be recoloured to fit the moment (`arrow_v2_{red,yellow,green,blue}.png`). The white glowing outline always stays white.
+    - Placement is solved by `tools/xs/byb_overlays.py` (`arrow_fit`). It tests every direction (10° steps, normal and mirrored). The tip points at the head edge. Over the arrow's WHOLE life the tail must not cover the head or face, the captions or the campaign logo, and must not leave the 1080x1440 crop.
+    - If the head fills the frame and nothing fits, zoom that shot out (V zoom about 0.86–0.9) or move the arrow to a wider shot.
+    - Animation: fade in, swing into the final angle and slide in toward the head (ease-out), then a gentle pointing pulse, then fade out.
+  - **Circle:** a CSS neon ring, as in the deagz ref (`EDITING STYLES/.../references`, circles at about 7 s).
+    - It OUTLINES THE WHOLE HEAD (hair and chin included), not just the nose. The radius comes from the YuNet face-box width (`HEAD_R` ≈ 0.95 × box width). The centre is the face-box centre (so a turned head is still centred), raised 0.22 × box width. It follows the detected face every frame, lightly smoothed.
+    - The ring is thin (≈ 3% of its diameter), with a white inner highlight line. Its glow stays tight ON the ring.
+    - **Shadow:** the light comes from the TOP-LEFT, so a soft haze tinted with the ring colour (plus a little black) is cast UP-LEFT of the ring. It is strongest at the outline and fades with distance. It is ONLY outside the ring; the inside stays clean.
+    - Colour fits the context (red / yellow / green / blue).
+    - Pick a shot where the whole head fits (zoom out if needed). Pair the circle with Ding / Akward / Correct.
+- **Campaign logo (when a campaign gives one):** horizontally centred, BELOW the captions (Aspire: `y` 1215, `w` 380, white logo with a dark drop shadow). It stays in the SAME position for the whole video and sits above pop-ups and video effects. Ending text and emoji are moved up so they never overlap it.
+- **BYB / campaign music:** a phonk track with a real drop, synced so the drop lands on the payoff word. QUIET before the drop (`rel_db` −20 to −22) and louder only after it. For campaigns that say music must not drown the talking, use a small lift (+8 dB, not +12).
+- **Title (when sending):** natural sentence case. Only the first word, names and important proper words are capitalised; one word may be in ALL CAPS for emphasis. Ends with 💀.
+- **Description (when sending):** 2 paragraphs of 2–3 sentences each that explain the video, plus the required #/@ tags (campaign tags per platform).
 - **Questions:** AKWARD sfx at the very start of every question.
 - **Typing animation:** always with TYPING 2 sfx (`typing 2 sfx.mp3`).
 - **Ending:** the emoji sits right above the *TEXT* (nearer), and the *TEXT* is bigger (84 px).
@@ -163,7 +181,7 @@ Root: https://drive.google.com/drive/folders/1RaG8_bxkILaASbDVF-XFgfRJdxJQIYbC
 
 | What | Path in whop ai v2 |
 |---|---|
-| Tracking images (ONLY these) | `EDITING RESOURCES V2/IMAGES/TRACKING IMAGES/` → `circle.png`, `curved red arrow with white outline.png` |
+| Tracking images (ONLY these) | `EDITING RESOURCES V2/IMAGES/TRACKING IMAGES/` → `circle.png`, `curved red arrow with white outline v2.png` (current arrow) |
 | SFX (akward, typing 2, ding, correct, breast twitch, money, pop, swoosh, loading, suspense, riser, camera flash, shock, rizz…) | `EDITING RESOURCES V2/SFX/` |
 | Pop-ups | `EDITING RESOURCES V2/IMAGES/POPUPS/` → `NBA Goat/`, `Dellavadova/`, `Trevor's Card/` |
 | Images (crying sob, skull, laugh, think, rizz, bandage heart, colour plates) | `EDITING RESOURCES V2/IMAGES/` |
@@ -194,7 +212,8 @@ Root: https://drive.google.com/drive/folders/1RaG8_bxkILaASbDVF-XFgfRJdxJQIYbC
 | Title slider + tracking overlays | `ref-texts/src/xs/TitleSlider.tsx`, `ref-texts/src/xs/TrackOverlays.tsx`, `ref-texts/tools/xs/byb1_overlays.py` |
 | Nose tracker + face model | `ref-texts/tools/xs/nose_track.py`, `ref-texts/models/yunet.onnx` |
 | SFX used (copied from the user's packs) | `ref-texts/public/xs/sfx/vipfx/` (akward, typing2, ding, correct, breast_twitch, money, pop, swoosh, swoosh_user, whoosh, punch, loading, suspense, riser, camera_flash, boom) |
-| Tracking images (cleaned) | `ref-texts/public/xs/track/arrow.png`, `circle.png` |
+| Tracking images | `ref-texts/public/xs/track/arrow_v2_{red,yellow,green,blue}.png` (current), `circle_v2_*.png`; circle is drawn in CSS (`TrackOverlays.tsx`) |
+| Campaign pop images / logo | `ref-texts/public/xs/pop/aspire/`, `ref-texts/public/xs/aspire/logo_a.png` |
 | Pop-ups / emoji | `ref-texts/public/xs/pop/` (goats, delly, sob, skull_c) |
 | Transitions | `ref-texts/public/xs/vipfx/trans/purplegold/`, `.../bluegreen/` |
 | Snow overlay | `ref-texts/public/xs/overlays/snow.mp4` |
