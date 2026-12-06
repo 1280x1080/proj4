@@ -1,0 +1,27 @@
+# CAPTION / DESCRIPTION RULES (permanent, every video sent)
+
+Every video: title in its own code block + description in its own code block.
+Title: natural casing, one ALL CAPS word allowed, ends with skull emoji, under 70 chars.
+Description: 2 paragraphs, 2-3 sentences EACH, educative, explains what happens, SEO keywords,
+NO emojis, never write "#1" (write "Number 1" / "No. 1"), then the REQUIRED tags below.
+
+## Backyard Breaks x Trevor Lawrence (BYB)
+ONLY these hashtags, exactly, nothing else:
+#TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
+
+## Pop-Darts (Christmas)
+Must include #PopDartsChristmas #ClipHouse and mention @popdartsgame.
+Also say "Get Popdarts for Christmas".
+
+## Aspire With Emma Grede x IShowSpeed
+TikTok: @aspirewithemmagrede @emmagrede + #aspirewithemmagrede
+Instagram: @aspirewithemmagrede @emmagrede (no required hashtag)
+YouTube Shorts: @emmagrede
+One CTA per post, rotate: none / "Full episode on YouTube, Apple Podcasts, Spotify or wherever you listen." /
+"Watch the full conversation on YouTube." Keep it true, no made-up facts. Extra hashtags optional, fitting the clip.
+
+## Fanatics Live x Emma Roberts
+Must say one of the 3 required phrases, include #SummerBreaks #FanaticsLive, mention @collect @summerbreaks @fanatics.
+
+## KreekCraft GTA 6
+Hashtags exactly: #GTA6 #KreekCraft #GrandTheftAutoVI
