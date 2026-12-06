@@ -1,0 +1,7 @@
+RENDER RULES (permanent)
+
+1. 30 FPS ONLY. Every video (BYB, Pop-Darts, Speed/Aspire, everything) is DRAWN at 30 fps
+   and the FINAL FILE is 30 fps. Never 60. (user 2026-12-06: "make it only 30fps drawing,
+   final file so that it will be faster")
+2. Use all 4 cores (--concurrency=4), one linear queue, no rechecks once a render started.
+3. Upload each set as ONE batch.

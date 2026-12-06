@@ -30,7 +30,7 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 >
 > Do not "improve" or re-tune anything. Never swap fonts (no Baloo). Keep the entrance animations exactly as presetEnter has them.
 >
-> Prove it matches: render a test composition with 4-5 captions using different presets (vipfx_text_popup, se_text1, poori_text_shine, vipfx_text_money, se_text3) at 1080x1440, 60 fps. Export stills of each, and compare them with stills rendered from the cloned repo at the same frames until they look identical.
+> Prove it matches: render a test composition with 4-5 captions using different presets (vipfx_text_popup, se_text1, poori_text_shine, vipfx_text_money, se_text3) at 1080x1440, 30 fps. Export stills of each, and compare them with stills rendered from the cloned repo at the same frames until they look identical.
 >
 > then make 1 byb video
 
@@ -127,7 +127,7 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 ## What the rules add up to (how the videos are built)
 
 - **Pipeline:** the ref repo's own builder and comp, `tools/xs/build_xsf.py` + `src/xs/XSF.tsx` (a7 speed-edit style). No rebuild.
-- **Frame:** 1080x1920 at 60 fps, final crop 3:4 = 1080x1440 (rows 240–1680).
+- **Frame:** 1080x1920 at 30 fps (30fps ONLY, drawing + final file, user rule 2026-12-06), final crop 3:4 = 1080x1440 (rows 240–1680).
 - **Text:** exact copy of `textStyle.tsx`, `pooriMath.ts` and `presetEnter`/`Captions`/`Action`. Proven with 0 pixel difference against the ref repo.
 - **Captions:** `CAP_Y` 850, size 76, `LINE_CHARS` 18, `MAX_WORDS` 5, and the 23 a7 `CAP_PRESETS` cycled so every caption has a different preset.
 - **Main font:** LEMON MILK. Other fonts only on emphasised words and names, with tags like `yellow:italic:poppins`, `green:italic:poppinsblack`, `green:montblack`, `red_outline:italic:poppins`. Never Baloo.
