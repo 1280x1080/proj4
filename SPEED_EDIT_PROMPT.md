@@ -144,6 +144,12 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 - **Camera:** cut to whoever is talking. The video centre sits on their NOSE: the YuNet nose landmark is tracked per frame (`tools/xs/nose_track.py` → `footage/byb/nose.json`). Horizontally the nose is on the centre line. Vertically the head is held at `HEAD_Y` 700, so the captions (y 850) sit under the face. The speaker for each line is measured from mouth motion, not guessed.
 - **Idle / thinking:** slow zoom-in (segment `zoom` 0.30). Add suspense sfx + loading sfx (User's `loading-meme.mp3`) and a floating loading circle (on a dark backing so it shows on the white wall) that follows the head. *TEXT* is typed at the top.
 - **Pop-ups (updated 2026-12-06):** real HIGH-QUALITY images, not only emoji. Use them on words that have a logo (Google, YouTube, AdSense…), on money/objects ($20 bill, phone…) and on words that need emphasis. Search for the image using the try-order in **Image / logo / meme / trend research directory** below (Wikimedia Commons first, then backups), remove the background (`rembg`, model `isnet-general-use`) and save it to `ref-texts/public/xs/pop/<project>/`. If the cut-out is bad (for example a flat banknote scan), use the clean image with rounded corners instead.
+  - **HIGH-QUALITY ONLY (hard limit, check every file before using it):**
+    - **Format order:** SVG/vector first (render it at ≥ 1000 px), then transparent PNG, then JPG/WebP only when nothing better exists.
+    - **Minimum size:** the source must be at least 2× the size it is shown at on screen. Never upscale a small image. Hard floor: 800 px on the long side for photos and 600 px for logos/icons. Reject thumbnails and `/mobile/` or preview URLs; ask for the `original` or full-size file (e.g. Commons `?width=900+`, kym-cdn `/original/`).
+    - **Reject the file if it has:** a watermark, stock-site overlay or site URL; visible JPEG blocks/blur/noise; pixelated edges; a fake "transparent" checkerboard baked in; cropped-off parts; low contrast that won't read on video; or an outdated/wrong version of a logo (always use the brand's CURRENT official logo unless the story is about an old one).
+    - **After background removal:** zoom in on the edges. No halos, leftover background, chewed edges or missing parts. If the cut-out is bad, try another model or source, or use the clean image with rounded corners.
+    - **Final check:** look at the image at its on-screen size in a test still before rendering. If it looks soft or cheap, swap it for a better source from the try-order below.
   - **Layer + spot:** BEHIND the captions, horizontally centred, with the centre slightly ABOVE the caption line (`y` ≈ 790 when `CAP_Y` is 850). They must never cover the campaign logo. Send thumbnails (`aspire/thumbs/`) so the user can say higher or lower.
   - **Animation (`mode='float'`):** ONLY float in and float out, both with an ease-out (cubic). In = rises about 110 px + fades in + scale 0.9→1 over 0.38 s. Out = rises about 80 px + fades out over 0.32 s. While on screen it floats smoothly up and down (sine, about 9 px). NO shake, NO rotation, NO overshoot pop.
   - **Sizes:** wide logos ≈ 520–560 box, round or square images ≈ 330–400.
@@ -190,7 +196,7 @@ Use this list to find pop-up images, logos, memes and trend references. It has m
 5. **Reaction GIF:** Tenor (tested) → GIPHY (blocked here).
 6. **Photo of an object or person:** Wikimedia Commons → Google Images (look only) → Famous Birthdays / IMDb (people pages).
 
-Every pop image still gets: background removed (`rembg` `isnet-general-use`, or the clean image if the cut-out is bad), trimmed, saved to `ref-texts/public/xs/pop/<project>/`, and the float-in / float-out animation.
+Every pop image must pass the **HIGH-QUALITY ONLY** gate (Pop-ups rule above). If the first site only has a small, blurry or watermarked version, go to the next site; never settle for low quality. Every pop image still gets: background removed (`rembg` `isnet-general-use`, or the clean image if the cut-out is bad), trimmed, saved to `ref-texts/public/xs/pop/<project>/`, and the float-in / float-out animation.
 Respect copyright, trademarks and licences, and check the campaign's rules on showing other brands' logos.
 
 ### Full list (with status from here)
