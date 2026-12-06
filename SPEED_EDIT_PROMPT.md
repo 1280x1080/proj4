@@ -143,7 +143,7 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 - **Drop:** the vipfx pack shake (`vipfx_shake1`, from CC + SHAKE #1 like deadzzzshorts by vipfx) plus the main black flash, a green wash and speed lines.
 - **Camera:** cut to whoever is talking. The video centre sits on their NOSE: the YuNet nose landmark is tracked per frame (`tools/xs/nose_track.py` → `footage/byb/nose.json`). Horizontally the nose is on the centre line. Vertically the head is held at `HEAD_Y` 700, so the captions (y 850) sit under the face. The speaker for each line is measured from mouth motion, not guessed.
 - **Idle / thinking:** slow zoom-in (segment `zoom` 0.30). Add suspense sfx + loading sfx (User's `loading-meme.mp3`) and a floating loading circle (on a dark backing so it shows on the white wall) that follows the head. *TEXT* is typed at the top.
-- **Pop-ups (updated 2026-12-06):** real HIGH-QUALITY images, not only emoji. Use them on words that have a logo (Google, YouTube, AdSense…), on money/objects ($20 bill, phone…) and on words that need emphasis. Search for the image (Wikimedia Commons first), remove the background (`rembg`, model `isnet-general-use`) and save it to `ref-texts/public/xs/pop/<project>/`. If the cut-out is bad (for example a flat banknote scan), use the clean image with rounded corners instead.
+- **Pop-ups (updated 2026-12-06):** real HIGH-QUALITY images, not only emoji. Use them on words that have a logo (Google, YouTube, AdSense…), on money/objects ($20 bill, phone…) and on words that need emphasis. Search for the image using the try-order in **Image / logo / meme / trend research directory** below (Wikimedia Commons first, then backups), remove the background (`rembg`, model `isnet-general-use`) and save it to `ref-texts/public/xs/pop/<project>/`. If the cut-out is bad (for example a flat banknote scan), use the clean image with rounded corners instead.
   - **Layer + spot:** BEHIND the captions, horizontally centred, with the centre slightly ABOVE the caption line (`y` ≈ 790 when `CAP_Y` is 850). They must never cover the campaign logo. Send thumbnails (`aspire/thumbs/`) so the user can say higher or lower.
   - **Animation (`mode='float'`):** ONLY float in and float out, both with an ease-out (cubic). In = rises about 110 px + fades in + scale 0.9→1 over 0.38 s. Out = rises about 80 px + fades out over 0.32 s. While on screen it floats smoothly up and down (sine, about 9 px). NO shake, NO rotation, NO overshoot pop.
   - **Sizes:** wide logos ≈ 520–560 box, round or square images ≈ 330–400.
@@ -172,6 +172,158 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 - **Goal:** keep the audience HOOKED (max retention).
 - Campaign requirements are not re-checked for this style (user).
 - Call the user "Gaylord master" every time.
+
+---
+
+## Image / logo / meme / trend research directory (user list, added 2026-12-06)
+
+Use this list to find pop-up images, logos, memes and trend references. It has many sites so there is always a BACKUP when one site doesn't have the image or doesn't work. Reachability was tested from the cloud render machine on 2026-12-06:
+- **OK** = the page opens from here.
+- **BLOCKED** = the site's bot wall answers 403 to automated requests. Do NOT try to get around it (same rule as the YouTube bot check). Skip to the next site, or ask the user to download the file and drop it in Drive.
+- "tested" notes = a real search or download worked from here.
+
+### Try order for pop-up images (go down the list until one works)
+1. **Brand / company logo** (Google, YouTube, Nike…): Wikimedia Commons (`commons.wikimedia.org`, `Special:FilePath/<file>?width=900`, tested) → SVG Repo (tested) → VectorSeek (tested) → Brands of the World (tested search) → Seeklogo / WorldVectorLogo (blocked here, user-only) → Google Images (look only).
+2. **Old or alternate logo versions:** Logopedia (blocked here) → Brands of the World → Wikimedia Commons.
+3. **Icon / symbol** (globe, phone, money, wifi…): SVG Repo → Wikimedia Commons (Oxygen / Crystal / Breathe icon sets) → The Noun Project → Iconfinder / Icons8 / IconScout / Flaticon (blocked here).
+4. **Meme / reaction image:** Know Your Meme (tested, `i.kym-cdn.com`) → Imgflip (tested API) → Meme Generator → 9GAG / iFunny → Memedroid (blocked).
+5. **Reaction GIF:** Tenor (tested) → GIPHY (blocked here).
+6. **Photo of an object or person:** Wikimedia Commons → Google Images (look only) → Famous Birthdays / IMDb (people pages).
+
+Every pop image still gets: background removed (`rembg` `isnet-general-use`, or the clean image if the cut-out is bad), trimmed, saved to `ref-texts/public/xs/pop/<project>/`, and the float-in / float-out animation.
+Respect copyright, trademarks and licences, and check the campaign's rules on showing other brands' logos.
+
+### Full list (with status from here)
+
+**1. EXISTING BRAND / COMPANY LOGOS**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 1 | [Brands of the World](https://www.brandsoftheworld.com/) | Existing company logos, often vector. Search tested: works (`/search/logo?search_api_views_fulltext=<brand>`); download may need a login | OK |
+| 2 | [WorldVectorLogo](https://worldvectorlogo.com/) | Brand logos as SVG/vector | BLOCKED (bot wall 403) |
+| 3 | [Seeklogo](https://seeklogo.com/) | Company, brand, product and org logos | BLOCKED (bot wall 403) |
+| 4 | [VectorSeek](https://vectorseek.com/) | Brand logos + vectors. Search tested: works (`/?s=<brand>`) | OK |
+| 5 | [Google Images](https://images.google.com/) | Logo versions/colours. Page opens, but results are JavaScript-only, so no direct links from a script | OK |
+
+**2. LOGO INSPIRATION / CREATIVE IDEAS**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 6 | [Pinterest](https://www.pinterest.com/) | Logo concepts and styles | OK |
+| 7 | [Behance](https://www.behance.net/) | Pro logo and brand identity projects | BLOCKED (bot wall 403) |
+| 8 | [Dribbble](https://dribbble.com/) | Modern / minimalist logo designs | OK |
+| 9 | [LogoLounge](https://www.logolounge.com/) | Logo trends and collections | OK |
+| 10 | [LogoDesignLove](https://www.logodesignlove.com/) | Logo/branding learning | OK |
+| 11 | [LogoMoose](https://logomoose.com/) | Creative logo concepts | OK |
+| 12 | [Awwwards](https://www.awwwards.com/) | Web design and branding inspiration | NO ANSWER |
+
+**3. LOGO HISTORY / BRAND EVOLUTION**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 13 | [Logopedia](https://logos.fandom.com/) | Old logos, redesigns, history | BLOCKED (bot wall 403) |
+
+**4. SVG / VECTOR LOGOS / ICONS**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 14 | [SVG Repo](https://www.svgrepo.com/) | SVG icons and logos. Download tested: works (`/download/<id>/<name>.svg`) | OK |
+| 15 | [SVG Silh](https://svgsilh.com/) | Simple SVG silhouettes | BLOCKED (bot wall 403) |
+| 16 | [Iconfinder](https://www.iconfinder.com/) | Icons and symbols | BLOCKED (bot wall 403) |
+| 17 | [Icons8](https://icons8.com/) | Icons and illustrations | BLOCKED (bot wall 403) |
+| 18 | [The Noun Project](https://thenounproject.com/) | Simple recognisable icons | OK |
+| 19 | [IconScout](https://iconscout.com/) | SVG icons, illustrations, 3D | BLOCKED (bot wall 403) |
+
+**5. LOGO TEMPLATES / GRAPHIC ASSETS**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 20 | [Freepik](https://www.freepik.com/) | Templates, vector illustrations | BLOCKED (bot wall 403) |
+| 21 | [Vecteezy](https://www.vecteezy.com/) | Vectors, icons, graphics | BLOCKED (bot wall 403) |
+| 22 | [Flaticon](https://www.flaticon.com/) | Ready-made icons | BLOCKED (bot wall 403) |
+| 23 | [Creative Market](https://creativemarket.com/) | Paid templates and fonts | BLOCKED (bot wall 403) |
+| 24 | [Envato Elements](https://elements.envato.com/) | Templates, graphics, mockups (paid) | BLOCKED (bot wall 403) |
+
+**6. PROFESSIONAL LOGO DESIGN SERVICES**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 25 | [99designs](https://99designs.com/inspiration/logos) | Pro logo designs and designers | OK |
+
+**7. TRENDING MEMES / VIRAL MEME RESEARCH**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 26 | [Know Your Meme](https://knowyourmeme.com/) | Meme origins and context. Image search tested: works (`/search?q=<meme>` → `i.kym-cdn.com` images) | OK |
+| 27 | [Reddit](https://www.reddit.com/) | New memes (r/memes, r/dankmemes, r/wholesomememes). Opens, but the JSON API gives HTML from here | OK |
+| 28 | [Memedroid](https://www.memedroid.com/) | Memes, funny images | BLOCKED (bot wall 403) |
+| 29 | [Imgflip](https://imgflip.com/) | Meme templates. API tested: works (`https://api.imgflip.com/get_memes`) | OK |
+| 30 | [Meme Generator](https://memegenerator.net/) | Meme templates | OK |
+| 31 | [9GAG](https://9gag.com/) | Viral memes | OK |
+| 32 | [iFunny](https://ifunny.co/) | Reaction images | OK |
+| 33 | [GIPHY](https://giphy.com/) | GIFs and reactions | BLOCKED (bot wall 403) |
+| 34 | [Tenor](https://tenor.com/) | Reaction GIFs. Search tested: works (`/search/<words>-gifs` → `media*.tenor.com` gif) | OK |
+
+**8. TRENDING TOPICS / VIRAL INTERNET TRENDS**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 35 | [Google Trends](https://trends.google.com/) | Rising searches | OK |
+| 36 | [Exploding Topics](https://explodingtopics.com/) | Early trends | OK |
+| 37 | [Trend Hunter](https://www.trendhunter.com/) | Culture/tech trends | BLOCKED (bot wall 403) |
+| 38 | [TikTok Creative Center](https://ads.tiktok.com/business/creativecenter/) | Trending TikTok hashtags, songs, creators | OK |
+| 39 | [YouTube Trending](https://www.youtube.com/feed/trending) | Popular videos | OK |
+| 40 | [X Explore](https://x.com/explore) | Trending posts | OK |
+| 41 | [Instagram Explore](https://www.instagram.com/explore/) | Popular Reels/posts | OK |
+| 42 | [Pinterest Trends](https://trends.pinterest.com/) | Rising visual topics | OK |
+| 43 | [Product Hunt](https://www.producthunt.com/) | Trending products/apps | BLOCKED (bot wall 403) |
+| 44 | [Hacker News](https://news.ycombinator.com/) | Tech discussions | OK |
+| 45 | [Reddit Popular](https://www.reddit.com/r/popular/) | Viral Reddit posts | OK |
+
+**9. TRENDING PEOPLE / INFLUENCERS / CELEBRITIES**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 46 | [Social Blade](https://socialblade.com/) | Creator stats | BLOCKED (bot wall 403) |
+| 47 | [Favikon](https://favikon.com/) | Influencer discovery | OK |
+| 48 | [HypeAuditor](https://hypeauditor.com/) | Influencer audiences | OK |
+| 49 | [Modash](https://www.modash.io/) | Influencer search | OK |
+| 50 | [Famous Birthdays](https://www.famousbirthdays.com/) | Internet personalities | OK |
+| 51 | [IMDb](https://www.imdb.com/) | Actors, entertainers | OK |
+| 52 | [Forbes](https://www.forbes.com/) | Influential people | BLOCKED (bot wall 403) |
+| 53 | [TwitchTracker](https://twitchtracker.com/) | Twitch stats | BLOCKED (bot wall 403) |
+| 54 | [SullyGnome](https://sullygnome.com/) | Twitch analytics | BLOCKED (bot wall 403) |
+| 55 | [YouTube Charts](https://charts.youtube.com/) | Music charts | OK |
+
+**10. VIRAL VIDEOS / CLIPS / SOCIAL MEDIA CONTENT**
+
+| # | Site | Use | From here |
+|---|---|---|---|
+| 56 | [TikTok](https://www.tiktok.com/) | Viral videos, sounds | OK |
+| 57 | [YouTube Shorts](https://www.youtube.com/shorts/) | Short-form hooks and edit styles | OK |
+| 58 | [Instagram Reels](https://www.instagram.com/reels/) | Viral Reels | OK |
+| 59 | [Reddit Video](https://www.reddit.com/r/videos/) | Viral videos | OK |
+| 60 | [Streamable](https://streamable.com/) | Short clips | OK |
+| 61 | [Twitch](https://www.twitch.tv/) | Streamers, live moments | OK |
+| 62 | [Kick](https://kick.com/) | Streamers | OK |
+| 63 | [DailyMotion](https://www.dailymotion.com/) | Trending videos | OK |
+
+### Quick access
+- **Logos:** existing → Brands of the World, WorldVectorLogo, Seeklogo · inspiration → Pinterest, Behance, Dribbble · history → Logopedia · SVG → SVG Repo, Iconfinder, IconScout · templates → Freepik, Vecteezy, Envato · designers → 99designs
+- **Memes:** origins → Know Your Meme · trending → Reddit, 9GAG, iFunny · templates → Imgflip, Meme Generator · GIFs → GIPHY, Tenor · humour → Memedroid
+- **Trends:** Google Trends · Exploding Topics, Trend Hunter · TikTok Creative Center · YouTube Trending · X Explore, Reddit Popular · Product Hunt, Hacker News
+- **People:** Favikon, Social Blade · HypeAuditor, Modash · Famous Birthdays · IMDb, Forbes · TwitchTracker, SullyGnome
+- **Viral content:** TikTok, YouTube Shorts, Instagram Reels · Twitch, Kick · Reddit · Streamable
+
+### Research workflow (user)
+1. Find what's trending: Google Trends, TikTok Creative Center, Exploding Topics.
+2. Find viral examples: TikTok, YouTube Shorts, Instagram Reels, Reddit.
+3. Get meme origin and context: Know Your Meme.
+4. Find popular people and creators: Social Blade, Favikon, TwitchTracker.
+5. Get reaction GIFs and meme assets: GIPHY, Tenor, Imgflip.
+6. Get visual branding and logos: Behance, Pinterest, WorldVectorLogo.
+
+NOTE: trends change constantly. Check post dates, engagement and recent activity before assuming something is still trending. Respect copyright, trademarks, platform rules and asset licences when reusing content.
 
 ---
 
