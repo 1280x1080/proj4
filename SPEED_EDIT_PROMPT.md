@@ -150,6 +150,7 @@ Everything the user asked for this style, copied word for word (typos kept), fol
     - **Reject the file if it has:** a watermark, stock-site overlay or site URL; visible JPEG blocks/blur/noise; pixelated edges; a fake "transparent" checkerboard baked in; cropped-off parts; low contrast that won't read on video; or an outdated/wrong version of a logo (always use the brand's CURRENT official logo unless the story is about an old one).
     - **After background removal:** zoom in on the edges. No halos, leftover background, chewed edges or missing parts. If the cut-out is bad, try another model or source, or use the clean image with rounded corners.
     - **Final check:** look at the image at its on-screen size in a test still before rendering. If it looks soft or cheap, swap it for a better source from the try-order below.
+    - **ONLY exception:** a lower-quality file may be used ONLY after EVERY source in the try-order (and every other reachable site in the research directory) has been checked and none has a high-quality version. Then use the best one found, show it at a smaller size so it stays sharp, and TELL the user which image is below the bar and which sources were checked.
   - **Layer + spot:** BEHIND the captions, horizontally centred, with the centre slightly ABOVE the caption line (`y` ≈ 790 when `CAP_Y` is 850). They must never cover the campaign logo. Send thumbnails (`aspire/thumbs/`) so the user can say higher or lower.
   - **Animation (`mode='float'`):** ONLY float in and float out, both with an ease-out (cubic). In = rises about 110 px + fades in + scale 0.9→1 over 0.38 s. Out = rises about 80 px + fades out over 0.32 s. While on screen it floats smoothly up and down (sine, about 9 px). NO shake, NO rotation, NO overshoot pop.
   - **Sizes:** wide logos ≈ 520–560 box, round or square images ≈ 330–400.
@@ -196,7 +197,7 @@ Use this list to find pop-up images, logos, memes and trend references. It has m
 5. **Reaction GIF:** Tenor (tested) → GIPHY (blocked here).
 6. **Photo of an object or person:** Wikimedia Commons → Google Images (look only) → Famous Birthdays / IMDb (people pages).
 
-Every pop image must pass the **HIGH-QUALITY ONLY** gate (Pop-ups rule above). If the first site only has a small, blurry or watermarked version, go to the next site; never settle for low quality. Every pop image still gets: background removed (`rembg` `isnet-general-use`, or the clean image if the cut-out is bad), trimmed, saved to `ref-texts/public/xs/pop/<project>/`, and the float-in / float-out animation.
+Every pop image must pass the **HIGH-QUALITY ONLY** gate (Pop-ups rule above). If the first site only has a small, blurry or watermarked version, go to the next site; never settle for low quality unless ALL sources were checked (see the ONLY exception). Every pop image still gets: background removed (`rembg` `isnet-general-use`, or the clean image if the cut-out is bad), trimmed, saved to `ref-texts/public/xs/pop/<project>/`, and the float-in / float-out animation.
 Respect copyright, trademarks and licences, and check the campaign's rules on showing other brands' logos.
 
 ### Full list (with status from here)
