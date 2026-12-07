@@ -1,0 +1,692 @@
+=====================================================================
+BYB x TREVOR LAWRENCE - MASTER EDITING BLUEPRINT (standalone)
+Backyard Breaks ("BYB") short-form clips of Trevor Lawrence
+Version 1 - 2026-12-07
+=====================================================================
+
+HOW TO READ THIS FILE
+- This file is the only source of truth. You do not need the reference
+  videos, earlier chats or any other prompt.
+- Tags used on facts:
+  [C] = CONFIRMED. Measured from frames or audio, or written in the
+        client's own guideline doc.
+  [E] = ESTIMATE. Best judgement from looking at the videos. Stay close
+        to it, but small changes are fine.
+  [CLIENT] = a hard rule from the client's "EDITING GUIDELINE" doc.
+        Never break it.
+- Evidence used:
+  1. The client's Drive doc "EDITING GUIDELINE" (BYB campaign). Every
+     rule from it is in section 2.
+  2. The approved BYB "house style" videos (sets BYB51-BYB53, 15-22 s
+     each). They were measured frame by frame at 2 fps and at full
+     resolution.
+  3. Client feedback given during earlier rounds (section 14).
+- If two rules ever disagree, the order of priority is:
+  section 2 [CLIENT] > section 14 feedback > everything else.
+
+
+---------------------------------------------------------------------
+1. STYLE IDENTITY (what this video type IS)
+---------------------------------------------------------------------
+- Source footage:
+  - Backyard Breaks podcast / card-break sit-downs with Trevor
+    Lawrence (Jacksonville Jaguars QB).
+  - Setting: a room with a curtain backdrop, a table covered in graded
+    cards, Jaguars helmets and a "Backyard Breaks" whiteboard.
+  - Usually Trevor (long hair, cap, brown hoodie) plus one or two hosts
+    (one wears a blonde wig + blue headband + "KING'S KNEE" shirt).
+- Topics that work (the client only wants these right now):
+  a) NBA GOAT: a host asks "Who is your NBA GOAT?" Trevor thinks for a
+     long time, then gives a surprising answer (Matthew Dellavedova).
+  b) REDEMPTIONS: talk about redemption cards (vouchers that are swapped
+     later for a signed card), what they are worth, and fans waiting.
+- Format [C]:
+  - 1080x1920, 9:16.
+  - A BLACK canvas with a near-square video window in the middle.
+  - A 2-line white title above the window, with one coloured word and a
+    skull emoji.
+  - One-word spoken captions in the centre of the window.
+- Feel: a "you won't believe what he said" podcast clip.
+  - Fast cuts that always keep the speaker's face centred.
+  - Comedic sound effects on every question and every reveal.
+  - Big centred photo pop-ups with a GREEN flash (good, professional
+    photo) or a RED flash (meme / roast photo).
+  - A slow suspense zoom while Trevor thinks.
+  - Quiet background song under the voices.
+- Length [CLIENT]: at least 15.50 s AFTER the speed-up.
+  - Approved videos run 15.2-22.4 s.
+  - Aim for 16-20 s.
+
+
+---------------------------------------------------------------------
+2. CLIENT HARD RULES (copied from the "EDITING GUIDELINE" doc)
+---------------------------------------------------------------------
+[CLIENT] Duration must be AT LEAST 15.50 seconds.
+[CLIENT] NO streamer / unrelated b-rolls or pop-ups. Only use what is
+         inside "EDITING RESOURCES V2" (the client's asset folder: songs,
+         SFX, images).
+[CLIENT] What people say must be clearly audible, but the background
+         music must still be noticeable.
+[CLIENT] Song windows:
+         - "Wtf u tryna say.mp3"        use 0:00-0:15 (instrumental part)
+         - "Ts Pmo.mp3"                 use 0:00-0:15 (instrumental part)
+         - "Kai-cenat-suspense.mp3"     use 0:00-0:15 (instrumental part)
+         - "Joyful - chess.mp3"         use 0:02-0:17+
+         - "Say Goodbye - Lodoni.mp3"   use 0:00-0:15. It has vocals, so
+           it sits 10-12 dB QUIETER than the video.
+[CLIENT] NBA GOAT picture pop-ups:
+         - Professional / good picture -> GREEN flash plus these SFX:
+           cash SFX (no money overlay), ding SFX, awkward SFX, correct SFX.
+         - Meme picture -> RED flash plus these SFX: fah SFX, shocked SFX.
+[CLIENT] Move / cut the video to whoever is talking. Keep their head
+         centred: the frame centre sits on their NOSE.
+[CLIENT] If a person is idle (for example thinking of an NBA GOAT):
+         - slowly zoom in;
+         - add suspense SFX + heartbeat SFX, OR loading SFX;
+         - if you use loading, add a floating loading circle that
+           follows his head while he thinks.
+[CLIENT] Image pop-ups must be CENTRED and BIG. Add one of these SFX:
+         swoosh, ding, breast twitch, pop, awkward, money.
+[CLIENT] Main goal: keep the audience HOOKED (maximise retention).
+[CLIENT] If a person finishes speaking and another person in the same
+         part answers, DO NOT CUT. Move (pan) the frame to the other
+         person so they are centred.
+[CLIENT] When someone ASKS A QUESTION, add the AWKWARD SFX at the very
+         start of the question.
+[CLIENT] A typing animation on text is always paired with "TYPING 2" SFX.
+[CLIENT] Finishing touches on every video:
+         - edge sharpening (image pop-ups get MORE sharpening);
+         - noise reduction;
+         - colour and contrast enhancement;
+         - resolution enhancement (everything must stay clear).
+[CLIENT] Captions: a word must NOT stay on screen after the speaker goes
+         silent. Example of the flaw: he said "player", went silent for a
+         second, and "player" was still showing.
+[CLIENT] ANTI-VIEWJAIL (the same source is reused across many videos):
+         - MIRROR segments, but smoothly. It must never look like it
+           suddenly flipped. Mirror only from a cut or a move to another
+           position / another clip.
+         - SPEED UP and PITCH UP the video, voices included. Even after
+           the speed-up the video must still be at least 15.50 s.
+
+
+---------------------------------------------------------------------
+3. GLOBAL SETTINGS
+---------------------------------------------------------------------
+Canvas [C]: 1080 x 1920, 30 fps, constant frame rate, BLACK background
+    (#000000).
+Video window [C]:
+- Full width 1080 px.
+- From y = 417 to y = 1493: 1076 px tall, nearly square.
+- Black above and below the window.
+- The window content is the source, cropped and scaled so the speaker's
+  face fills it (see section 6). No border, no rounded corners, no
+  shadow.
+Title zone [C]:
+- Text block between y ~ 289 and y ~ 413 (2 lines), directly above the
+  window.
+- 0-0.3 s intro: the title starts lower (~y 360-440) and slides up into
+  place together with the intro move (section 7, preset INTRO).
+Caption zone [C]: one word, centred horizontally, vertical centre about
+    y = 955 (the centre of the window).
+Export [C]:
+- H.264 High, yuv420p, 30 fps.
+- Video bitrate sized so a ~18 s file is ~22 MB (about 9-10 Mbps).
+- AAC 48 kHz stereo, 192-320 kbps.
+- Final loudness about -14 LUFS integrated (approved files measure -13.7
+  to -14.0 LUFS).
+- True peak <= -1 dBTP.
+Speed [C]:
+- The whole finished edit is sped up 1.05x.
+- Audio is pitched UP with it, like a tape speed-up (for example ffmpeg
+  asetrate = 48000*1.05, then aresample 48000; video setpts = PTS/1.05).
+- Check the length AFTER the speed-up: it must be >= 15.50 s.
+- Plan the cut at least 16.3 s long BEFORE the speed-up.
+Timeline tracks (bottom to top):
+- V1 source clips: crop/zoom keyframes, mirror, grade.
+- V2 photo pop-ups, money rain overlay.
+- V3 colour flashes (green / red).
+- V4 loading circle (optional).
+- V5 captions.
+- V6 title.
+- A1 dialogue.
+- A2 SFX.
+- A3 music.
+
+
+---------------------------------------------------------------------
+4. VIDEO STRUCTURE AND FLOW
+---------------------------------------------------------------------
+Typical structure:
+
+[0.00-0.30] INTRO
+- Smooth blurred punch-in on the first spoken frame (preset INTRO).
+- The title is on screen from frame 0.
+- The first caption word appears with the first syllable.
+- No silent lead-in.
+
+[0.0-~2.5] HOOK
+- The strongest line comes first. Options:
+  a) Trevor reacting or laughing ("I can feel the tension"), then the
+     host's set-up.
+  b) A flash-forward: the reveal or the money line first (for example
+     "$20,000"), then rewind into the conversation.
+- Approved variants open on the question itself or on a short reaction
+  out of order. Out-of-order openings are allowed ONLY when the line
+  makes sense on its own.
+
+[~2-5 s] THE QUESTION
+- Host asks the question. AWKWARD SFX on its first syllable.
+- Cut or pan to the asker, nose centred.
+- GOAT videos: show a big group photo of NBA legends
+  (Jordan / LeBron / Kobe / Magic) when "NBA GOAT" is said.
+  Pro photo -> GREEN flash + ding/cash.
+
+[~5-13 s] THE BUILD / THINKING
+- Trevor thinks: hands on head, arms crossed, silence.
+- KEEP this silence (it is the suspense). Shorten it to ~2.5-5.5 s.
+- SLOW ZOOM-IN + suspense SFX + heartbeat SFX (or loading SFX + loading
+  circle).
+- Side remarks from the hosts stay in. Pan to them, do not cut.
+
+[~13-16 s] THE REVEAL
+- Trevor says the answer. Example: "Gotta be... Matthew Dellavedova".
+- At the first word of the name: a big centred PRO PHOTO of that player
+  + GREEN flash + money/cash + correct SFX.
+- ~1.1-1.2 s later: a MEME / roast photo of the same player + RED flash
+  + "fahhh" SFX.
+
+[~16-20 s] THE REACTION / OUTRO
+- The hosts react ("Oh no", laughing).
+- End on a laugh or a punchy last word.
+- NO end card, NO fade to black, NO CTA.
+- The last frame is a normal reaction frame. Cut right after the last
+  word or laugh peak (0.2-0.4 s tail).
+
+Redemption videos use the same skeleton:
+- HOOK: a money line or a surprising claim.
+- QUESTION: "Why do redemptions take so long?" (awkward SFX).
+- BUILD: the explanation, with pans between speakers.
+- PAYOFF: a number or a punchline + green/red flash + money SFX.
+- OUTRO: a reaction.
+- B-roll, but ONLY B-roll that is in EDITING RESOURCES V2. Example: the
+  approved Red97 cuts for ~1 s to a Trevor selfie clip with an NFL ball
+  from the client's resource folder.
+
+
+---------------------------------------------------------------------
+5. CUTTING AND PACING
+---------------------------------------------------------------------
+Counts and lengths:
+- [C] Camera position changes: every 1.0-3.5 s.
+  - Approved Red97 (19.7 s) has hard cuts at 1.83, 2.0, 5.5, 8.43,
+    16.5 s, plus pans/zooms in between.
+  - Approved Goat95 (16.1 s) has cuts at 0.7, 0.9, 1.07, 4.63 s and then
+    a long thinking hold.
+- [E] Average shot length ~2 s while people talk. ONE long held shot
+  (3-6 s) while Trevor thinks.
+
+Hard cuts are used:
+- to remove dead air between sentences;
+- to jump from the question to the start of the answer;
+- to make an out-of-order hook;
+- to change speaker when the reply is in a different part of the
+  footage.
+
+Jump cuts:
+- Allowed inside one speaker's answer to remove "um", restarts and
+  pauses longer than ~0.35 s.
+- Make every jump cut ALSO change the framing (zoom 1.0 <-> 1.15 or move
+  to the other person) so it does not look like a glitch.
+
+Never cut:
+- in the middle of a word (check word end times);
+- between a question and a reply that happen in the same continuous
+  part. Pan instead [CLIENT].
+
+Silence:
+- Cut silences of 0.35 s or more in normal talk.
+- KEEP the thinking silence before the big answer (2.5-5.5 s) and dress
+  it with a slow zoom + suspense SFX.
+
+Speed:
+- Only the global 1.05x speed-up (with pitch-up).
+- No speed ramps on dialogue.
+
+Pacing curve: fast hook -> question -> slow suspense hold -> instant
+reveal (photo + flash on the first word of the answer) -> quick
+reaction -> end.
+
+
+---------------------------------------------------------------------
+6. CAMERA MOVEMENT AND FRAMING (inside the 1080x1076 window)
+---------------------------------------------------------------------
+NOSE-CENTRED FRAMING [CLIENT]
+- The speaker's nose sits on the window's vertical centre line (x=540).
+- The eyes sit at about 35-45% of the window height.
+- The scale is chosen so the head + shoulders fill the window. Base
+  zoom [E]: the source 16:9 frame is scaled so its height fills 1076 px
+  (scale ~1.0-1.1 of the height-fit). The crop centre moves to the
+  nose.
+- Two-shot moments: frame both faces. Use the centre between them, at
+  the same scale.
+
+PAN TO RESPONDER [CLIENT]
+- When person B answers person A in the same continuous part, move the
+  crop centre from A's nose to B's nose.
+- Ease-in-out, 0.25-0.45 s [E].
+- Start the pan on B's first syllable.
+- No cut, no blur.
+
+SUSPENSE ZOOM [CLIENT, timing E]
+- Used while Trevor is idle or thinking.
+- Scale goes 1.00 -> 1.12-1.18 over the whole thinking hold (3-6 s).
+- Linear or a very gentle ease, centred on the nose.
+- Starts at the first frame of the silence. Ends on the answer's first
+  word, where the reveal photo takes over.
+
+EMPHASIS PUNCH-IN [E]
+- On a loud laugh, "Oh no" or a key word: instant or 3-frame zoom
+  1.00 -> 1.12. Hold until the next cut.
+- Use at most 2-3 per video.
+
+MIRROR (anti-viewjail) [CLIENT]
+- Flip horizontally (scaleX -1) whole segments only.
+- The flip starts exactly on a hard cut, or on a move to a new clip or
+  position. It never flips in the middle of a held shot.
+- Mirror about 2 of every 6 segments, for example segments 2 and 4.
+- NEVER mirror a segment that shows readable text or logos the viewer
+  will notice: the KING'S KNEE shirt, the whiteboard, a card text close
+  up. If unavoidable, accept the risk only for short segments under 1 s.
+- Captions, title and pop-ups are NEVER mirrored. Only the footage
+  layer.
+
+KEEP ORIGINAL FRAMING: never. The 16:9 source always gets the
+face-centred window crop.
+
+
+---------------------------------------------------------------------
+7. VISUAL EFFECTS - PRESETS
+---------------------------------------------------------------------
+PRESET INTRO
+- Purpose: grab attention on frame 0.
+- Parameters [C/E]:
+  - Frame 0 starts blurred and slightly zoomed (scale ~1.15, gaussian
+    blur ~20-30 px).
+  - Over 8-10 frames (0.27-0.33 s) it eases out to scale 1.0 and blur 0.
+  - The title rises ~70 px into its final place at the same time.
+  - The approved frames at t=0.0 show a blurred, partly zoomed picture
+    with the title lower (y~380-440 instead of 289-413).
+- When: always, on frame 0.
+- When NOT: nowhere else in the video.
+
+PRESET GREEN FLASH (good / pro photo, correct answer, money)
+- Colour: green, around rgb(90,236,40) / #5AEC28.
+- Strength:
+  - frame 0: about 55-70% opacity full-frame colour over the window;
+  - fades to 0 over 0.35-0.5 s [E].
+  - The approved Red97 at t=3.0 s shows the whole window washed bright
+    yellow-green.
+- Also add a slight brightness boost (+10-15%) on the flash frames.
+- Covers the video window only. The black bars and title stay black /
+  white.
+- Starts on the exact frame the photo appears (or the money word).
+
+PRESET RED FLASH (meme photo, wrong / shocking moment)
+- Colour: red, around rgb(255,40,49) / #FF2831.
+- Strength:
+  - frame 0: 60-75% opacity, so the picture becomes almost solid red
+    (approved Red97 t=4.5 s);
+  - fades over 0.35-0.5 s.
+- Starts on the frame the meme photo appears.
+
+PRESET PHOTO POP-UP (pro photo or meme photo)
+- Only use images from EDITING RESOURCES V2 [CLIENT].
+- Size: BIG and centred. It fills the whole 1080x1076 window (cover
+  fit), replacing the footage while it shows [C].
+- In: the first frame is full size, with the flash on top.
+  - Optional quick scale 1.08 -> 1.00 over 4-6 frames with the swoosh
+    or pop SFX.
+- Hold:
+  - pro photo 0.8-1.6 s (approved: 13.84 s -> 15.0 s, i.e. ~1.16 s);
+  - meme photo 0.8-1.2 s.
+- Out: hard cut back to the footage, or straight into the next photo.
+- Extra sharpening on photos (unsharp ~1.0-1.5 amount) [CLIENT].
+- Captions continue on top of the photo, in the same position.
+
+PRESET MONEY RAIN
+- When: a dollar figure is said ("$20,000", "$500").
+- What: transparent overlay of falling banknotes over the whole window.
+  - ~30-45% opacity.
+  - ~1.0-1.5 s, starting with the money word.
+  - Together with the cash / money SFX.
+- Approved Red97 t=3.0-4.0 s.
+- [CLIENT] note: "cash SFX (without overlay)" is for the GOAT photo
+  pops. Money rain is only for spoken money amounts in redemption
+  videos.
+
+PRESET LOADING CIRCLE (optional alternative to heartbeat)
+- A white spinning loading ring (~120-160 px).
+- Floats ~80 px above Trevor's head and follows his head while he
+  thinks.
+- Always paired with the loading SFX.
+- Only during the thinking hold.
+
+PRESET GRADE / FINISH (every frame) [CLIENT + E]
+- Contrast +8 to +12%.
+- Saturation +10 to +18%.
+- Brightness +2 to +4%.
+- Slightly warm.
+- Example CSS-style chain: contrast(1.08) saturate(1.15)
+  brightness(1.03).
+- Denoise light (hqdn3d 1.5:1.5:6:6 or similar).
+- Sharpen: unsharp 5:5:0.6 on footage, 0.9-1.2 on pop-up photos.
+- If the source is soft or low-res: upscale 2x with a real
+  super-resolution model, then scale down to the window. This is the
+  "resolution enhancement".
+- The approved look is punchy and slightly over-saturated (skin tones
+  warm, curtain lilac/purple). Never washed out.
+
+NOT used in this style: camera shake, glitch, chromatic aberration, VHS,
+film burns, light leaks, letterbox animations, emoji stickers (except
+the title skull), arrows and circles.
+
+
+---------------------------------------------------------------------
+8. TYPOGRAPHY - PRESETS
+---------------------------------------------------------------------
+PRESET TITLE (top hook) [C]
+- Font: Montserrat ExtraBold (800). The file used is "Capcut
+  Montserrat.ttf"; Montserrat 800 matches.
+- Size: about 56-60 px cap-to-baseline.
+- 2 lines, centred, line height ~1.15, normal letter spacing.
+- Case: Natural Title Case ("Trevor Didn't Know Cards Could Do THIS").
+  ONE word may be ALL CAPS.
+- Colours:
+  - white #FFFFFF;
+  - ONE key word (or 2-word phrase) coloured:
+    - red #FF2831 (shock / negative: "THIS", "Kobe", "Hurts",
+      "Waiting");
+    - green #58EC26 (positive / topic: "NBA GOAT");
+    - yellow #F8F426 (neutral emphasis: "Nobody", "Five", "New").
+- Ends with the skull emoji (Apple-style 💀), same size as the caps.
+- No outline, no box. A very soft shadow is optional; the title sits on
+  pure black.
+- On screen for the WHOLE video (except it slides in with INTRO).
+- Wording pattern (8-12 words, curiosity, never spoils the answer):
+  - "He Asked Trevor The Question {Nobody} Agrees On"
+  - "Trevor Needed {Five} Seconds For This Answer"
+  - "Nobody Saw This NBA GOAT Pick {Coming}"
+  - "Kobe Fans Look Away Now"
+  - "What Happened To This $20,000 Card {Hurts}"
+  - "Why Trevor Fans Hate {Waiting} For This"
+  - "Trevor Didn't Know Cards Could Do {THIS}"
+
+PRESET CAPTION (spoken words) [C]
+- Font: Montserrat ExtraBold / Black (800-900). ~64 px.
+- Case: as spoken (Proper casing, not all caps). Keep "?" when it is a
+  question word.
+- ONE word at a time, centred at x=540, y~955.
+- Fill: white #FFFFFF.
+- Key words coloured:
+  - green #58EC26 (money, "Dellavedova", "dislike", wins);
+  - yellow #F8F426 (questions, names);
+  - cyan #1FF0E7 (alternate names, "Matthew").
+  - Use 1 coloured word every ~4-8 words. Never two coloured words in a
+    row.
+- Outline: thick soft dark stroke (~6-8 px, #000 at 80-90%), drawn
+  behind the fill.
+- Shadow: 0 9 px 7 px rgba(0,0,0,0.45).
+- Entrance "bounce-in":
+  - frame 0: scale 0.85 + blur 3 px;
+  - ~0.1 s: overshoot to 1.03;
+  - ~0.2 s: settles at 1.00.
+- Exit: hard cut (no fade) when the next word appears or when speech
+  stops.
+- Timing:
+  - shown at the word's START time (word-level transcript, measured
+    AFTER the 1.05x speed-up);
+  - never before the word is said.
+- SILENCE RULE [CLIENT]:
+  - each word disappears at its own END time + at most 0.15 s;
+  - if the next word starts more than 0.9 s later, the word must be gone
+    no more than 0.7 s after it started;
+  - no caption during silences, suspense holds or laughter without
+    words.
+- Captions stay on top of photo pop-ups and flashes.
+
+VARIANT CAPTION "XS phrase style" (older approved variant, use only if
+asked)
+- Montserrat Black Italic, ALL CAPS, 2-4 word phrases, white, with a
+  heavy black outline.
+- Accents: magenta #E83EE8 for quotes, yellow for answer words.
+- Words build up one by one in the same line.
+
+TYPING TEXT [CLIENT]
+- If any text uses a typing (letter-by-letter) animation, put "TYPING 2"
+  SFX under it for its whole duration.
+
+
+---------------------------------------------------------------------
+9. SOUND DESIGN - SFX PRESETS
+---------------------------------------------------------------------
+All SFX come from EDITING RESOURCES V2 › SFX. Trim each file's silent
+lead-in so the hit lands on the frame.
+
+| Preset | Trigger | Placement | Level (vs dialogue) [E] |
+|---|---|---|---|
+| AWKWARD [CLIENT] | every question asked on screen | starts ON the first syllable of the question | -6 to -3 dB |
+| SUSPENSE [CLIENT] | thinking / idle hold | starts at the first silent frame | -8 dB, fades out 0.2 s before the answer |
+| HEARTBEAT (loud) [CLIENT] | thinking hold | ~0.5-0.8 s after suspense starts, loops to the answer | -6 dB |
+| LOADING [CLIENT] (instead of heartbeat) | thinking hold + loading circle | same as heartbeat | -8 dB |
+| MONEY / CASH [CLIENT] | pro-photo pop, money words | ON the photo / word frame | -4 dB |
+| CORRECT [CLIENT] | pro-photo pop (right answer) | same frame as money | -4 dB |
+| DING [CLIENT] | pro photo or any image pop | same frame as the photo | -4 dB |
+| FAH / "fahhh" [CLIENT] | meme photo + red flash | ON the meme frame | -2 dB (it is the punchline) |
+| SHOCKED [CLIENT] | meme photo (alternative to fah) | ON the meme frame | -4 dB |
+| SWOOSH / POP [CLIENT] | any other image pop-up | 1-2 frames before the image | -8 dB |
+| TYPING 2 [CLIENT] | typing text | the whole typing duration | -10 dB |
+
+Rules:
+- Use at most 2 SFX on the same frame. Pro photo = money + correct.
+- Never cover a spoken word with a loud SFX. Duck the SFX, or place it
+  in a gap.
+
+Measured example (approved NBA GOAT edit, pre-speed timeline, seconds):
+- 2.28 awkward (the "Who is your NBA GOAT?" question);
+- 7.50 suspense starts (Trevor goes silent);
+- 8.20 heartbeat-loud starts;
+- 13.84 money + correct + PRO PHOTO + GREEN flash ("Gotta be Matthew...");
+- 15.00 fahhh + MEME PHOTO + RED flash.
+
+
+---------------------------------------------------------------------
+10. BACKGROUND MUSIC
+---------------------------------------------------------------------
+- Only the 5 songs and windows in section 2 [CLIENT].
+- Pick by mood [E]:
+  - GOAT question / suspense: "Kai-cenat-suspense" or "Wtf u tryna say";
+  - light / funny: "Joyful - chess";
+  - sad money loss: "Say Goodbye - Lodoni" (vocals, -10 to -12 dB under
+    the video);
+  - chill banter: "Ts Pmo".
+- Rotate songs across a set so neighbouring videos differ.
+- Level [C/E]:
+  - Instrumental songs sit about 10-14 dB under the dialogue (approved
+    volume multipliers 0.40-0.42 on a normalised song).
+  - Say Goodbye sits 10-12 dB under (multiplier ~0.30).
+  - The music must stay noticeable in silent parts. Do NOT duck it to
+    nothing.
+- Starts at frame 0 at the window's start point.
+- Runs under the whole video, with no beat-matched cuts.
+- 0.3-0.5 s fade-out on the last frames.
+- Speed-up: the music is sped up and pitched with everything else. That
+  is expected.
+
+Dialogue processing:
+- Keep the original voices.
+- Light high-pass 80 Hz, gentle compression (3:1, -18 dB threshold),
+  light denoise.
+- Loudness normalise the master to about -14 LUFS.
+
+
+---------------------------------------------------------------------
+11. EDITING DECISION RULES (IF / THEN)
+---------------------------------------------------------------------
+- IF someone asks a question
+  THEN: awkward SFX on its first syllable + frame the asker's nose.
+- IF the answer comes from another person in the same continuous take
+  THEN: PAN (0.25-0.45 s) to them; do not cut.
+- IF there are 0.35 s or more of dead air that is NOT a thinking moment
+  THEN: cut it, and change the framing on the jump cut.
+- IF Trevor is thinking / silent before a big answer
+  THEN: keep 2.5-5.5 s of it + slow zoom 1.0 -> 1.15
+  + suspense + heartbeat (or loading + loading circle);
+  no captions during it.
+- IF a player or person is NAMED and a pro photo of them is in EDITING
+  RESOURCES V2
+  THEN: full-window photo + GREEN flash + money/ding/correct, on the
+  first word of the name.
+- IF the answer is funny or roast-worthy
+  THEN: about 1.1 s after the pro photo, a meme photo + RED flash + fah
+  (or shocked).
+- IF a dollar amount is said
+  THEN: the caption word in green + money rain + cash SFX.
+- IF a segment starts with a hard cut and has no readable text
+  THEN: it may be mirrored. Mirror about 1 in 3 segments.
+- IF the edit is shorter than 16.3 s before the speed-up
+  THEN: add context (the earlier question set-up or a reaction).
+  Never pad with silence or an outside B-roll.
+- IF a caption word ends and the next word starts more than 0.9 s later
+  THEN: remove the word by 0.7 s after its start.
+- IF the hook line needs context to make sense
+  THEN: do not move it out of order. Open on the question instead.
+- IF an image is not in EDITING RESOURCES V2
+  THEN: do not use it.
+
+
+---------------------------------------------------------------------
+12. STEP-BY-STEP WORKFLOW
+---------------------------------------------------------------------
+1. PREPARE
+- Get the source episode and EDITING RESOURCES V2.
+- Upscale / sharpen the source once if it is soft (2x super-resolution
+  + unsharp 0.6). Keep it as the working source.
+- Transcribe with word-level timestamps (for example faster-whisper
+  small.en, word_timestamps).
+
+2. FIND THE MOMENT
+- Search the transcript for a question with a surprising answer: "NBA
+  GOAT", "redemption", money amounts.
+- Note:
+  - the question start;
+  - the silence start and end;
+  - the answer's first word;
+  - the reactions.
+
+3. PLAN 16.3-21 s of pre-speed footage
+- hook (≤ 2.5 s);
+- question;
+- thinking hold (≤ 5.5 s);
+- answer;
+- reaction.
+- Write the segment list as [start, end] source seconds. Mark which
+  segments are mirrored.
+
+4. BUILD
+- Make the black 1080x1920 canvas and place the 1080x1076 window at
+  y=417.
+- Keyframe the nose-centred crop per segment.
+- Add pans for in-take replies.
+- Add the suspense zoom on the thinking hold.
+- Add 1-2 punch-ins.
+
+5. POP-UPS AND FLASHES
+- Place the pro photo + green flash on the answer's first word, and the
+  meme + red flash ~1.1 s later.
+- Add money rain on money words.
+
+6. TEXT
+- Title: 2 lines, one coloured word + 💀, on screen the whole time.
+- Captions: one word at a time from the word timestamps, applying the
+  silence rule.
+
+7. AUDIO
+- Dialogue.
+- SFX per section 9.
+- Song from the client windows at the right level.
+
+8. FINISH
+- Grade + denoise + sharpen (photos sharper).
+
+9. EXPORT
+- Render 30 fps.
+- Speed-up 1.05x with pitch-up (video setpts PTS/1.05; audio
+  asetrate*1.05 + resample).
+- Loudnorm to -14 LUFS. Encode to ~22 MB.
+
+10. QC (section 13)
+
+
+---------------------------------------------------------------------
+13. QUALITY-CONTROL CHECKLIST
+---------------------------------------------------------------------
+[ ] Final length >= 15.50 s after the speed-up. Frame rate 30 fps,
+    1080x1920.
+[ ] Every topic is NBA GOAT or redemption (current client request).
+[ ] No outside B-roll or images. Everything is from EDITING RESOURCES V2.
+[ ] Awkward SFX on the first syllable of EVERY question.
+[ ] The speaker's nose is centred in every shot. Replies are panned, not
+    cut.
+[ ] The thinking hold has a slow zoom + suspense + heartbeat/loading.
+[ ] Pro photo = GREEN flash + cash/ding/correct.
+    Meme = RED flash + fah/shocked.
+[ ] Pop-ups are big and centred, and sharper than the footage.
+[ ] No caption on screen during silence. No caption appears early.
+[ ] The title is 2 lines, with one coloured word and 💀, and never
+    covers faces.
+[ ] Mirror flips only start on cuts, never mid-shot. No mirrored
+    readable text.
+[ ] Voices pitched up with the 1.05x speed. Words are still clear.
+[ ] Music is audible in quiet parts but never louder than the voices.
+    The client song window is used.
+[ ] Grade is punchy, not washed out. No banding.
+[ ] Watch the whole video once with sound before delivery.
+
+
+---------------------------------------------------------------------
+14. COMMON MISTAKES (all were made before and rejected)
+---------------------------------------------------------------------
+- Making topics other than NBA GOAT / redemption when the client asked
+  only for those.
+- Captions lingering after the speaker stops ("player" stayed 1 s).
+- Using streamer clips or random internet images as B-roll.
+- Forgetting the awkward SFX on a question.
+- Cutting away between a question and the reply in the same take,
+  instead of panning.
+- Mirroring in the middle of a held shot (a visible flip).
+- Speeding up without pitching the voice, or ending up under 15.5 s
+  after the speed-up.
+- Music too loud over the dialogue, or Say Goodbye not 10-12 dB lower.
+- Spoiling the answer in the title.
+
+
+---------------------------------------------------------------------
+15. DELIVERY FORMAT (when sending finished videos)
+---------------------------------------------------------------------
+- File name: "<Title>_N.mp4". Send the set in random order: the first
+  file sent is _6, the last is _1.
+- Title (own code block):
+  - natural casing;
+  - one ALL CAPS word allowed;
+  - ends with 💀;
+  - under 70 characters.
+- Description (own code block):
+  - 2 paragraphs of 2-3 educational sentences;
+  - no emojis;
+  - never "#1";
+  - then ONLY these tags:
+    #TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
+- Report render times. Upload each set as one batch.
+
+END OF BLUEPRINT
