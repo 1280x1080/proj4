@@ -39,6 +39,7 @@ def et(src_t, seg=None):
     idx = range(len(SEGS)) if seg is None else [seg]
     for i in idx:
         sg = SEGS[i]
+        if 'hook' in sg and seg is None: continue
         if sg['s0'] - 1e-6 <= src_t <= sg['s1'] + 1e-6: return E[i] + src_t - sg['s0']
     raise ValueError(f'src {src_t} not in edit')
 spec['et'] = et
@@ -76,6 +77,7 @@ for (a, b, w) in WORDS:
         w = FIX[k]
     words.append([a, b, w])
 for i, sg in enumerate(SEGS):
+    if 'hook' in sg: continue
     ws = [w for w in words if w[0] >= sg['s0'] - 0.02 and w[1] <= sg['s1'] + 0.08 and w[0] < sg['s1'] - 0.05]
     for j, (a, b, w) in enumerate(ws):
         t0 = E[i] + max(a, sg['s0']) - sg['s0']
@@ -235,6 +237,7 @@ class Src:
             self.fr = f; self.pos += 1
         return self.fr
 
+HOOKSRC = {}
 def render(k, src):
     tout = k / FPS; t = tout * SPD
     i = seg_at(t); sg = SEGS[i]; st = sg['s0'] + (t - E[i])
@@ -247,7 +250,15 @@ def render(k, src):
     cx = min(max(cx, cw / 2), 1920 - cw / 2); cy = min(max(cy, ch / 2), 1080 - ch / 2)
     sc = WH / ch
     M = np.float32([[sc, 0, W / 2 - cx * sc], [0, sc, WH / 2 - cy * sc]])
-    fr = src.get(st)
+    if 'hook' in sg:   # b-roll hook from EDITING RESOURCES V2: cover-fit into the window
+        hs = HOOKSRC.setdefault(sg['hook'], None) or HOOKSRC.__setitem__(sg['hook'], Src(S + '/res/hooks/' + sg['hook'])) or HOOKSRC[sg['hook']]
+        fr = hs.get(st); fh, fw = fr.shape[:2]
+        z = sg.get('zoom', 1.0) / zo
+        hsc = max(W / fw, WH / fh) * z
+        M = np.float32([[hsc, 0, W / 2 - fw / 2 * hsc], [0, hsc, WH / 2 - fh * sg.get('fy', 0.5) * hsc]])
+        sc = hsc; cx, cy = fw / 2, fh * sg.get('fy', 0.5)
+    else:
+        fr = src.get(st)
     win = cv2.warpAffine(fr, M, (W, WH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     win = grade(win)
     if blur > 0.3: win = cv2.GaussianBlur(win, (0, 0), blur)
@@ -351,7 +362,14 @@ def vol(p, ss=None, dur=None):
 def build_audio(wav):
     ins = ['-i', SRC]; fl = []; n = 1
     parts = []
+    dmean0, _ = vol(SRC)
     for j, sg in enumerate(SEGS):
+        if 'hook' in sg:
+            hp = S + '/res/hooks/' + sg['hook']; hm, _ = vol(hp, sg['s0'], sg['s1'] - sg['s0'])
+            ins += ['-i', hp]
+            fl.append(f"[{n}:a]atrim={sg['s0']}:{sg['s1']},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume={dmean0 + sg.get('db', 0) - hm:.1f}dB,afade=t=in:d=0.012,afade=t=out:st={sg['s1'] - sg['s0'] - 0.015:.3f}:d=0.015[d{j}]")
+            parts.append(f'[d{j}]'); n += 1
+            continue
         fl.append(f"[0:a]atrim={sg['s0']}:{sg['s1']},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={sg['s1'] - sg['s0'] - 0.015:.3f}:d=0.015[d{j}]")
         parts.append(f'[d{j}]')
     fl.append(''.join(parts) + f'concat=n={len(SEGS)}:v=0:a=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2[dlg]')

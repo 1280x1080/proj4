@@ -187,3 +187,60 @@ EFFECTS: WHAT, WHEN, HOW
   NBA Goat!*", "*Do you know this card?*", held ~1.5 s.
 - Mirror ~1 in 3 segments, only starting on a cut or a move, never on
   readable text.
+
+==================================================================
+ADDED 2026-12-07 (2): HOOKS, AFTER-HOOK CUT, CONVERSATION FLOW
+(studied all 39 unique refs again, b1_1 .. b9_5, frame by frame + transcripts)
+==================================================================
+
+1. EAR TEST (do this BEFORE rendering and again AFTER)
+- Read the kept lines out in order, with no picture. It must sound like ONE real
+  conversation: question -> answer, claim -> reaction. No line may answer a
+  question that was cut out, and no "so / because / yeah" may point back to a
+  line that is gone.
+- Talk stays in its REAL order. Only dead air, stutters ("So why is it a,")
+  and repeats are cut. The ONLY allowed time jump is the hook flash-forward
+  (see 2b), and it is always followed by a white-flash rewind to the start.
+- The flow must RISE: set-up -> question -> tension (thinking hold / price drop)
+  -> payoff (answer + reaction). End on the payoff or the reaction line
+  ("I can feel the tension", "Oh really?", "most expensive sale ever"),
+  never mid-explanation and never on a cut-off question.
+- After render: transcribe the output audio and read it. If any line sounds
+  random, fix the cut list and render again.
+
+2. HOOK TYPES (first 0-3.5 s) seen in the refs
+ a) Straight start on the first line with the title as the hook
+    ("Bring it up..." b2_4 b5_1 b5_4 b5_5 b7_2; "Call this card, I promise you 20,000").
+ b) Flash-forward: the key line first (question or the hobby claim), then a
+    WHITE FLASH and rewind to the real start (b1_1 b6_1 b7_4 b3_5). The line
+    then plays again in its real place.
+ c) Split screen 0-1.75 s: host top, Trevor bottom (b1_3 b2_1 b2_2 b3_1 b6_1).
+ d) Hype b-roll from EDITING RESOURCES V2 for 2-3 s, with its own word captions
+    and often a red flash on the loud word ("rip table" b3_2, Utah guy "NAHHH"
+    b6_2, "come on that's the best player of all time" b4_4/b7_5,
+    "No way he did it!" b9_4). Hard cut / white flash into the talk.
+ e) Trevor's reaction line first ("That's awesome, his signature's sick" b5_3 b7_3 b9_5).
+ f) Punchline image teaser (Glennon cutout 0.5-1.25 s, b3_3).
+ g) Answer tease ("Gotta be the... oh no!" + blurred Delly, then white rewind, b2_1).
+ Typed action caption is often laid over the opening lines:
+ "*generational question*", "*deepest question on earth*", "*asks the greatest
+ question*", "*talking business*", "*about to cry*", "*getting a gift*".
+
+3. RIGHT AFTER THE HOOK (almost every ref)
+- GREEN flash + "*TREVOR LAWRENCE*" red label + curved red arrow on Trevor's
+  FIRST shot, at ~1.0-3.5 s (0.3 s after the hook ends when the hook is b-roll
+  or a flash-forward). The label sits ~1.0-1.3 s. It goes on Trevor's shot even
+  when the host is the one talking (b6_2 "alright go", b7_2 "who").
+- Or the white-flash rewind (hook type b), then the green flash + label.
+
+4. BEATS INSIDE THE TALK
+- GOAT: legends photo (streak/pop) on "your NBA goat"; white flash on "goat" or
+  "greatest"; thinking hold 3-4 s with a typed "*thinking*" caption and no word
+  captions; red or green flash + Delly cutout (often money rain) on "Dellavedova"/"oh";
+  "hahaha" caption; quote caption at the end ("*Do you agree?*", "*Is this take
+  valid?*", "*Bro's definitely gatekeeping*", "*comment your NBA Goat*");
+  end on "I can feel the tension".
+- Cards/redemption: green flash + money sfx on the dollar amount; red flash on
+  the price drop / "coaster"; punch-in on the card on "exquisite"; money rain +
+  green "$" typed caption ("*2,000$ gift btw*", "*flexxing his 20,000$ card*");
+  quote at the end ("*Do you know this card?*", "*Did you know this?*").
