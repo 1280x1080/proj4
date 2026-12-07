@@ -1,581 +1,441 @@
 =====================================================================
 POP-DARTS (ClipHouse x Popdarts) - MASTER EDITING BLUEPRINT (standalone)
-Christmas campaign
-Version 1 - 2026-12-07
+Christmas CTA campaign
+Version 2 - 2026-12-07 (all 10 client reference videos re-studied)
 =====================================================================
 
 HOW TO READ THIS FILE
-- This file is the only source of truth. You do not need the reference
-  videos, earlier chats or any other prompt.
-- Tags used on facts:
-  [C] = CONFIRMED. Measured from the reference videos (frame by frame,
-        30/60 fps) or from audio analysis, or written by the client.
-  [E] = ESTIMATE. Best judgement. Stay close to it.
-  [CLIENT] = a direct client instruction. Never break it.
-- Reference videos that were analysed:
-  - OLD-STYLE refs (the client's 5 most famous Pop-Darts shorts):
-    | Ref | Hook | Length |
-    |---|---|---|
-    | R1 | "THREE SHOTS. ONE WINNER!" | 16.8 s |
-    | R2 | "THIS ONE SHOT ALMOST STOLE THE TROPHY!" | 29.0 s |
-    | R3 | "WHAT A SHOT! THAT WAS INSANE!" | 23.5 s |
-    | R4 | "INTENSE FINAL ROUND 💀" | 17.7 s |
-    | R5 | "WHO WINS THE THROW-OFF?!" | 16.8 s |
-  - NEW-STYLE refs (the current direction, from the client's
-    "REFERENCE - LIST"):
-    | Ref | Hook | Length |
-    |---|---|---|
-    | N1 | "A Champion Just Shocked a Pro" | 34.9 s |
-    | N2 | "ONE OF THE CRAZIEST SHOT" | 16.2 s |
-    | N3 | "The Most Unexpected Shot" | 16.1 s |
-    | N4 | "THE SHOT THAT NOBODY BELIEVES" | 18.7 s |
-- Priority if rules disagree:
-  [CLIENT] > NEW-STYLE (N1-N4) > OLD-STYLE (R1-R5).
+- This file is the only source of truth.
+- Tags:
+  [C] = CONFIRMED: measured in the client's reference videos (every
+        video watched in full at 4 frames/s + full-resolution frame
+        grabs) or written in the client's docs.
+  [E] = ESTIMATE. Stay close to it.
+  [CLIENT] = client rule (docs: "EDITING GUIDELINE", "POP-DARTS
+        INSTRUCTIONS", "REFERENCE - INSTRUCTIONS", the ClipHouse
+        "CLIPPER POSTING SOP", "MISTAKES", "HOW TO EDIT", or the client in
+        chat). Never break it.
+- References studied [C] (whop ai v2 > CAMPAIGNS > POP-DARTS >
+  REFERENCES, both Drive folders, 10 unique videos):
+  | Key | Hook text | Length | Layout |
+  |---|---|---|---|
+  | pa_1 | THE BEST LEGEND 🏆 | 34.9 s | split screen (stage / target cam) |
+  | pa_2 | POV: YOU JUST MADE THE LUCKIEST / SHOT OF YOUR LIFE | 16.2 s | full frame |
+  | pa_3 | POV: THE MOST UNEXPECTED / SHOT IN HISTORY | 16.1 s | full frame |
+  | pa_4 | POV: THE SHOT NOBODY / BELIEVES YOU MADE | 18.7 s | full frame |
+  | pa_5 | THREE SHOTS. ONE WINNER! / WHO HAD THE BEST SHOT?! | 16.8 s | ranking, black cards |
+  | pb_1 | ONE FINAL THROW / TO BREAK THE TIE! | 20.3 s | full frame, multi-angle |
+  | pb_2 | WHO WINS THE THROW-OFF?! | 16.8 s | segments + split reaction |
+  | pb_3 | THE SHOT THAT ENDED THE RALLY! / NO DOUBT! | 20.8 s | full frame |
+  | pb_4 | TRICK SHOT / VS. / PERFECT BULLSEYE! 🎯 | 17.8 s | full frame + HUD |
+  | pb_5 | WHAT A SHOT! / THAT WAS INSANE! | 23.5 s | payoff-first + replay |
+- Priority: [CLIENT] > references [C] > [E].
 
 
 ---------------------------------------------------------------------
 1. STYLE IDENTITY
 ---------------------------------------------------------------------
-- Content: real Popdarts tournament throws.
-  - Mostly the 2026 West Coast Wild Card (Las Vegas, dark arena, white
-    table, bright crowd) and the 2025 National Championship (blue / red
-    arena, big crowd).
-  - "Popdarts": suction-cup darts thrown at a target dart standing on a
-    long white table. A "T-Knobber" (dart sticks on top of the target)
-    wins instantly.
-- Format [C]:
-  - 1080x1920, 9:16.
-  - FULL-FRAME tall crop of the WIDE game shot: players standing at the
-    far end at the top, the table and target in the lower half.
-  - No borders, no boxes, no split-screen in the new style.
-- Feel: "POV" hype clip of one clutch throw (or a short exchange).
-  - Smooth motion-blur intro.
-  - The full throws back to back.
-  - Game-show SFX tied to the exact release and landing frames.
-  - A green or red flash on every landing.
-  - Loud phonk under the live commentary.
-  - The celebration at the end.
-- Length:
-  - [CLIENT] at least 12.0 s.
-  - New refs run 16-19 s (N1 35 s).
-  - Target 12.5-18 s.
+- Content: real Popdarts tournament throws (suction-cup darts thrown at
+  a target dart on a long white "POPDARTS" table; dark arena, crowd
+  behind the players; jerseys blue / red / orange / yellow).
+- [CLIENT REFERENCE - INSTRUCTIONS] "They don't edit the video too much.
+  They emphasise the target / the game. SFX perfectly synced with the
+  goals or landings. A short, good on-screen text that is also the
+  visual hook."
+- Feel: a sports highlight with ONE clear story (one clutch shot, a
+  throw-off, a ranking, a trick shot), a bold 1-2 line hook, a
+  Christmas CTA, and small markers (circles, arrows, X, score pops) that
+  tell the viewer where to look.
+- Length: [CLIENT] at least 12.0 s. References 16-24 s (one 35 s).
+  Target 14-20 s.
 
 
 ---------------------------------------------------------------------
 2. CLIENT HARD RULES
 ---------------------------------------------------------------------
-[CLIENT] On-screen CTA for the WHOLE video: "GET POPDARTS FOR CHRISTMAS".
-         No prices, discounts or retailer claims. The old Black Friday
-         "50% off" line is dead.
-[CLIENT] Approved footage ONLY:
-         - 2025 National Championship;
-         - 2026 West Coast Wildcard;
-         - the client's Popdarts Drive folders.
-         Never reuse a throw already used in an earlier set. Keep a log
-         of the source windows used.
-[CLIENT] Game footage is the focus. No interviews or talking heads in
-         the middle.
-[CLIENT] ONE camera angle: the wide game shot (both players + table).
-[CLIENT] Throws back to back in REAL order. Cut the walking, picking up
-         and dead time between throws.
-[CLIENT] Show the FULL throw every time: wind-up -> release -> flight ->
-         landing -> settle. Never cut before the dart settles.
-[CLIENT] The celebration goes LAST (or as the opening hook). NEVER fake
-         a celebration. If the player does not celebrate, end on the
-         last throw + reaction.
-[CLIENT] Never fake results, quotes or scores. Never cut a commentary
-         word.
-[CLIENT] Never cover the throw, the players, the target or the score bug
-         with text. Never put text over faces in the celebration.
-[CLIENT] At least 12 seconds long.
-[CLIENT] Apply the ANTI-DUPLICATE / VIEWJAIL method to every video:
-         - subtle filters (colour grade per video);
-         - mirror selected parts that have NO readable text;
-         - dynamic zooms and reframing;
-         - relevant image pop-ups.
-[CLIENT] Phonk background music, clearly audible: about +3 dB ABOVE the
-         original audio's average loudness.
-[CLIENT] Every release and landing is measured frame by frame. Guessed
-         times are not allowed.
+From the ClipHouse "CLIPPER POSTING SOP" (Christmas campaign):
+[CLIENT] Required on-screen text in EVERY video: "GET POPDARTS FOR
+         CHRISTMAS". Readable, never blocking gameplay.
+[CLIENT] Additional small Christmas CTA allowed (corner): "POPDARTS FOR
+         CHRISTMAS 🎯", "SHOP POPDARTS THIS CHRISTMAS", "GIVE THE GIFT OF
+         POPDARTS", "GET POPDARTS FOR THE WHOLE FAMILY".
+[CLIENT] No prices, discounts, retailer claims or deadlines (the "50%
+         OFF FOR BLACK FRIDAY" text in old refs is NOT allowed now).
+[CLIENT] Approved footage only: 2025 National Championship + 2026 West
+         Coast Wildcard folders. Never reuse a throw from an earlier set.
+[CLIENT] Hook fast: strongest moment within the first 1-3 s.
+[CLIENT] 9:16 vertical. Remove downtime.
+[CLIENT] Never cover important throws, players, scores or reactions with
+         text.
+[CLIENT] Music allowed, appropriate, must NOT overpower the gameplay
+         audio. (Earlier client chat asked for phonk clearly audible,
+         ~+3 dB over the average game audio: use that level ONLY if the
+         commentary stays fully understandable; otherwise lower it.)
+[CLIENT] Never fake scores, results, quotes or celebrations. No AI voice.
+[CLIENT] No blurry footage, cut-off text, watermarks, bad crops, broken
+         audio. Vary clips, hooks and editing choices (no duplicate
+         spam).
+From "EDITING GUIDELINE" (Pop-Darts):
+[CLIENT] NO sliding-open animation for the borders.
+[CLIENT] ALWAYS open with a CapCut-style "aggressive swoosh" animation,
+         followed AND SYNCED with a DING or AWKWARD SFX.
+From "POP-DARTS INSTRUCTIONS":
+[CLIENT] Borders like the BYB Trevor style but WHITE, and the video
+         window may be 4:3 instead of 1:1. Text must stay clear on the
+         white borders. (See LAYOUT B.)
+[CLIENT] On-screen text: CapCut Montserrat, key words highlighted in
+         LIME GREEN and RED so it is not boring.
+[CLIENT] iOS (Apple) emojis only.
+[CLIENT] On every land / miss: red or green flash, pop-ups, SFX.
+[CLIENT] Background music from whop ai v2 > RESOURCES.
+[CLIENT] Tracking allowed (e.g. a marker/line following the thrown
+         dart).
+From "MISTAKES" / "HOW TO EDIT":
+[CLIENT] Flash PEAK opacity on the same frame as the SFX PEAK.
+[CLIENT] Never cut off context; storytelling hook -> context ->
+         escalation -> payoff; watch the whole edit before export.
+From the client in chat:
+[CLIENT] Use more fonts: Montserrat, Lemon Milk, and other bold display
+         fonts (section 8).
+[CLIENT] Anti-duplicate / viewjail on every video: unique subtle grade,
+         mirror selected parts with NO readable text, dynamic zooms,
+         relevant pop-ups.
+[CLIENT] Release and landing frames are MEASURED, never guessed.
+[CLIENT] Deliver 30 fps.
 
 
 ---------------------------------------------------------------------
-3. GLOBAL SETTINGS
+3. LAYOUTS AND GLOBAL SETTINGS
 ---------------------------------------------------------------------
-Canvas: 1080x1920.
-- The refs are 30 fps (R1-R5) and 60 fps (N1-N4).
-- [CLIENT] deliver at 30 fps.
-Crop of the 16:9 wide source [C]:
-- Take a 9:16 window of the 1920x1080 broadcast frame. Crop height ~853
-  px at full source resolution, scaled to 1920.
-- Centre it between the two players / on the target.
-- The players' heads sit at ~y 430-620 of 1920. The target sits at ~y
-  1150-1450.
-- From already-vertical reels: crop so any burned-in text is out of the
-  frame, or cover it with the top band (section 8).
-Export:
-- H.264, yuv420p, 30 fps, ~6.5 Mbps (about 10-12 MB for 13 s).
-- AAC 48 kHz.
-- Master loudness about -12 to -14 LUFS (refs measure -10.0 to -13.5
-  LUFS integrated).
-Tracks:
-- V1 footage: crop keys, mirror, grade.
-- V2 image pop-up.
-- V3 flashes.
-- V4 hook text + top band.
-- V5 CTA.
-- A1 original commentary + crowd.
-- A2 SFX.
-- A3 phonk.
+Canvas: 1080x1920, 30 fps, H.264 yuv420p ~8 Mbps, AAC 48 kHz,
+-14 LUFS, TP -1.
+
+LAYOUT A - FULL FRAME (what all 10 refs use) [C]
+- 9:16 crop of the wide game shot: players + crowd in the upper half,
+  the white table and target in the lower half. Dark arena top gives
+  room for the hook.
+- Hook text over the dark top area (y ~5-20%). CTA at the bottom (y
+  ~84-95%) over the table edge / dark floor, or small at the very top
+  (y ~5%) when the hook sits lower.
+
+LAYOUT B - WHITE BORDERS, 4:3 WINDOW (client instructions) [CLIENT]
+- White canvas #FFFFFF. Video window 1080 x 810 (4:3), centred: y = 555
+  -> 1365.
+- Borders are STATIC (no slide-open) [CLIENT]. The video window itself
+  gets the aggressive-swoosh intro.
+- Hook text in the top white area, BLACK or dark text (#111) with the
+  highlight colours (lime green #2FD11A darker variant for readability
+  on white, red #FF2A2A) - keep it readable; CTA in the bottom white
+  area, black condensed caps.
+- Use when the source shot is wide enough that a 4:3 window shows the
+  players + target well.
+
+Pick A or B per video and vary across a set (no duplicate spam).
+
+Tracks: V1 footage (crop/zoom keys, mirror, grade) | V2 split/pop-ups |
+V3 flashes | V4 markers (circle, arrow, X, trajectory, HUD) | V5 hook |
+V6 labels / typed text | V7 CTA | (B: V0 white canvas) | A1 game audio
+| A2 SFX | A3 music.
 
 
 ---------------------------------------------------------------------
-4. VIDEO STRUCTURE (new style, confirmed on N2/N3/N4)
+4. STRUCTURE FORMATS (from the refs)
 ---------------------------------------------------------------------
-[0.00-0.43 s] INTRO MOTION-BLUR SETTLE [C]
-- Frame 0 is a heavy VERTICAL motion blur of the wide shot.
-- The footage slides UP ~600 px into place while zooming out
-  1.38 -> 1.00.
-- Ease-out over ~13 frames at 30 fps (25 frames at 60 fps in N2).
-- The blur is strongest on frame 0 and gone by frame ~13.
-- The hook text is already on screen. It does NOT blur.
-- At the same time: AWKWARD or DING SFX on frame 0-1 (pick one per
-  video).
+Every ref: HOOK text visible from frame 0, aggressive-swoosh open, game
+shown mostly UNCUT, a single payoff landing, then real celebration.
 
-[~0.4-1.0 s] FIRST THROW STARTS
-- The first release happens within ~1 s.
-- Each throw clip starts 0.7-1.0 s before the release.
+F1 "POV CLUTCH SHOT" (pa_2, pa_3, pa_4) [C]
+- 0.00-0.25 aggressive swoosh (vertical zoom-blur) on the wide shot.
+- Continuous play; downtime removed with a horizontal WHIP-BLUR cut
+  (~0.25 s) or a white flash cut (pb_3: 3 white flash time-jumps).
+- Suspense text before the key throw, typed: "WAIT FOR IT.....",
+  "HERE IT COMES..." (yellow condensed caps), 1-1.5 s each.
+- Optional context marker at the start: RED CIRCLE + red arrow on the
+  thrower with typed "THIS GUY MADE A SHOT THAT NO ONE EXPECTED..."
+  (pa_3, 1.5-3.25 s).
+- The shot lands -> GREEN flash (pa_1) / circle + arrow on the dart ->
+  celebration 2-3 s -> end.
 
-[middle] THROWS BACK TO BACK
-- 2-5 throws, in real order, from both players.
-- Between throws: hard cut or whip cut (section 7) to the next wind-up.
-- N2/N3/N4 are 1-2 continuous takes with almost no cuts.
-  - Scene detection finds 0-1 cuts in N2-N4.
-  - Throws that happen close together are kept as ONE continuous shot.
+F2 "RANKING / COUNTDOWN" (pa_5) [C]
+- 0-1.5 three-panel split (3 throwers side by side), labels 3RD / 2ND /
+  1ST.
+- Whip -> BLACK CARD "3RD" (yellow Montserrat Black, glitch pop-in,
+  0.75 s) -> that throw -> card "2ND" -> throw -> card "1ST" -> best
+  throw -> reaction close-up with a red circle on the face.
 
-[last 2-3 s] RESULT + CELEBRATION
-- The final dart lands (GREEN flash for a make).
-- The players react / celebrate in the SAME wide shot (arms up, crowd
-  up).
-- If there is no camera change: punch in on the faces (section 6).
-- End 0.5-1 s after the celebration peak. Hard end, no outro card.
+F3 "VERSUS / THROW-OFF" (pb_2, pb_4, pa_1) [C]
+- Hook "WHO WINS THE THROW-OFF?!" + "ROOKIE ⚡VS⚡ CHAMPION" with red
+  down-arrows over each player.
+- The hook text SWAPS per segment: "ROOKIE'S TURN! 🔥" -> his throw ->
+  reaction -> "CHAMPION'S TURN!" + red circle on him -> his throw.
+- Split screen of both players' reactions (top/bottom, red broadcast
+  bars) -> labels "CHAMPION" / "ROOKIE" on the hug -> trophy/confetti.
+- pa_1 variant: permanent top/bottom split - stage cam on top, target
+  close-up cam below, "CHAMPION vs PRO" labels, green flash on the
+  winning landing, "W SHOT" label on the winner.
 
-OLD-STYLE structures (variations, use only when they fit the footage):
-- R1 ranking:
-  - intro composite of 3 throwers with 3RD / 2ND / 1ST labels (1.5 s);
-  - motion-blur whip;
-  - a black card "3RD" (0.6-1 s), then that throw;
-  - card "2ND", then that throw;
-  - card "1ST", then that throw;
-  - ends on a reaction close-up with a red hand-drawn circle on the
-    face.
-- R2: one long continuous game. Small "missed" / "almost" labels. Ends
-  on a zoom on the darts + a red circle.
-- R3: opens on the celebration (confetti bucket) with a red arrow on the
-  winner, then the continuous game, then a slow-mo replay angle and
-  the celebration.
-- R4: one continuous game. "NICE SHOT" / "GOOD ONE" / "MISSED" labels
-  at the dart; "COMEBACK SHOT INCOMING" + red down-arrow over the
-  player who is behind.
-- R5: "ROOKIE VS CHAMPION" intro with down-arrows; "ROOKIE'S TURN! 🔥"
-  then the throw; "CHAMPION'S TURN!" + red circle on the head, then the
-  throw; split-screen reactions; trophy and confetti.
-- N1: celebration hook first ("CHAMPION 👑" + red arrow), then
-  "CHAMPION vs PRO" labels over a long game; a GREEN flash on the
-  winning dart at 26.0 s; ends on the winner with a green "W SHOT"
-  label.
+F4 "PAYOFF FIRST" (pb_1, pb_5, pa_1) [C]
+- 0-2.5/3 s: the celebration or the final result first (trophy,
+  confetti, arms up) with a red arrow on the winner.
+- Swoosh/whip back to the start of the end; the game plays out.
+- Optional referee moment with typewriter text "TOO CLOSE TO CALL... /
+  ONE THROW DECIDES IT ALL!".
+- The decisive throw: red circle + arrow on the thrower, red X on
+  missed darts, the winning dart marked.
+- Optional REPLAY: red "REPLAY" tag + slow-motion alternate angle of
+  the throw (1.5-2.5 s), then celebration.
+
+F5 "TRICK SHOT HUD" (pb_4) [C]
+- White curved TRAJECTORY line tracking the dart's flight.
+- "TARGET LOCK" cyan HUD label + pointer over the thrower + RED DASHED
+  circle at the aim spot before the throw.
+- Red arrow on the bullseye dart after it lands.
 
 
 ---------------------------------------------------------------------
 5. CUTTING AND PACING
 ---------------------------------------------------------------------
-- [C] New style: 0-2 cuts per video. Old style: 3-9 cuts (R1 has 9:
-  cards + throws).
-- Clip window per throw:
-  - start 0.7-1.0 s before the release;
-  - keep the whole flight (darts fly ~0.9-1.0 s in this arena);
-  - keep the landing;
-  - keep 0.5-1.0 s of reaction.
-- Remove: walking back, picking up darts, referee measuring, replays,
-  crowd cutaways, ad stingers and APL logo wipes. Cut around the
-  wipes; never show half a wipe.
-- Check every cut edge for stray frames of another camera (use scene
-  detection plus a frame check).
-- Never end a segment in the middle of a commentary word.
-- No speed ramps on throws. Real speed only.
+- [C] The refs barely cut the game: 0-3 time-jump cuts inside the play,
+  each hidden by a whip blur, swoosh or white flash. Segment formats
+  (F2/F3) cut between segments with cards / whips.
+- Each throw is shown whole: wind-up -> release -> flight -> landing ->
+  settle -> 0.5-1 s reaction. Never cut during a flight.
+- Remove walking, picking up darts, measuring (unless it IS the story,
+  F4), stingers, logo wipes.
+- Typical: throw every 1.5-3 s on screen; text event every 2-4 s;
+  payoff at 60-80% of the runtime (or first, F4).
+- No speed ramps on real throws except the labelled slow-mo REPLAY.
 
 
 ---------------------------------------------------------------------
-6. CAMERA MOVEMENT AND FRAMING (anti-viewjail "dynamic zooms")
+6. CAMERA / FRAMING
 ---------------------------------------------------------------------
-PRESET BASE PUSH [E]
-- A slow push-in through each segment: crop height shrinks 3-6% over
-  the segment, so the picture never stands still.
-
-PRESET LANDING PUNCH [E]
-- On each important landing frame L, the crop centre moves toward the
-  dart / target and zooms in.
-- Crop height goes to ~0.78 x the base (about +28% zoom).
-- Timing:
-  - punch in from L to L+0.35 s (ease-out);
-  - hold to L+1.25 s;
-  - ease back to base by L+1.75 s.
-- Keep both the target and the thrower readable. Clamp the crop inside
-  the source.
-
-PRESET REACTION ZOOM [C from client]
-- If the edit stays on the wide shot after the FINAL landing:
-  - ~0.3 s after the flash, push in smoothly over 0.35 s
-    (ease-in-out) on the players' faces / the crowd;
-  - frame the faces in the upper-middle;
-  - hide the hook band and labels during it. The CTA stays.
-
-PRESET WHIP CUT
-- Used between non-continuous segments.
-- The last 4 frames of the outgoing shot and the first 4 of the next
-  get a directional motion blur (vertical or horizontal) plus a 15-25%
-  scale overshoot that eases out. R1 shows this at 1.5 s.
-
-MIRROR (anti-viewjail) [CLIENT]
-- Flip horizontally ONLY segments with no readable text in the frame:
-  no "POPDARTS" table lettering, no score bug, no jersey numbers or
-  letters, no signs.
-- The flip must start on a cut / new segment, never mid-shot.
-- Hook, CTA and pop-ups are never mirrored.
-- Arena shots with a mirrored table logo are the classic failure. If the
-  table lettering is visible, do NOT mirror that segment. Crop it out,
-  or leave that segment unmirrored.
+- Base: 9:16 (A) or 4:3 (B) crop of the wide shot centred between the
+  players / on the target. Slow push-in 3-6% per segment.
+- LANDING PUNCH (pa_5 4.25 s): on the key landing, punch toward the
+  target 1.25-1.4x over 0.2 s, hold ~1 s, ease back.
+- CLOSER ANGLE / REACTION: cut to a tighter reaction (pb_2 rookie close-
+  up, pb_2 split reactions) - only real footage.
+- Whip transition: 4 frames out + 4 frames in, directional motion blur
+  + 15-25% scale overshoot.
+- MIRROR [CLIENT]: only segments with NO readable text (the table says
+  "POPDARTS", jerseys have text - usually crop them out or do not
+  mirror). Flip on a cut only.
+- TRACKING [CLIENT allowed, C in pb_4]: a marker (white arc line, ring)
+  follows the dart from release to landing, keyed every 1-2 frames.
 
 
 ---------------------------------------------------------------------
-7. VISUAL EFFECTS - PRESETS
+7. EFFECTS AND MARKERS - PRESETS
 ---------------------------------------------------------------------
-PRESET INTRO BLUR (section 4)
-- Frames 0-13.
-- Translate Y +600 -> 0 px, scale 1.38 -> 1.00, ease-out cubic.
-- Vertical motion blur ~60 px on frame 0, falling to 0.
-- Only at the start.
-
-PRESET LANDING FLASH GREEN (make / hit / final)
-- Colour rgb(40,255,70).
-- Radial: centre ~30% opacity -> middle ~42% -> edges 80-100%. Plus an
-  inner edge glow and a screen-blended layer that lights up the
-  picture.
-- Full strength ON the first-contact frame, then fades to 0 over
-  ~0.5 s.
-- N1 at 26.0 s shows the whole frame tinted green with the picture
-  visible underneath [C].
-
-PRESET LANDING FLASH RED (miss)
-- Same as GREEN, colour rgb(255,30,30).
-
-PRESET IMAGE POP-UP (anti-viewjail "relevant image pop-up")
-- Content: a FREEZE crop of the real landing from the same footage (the
-  dart on the target). Never an outside or stock image.
-- Box: ~420 px square (240-420 px depending on the empty space).
-  - White border 10 px.
-  - Rotated -4°.
-  - Soft drop shadow.
-  - Placed in empty space (lower right, over the table edge). It never
-    covers the throw, the players or the target.
-- In: back-ease pop (scale 0 -> 1.08 -> 1.00 over ~0.25 s) with a pop
-  SFX.
-- Hold 1.0-1.5 s.
-- Out: scale down, or a hard cut on the next segment.
-- Placement: ~0.5-1.2 s after a landing, while the players react.
-
-PRESET GRADE (anti-viewjail "subtle filters", one per video)
-- Change it slightly for every video. Examples:
-  - contrast(1.07) saturate(1.18) brightness(1.03) sepia(0.04)
-  - saturate(1.15) contrast(1.06) hue-rotate(-4deg) brightness(1.02)
-  - contrast(1.08) saturate(1.12) brightness(1.04) hue-rotate(3deg)
-  - saturate(1.16) contrast(1.06) brightness(1.03) sepia(0.05)
-- The refs look punchy: bright white table, saturated jerseys, deep
-  black arena. Never desaturate.
-- Sharpen lightly (unsharp 0.5).
-
-OLD-STYLE marker presets (only for old-style formats)
-- Red hand-drawn circle around a face or dart (#E01010, ~8 px stroke).
-- Red down-arrow above a player.
-- Red curved arrow (PNG).
-- Small labels at the dart: "GOOD ONE", "NICE SHOT", "missed",
-  "almost", "MISSED" + red ✕.
-  - White or green, ~34-40 px, bold, dark shadow.
-  - On screen ~1 s right after the landing.
-
-TOP BAND (only when the source has burned-in text at the top)
-- A dark gradient band behind the hook:
-  #050608 from 0% to 88% of its height, then fading to transparent at
-  100%.
-- Height 420-500 px.
-- It hides the reel's own text.
+PRESET AGGRESSIVE SWOOSH (frame 0) [C + CLIENT]
+- Frames 0-7 (0.25 s): heavy VERTICAL zoom/motion blur, footage
+  scaled ~1.35 and offset, easing to sharp 1.0. Hook text NOT blurred
+  (it is on screen from frame 0, may slide in with the swoosh).
+- DING or AWKWARD SFX peak on the frame the image snaps sharp
+  [CLIENT].
+PRESET GREEN FLASH (make) / RED FLASH (miss) [C + CLIENT]
+- Full-frame (A) or window-only (B) tint, peak on the first-contact
+  frame L = the landing SFX peak, fade 0.3-0.5 s. Green #28FF46-ish,
+  red #FF1E1E-ish, ~45-60% peak.
+PRESET WHITE FLASH CUT [C pb_2, pb_3]: 2-4 frames of white/over-
+  exposure at a time-jump cut.
+PRESET RED CIRCLE [C]: hand-drawn red ellipse, ~8 px stroke #E01010,
+  around a player's head/face or a dart; tracks the subject; draws on
+  in ~0.2 s.
+PRESET RED ARROW [C]: red arrow (white outline variant) pointing down at
+  a player or at a dart; 0.8-2 s.
+PRESET RED X [C pb_1]: small red X popped on missed darts.
+PRESET SCORE POP [C pb_3]: "+10" / "T-NOOBER" in lime Montserrat Black
+  at the dart, 0.5 s. Only true scores [CLIENT].
+PRESET HUD [C pb_4]: "TARGET LOCK" cyan glow label (#3FF6FF glow, dark
+  box) + pointer; dashed red circle at the aim spot; cyan glow wipe to
+  reveal the CTA.
+PRESET TRAJECTORY [C pb_4]: white curved line (4-6 px, soft glow)
+  drawn along the dart's measured flight path from R to L.
+PRESET SPLIT SCREEN [C pa_1, pa_5, pb_2]: 2 or 3 panels; top/bottom
+  1080x960 each (thin white or red separator bars), or 3 vertical
+  panels 360 px wide.
+PRESET BLACK RANK CARD [C pa_5]: black full frame, "3RD/2ND/1ST" yellow
+  #F5D33A Montserrat Black ~110 px, RGB-split glitch pop-in 2 frames
+  then clean, 0.75 s, CTA stays visible.
+PRESET REPLAY [C pb_5]: red tag "REPLAY" (white condensed caps on red,
+  tilted -6°) top-left + 0.5x slow-motion alternate angle.
+PRESET IMAGE POP-UP (anti-viewjail): freeze-crop of the real landing
+  from the same footage, ~420 px, white 10 px border, rotated -4°,
+  back-ease pop with pop SFX, 1.0-1.5 s, never covering the action.
+PRESET GRADE: punchy, unique per video (contrast 1.05-1.10, saturation
+  1.10-1.20, small hue shift ±4°). Sharpen lightly.
 
 
 ---------------------------------------------------------------------
-8. TYPOGRAPHY - PRESETS
+8. TYPOGRAPHY - FONT SET (measured on the refs) [C + CLIENT]
 ---------------------------------------------------------------------
-PRESET HOOK "POV" (new style, confirmed N2/N3/N4)
-- 2 lines at the TOP, centred, on screen the whole video.
-  - Line 1 cap band y ≈ 252-313.
-  - Line 2 cap band y ≈ 327-375.
-  - Measured on a 1080x1920 frame [C].
-- Font:
-  - heavy geometric sans, BOLD ITALIC, ALL CAPS;
-  - closest matches: Poppins ExtraBold Italic / Montserrat Black
-    Italic;
-  - client font set: Lemon Milk Bold Italic is the allowed fallback.
-- Size: ~48-56 px cap height. Each line spans up to ~900 px. Tight
-  letter spacing.
-- Colours [C]:
-  - line 1 light blue rgb(56,167,253) #38A7FD;
-  - line 2 green rgb(35,176,44) #23B02C.
-- Outline: thin dark outline (~3-4 px, #0B0B0B), plus a soft drop shadow
-  0 4px 6px rgba(0,0,0,0.6).
-- Copy pattern: "POV: <SITUATION>" / "<PAYOFF>", never spoiling the
-  result. Examples:
-  - "POV: YOU JUST MADE THE LUCKIEST" / "SHOT OF YOUR LIFE"
-  - "POV: THE SHOT NOBODY" / "BELIEVES YOU MADE"
-  - "POV: ONE DART FOR" / "TWENTY FIVE GRAND"
-  - "POV: HE MISSES, YOU" / "GET THE LAST DART"
-  - "POV: ONE THROW AWAY" / "FROM THE FINAL"
-- Motion: none. It is static from frame 0 (no typing, no word-by-word).
+The refs use several fonts. Rotate them across a set, but keep ONE hook
+font per video. All caps everywhere. iOS emojis only.
 
-PRESET CTA "GET POPDARTS FOR CHRISTMAS"
-- Bottom, centred.
-- Old refs: ~y 1700-1760 (R1, N1), condensed bold.
-- New refs: ~y 1490-1520, just under the table edge.
-- Font: condensed heavy sans, ALL CAPS. Match: Bebas Neue Bold /
-  Oswald Bold / Anton.
-- Size ~44-52 px.
-- Colour white #FFFFFF (variant: green, R3).
-- Thin dark outline, plus a shadow.
-- Variants seen [C]:
-  - white box with black bold text (R4);
-  - at the TOP with a cyan glowing underline (R2 intro).
-- Default: white text, bottom, no box.
-- On screen the whole video.
+FONT 1 - MONTSERRAT (CapCut Montserrat) [CLIENT default]
+- ExtraBold Italic / Black Italic caps for "POV" hooks (pa_2/3/4):
+  2 lines, line 1 BLUE #38A7FD, line 2 GREEN #23B02C, thin dark outline
+  + soft shadow, ~48-56 px cap height, y ~250-375 (A).
+- Black caps for subtitle lines: "WHO HAD THE BEST SHOT?!" LIME #3BFF2B
+  (pa_5), rank cards (yellow), score pops (lime).
+- Bold Italic caps for bottom labels "*...*".
+FONT 2 - LEMON MILK Bold (wide geometric caps) [C pb_1, pb_3, pb_4]
+- Hook white, black stroke 3-4 px + soft shadow; key word RED #FF2A2A,
+  second key word YELLOW #FFD400 or LIME #3BFF2B ("ONE FINAL THROW / TO
+  BREAK THE TIE!" = ONE red, TIE yellow; "THE SHOT THAT ENDED THE
+  RALLY! / NO DOUBT!" = SHOT yellow, RALLY red, line 2 lime).
+- Size: ~44-56 px cap height, 1-3 lines, y ~6-22% (A).
+FONT 3 - ANTON (or Bebas Neue Bold / Oswald Bold) condensed caps
+  [C pa_1, pa_5, pb_2, pb_5]
+- Hook white, key words YELLOW and RED ("WHAT A SHOT! / THAT WAS
+  INSANE!" = SHOT yellow, INSANE red; "WHO WINS THE THROW-OFF?!" = WINS
+  yellow, THROW-OFF red). ~60-70 px cap height, thin dark stroke.
+- Segment labels: "ROOKIE'S TURN! 🔥", "CHAMPION'S TURN!",
+  "CHAMPION 👑" (red, rotated -20° with arrow), "W SHOT" (lime with
+  black stroke), "CHAMPION / VS / PRO" (white / red / yellow).
+FONT 4 - BEBAS NEUE / OSWALD condensed - the CTA line and typewriter
+  suspense text ("TOO CLOSE TO CALL...", "WAIT FOR IT.....",
+  "HERE IT COMES..." in yellow #FFE14A with dark stroke).
+Highlight colours [CLIENT]: LIME GREEN + RED are the main highlights;
+yellow and blue appear in refs as secondary highlights. 1-2 highlighted
+words per line, never all words.
 
-PRESET OLD-STYLE HOOK (R1-R5)
-- Heavy condensed or bold sans, white.
-- 1-2 key words coloured: yellow #FFD400, red #FF2A2A, green #3DFF4F.
-- Coloured words may get a thick white stroke behind the fill (R3
-  "INSANE").
-- Fonts allowed by the client: CapCut Montserrat, Lemon Milk Bold /
-  Bold Italic.
+CTA "GET POPDARTS FOR CHRISTMAS" [CLIENT + C]
+- Bebas Neue / Oswald / Anton condensed caps, white (or lime #3BFF2B,
+  pb_5 style), thin dark stroke, ~44-52 px, bottom y ~1620-1820 (A) or
+  very top y ~90 when the hook is lower (pb_1). On screen the whole
+  video, also over black cards. Optional reveal: cyan glow wipe (pb_4).
+- Optional small extra CTA in a corner [CLIENT SOP].
 
-LABELS: see the old-style marker presets in section 7.
-
-NO spoken-word captions over the throws. Captions are only allowed on
-interview speech, and the new style has no interviews.
+HOOK COPY (never spoils, 2-8 words per line, iOS emoji optional):
+- From refs: "POV: YOU JUST MADE THE LUCKIEST / SHOT OF YOUR LIFE",
+  "POV: THE MOST UNEXPECTED / SHOT IN HISTORY", "ONE FINAL THROW / TO
+  BREAK THE TIE!", "WHO WINS THE THROW-OFF?!", "WHAT A SHOT! / THAT WAS
+  INSANE!", "THREE SHOTS. ONE WINNER!", "TRICK SHOT VS. PERFECT
+  BULLSEYE! 🎯".
+- From the SOP: "THIS GAME GETS WAY TOO COMPETITIVE 😭", "ONE THROW TO
+  WIN IT ALL 🎯", "HOW DID HE EVEN MAKE THAT?!", "THIS IS YOUR SIGN TO
+  TRY POPDARTS".
+- Typing / typewriter text gets the TYPING 2 SFX.
 
 
 ---------------------------------------------------------------------
-9. SOUND DESIGN - SFX PRESETS (per throw, frame-exact)
+9. SOUND DESIGN (frame-exact)
 ---------------------------------------------------------------------
-Measure for every throw (never guess):
-- RELEASE R = the FIRST frame with a visible gap between the dart and
-  the fingers. Use a zoomed 30 fps hand crop with frame numbers.
-- LANDING L = the FIRST frame the dart touches anything (target, table,
-  another dart).
+Measure per throw: RELEASE R = first frame with a gap between dart and
+fingers; LANDING L = first frame the dart touches anything.
 
-| Moment | SFX options | Exact placement [C] |
+| Moment | SFX | Placement |
 |---|---|---|
-| Intro | awkward OR ding | frame 0-1 |
-| Pre-release | gunreload | its sound ENDS exactly on R. It occupies frames [R-19, R) (the useful part of the file is 0.333-0.967 s = 19 frames) |
-| Release (alternative) | pew / laser / pop | starts ON R |
-| Flight | riser OR ngeong | starts on R. Its sound ENDS on L. Riser: startFrom = 1.78 - (L-R) s, so the riser's end (1.78 s) lands on L. Volume ramps 0.35 -> 0.95 |
-| Landing, make | ding OR gunshot (+ correct) | ON L + GREEN flash |
-| Landing, final make | gunshot-finalshot | ON L + GREEN flash |
-| Landing, miss | windows-error OR bell-miss | ON L + RED flash |
-| Image pop-up | pop | on the pop-in frame |
+| Open | ding OR awkward [CLIENT] | peak on the swoosh snap frame |
+| Whip / swoosh cut | swoosh | peak on the cut frame |
+| Pre-release | gunreload | ends exactly on R (file 0.333-0.967 s) |
+| Release (alt.) | pew / laser / pop | starts on R |
+| Flight | riser or ngeong | ends exactly on L |
+| Make | ding OR gunshot (+ correct) | peak on L + GREEN flash peak |
+| Final make | gunshot-finalshot | peak on L + GREEN flash peak |
+| Miss | windows-error OR bell-miss | peak on L + RED flash peak |
+| Marker / pop-up | pop | on the pop-in frame |
+| Typed text | TYPING 2 | whole typing duration |
+| Rank card | impact / swoosh | card frame |
 
-Skip each file's silent lead-in so the transient hits the frame:
-| File | Lead-in to skip |
-|---|---|
-| gunreload | 0.345 s |
-| ding | 0.149 s (0.135 for "ding sfx.mp3") |
-| gunshot | 0.023 s |
-| gunshot-finalshot | 0.434 s |
-| windows error | 0.088 s (0.083 for the _9PcNR0C file) |
-| bell-miss | 0.090 s |
-| pop | 0.066 s |
-| laser | 0.013 s |
-| correct | 0.073 s |
-| pew | peak at 0.02 s, so start on R |
-
-Frame maths: output frame = segment start frame + source frame - the
-segment's source start frame. Work in whole frames.
-
-Check after rendering:
-- Find each SFX in the output audio (cross-correlation).
-- Look at frames L-2..L+1: the frame BEFORE the flash must still show
-  the dart in the air.
+Lead-ins to skip: gunreload 0.345, ding 0.149 (ding sfx 0.135), gunshot
+0.023, gunshot-finalshot 0.434, windows error 0.088 (0.083), bell-miss
+0.090, pop 0.066, laser 0.013, correct 0.073 s.
+QC: cross-correlate each SFX in the render; frame L-1 must still show
+the dart in the air; flash peak frame == SFX peak frame [CLIENT].
 
 
 ---------------------------------------------------------------------
-10. MUSIC AND ORIGINAL AUDIO
+10. MUSIC AND GAME AUDIO
 ---------------------------------------------------------------------
-- Keep the original commentary + crowd under everything. It is the
-  hype.
-- Phonk only (from the guideline BGSONGS list). Examples:
-  - Funk Abnormal;
-  - Montagem Alquimia;
-  - Ogryzek Empire;
-  - Montagem Uranium;
-  - Montagem Pegadora;
-  - Funk do Balkan;
-  - Tak-Tak.
-- The new refs carry strong low-end energy (sub band -22 to -25 dB vs
-  -25 to -40 dB in the old refs), consistent with bass-heavy music
-  [E].
-- Level [CLIENT]: music about +3 dB ABOVE the original audio's average
-  loudness.
-  - Measure S = RMS of the original audio over the used segments.
-  - Measure M = RMS of the song over the EXACT window used.
-  - volume = 10^((S + 3 - M) / 20).
-- Start the song in its LOUD part (skip quiet intros; for example
-  Montagem Alquimia's first 4 s are soft, and Funk Abnormal / Ogryzek
-  build until ~23 s).
-- Make sure the song is longer than the start point + the video length.
-- Music runs from frame 0 to the end. 0.3 s fade-out. No ducking under
-  SFX.
-- After rendering: prove the song is present (waveform match), and
-  listen to check the commentary words are still understandable.
-- Master loudnorm about -14 LUFS (I=-14, TP=-1).
+- Keep commentary + crowd under everything.
+- Music from whop ai v2 > RESOURCES (phonk: Funk Abnormal, Montagem
+  Alquimia, Ogryzek Empire, Montagem Uranium, Montagem Pegadora, Funk do
+  Balkan, Tak-Tak). Start in the loud part.
+- Level: clearly present but never covering commentary words - about
+  the game audio's average level (0 to +3 dB depending on how busy the
+  commentary is). Listen check every video.
+- Frame 0 to end, 0.3 s fade-out. Master -14 LUFS.
 
 
 ---------------------------------------------------------------------
-11. EDITING DECISION RULES (IF / THEN)
+11. IF / THEN RULES
 ---------------------------------------------------------------------
-- IF the throws happen within ~6 s of each other in one camera take
-  THEN: keep ONE continuous shot (new style). No cuts.
-- IF there is dead time (walking or picking up darts) of more than 1.5 s
-  between throws
-  THEN: hard cut or whip cut to 0.7-1.0 s before the next release.
-- IF the result is a make / T-knobber
-  THEN: GREEN flash + ding/gunshot on L; gunshot-finalshot if it is
-  the last dart; landing punch zoom.
-- IF the result is a miss
-  THEN: RED flash + windows-error/bell-miss on L.
-- IF the video would be shorter than 12 s
-  THEN: add the previous real throw(s) of the same match, or the real
-  celebration that follows. Never loop or slow down footage.
-- IF the source shows burned-in text or old CTA text
-  THEN: crop it out, or cover it with the top band behind the hook.
-- IF a segment shows readable letters (table logo, jersey, sign)
-  THEN: do NOT mirror it.
-- IF the player celebrates
-  THEN: end on the celebration (2-3 s), with no text over faces.
-- IF the player does not celebrate
-  THEN: end 0.5-1 s after the last landing + reaction.
-- IF the camera switches angle inside the source window
-  THEN: cut before the switch. One angle only.
-- IF an image pop-up would cover the thrower, the target or the score
-  bug
-  THEN: move or shrink it, or skip it.
+- IF frame 0 THEN aggressive swoosh + ding/awkward synced; hook already
+  on.
+- IF the best moment is the celebration THEN payoff-first (F4) hook.
+- IF dead time > 1.5 s THEN whip / white flash cut to 0.7-1.0 s before
+  the next release.
+- IF a dart lands THEN flash + SFX on L (green make, red miss); marker
+  (circle/arrow/X/score) on the dart.
+- IF the key throw is next THEN suspense text ("WAIT FOR IT.....") or a
+  red circle on the thrower.
+- IF two players face off THEN segment labels per turn (F3).
+- IF there are 3 good throws THEN ranking format (F2).
+- IF the flight is long / a trick shot THEN trajectory tracking line.
+- IF text would cover the throw, players, target, score or faces THEN
+  move / shrink it.
+- IF a segment shows readable letters THEN do not mirror it.
+- IF under 12 s THEN add the previous real throw or the real reaction.
 
 
 ---------------------------------------------------------------------
-12. STEP-BY-STEP WORKFLOW
+12. WORKFLOW
 ---------------------------------------------------------------------
-1. Log the sources.
-   - List the approved files and the windows already used.
-   - Pick unused matches with 2+ throws and a real reaction.
-2. Measure.
-   - Run scene detection to find camera cuts and stingers.
-   - Make 30 fps contact sheets with frame numbers (hand crop and table
-     crop).
-   - Write down R and L for every throw, plus the result (make or miss).
-3. Plan.
-   - Segments start 0.7-1.0 s before each R.
-   - Throws in real order.
-   - Celebration last.
-   - Total of 12.5-18 s.
-   - Choose the mirrored segments (no text).
-   - Choose the landing to punch in on and the pop-up moment.
-4. Frame.
-   - Make the 9:16 crop of the wide shot.
-   - Add the base push.
-   - Add landing punches.
-   - Add whip cuts between segments.
-   - Add the reaction zoom if there is no angle change.
-5. Effects.
-   - Intro blur settle.
-   - Green/red flashes on L.
-   - Freeze-crop image pop-up.
-   - Grade unique to this video.
-6. Text.
-   - POV hook (blue / green, bold italic, 2 lines, top).
-   - CTA "GET POPDARTS FOR CHRISTMAS" at the bottom.
-   - The top band if needed.
-7. Audio.
-   - Original audio.
-   - Intro SFX.
-   - Per-throw SFX at measured frames.
-   - Phonk at +3 dB over the original.
-8. Render: 30 fps, ~6.5 Mbps, loudnorm -14.
-9. QC (section 13).
+1. Log sources (approved folders, windows used before).
+2. Scene-detect, make 30 fps hand/table crops, measure R and L for every
+   throw, note result.
+3. Choose a format (F1-F5) and layout (A or B), different from the last
+   video. Plan 14-20 s.
+4. Frame: crop, push-ins, punch, whips, mirror (no-text segments).
+5. Effects: swoosh, flashes on L, markers, tracking, pop-up, grade.
+6. Text: hook (font per section 8, lime/red highlights, iOS emoji), CTA,
+   typed lines.
+7. Audio: game audio, SFX at measured frames, music.
+8. Render 30 fps, -14 LUFS. Watch the whole video. QC.
 
 
 ---------------------------------------------------------------------
-13. QUALITY-CONTROL CHECKLIST
+13. QC CHECKLIST
 ---------------------------------------------------------------------
-[ ] At least 12.0 s. 30 fps. 1080x1920.
-[ ] Only approved footage. No throw reused from an earlier set.
-[ ] Wide game angle only. Throws in real order. Full flights shown.
-[ ] The intro blur settles within ~0.43 s. Intro SFX on frame 0-1.
-[ ] gunreload ends exactly on R. Riser/ngeong ends exactly on L.
-    Flash + landing SFX on L (the frame before L shows the dart in the
-    air).
-[ ] Green = make, red = miss. No result is faked or mislabelled.
-[ ] Anti-viewjail is present:
-    - unique grade;
-    - at least one mirrored segment with NO visible text;
-    - dynamic zooms;
-    - a freeze-crop image pop-up.
-[ ] The hook never spoils the result and never covers the throw,
-    players, target or score bug.
-[ ] "GET POPDARTS FOR CHRISTMAS" is visible the whole video. No prices.
-[ ] Phonk is clearly audible (+3 dB over the original), and the
-    commentary is still understandable.
-[ ] No stray frames of other cameras, wipes or stingers at the cut
-    edges.
-[ ] The celebration is real, and no text covers faces in it.
+[ ] >= 12 s, 30 fps, 1080x1920.
+[ ] Aggressive swoosh at frame 0 with ding/awkward synced; no border
+    slide-open.
+[ ] "GET POPDARTS FOR CHRISTMAS" visible the whole video; no prices /
+    discounts / Black Friday.
+[ ] Hook readable, highlights lime/red (+yellow/blue allowed), font per
+    section 8, iOS emojis only.
+[ ] Throws whole, never covered. Results real.
+[ ] Flash peak == SFX peak == landing frame L.
+[ ] Viewjail: unique grade, mirror on no-text segment, zooms, pop-up.
+[ ] Music audible, commentary understandable.
+[ ] No stray frames / wipes at cuts. Watched in full.
 
 
 ---------------------------------------------------------------------
-14. COMMON MISTAKES (all rejected before)
+14. COMMON MISTAKES
 ---------------------------------------------------------------------
-- Videos under 12 s.
-- No viewjail method applied (same grade, no mirror, no zoom, no
-  pop-up).
-- Mirroring segments where the "POPDARTS" table lettering shows
-  backwards.
-- SFX guessed instead of measured (a flash before the dart lands).
-- Music too quiet to hear, or starting in a quiet song intro.
-- Burned-in "$25,000"-style reel text peeking out under the hook.
-  - Make the band tall enough (500 px).
-- Using interview / talking-head footage, replays or crowd cutaways
-  mid-video.
-- Faking a celebration or cutting a commentary word.
-- Using the old Black Friday line.
+- Under 12 s. Same grade/hook/format as the previous video.
+- Mirrored "POPDARTS" lettering. Guessed SFX timings (flash before the
+  dart lands). Flash peak off the SFX peak.
+- Music drowning commentary, or starting in a quiet intro.
+- Old Black Friday / discount text. Faked celebrations or scores.
+- Text covering the target or faces.
+- Only one font everywhere (v2: use the font set).
 
 
 ---------------------------------------------------------------------
 15. DELIVERY FORMAT
 ---------------------------------------------------------------------
-- Title (own code block):
-  - natural sentence casing;
-  - one ALL CAPS word allowed;
-  - ends with 💀;
-  - under 70 characters.
-- Description (own code block):
-  - 2 paragraphs of 2-3 educational sentences explaining the play and
-    the rules;
-  - no emojis;
-  - never "#1";
-  - then the line "GET POPDARTS FOR CHRISTMAS";
-  - then: #PopDartsChristmas #ClipHouse @popdartsgame
-- Report render times. Upload each set as one batch.
+- Title (own code block): natural casing, one ALL CAPS word allowed,
+  ends with 💀, under 70 characters.
+- Description (own code block): 2 paragraphs of 2-3 educational
+  sentences (the play, the rules), no emojis, never "#1", then
+  "GET POPDARTS FOR CHRISTMAS", then: #PopDartsChristmas #ClipHouse
+  @popdartsgame
+- Report render times. One batch upload per set.
 
 END OF BLUEPRINT
