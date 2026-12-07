@@ -113,25 +113,32 @@ def text_img(txt, fnt, fill, stroke=0, stroke_fill=(0, 0, 0), shadow=None, extra
             d.text((x + ox, y), sub, font=fnt, fill=col, stroke_width=stroke, stroke_fill=stroke_fill)
     return im
 
-CAPF = cc(62)
+CAPF = cc(64)
 cap_cache = {}
 def cap_img(txt, col):
     k = (txt, col)
     if k not in cap_cache:
-        cap_cache[k] = text_img(txt, CAPF, col + (255,), stroke=4, stroke_fill=(0, 0, 0, 255), shadow=(0, 3, 7, 215))
+        cap_cache[k] = text_img(txt, CAPF, col + (255,), stroke=6, stroke_fill=(0, 0, 0, 255), shadow=(0, 2, 9, 240))
     return cap_cache[k]
 
 # ---------------------------------------------------------------- title
+RED_T = (240, 30, 40, 255)
 def make_title(lines):
-    f = cc(48); pitch = 57
-    sk = Image.open(S + '/res/img/skull.png').convert('RGBA').resize((58, 58), Image.LANCZOS)
+    # OLD BYB title: CapCut Montserrat 58 px, line pitch 58, white; the ALL CAPS word
+    # (or a word wrapped in *stars*) is RED; skull emoji 60 px right after the text.
+    f = cc(58); pitch = 58
+    sk = Image.open(S + '/res/img/skull.png').convert('RGBA').crop((101, 73, 399, 430)).resize((50, 60), Image.LANCZOS)
     im = Image.new('RGBA', (W, pitch * len(lines) + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for i, ln in enumerate(lines):
         skull = ln.endswith('💀'); t = ln.replace('💀', '').rstrip()
-        tw = f.getlength(t) + (62 if skull else 0)
+        words = t.split(' '); plain = ' '.join(w.strip('*') for w in words)
+        tw = f.getlength(plain) + (52 if skull else 0)
         x = (W - tw) / 2; y = i * pitch
-        d.text((x, y), t, font=f, fill=(255, 255, 255, 255))
-        if skull: im.alpha_composite(sk, (int(x + f.getlength(t) + 6), y + 2))
+        for j, w in enumerate(words):
+            red = w.startswith('*') or (len(w.strip('*$,.!?')) > 1 and w.strip('*$,.!?').isupper() and w.strip('*$,.!?').isalpha())
+            ww = w.strip('*') + (' ' if j < len(words) - 1 else '')
+            d.text((x, y), ww, font=f, fill=RED_T if red else (255, 255, 255, 255)); x += f.getlength(ww)
+        if skull: im.alpha_composite(sk, (int(x + 2), y + 6))
     return im
 TITLE = make_title(spec['TITLE'])
 
@@ -234,7 +241,7 @@ def render(k, src):
     cx, cy, ch = cam_at(i, st)
     # opening punch-in blur
     zo = 1.0; blur = 0.0
-    if tout < 0.25: f = tout / 0.25; zo = 1.15 - 0.15 * f; blur = 14 * (1 - f)
+    if tout < 0.43: f = tout / 0.43; zo = 1.10 - 0.10 * f; blur = 24 * (1 - f) ** 1.3
     ch = ch / zo
     cw = ch * W / WH
     cx = min(max(cx, cw / 2), 1920 - cw / 2); cy = min(max(cy, ch / 2), 1080 - ch / 2)
@@ -244,6 +251,9 @@ def render(k, src):
     win = cv2.warpAffine(fr, M, (W, WH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     win = grade(win)
     if blur > 0.3: win = cv2.GaussianBlur(win, (0, 0), blur)
+    if 0.70 <= tout < 0.87:   # OLD open: white overexposure hit
+        e = 0.55 * (1 - (tout - 0.70) / 0.17)
+        win = (255 - (255 - win.astype(np.float32)) * (1 - e)).astype(np.uint8)
     # white double-exposure cut
     for ev in EV:
         if ev['k'] == 'white':
@@ -313,7 +323,7 @@ def render(k, src):
     top = int(609 + (WT - 609) * f); bot = int(1310 + (WB - 1310) * f)
     can[:top] = 0; can[bot:] = 0
     ta = np.asarray(TITLE)
-    tb = top - 40 - (ta.shape[0] - 20)
+    tb = top - 17 - (ta.shape[0] - 20)
     blit_at(can, ta, 0, tb - 0)
     return can
 

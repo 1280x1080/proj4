@@ -153,7 +153,9 @@ def render(k, srcs):
     cx, cy, ch = cam_at(i, st)
     zo = 1.0; vb = 0; hb = 0; dy = 0
     # aggressive swoosh open
-    if t < 0.25: f = ease(t / 0.25); zo = 1.35 - 0.35 * f; vb = int(90 * (1 - f)); dy = -140 * (1 - f)
+    # old prompt A3: footage slides UP ~620 px into place while zooming 1.38 -> 1.0, ease-out, 0.43 s,
+    # heavy vertical motion blur strongest on frame 0 (text does not move)
+    if t < 0.43: f = ease(t / 0.43); zo = 1.38 - 0.38 * f; vb = int(130 * (1 - f)); dy = spec.get('INTRO_DY', 620) * (1 - f)
     # whip / white transitions between segments
     wf = 0.0
     for j in range(1, len(SEGS)):

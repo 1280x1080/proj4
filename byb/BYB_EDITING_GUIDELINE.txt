@@ -78,3 +78,112 @@ ANTI VIEWJAIL:
 Mirror segments of the video but it must be smooth and not give the effect that it suddenly mirrored. Recommended to mirror if you cut a video to another position / another video then mirror from there. 
 
 Speed Up and Pitch Up video. This means to also pitch up their voices. Even though its sped up, make sure the Video still meets the minimum time required. (15.50seconds)
+
+=====================================================================
+ADDED 2026-12-07: REFERENCE STUDY (whop ai v2 > campaigns > byb trevor
+> references, ALL folders, 39 unique videos, watched in full at normal
+speed, frame scan for cuts/flashes). These rules ADD to everything
+above. They do NOT change the old BYB look (see "KEEP THE OLD LOOK").
+=====================================================================
+
+KEEP THE OLD LOOK (measured on our approved BYB51-53 edits)
+- 1080x1920, 30 fps. Black canvas. Video window 1080 wide, top y=417,
+  bottom y=1493.
+- Open: window starts as a band (top 609 / bottom 1307) and slides open
+  to 417 / 1493 over ~0.8 s (ease-out). Footage starts heavily blurred
+  (~24 px) and slightly zoomed (1.10x), sharp by ~0.43 s. A white
+  overexposure hit at ~0.70-0.87 s.
+- Title: CapCut Montserrat 58 px, white, 1-2 lines, line pitch 58,
+  last baseline ~18 px above the window top. ONE word in RED (the
+  ALL CAPS word or the name, e.g. "Kobe Fans Look Away Now",
+  "Could Do THIS"). Skull emoji right after the text.
+- Word captions: one word at a time, CapCut Montserrat 64 px, centred
+  x=540, y~960, thick black stroke (~6 px) + dark glow.
+- Framing: medium shots (head + chest + some table), nose centred,
+  never super tight. Punchy grade (contrast +14-18%, saturation +20-26%).
+- Pop-ups only from EDITING RESOURCES V2.
+
+CAPTION COLOUR (client)
+- The colour does NOT depend on the word. It is RANDOM per word from
+  only: YELLOW #F8FD29, LIME GREEN #4EFA1E, CYAN #0EFCF7.
+- Never the same colour 3 words in a row (looks random, not stuck).
+- Keep the CapCut colour bounce: frame 0 small + blurred, frame 1 a bit
+  too big, frame 2 sharp at 100%.
+
+WHEN THEY CUT (numbers from all refs)
+- About 5 hard cuts per 15 s (201 cuts in 39 videos).
+- Shot length: median 1.4 s, mean 2.5 s. Shortest 0.15 s (flash
+  sub-cuts). Longest 4-6 s (thinking hold or one-take explanation).
+- After editing, speech runs 2.3-3.5 words per second.
+- Pacing curve: fast hook (cut every 0.5-1.5 s) -> context (2-3 s
+  shots) -> held build (thinking 2-4 s with slow push-in) -> instant
+  payoff (flash + pop-up on the first answer word) -> reaction 0.5-2 s
+  -> quote caption -> hard end mid-laugh or mid-word. No outro.
+- Something visual changes at least every ~3 s (cut, flash, pop-up,
+  caption, zoom step). Only the thinking hold may go longer, and the
+  slow zoom keeps it moving.
+
+HOW THEY CUT DEAD SPACE
+- Removed: dead air, "um", breaths, card shuffling, restarts, double
+  words. Every other pause between words ends up <= ~0.35 s.
+- KEPT (these are not dead space): the thinking hold (2-4 s), laughs
+  (0.6-1.7 s), a silent stare at a card after a money line (0.6-1.2 s).
+- A jump cut is never left bare. Hide it with one of:
+  a) a framing change on the same take (punch-in 1.0 -> 1.15-1.3 or
+     punch-out);
+  b) a flash over the cut (green/red ~0.23 s, or the white double
+     overexposure ~0.37 s);
+  c) a move to another person or angle.
+
+HOW THEY CUT DURING CONVERSATIONS (smooth, no lost context)
+- 142 of 201 cuts sit in a gap between words. The rest sit on a word
+  edge where the SAME speaker continues (a filler or restart removed).
+- Never switch speaker in the middle of a sentence. A speaker change
+  comes right AFTER a complete sentence or question, and the new shot
+  starts within ~0.3 s of the responder's first word or reaction.
+- If a line is moved to the front as a hook, it must be a complete
+  sentence that makes sense alone ("Who is your NBA GOAT?"). Then go
+  back to the start of the talk, marked with a white flash.
+- Long one-take explanations (~5 s) stay uncut when every word is
+  context. Keep them lively with captions, pop-ups and money rain, not
+  cuts.
+- AUDIO CHECK (how to check): play the edit with the screen off. The
+  sound alone must make sense like a normal conversation: every
+  sentence complete, question before answer, no chopped word, no
+  double word, no sudden voice jump. If it fails, move the cut to the
+  nearest sentence end.
+
+WHEN THEY SWITCH FOCUS (who is on screen)
+- Picture = whoever is speaking, nose centred, EXCEPT:
+  - during a question, move to the person being asked once the
+    question is understood (their face is the hook);
+  - on a punchline, show the person reacting while the line plays;
+  - money / card lines: punch in on the card.
+- Both react at once (laughing together) = two-shot.
+- Reply in the same continuous take = PAN (ease 0.25-0.45 s, starts on
+  the responder's first syllable), not a cut.
+
+EFFECTS: WHAT, WHEN, HOW
+- GREEN flash: lime tint over the window (picture stays visible), peak
+  60-70%, 0.17-0.28 s. On the payoff word, money words, good pop-ups,
+  a cut into a reaction. ~3-4 per video. Peak frame = SFX peak frame.
+- RED flash: red tint, 0.2-0.27 s, peak 65-75%. On meme pop-ups,
+  roasts, "no", the joke word. 0-3 per video.
+- WHITE double overexposure: last 0.2 s of the outgoing shot blown
+  out, hard cut, first 0.17 s of the new shot blown out. On a new
+  angle, on "goat", on a time jump / rewind. 1-3 per video.
+- Punch-in: instant 1.0 -> 1.15-1.35 on a key word, a card held up, a
+  laugh, or to hide a jump cut. 2-4 per video.
+- Suspense zoom: thinking hold, 1.00 -> 1.15-1.20 over 2-4 s on the
+  nose, with suspense or loading SFX. No word caption during it; an
+  optional typed action caption ("*bros thinking hard*") with typing 2
+  SFX.
+- Pop-up: from EDITING RESOURCES V2 only. Scale-in from blur 0.15-
+  0.25 s on the flash frame, 60-100% of the window, hold 1-2 s while
+  they laugh, slide down or fade 0.25 s. Captions stay on top.
+- Money rain: 1.0-1.5 s over the window on the money line, with a
+  green flash and cash/money SFX.
+- Quote caption near the end, typed: "*Do you agree?*", "*comment your
+  NBA Goat!*", "*Do you know this card?*", held ~1.5 s.
+- Mirror ~1 in 3 segments, only starting on a cut or a move, never on
+  readable text.

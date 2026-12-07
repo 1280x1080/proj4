@@ -1,10 +1,10 @@
 S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = S + '/res/byb_src/TREVORS NBA GOAT .mp4'; KSRC = '/dev/shm/k/goat.mp4'; WORDS = S + '/tr/goat.json'
-TITLE = ['This pick is elite', 'ball knowledge 💀']
+TITLE = ['This pick is ELITE', 'ball knowledge 💀']
 SEED = 11
-GRADE = dict(c=1.10, s=1.17, warm=0.02)
+GRADE = dict(c=1.14, s=1.25, warm=0.02)
 MUSIC = ('kai-cenat-suspense.mp3', 0.0, -12)
-WIDE = (960, 520, 1060); T_MED = (990, 550, 720); T_CL = (990, 520, 520); R_MED = (1450, 575, 720); TR2 = (1250, 580, 800)
+WIDE = (960, 520, 1060); T_MED = (990, 570, 820); T_CL = (990, 550, 640); R_MED = (1450, 595, 820); TR2 = (1250, 580, 800)
 WORDFIX = {14.2: 'Dellavedova', 14.4: None}
 SEGS = [
     dict(s0=0.00, s1=1.80, cams=[(0, R_MED, 0)]),
@@ -19,7 +19,6 @@ def events(et):
         dict(k='sfx', f='swoosh-sound-effects.mp3', t=0.05, db=-8),
         dict(k='sfx', f='akward sfx.mp3', t=et(2.28), db=-5, start=True),
         dict(k='flash', c='green', t=et(2.85)), dict(k='sfx', f='ding sfx.mp3', t=et(2.85), db=-5),
-        dict(k='label', t=et(2.80), d=1.15, head=(990, 450)),
         dict(k='white', t=et(5.40)), dict(k='sfx', f='swoosh-sound-effects (1).mp3', t=et(5.40), db=-9),
         dict(k='pop', img='goats no bg.png', t0=et(5.52), t1=et(6.55), h=0.95, maxw=1.0),
         dict(k='flash', c='green', t=et(5.55), a=0.55), dict(k="sfx", f="correct sfx.mp3", t=et(5.55), db=-6),

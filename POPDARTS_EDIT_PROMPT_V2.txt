@@ -110,6 +110,74 @@ PART A - NEW RULES (2026-12-07)
 - 30 fps draw + final file, 4 cores, one linear queue, one batch upload (RENDER_RULES.txt,
   RENDER_OPTIMIZATION_PROMPT.txt).
 
+## A9. Reference study again (2026-12-07, whop ai v2 > campaigns > pop darts > references, ALL folders, 10 videos, watched in full)
+
+Every ref: hook text on screen from frame 0, aggressive swoosh open, the
+game shown mostly UNCUT, one payoff landing, then the real celebration.
+
+Formats seen (rotate them across a set):
+- F1 POV CLUTCH SHOT (pa_2, pa_3, pa_4): 0-0.25 s vertical zoom-blur
+  swoosh on the wide shot -> continuous play (downtime cut with a
+  horizontal whip blur ~0.25 s or a white flash) -> typed suspense text
+  before the key throw ("WAIT FOR IT.....", "HERE IT COMES...", yellow
+  condensed caps, 1-1.5 s) -> landing + GREEN flash + circle/arrow on
+  the dart -> celebration 2-3 s -> end. Optional red circle + arrow on
+  the thrower at the start.
+- F2 RANKING (pa_5): 3-panel split with 3RD/2ND/1ST labels -> black
+  rank card (yellow Montserrat Black ~110 px, glitch pop-in, 0.75 s) ->
+  that throw -> next card -> ... -> reaction close-up with red circle.
+- F3 VERSUS / THROW-OFF (pb_2, pb_4, pa_1): "WHO WINS THE THROW-OFF?!"
+  + "ROOKIE VS CHAMPION" with red down-arrows; text swaps per turn
+  ("ROOKIE'S TURN!" -> throw -> "CHAMPION'S TURN!" + red circle ->
+  throw) -> split-screen reactions -> labels on the hug.
+- F4 PAYOFF FIRST (pb_1, pb_5, pa_1): result/celebration first 0-3 s
+  with a red arrow on the winner -> whip back -> the game -> decisive
+  throw with red circle on the thrower, red X on misses -> optional
+  REPLAY tag + 0.5x alternate angle -> celebration.
+- F5 TRICK SHOT HUD (pb_4): "TARGET LOCK" cyan HUD label + pointer,
+  red dashed circle at the aim spot, white curved trajectory line drawn
+  release -> landing, red arrow on the bullseye dart.
+
+Cutting / pacing:
+- Barely cut the game: 0-3 time-jump cuts inside play, each hidden by a
+  whip blur, swoosh or white flash. Each throw is shown whole (wind-up,
+  release, flight, landing, settle, 0.5-1 s reaction). Never cut
+  during a flight.
+- Remove walking, picking up darts, stingers, logo wipes (measuring
+  only when it is the story).
+- A throw every 1.5-3 s on screen, a text event every 2-4 s, payoff at
+  60-80% of the runtime (or first, F4). Slow motion only on the
+  labelled REPLAY.
+
+Camera:
+- Slow push-in 3-6% per segment. Landing punch toward the target
+  1.25-1.4x over 0.2 s, hold ~1 s, ease back.
+- Whip transition: 4 frames out + 4 frames in, directional motion blur,
+  15-25% scale overshoot.
+
+Effects / markers:
+- GREEN flash (make) / RED flash (miss): peak on the first-contact
+  frame = landing SFX peak, 45-60% peak, fade 0.3-0.5 s.
+- White flash cut: 2-4 frames of overexposure at a time-jump.
+- Red circle: hand-drawn red ellipse ~8 px #E01010, draws on in ~0.2 s,
+  tracks the subject. Red arrow (white outline variant) 0.8-2 s.
+- Red X on missed darts. Score pop "+10" lime Montserrat Black at the
+  dart 0.5 s (true scores only).
+
+FONTS - USE MORE THAN ONE (client: "use more fonts: Montserrat, Lemon
+Milk, ..."). This replaces "ONLY CapCut Montserrat and Lemon Milk" in
+Part B. Rotate across a set, ONE hook font per video, all caps:
+- CapCut Montserrat ExtraBold/Black Italic: POV hooks, line 1 BLUE
+  #38A7FD, line 2 GREEN #23B02C, thin dark outline + soft shadow.
+  Black caps for score pops (lime) and rank cards (yellow).
+- Lemon Milk Bold: white hook, black stroke 3-4 px + soft shadow, key
+  word RED #FF2A2A, second key word YELLOW #FFD400 or LIME #3BFF2B.
+- Anton (or Bebas Neue / Oswald Bold): white hook, key words YELLOW and
+  RED ("WHAT A SHOT! / THAT WAS INSANE!"), turn labels ("ROOKIE'S
+  TURN!"), "W SHOT" lime with black stroke.
+- Bebas Neue / Oswald: the CTA line and the typewriter suspense text.
+- 1-2 highlighted words per line, never all words. iOS emojis only.
+
 ====================================================================
 PART B - LATEST PREVIOUS PROMPT (POPDARTS_EDIT_PROMPT.txt, 2026-12-06 11:49 UTC)
 ====================================================================

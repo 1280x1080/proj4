@@ -1,11 +1,11 @@
 S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = S + '/res/byb_src/TREVOR LEARNS ABOUT REDEMPTIONS .mp4'; KSRC = '/dev/shm/k/redeem.mp4'; WORDS = S + '/tr/redeem.json'
-TITLE = ['This card was worth 20,000$', 'until this happened 💀']
+TITLE = ['This card was worth 20,000$', 'until THIS happened 💀']
 SEED = 5
-GRADE = dict(c=1.09, s=1.18, warm=0.025)
+GRADE = dict(c=1.13, s=1.26, warm=0.025)
 MUSIC = ('joyful - chess (slowed).mp3', 2.0, -12)
-TWO0 = (690, 455, 900); T_MED = (975, 500, 680); T_CL = (975, 470, 520); WIDE = (960, 520, 1060)
-L_MED = (430, 580, 720); R_MED = (1400, 560, 740); TR = (1180, 520, 860)
+TWO0 = (690, 455, 900); T_MED = (975, 520, 820); T_CL = (975, 500, 640); WIDE = (960, 520, 1060)
+L_MED = (430, 600, 820); R_MED = (1400, 580, 820); TR = (1180, 520, 860)
 WORDFIX = {1.18: '20,000$', 1.46: None, 5.06: '500$', 13.2: None}
 SEGS = [
     dict(s0=0.00, s1=2.85, cams=[(0, TWO0, 0), (2.0, T_MED, 0.3)]),
@@ -22,7 +22,6 @@ def events(et):
         dict(k='flash', c='green', t=et(1.25), a=0.6), dict(k='sfx', f='money sfx.mp3', t=et(1.25), db=-6),
         dict(k='sfx', f='akward sfx.mp3', t=et(2.12), db=-5, start=True),
         dict(k='flash', c='green', t=et(2.3), a=0.5), dict(k='sfx', f='ding sfx.mp3', t=et(2.3), db=-6),
-        dict(k='label', t=et(2.2), d=0.65, head=(975, 380)),
         dict(k='flash', c='red', t=et(5.1), d=0.25, a=0.7), dict(k='sfx', f='fahhh sfx.mp3', t=et(5.1), db=-3),
         dict(k='pop', img='crying sob.png', t0=et(5.12), t1=et(6.0), h=0.3, dy=-260),
         dict(k='sfx', f='akward sfx.mp3', t=et(8.12), db=-6, start=True),

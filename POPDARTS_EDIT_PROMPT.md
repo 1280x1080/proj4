@@ -80,6 +80,8 @@ The refs ran the old Black Friday line; replace it with `GET POPDARTS FOR CHRIST
 
 ### Text style
 
+- **2026-12-07 update:** use more fonts, not only two: CapCut Montserrat, Lemon Milk Bold, Anton, Bebas Neue / Oswald. One hook font per video, rotate across a set. Full font and reference study is in `POPDARTS_EDIT_PROMPT_V2.txt` section A9.
+
 - **Fonts: ONLY CapCut Montserrat and Lemon Milk Bold** (plus Lemon Milk Bold Italic). Files are in whop ai v2 and in `me-editing/public/fonts/`:
   - `Capcut Montserrat.ttf`
   - `LEMONMILK-Bold.otf`
