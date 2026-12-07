@@ -13,6 +13,18 @@ PART A - NEW RULES (2026-12-07)
 - Every video is built from throws, landings, replays, overheads and celebrations.
 - Interviews / talking heads are not the focus. Commentary audio stays under the game footage.
 
+## A1b. How the refs pick and cut clips (studied shot by shot 2026-12-07)
+- ONE camera angle: the wide game shot (both players + table) for the whole video. r2/r3/r4 have only 1-2 cuts.
+- Throws back to back in REAL order. Start each clip ~0.7-1 s before the release, keep the flight + landing +
+  ~0.5-1 s reaction, cut the walking / picking up / dead time between throws.
+- NO replays, NO ref paddles, NO measuring, NO crowd cutaways, NO talking heads / face close-ups in the middle.
+- Start in the action (first throw within ~1 s). Celebration LAST (2-3 s), ideally in the same wide shot.
+- Never fake a celebration: if the player does not celebrate after the last throw, end on the last throw + reaction.
+- Never cut a commentary word.
+- Release frame = FIRST frame with a visible gap between the dart and the fingers (zoomed 30 fps hand crops,
+  read frame by frame). The pre-release sound (gunreload 0.333-0.967 s of the file = 19 frames) must END
+  exactly on that frame: it occupies frames [release-19, release).
+
 ## A2. Scavenge ALL footage, no repeats
 - Go through every source in the Pop-Darts Google Docs, the SOP, the rulebook and BOTH approved
   Drive folders before picking clips:
