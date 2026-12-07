@@ -1,0 +1,381 @@
+# BYB Trevor renderer (blueprint v2). usage: python3 byb.py SPEC.py OUT.mp4
+# Draws at 30 fps straight on the sped-up (1.05x) timeline, 4 worker processes, keyframe sources in /dev/shm.
+import sys, os, json, math, random, subprocess, time, re
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+S = '/tmp/claude-0/s/873993270388/scratchpad'
+FD = S + '/fonts/np/fontsource-montserrat-5.3.1/files/'
+W, H = 1080, 1920
+WT, WB = 420, 1495
+WH = WB - WT
+FPS, SPD = 30, 1.05
+YEL, LIM, CYA = (248, 253, 41), (78, 250, 30), (14, 252, 247)
+GREEN_FL = np.array([0, 247, 170], np.float32)   # BGR of green.png (#AAF700)
+RED_FL = np.array([58, 42, 255], np.float32)     # BGR #FF2A3A
+
+def font(w, it, size):
+    return ImageFont.truetype(FD + f'montserrat-latin-{w}-{"italic" if it else "normal"}.woff', size)
+
+# ---------------------------------------------------------------- spec
+spec = {}
+exec(open(sys.argv[1]).read(), spec)
+OUT = sys.argv[2]
+SRC = spec['SRC']; WORDS = json.load(open(spec['WORDS']))['words']
+SEGS = spec['SEGS']        # list of dict(s0, s1, cams=[(src_t, (cx,cy,h), ease_s)])
+E = []; acc = 0.0
+for sg in SEGS:
+    E.append(acc); acc += sg['s1'] - sg['s0']
+EDIT_LEN = acc
+NF = int(EDIT_LEN / SPD * FPS)
+
+def et(src_t, seg=None):
+    """source time -> edit time (first segment containing it, or the given segment index)"""
+    idx = range(len(SEGS)) if seg is None else [seg]
+    for i in idx:
+        sg = SEGS[i]
+        if sg['s0'] - 1e-6 <= src_t <= sg['s1'] + 1e-6: return E[i] + src_t - sg['s0']
+    raise ValueError(f'src {src_t} not in edit')
+spec['et'] = et
+EV = spec['events'](et) if callable(spec.get('events')) else []
+
+def seg_at(t):
+    for i in range(len(SEGS) - 1, -1, -1):
+        if t >= E[i] - 1e-9: return i
+    return 0
+
+def ease(x): x = min(max(x, 0.0), 1.0); return 1 - (1 - x) ** 2.2
+def smooth(x): x = min(max(x, 0.0), 1.0); return x * x * (3 - 2 * x)
+
+def cam_at(i, src_t):
+    keys = SEGS[i]['cams']; cur = keys[0][1]
+    for (kt, c, ed) in keys[1:]:
+        if src_t < kt: break
+        if ed > 0 and src_t < kt + ed:
+            f = smooth((src_t - kt) / ed)
+            return tuple(a + (b - a) * f for a, b in zip(cur, c))
+        cur = c
+    return cur
+
+# ---------------------------------------------------------------- captions (one word, random colour)
+FIX = spec.get('WORDFIX', {})
+caps = []
+rng = random.Random(spec.get('SEED', 7)); last = []
+words = []
+for (a, b, w) in WORDS:
+    k = round(a, 2)
+    if k in FIX:
+        if FIX[k] is None:
+            if words: words[-1][1] = b
+            continue
+        w = FIX[k]
+    words.append([a, b, w])
+for i, sg in enumerate(SEGS):
+    ws = [w for w in words if w[0] >= sg['s0'] - 0.02 and w[1] <= sg['s1'] + 0.08 and w[0] < sg['s1'] - 0.05]
+    for j, (a, b, w) in enumerate(ws):
+        t0 = E[i] + max(a, sg['s0']) - sg['s0']
+        nxt = (E[i] + ws[j + 1][0] - sg['s0']) if j + 1 < len(ws) else E[i] + sg['s1'] - sg['s0']
+        t1 = min(E[i] + min(b, sg['s1']) - sg['s0'] + 0.15, nxt)
+        if nxt - t0 > 0.9: t1 = min(t1, t0 + 0.7)
+        t1 = max(t1, t0 + 0.12)
+        txt = re.sub(r'[,.?!]+$', '', w) if not w.endswith('?') else w
+        if not txt: continue
+        choices = [YEL, LIM, CYA]
+        if len(last) >= 2 and last[-1] == last[-2]: choices = [c for c in choices if c != last[-1]]
+        col = rng.choice(choices); last.append(col)
+        caps.append((t0, t1, txt, col))
+for ex in spec.get('EXTRA_CAPS', []):     # e.g. ("hahaha", t0, t1)
+    col = rng.choice([YEL, LIM, CYA]); caps.append((ex[1], ex[2], ex[0], col))
+caps.sort()
+
+def text_img(txt, fnt, fill, stroke=0, stroke_fill=(0, 0, 0), shadow=None, extra=None):
+    """RGBA PIL image of one line; extra = list of (substr, colour) recolouring"""
+    pad = 30 + stroke
+    bb = fnt.getbbox(txt, stroke_width=stroke)
+    w, h = bb[2] - bb[0] + 2 * pad, bb[3] - bb[1] + 2 * pad
+    im = Image.new('RGBA', (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    x, y = pad - bb[0], pad - bb[1]
+    if shadow:
+        sh = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ds = ImageDraw.Draw(sh)
+        ds.text((x + shadow[0], y + shadow[1]), txt, font=fnt, fill=(0, 0, 0, shadow[3]), stroke_width=stroke, stroke_fill=(0, 0, 0, shadow[3]))
+        sh = sh.filter(ImageFilter.GaussianBlur(shadow[2])); im = Image.alpha_composite(im, sh); d = ImageDraw.Draw(im)
+    d.text((x, y), txt, font=fnt, fill=fill, stroke_width=stroke, stroke_fill=stroke_fill)
+    if extra:
+        for sub, col in extra:
+            p = txt.find(sub)
+            if p < 0: continue
+            ox = fnt.getlength(txt[:p])
+            d.text((x + ox, y), sub, font=fnt, fill=col, stroke_width=stroke, stroke_fill=stroke_fill)
+    return im
+
+CAPF = font(800, False, 58)
+cap_cache = {}
+def cap_img(txt, col):
+    k = (txt, col)
+    if k not in cap_cache:
+        cap_cache[k] = text_img(txt, CAPF, col + (255,), stroke=6, stroke_fill=(0, 0, 0, 235), shadow=(0, 6, 6, 115))
+    return cap_cache[k]
+
+# ---------------------------------------------------------------- title
+def make_title(lines):
+    f = font(700, False, 46); pitch = 57
+    sk = Image.open(S + '/res/img/skull.png').convert('RGBA').resize((58, 58), Image.LANCZOS)
+    im = Image.new('RGBA', (W, pitch * len(lines) + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for i, ln in enumerate(lines):
+        skull = ln.endswith('💀'); t = ln.replace('💀', '').rstrip()
+        tw = f.getlength(t) + (62 if skull else 0)
+        x = (W - tw) / 2; y = i * pitch
+        d.text((x, y), t, font=f, fill=(255, 255, 255, 255))
+        if skull: im.alpha_composite(sk, (int(x + f.getlength(t) + 6), y + 2))
+    return im
+TITLE = make_title(spec['TITLE'])
+
+# ---------------------------------------------------------------- overlays
+def load_rgba(p):
+    return Image.open(S + '/res/img/' + p).convert('RGBA')
+
+LABEL = text_img('*TREVOR LAWRENCE*', font(800, True, 48), (232, 25, 60, 255), stroke=6, stroke_fill=(255, 255, 255, 255))
+ARROW = load_rgba('curved red arrow with white outline v2.png')
+ARROW = ARROW.resize((int(ARROW.width * 0.5), int(ARROW.height * 0.5)), Image.LANCZOS)
+ARROW_TIP = (312 * 0.5, 50 * 0.5)
+
+def sharpen_pil(im, amt=1.0):
+    a = np.array(im).astype(np.float32); rgb = a[..., :3]
+    bl = cv2.GaussianBlur(rgb, (0, 0), 1.2); rgb = np.clip(rgb + amt * (rgb - bl), 0, 255)
+    a[..., :3] = rgb; return Image.fromarray(a.astype(np.uint8))
+
+pops = {}
+for ev in EV:
+    if ev['k'] == 'pop' and ev['img'] not in pops:
+        im = load_rgba(ev['img'])
+        th = int(WH * ev.get('h', 0.7)); tw = int(im.width * th / im.height)
+        if tw > W * ev.get('maxw', 0.98): tw = int(W * ev.get('maxw', 0.98)); th = int(im.height * tw / im.width)
+        pops[ev['img']] = sharpen_pil(im.resize((tw, th), Image.LANCZOS), 1.0)
+
+TYF = font(700, True, 44)
+typ_cache = {}
+def typed_img(text, n, green):
+    shown = text[:n]
+    lines = []; cur = ''
+    for wd in shown.split(' '):
+        tst = (cur + ' ' + wd).strip()
+        if TYF.getlength(tst) > 900 and cur: lines.append(cur); cur = wd
+        else: cur = tst
+    lines.append(cur)
+    ims = [text_img(l, TYF, (255, 255, 255, 255), stroke=2, stroke_fill=(0, 0, 0, 200), shadow=(0, 4, 5, 160),
+                    extra=[(g, LIM + (255,)) for g in green if g in l]) for l in lines]
+    return ims
+
+# ---------------------------------------------------------------- compositing helpers
+def blit(dst, im, cx, cy, alpha=1.0, scale=1.0):
+    """alpha-composite a PIL RGBA image onto BGR uint8 numpy dst, centred at (cx,cy)"""
+    if scale != 1.0:
+        im = im.resize((max(1, int(im.width * scale)), max(1, int(im.height * scale))), Image.BILINEAR)
+    a = np.asarray(im)
+    x0 = int(round(cx - a.shape[1] / 2)); y0 = int(round(cy - a.shape[0] / 2))
+    blit_at(dst, a, x0, y0, alpha)
+
+def blit_at(dst, a, x0, y0, alpha=1.0):
+    h, w = a.shape[:2]
+    X0, Y0 = max(0, x0), max(0, y0); X1, Y1 = min(dst.shape[1], x0 + w), min(dst.shape[0], y0 + h)
+    if X1 <= X0 or Y1 <= Y0: return
+    sub = a[Y0 - y0:Y1 - y0, X0 - x0:X1 - x0]
+    al = sub[..., 3:4].astype(np.float32) / 255 * alpha
+    rgb = sub[..., 2::-1].astype(np.float32)
+    d = dst[Y0:Y1, X0:X1].astype(np.float32)
+    dst[Y0:Y1, X0:X1] = (d * (1 - al) + rgb * al).astype(np.uint8)
+
+G = spec.get('GRADE', dict(c=1.10, s=1.16, warm=0.02))
+def grade(img):
+    f = img.astype(np.float32)
+    f = (f - 128) * G['c'] + 128 + G.get('b', 0)
+    gray = f.mean(axis=2, keepdims=True)
+    f = gray + (f - gray) * G['s']
+    f[..., 2] *= 1 + G['warm']; f[..., 0] *= 1 - G['warm']
+    bl = cv2.GaussianBlur(f, (0, 0), 1.3)
+    f = f + 0.6 * (f - bl)
+    return np.clip(f, 0, 255).astype(np.uint8)
+
+def flash_alpha(ev, t):
+    d = t - ev['t']; tot = ev.get('d', 0.23); pk = ev.get('a', 0.65)
+    if d < -0.07 or d > tot - 0.07: return 0.0
+    if d < 0: return pk * (1 + d / 0.07)
+    if d < 0.05: return pk
+    return pk * max(0.0, 1 - (d - 0.05) / (tot - 0.12))
+
+# ---------------------------------------------------------------- frame renderer
+class Src:
+    def __init__(self, path):
+        self.cap = cv2.VideoCapture(path); self.fps = self.cap.get(cv2.CAP_PROP_FPS); self.pos = -1; self.fr = None
+        self.n = int(self.cap.get(cv2.CAP_PROP_FRAME_COUNT))
+    def get(self, t):
+        i = min(int(t * self.fps + 1e-6), self.n - 1)
+        if i == self.pos: return self.fr
+        if i < self.pos or i > self.pos + 30:
+            self.cap.set(cv2.CAP_PROP_POS_FRAMES, i); self.pos = i - 1
+        while self.pos < i:
+            ok, f = self.cap.read()
+            if not ok: break
+            self.fr = f; self.pos += 1
+        return self.fr
+
+def render(k, src):
+    tout = k / FPS; t = tout * SPD
+    i = seg_at(t); sg = SEGS[i]; st = sg['s0'] + (t - E[i])
+    cx, cy, ch = cam_at(i, st)
+    # opening punch-in blur
+    zo = 1.0; blur = 0.0
+    if tout < 0.25: f = tout / 0.25; zo = 1.15 - 0.15 * f; blur = 14 * (1 - f)
+    ch = ch / zo
+    cw = ch * W / WH
+    cx = min(max(cx, cw / 2), 1920 - cw / 2); cy = min(max(cy, ch / 2), 1080 - ch / 2)
+    sc = WH / ch
+    M = np.float32([[sc, 0, W / 2 - cx * sc], [0, sc, WH / 2 - cy * sc]])
+    fr = src.get(st)
+    win = cv2.warpAffine(fr, M, (W, WH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    win = grade(win)
+    if blur > 0.3: win = cv2.GaussianBlur(win, (0, 0), blur)
+    # white double-exposure cut
+    for ev in EV:
+        if ev['k'] == 'white':
+            d = t - ev['t']
+            if -0.2 <= d < 0.17:
+                e = 0.82 * (1 - abs(d) / 0.25) if d >= 0 else 0.82 * (1 - abs(d + 0.0) / 0.3)
+                e = max(0.45, e)
+                win = (255 - (255 - win.astype(np.float32)) * (1 - e)).astype(np.uint8)
+    # pop-ups (V2)
+    for ev in EV:
+        if ev['k'] == 'pop' and ev['t0'] - 0.001 <= t < ev['t1']:
+            im = pops[ev['img']]; d = t - ev['t0']; out = ev['t1'] - t
+            sc2 = 0.6 + 0.4 * ease(d / 0.2) if d < 0.2 else 1.0
+            al = 1.0 if out > 0.25 else max(0.0, out / 0.25)
+            pim = im
+            if d < 0.2: pim = im.filter(ImageFilter.GaussianBlur(6 * (1 - d / 0.2)))
+            yc = WH / 2 + ev.get('dy', 0)
+            if ev.get('anchor') == 'bottom': yc = WH - im.height * sc2 / 2 + ev.get('dy', 0)
+            if ev.get('slide') and out < 0.25: yc += (0.25 - out) / 0.25 * 300
+            blit(win, pim, W / 2 + ev.get('dx', 0), yc, al, sc2)
+    # flashes (V3)
+    for ev in EV:
+        if ev['k'] == 'flash':
+            a = flash_alpha(ev, t)
+            if a > 0:
+                col = GREEN_FL if ev['c'] == 'green' else RED_FL
+                win = (win.astype(np.float32) * (1 - a) + col * a).astype(np.uint8)
+    # Trevor label + arrow (V4)
+    for ev in EV:
+        if ev['k'] == 'label' and ev['t'] <= t < ev['t'] + ev.get('d', 1.15):
+            hx, hy = ev['head']
+            px = (hx - cx) * sc + W / 2; py = (hy - cy) * sc + WH / 2
+            ly = ev.get('ly', 1415 - WT)
+            ar = np.asarray(ARROW)
+            ax0 = int(px - ARROW_TIP[0]); ay0 = int(py + ev.get('gap', 90) - ARROW_TIP[1])
+            if ay0 + ar.shape[0] > ly - 30: ay0 = int(ly - 30 - ar.shape[0])
+            blit_at(win, ar, ax0, ay0)
+            blit(win, LABEL, W / 2, ly)
+    # typed action / quote captions (V5)
+    for ev in EV:
+        if ev['k'] == 'typed' and ev['t0'] <= t < ev['t1']:
+            n = min(len(ev['text']), int((t - ev['t0']) * ev.get('cps', 18)) + 1)
+            al = 1.0 if ev['t1'] - t > 0.3 else (ev['t1'] - t) / 0.3
+            key = (ev['text'], n)
+            if key not in typ_cache:
+                typ_cache[key] = [np.asarray(im) for im in typed_img(ev['text'], n, ev.get('green', []))]
+            fk = (ev['text'], -1)
+            if fk not in typ_cache:
+                typ_cache[fk] = [np.asarray(im) for im in typed_img(ev['text'], len(ev['text']), [])]
+            ims, full = typ_cache[key], typ_cache[fk]
+            y = ev.get('y', 1215 - WT) - (len(full) - 1) * 26
+            for j, a in enumerate(ims):
+                x0 = int(W / 2 - full[min(j, len(full) - 1)].shape[1] / 2)   # typed left-to-right inside the centred final line
+                blit_at(win, a, x0, int(y + j * 52 - a.shape[0] / 2), al)
+    # word caption (V6)
+    for (t0, t1, txt, col) in caps:
+        if t0 <= t < t1:
+            d = t - t0
+            s = 0.85 + 0.20 * (d / 0.1) if d < 0.1 else (1.05 - 0.05 * min(1, (d - 0.1) / 0.1))
+            blit(win, cap_img(txt, col), W / 2, 955 - WT, 1.0, s)
+            break
+    # canvas + borders + title (V7, V8)
+    can = np.zeros((H, W, 3), np.uint8)
+    can[WT:WB] = win
+    f = ease(tout / 0.77)
+    top = int(609 + (WT - 609) * f); bot = int(1310 + (WB - 1310) * f)
+    can[:top] = 0; can[bot:] = 0
+    ta = np.asarray(TITLE)
+    tb = top - 40 - (ta.shape[0] - 20)
+    blit_at(can, ta, 0, tb - 0)
+    return can
+
+def worker(a, b, path):
+    src = Src(spec['KSRC'])
+    p = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                          '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '10', '-pix_fmt', 'yuv420p', path], stdin=subprocess.PIPE)
+    for k in range(a, b): p.stdin.write(render(k, src).tobytes())
+    p.stdin.close(); p.wait()
+
+# ---------------------------------------------------------------- audio
+def peak_off(p):
+    a = subprocess.run(['ffmpeg', '-v', 'error', '-i', p, '-t', '2', '-ac', '1', '-ar', '16000', '-f', 's16le', '-'], capture_output=True).stdout
+    x = np.abs(np.frombuffer(a, np.int16).astype(np.float32))
+    if len(x) == 0: return 0.0
+    env = np.convolve(x, np.ones(160) / 160, 'same')
+    return float(np.argmax(env) / 16000)
+
+def vol(p, ss=None, dur=None):
+    cmd = ['ffmpeg', '-v', 'info'] + (['-ss', str(ss)] if ss is not None else []) + ['-i', p] + (['-t', str(dur)] if dur else []) + ['-af', 'volumedetect', '-f', 'null', '-']
+    r = subprocess.run(cmd, capture_output=True, text=True).stderr
+    mv = float(re.search(r'mean_volume: (-?[\d.]+)', r).group(1)); mx = float(re.search(r'max_volume: (-?[\d.]+)', r).group(1))
+    return mv, mx
+
+def build_audio(wav):
+    ins = ['-i', SRC]; fl = []; n = 1
+    parts = []
+    for j, sg in enumerate(SEGS):
+        fl.append(f"[0:a]atrim={sg['s0']}:{sg['s1']},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={sg['s1'] - sg['s0'] - 0.015:.3f}:d=0.015[d{j}]")
+        parts.append(f'[d{j}]')
+    fl.append(''.join(parts) + f'concat=n={len(SEGS)}:v=0:a=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2[dlg]')
+    dmean, dmax = vol(SRC)
+    mix = ['[dlg]']
+    for ev in EV:
+        if ev['k'] != 'sfx': continue
+        p = S + '/res/sfx/' + ev['f']; po = peak_off(p); _, smax = vol(p)
+        start = ev['t'] - po if not ev.get('start') else ev['t']
+        g = (dmax + ev.get('db', -6)) - smax
+        trim = f"atrim=start={-start:.3f}," if start < 0 else ''
+        dl = int(max(0, start) * 1000)
+        dur = f",atrim=0:{ev['dur']}" if ev.get('dur') else ''
+        fo = f",afade=t=out:st={max(0, ev['dur'] - 0.2)}:d=0.2" if ev.get('dur') else ''
+        ins += ['-i', p]
+        fl.append(f"[{n}:a]{trim}asetpts=PTS-STARTPTS{dur}{fo},aformat=sample_rates=48000:channel_layouts=stereo,volume={g:.1f}dB,adelay={dl}|{dl}[s{n}]")
+        mix.append(f'[s{n}]'); n += 1
+    mf, mst, mrel = spec['MUSIC']
+    mp = S + '/res/songs/' + mf; mmean, _ = vol(mp, mst, EDIT_LEN)
+    g = (dmean + mrel) - mmean
+    ins += ['-i', mp]
+    fl.append(f"[{n}:a]atrim=start={mst}:duration={EDIT_LEN:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume={g:.1f}dB,afade=t=out:st={EDIT_LEN - 0.4:.3f}:d=0.4[mus]")
+    mix.append('[mus]')
+    fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,asetrate=48000*{SPD},aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11[out]')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', wav], check=True)
+
+if __name__ == '__main__':
+    T0 = time.time()
+    tmp = OUT + '.parts'; os.makedirs(tmp, exist_ok=True)
+    if len(sys.argv) > 3 and sys.argv[3] == 'still':
+        src = Src(spec['KSRC'])
+        for tt in sys.argv[4].split(','):
+            cv2.imwrite(f'{tmp}/still_{tt}.jpg', render(int(float(tt) * FPS), src))
+        sys.exit()
+    from multiprocessing import Process
+    wav = tmp + '/a.wav'
+    pa = Process(target=build_audio, args=(wav,)); pa.start()
+    nw = 4; bounds = [NF * j // nw for j in range(nw + 1)]
+    ps = [Process(target=worker, args=(bounds[j], bounds[j + 1], f'{tmp}/p{j}.mp4')) for j in range(nw)]
+    for p in ps: p.start()
+    for p in ps: p.join()
+    pa.join()
+    open(tmp + '/l.txt', 'w').write(''.join(f"file 'p{j}.mp4'\n" for j in range(nw)))
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', tmp + '/l.txt', '-i', wav,
+                    '-vf', 'hqdn3d=1.2:1.2:3:3', '-c:v', 'libx264', '-preset', 'medium', '-crf', '16', '-maxrate', '14M', '-bufsize', '28M',
+                    '-pix_fmt', 'yuv420p', '-r', '30', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', OUT], check=True)
+    print(f'RENDER {os.path.basename(OUT)} frames {NF} dur {NF / FPS:.2f}s edit {EDIT_LEN:.2f}s time {time.time() - T0:.1f}s')
