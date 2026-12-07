@@ -86,8 +86,9 @@ PART A - NEW RULES (2026-12-07)
   10 dB quieter than the original audio (measure both loudnesses, set music = orig - 10 LU).
 - Only songs from the guideline BGSONGS list (e.g. Funk Abnormal, Montagem Alquimia, Ogryzek Empire).
 - This REPLACES the old "NO music" rule in part B section 2.
-- UPDATE 2026-12-07 (user: "make it louder"): music now sits about -4 dB under the original audio
-  (6 dB louder than the first -10 dB setting).
+- UPDATE 2026-12-07 (user: "make it louder", then "i cant even hear it turn it up"): music now sits about
+  +3 dB ABOVE the original audio's average loudness (13 dB louder than the first -10 dB setting). The music
+  must be clearly heard. Avoid songs with a quiet intro at the start point (montagem-alquimia's first 4 s are soft).
 - Check the song is LONGER than the start point + video length (local montagem-alquimia.mp3 is only 15 s).
 - Start in the loud part of the song (funk-abnormal / ogryzek-empire build up until ~23 s).
 - Measure the loudness of the EXACT song window used (not the whole song) to set the -10 dB volume.
