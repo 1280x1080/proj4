@@ -1,0 +1,80 @@
+﻿EDITING GUIDELINE
+Duration GUIDELINE: MUST BE ATLEAST 15.50 SECONDS LONG.
+NO STREAMER / UNRELATED B-ROLLS OR POP UPS.
+ONLY USE WHATS INSIDE EDITING RESOURCES V2
+
+
+Songs Guideline
+IMPORTANT: The context / what the people are saying in the video must be clearly audible while making sure the background music is still noticable
+
+
+Important notes on some songs:
+
+
+Wtf u tryna say.mp3:
+Use the instrumental only part (0:00 - 0:15) this should be good since videos are only 15 to 16 seconds long
+
+
+Ts Pmo.mp3:
+Use the instrumental only part (0:00 - 0:15) this should be good since videos are only 15 to 16 seconds long
+
+
+Kai-cenat-suspense.mp3 
+Use the instrumental only part (0:00 - 0:15) this should be good since videos are only 15 to 16 seconds long
+
+
+Joyful - chess.mp3:
+Use the part (0:02 - 0:17 +) his should be good since videos are only 15 to 16 seconds long
+
+
+Say Goodbye - Lodoni.mp3:
+Use this part (0:00 - 0:15) this should be good since videos are only 15 to 16 seconds long, since it is NOT an instrumental, its volume should be less (10dB to 12dB lesser than the video)
+
+
+Sound Effects:
+If popping in a NBA Goat picture, add these SFX accordingly:
+
+Professional Picture / Good Picture (With Green flash)
+Cash sfx (without overlay)
+Ding sfx
+Akward SFX
+Correct SFX
+
+
+Meme Picture: (With Red flash)
+Fah sfx
+Shocked SFX
+
+
+Video (Main Dopamine Effects):
+-Move / Cut the video to whos talking, keep their head centered so move the video center to their NOSE PART
+-If the person is idle, (ex: Thinking of an NBA Goat) you can slowly zoom in (with suspense sfx + heartbeat sfx or loading sfx if you choose loading, add a floating loading circle that follows his head while hes thinking) to make the portion less boring
+-When pulling out images / pop-ups make sure it is centered, and is big enough also add either of this sfx with it: Swoosh, Ding, Breast Twitch, Pop sfx, akward, Money 
+-Main goal is to keep the audience HOOKED to maximize retention
+-IF A PERSON IS DONE SPEAKING AND ANOTHER PERSON WITHIN THE SAME VIDEO PART RESPONDS TO THE PERSON, DONT CUT. JUST MOVE THE VIDEO TO THE OTHER PERSON SUCH THAT HE IS CENTERED / FOCUSED ON THE CENTER OF THE VIDEO
+
+
+When a person is asking a question always add AKWARD SFX at the very start of the question
+
+If you will use a typing animation for the text, always pair it with TYPING 2 SFX
+
+After Editing The videos this is what I noticed human editors do with their videos:
+
+They Enhance the Video Quality (through Filters)
+
+After editing a video add these finishing touches:
+Edge Sharpening (Image Popups get more sharpened)
+Noise Reduction
+Color and Contrast Enhancement (base it on video references)
+Resolution Enhacement (while making sure everything is still clear)
+
+
+Noticeable Flaws in your edits:
+Caption:
+A person just said “player” a second later he is silent but the caption of the word “player” is still in the screen. Fix that type of caption
+
+
+ANTI VIEWJAIL:
+Mirror segments of the video but it must be smooth and not give the effect that it suddenly mirrored. Recommended to mirror if you cut a video to another position / another video then mirror from there. 
+
+Speed Up and Pitch Up video. This means to also pitch up their voices. Even though its sped up, make sure the Video still meets the minimum time required. (15.50seconds)
