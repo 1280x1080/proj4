@@ -14,6 +14,11 @@ YEL, LIM, CYA = (248, 253, 41), (78, 250, 30), (14, 252, 247)
 GREEN_FL = np.array([0, 247, 170], np.float32)   # BGR of green.png (#AAF700)
 RED_FL = np.array([58, 42, 255], np.float32)     # BGR #FF2A3A
 
+CAPCUT = S + '/res/fonts/CapcutMontserrat.ttf'
+def cc(size): return ImageFont.truetype(CAPCUT, size)
+def shear(im, k=0.21):
+    w, h = im.size; e = int(h * k) + 2
+    return im.transform((w + e, h), Image.AFFINE, (1, k, -e + h * 0 , 0, 1, 0), resample=Image.BICUBIC)
 def font(w, it, size):
     return ImageFont.truetype(FD + f'montserrat-latin-{w}-{"italic" if it else "normal"}.woff', size)
 
@@ -108,17 +113,17 @@ def text_img(txt, fnt, fill, stroke=0, stroke_fill=(0, 0, 0), shadow=None, extra
             d.text((x + ox, y), sub, font=fnt, fill=col, stroke_width=stroke, stroke_fill=stroke_fill)
     return im
 
-CAPF = font(800, False, 58)
+CAPF = cc(62)
 cap_cache = {}
 def cap_img(txt, col):
     k = (txt, col)
     if k not in cap_cache:
-        cap_cache[k] = text_img(txt, CAPF, col + (255,), stroke=6, stroke_fill=(0, 0, 0, 235), shadow=(0, 6, 6, 115))
+        cap_cache[k] = text_img(txt, CAPF, col + (255,), stroke=4, stroke_fill=(0, 0, 0, 255), shadow=(0, 3, 7, 215))
     return cap_cache[k]
 
 # ---------------------------------------------------------------- title
 def make_title(lines):
-    f = font(700, False, 46); pitch = 57
+    f = cc(48); pitch = 57
     sk = Image.open(S + '/res/img/skull.png').convert('RGBA').resize((58, 58), Image.LANCZOS)
     im = Image.new('RGBA', (W, pitch * len(lines) + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for i, ln in enumerate(lines):
@@ -134,10 +139,14 @@ TITLE = make_title(spec['TITLE'])
 def load_rgba(p):
     return Image.open(S + '/res/img/' + p).convert('RGBA')
 
-LABEL = text_img('*TREVOR LAWRENCE*', font(800, True, 48), (232, 25, 60, 255), stroke=6, stroke_fill=(255, 255, 255, 255))
+_lf = cc(100); _ls = 100 * 817 / _lf.getlength('*TREVOR LAWRENCE*')
+LABEL = text_img('*TREVOR LAWRENCE*', cc(int(round(_ls))), (232, 25, 60, 255), stroke=7, stroke_fill=(255, 255, 255, 255))
+LABEL_C = (548, 1325)   # measured in ref b1_1 (red text 140-957 x 1296-1353)
 ARROW = load_rgba('curved red arrow with white outline v2.png')
-ARROW = ARROW.resize((int(ARROW.width * 0.5), int(ARROW.height * 0.5)), Image.LANCZOS)
-ARROW_TIP = (312 * 0.5, 50 * 0.5)
+# ref b1_1: arrow red body spans x 224-449, y 938-1265 (canvas). resource red body x 148-317, y 56-345
+_sx = (449 - 224) / (317 - 148); _sy = (1265 - 938) / (345 - 56)
+ARROW = ARROW.resize((int(ARROW.width * _sx), int(ARROW.height * _sy)), Image.LANCZOS)
+ARROW_XY = (int(224 - 148 * _sx), int(938 - 56 * _sy))
 
 def sharpen_pil(im, amt=1.0):
     a = np.array(im).astype(np.float32); rgb = a[..., :3]
@@ -152,7 +161,7 @@ for ev in EV:
         if tw > W * ev.get('maxw', 0.98): tw = int(W * ev.get('maxw', 0.98)); th = int(im.height * tw / im.width)
         pops[ev['img']] = sharpen_pil(im.resize((tw, th), Image.LANCZOS), 1.0)
 
-TYF = font(700, True, 44)
+TYF = cc(46)
 typ_cache = {}
 def typed_img(text, n, green):
     shown = text[:n]
@@ -162,8 +171,8 @@ def typed_img(text, n, green):
         if TYF.getlength(tst) > 900 and cur: lines.append(cur); cur = wd
         else: cur = tst
     lines.append(cur)
-    ims = [text_img(l, TYF, (255, 255, 255, 255), stroke=2, stroke_fill=(0, 0, 0, 200), shadow=(0, 4, 5, 160),
-                    extra=[(g, LIM + (255,)) for g in green if g in l]) for l in lines]
+    ims = [shear(text_img(l, TYF, (255, 255, 255, 255), stroke=2, stroke_fill=(0, 0, 0, 200), shadow=(0, 4, 5, 160),
+                    extra=[(g, LIM + (255,)) for g in green if g in l])) for l in lines]
     return ims
 
 # ---------------------------------------------------------------- compositing helpers
@@ -267,12 +276,8 @@ def render(k, src):
         if ev['k'] == 'label' and ev['t'] <= t < ev['t'] + ev.get('d', 1.15):
             hx, hy = ev['head']
             px = (hx - cx) * sc + W / 2; py = (hy - cy) * sc + WH / 2
-            ly = ev.get('ly', 1415 - WT)
-            ar = np.asarray(ARROW)
-            ax0 = int(px - ARROW_TIP[0]); ay0 = int(py + ev.get('gap', 90) - ARROW_TIP[1])
-            if ay0 + ar.shape[0] > ly - 30: ay0 = int(ly - 30 - ar.shape[0])
-            blit_at(win, ar, ax0, ay0)
-            blit(win, LABEL, W / 2, ly)
+            blit_at(win, np.asarray(ARROW), ARROW_XY[0], ARROW_XY[1] - WT)
+            blit(win, LABEL, LABEL_C[0], LABEL_C[1] - WT)
     # typed action / quote captions (V5)
     for ev in EV:
         if ev['k'] == 'typed' and ev['t0'] <= t < ev['t1']:
@@ -293,8 +298,13 @@ def render(k, src):
     for (t0, t1, txt, col) in caps:
         if t0 <= t < t1:
             d = t - t0
-            s = 0.85 + 0.20 * (d / 0.1) if d < 0.1 else (1.05 - 0.05 * min(1, (d - 0.1) / 0.1))
-            blit(win, cap_img(txt, col), W / 2, 955 - WT, 1.0, s)
+            # previous (BYB53) colour bounce: 2 blurred frames, small -> overshoot -> settle
+            fi = int(d * FPS + 1e-6); im = cap_img(txt, col)
+            if fi == 0: s, bl, al = 0.9, 6, 0.6
+            elif fi == 1: s, bl, al = 1.05, 2.5, 1.0
+            else: s, bl, al = 1.0, 0, 1.0
+            if bl: im = im.filter(ImageFilter.GaussianBlur(bl))
+            blit(win, im, W / 2, 955 - WT, al, s)
             break
     # canvas + borders + title (V7, V8)
     can = np.zeros((H, W, 3), np.uint8)

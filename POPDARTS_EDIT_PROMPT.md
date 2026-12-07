@@ -4,6 +4,13 @@ Updated 2026-12-06. This file has every Pop-Darts rule in one place. The newest 
 
 ---
 
+## 0. Latest client change (2026-12-07): batch variety
+
+- **No duplicate clips in a batch.** Each video gets its own source windows. No source second may show up in two videos of the same batch.
+- **No duplicate background music in a batch.** Each video gets a different song.
+- Plan the batch first: list the scene cuts of every source, split them between the videos, then pick one song per video.
+- If a source is blocked by the Drive quota, stop on it and split what you have. Never reuse a window to fill time.
+
 ## 1. Campaign (current = CHRISTMAS)
 
 - **On-screen text (REQUIRED, the whole video):** `GET POPDARTS FOR CHRISTMAS`.

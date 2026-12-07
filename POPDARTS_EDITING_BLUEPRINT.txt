@@ -33,6 +33,18 @@ HOW TO READ THIS FILE
 
 
 ---------------------------------------------------------------------
+0. LATEST CLIENT CHANGE (2026-12-07) - BATCH VARIETY
+---------------------------------------------------------------------
+- In one batch there must be NO duplicate clips and NO duplicate
+  background music. Every video uses its own source windows (no
+  source second may appear in two videos of the batch, not even from
+  another angle of the same file range) and its own song.
+- Plan the batch first: list each source's scene cuts, give each
+  video its own windows, then give each video a different song.
+- If a source is blocked (Drive "Quota exceeded"), stop on it and
+  split the files you do have; never reuse a window to fill time.
+
+---------------------------------------------------------------------
 1. STYLE IDENTITY
 ---------------------------------------------------------------------
 - Content: real Popdarts tournament throws (suction-cup darts thrown at

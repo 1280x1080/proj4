@@ -28,6 +28,29 @@ HOW TO READ THIS FILE
 
 
 ---------------------------------------------------------------------
+0. LATEST CLIENT CHANGES (2026-12-07) - OVERRIDE ANYTHING BELOW
+---------------------------------------------------------------------
+- FONT: CapCut Montserrat (res/fonts/CapcutMontserrat.ttf) for ALL text:
+  title, word captions, typed captions, the name label. No other font.
+- CAPTION ANIMATION: use the OLD colour bounce (BYB53 look), not the
+  plain pop:
+    frame 0: word blurred (gaussian ~6 px), 90% size, 60% opacity
+    frame 1: blur ~2.5 px, 105% size (overshoot), full opacity
+    frame 2+: sharp, 100% size
+  black stroke 4 px + soft dark shadow behind the word.
+  Colour is still RANDOM per word (yellow #F8FD29, lime #4EFA1E,
+  cyan #0EFCF7, white), never the same colour 3 times in a row.
+- BIG ARROW + NAME LABEL: placed EXACTLY like ref b1_1 (~6.5-7.3 s),
+  fixed on the 1080x1920 canvas (does not follow the camera):
+    arrow = curved red arrow with white outline v2.png, red body box
+      x 224-449, y 938-1265 (scale x 1.33, y 1.13), tail bottom-right
+      curving up-left, head pointing up-right at the face.
+    label "*TREVOR LAWRENCE*": UPRIGHT (not italic), red (232,25,60),
+      white stroke ~7 px, centre (548,1325), width ~817 px.
+  Use it on a shot where Trevor's face is centred (~x 540, y 790) so
+  the arrow points at him.
+
+---------------------------------------------------------------------
 1. STYLE IDENTITY (what this video type IS)
 ---------------------------------------------------------------------
 - Source footage [C]:
