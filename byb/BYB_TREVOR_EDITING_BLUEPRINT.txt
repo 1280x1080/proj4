@@ -134,6 +134,19 @@ From "ON-SCREEN TEXT GUIDE":
 [CLIENT] Replicate the client's hook (title) style 1:1. See section 8
          PRESET TITLE for the exact rules and examples.
 
+From "EDITING GUIDELINE v2" (BYB, newer copy in the client Drive):
+[CLIENT] Songs NOT listed above: the FILE NAME says where to start
+         (e.g. "Leaving ... start from 1.00.mp3" -> start at 1.00 s,
+         "QKThr ... start from 0.75.mp3" -> 0.75 s). No time in the
+         name -> start at 0.00.
+[CLIENT] Pop-up images: you MAY remove the image background if it looks
+         better (the "no bg" PNGs in IMAGES are already cut out).
+[CLIENT] Pop-up SFX: Swoosh, Ding, Fah (meme / bad pick), or Money ->
+         Money ALWAYS comes with the money-rain overlay placed BEHIND
+         THE IMAGE (overlay layer under the pop-up, above the footage).
+[CLIENT] Something must change at least EVERY 3 SECONDS: a cut, a zoom
+         or a (purposeful) pop-up. QC: no 3.0 s stretch without one.
+
 From the client in chat (version 2):
 [CLIENT] Caption colour switching does NOT depend on the word. It is
          pure randomisation between: YELLOW, LIME GREEN, CYAN.
@@ -660,6 +673,9 @@ peak are the SAME frame.
     double ~0.37 s.
 [ ] Awkward SFX on every question. Thinking hold has zoom + suspense.
 [ ] Pop-ups big, sharp, from resources only.
+[ ] Something changes at least every 3 s (cut / zoom / pop-up).
+[ ] Money SFX pop-up has the money overlay BEHIND the image.
+[ ] Song start = doc window, or the time in the file name, else 0.00.
 [ ] Mirror only on cuts, no mirrored readable text.
 [ ] Voices pitched up 1.05x and clear. Music audible, under the voices.
 [ ] Watched the whole video once before export.
