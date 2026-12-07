@@ -65,5 +65,10 @@ same look, same audio. Apply every rule below on every batch.
 
 ---
 
-## Results (1 video test)
-(filled in below after the test)
+## Results so far (measured)
+- Old BYB (60 fps draw): Red99, 20.8 s video -> 481 s render.
+- 30 fps test: first 150 frames (5 s) of Red99 -> 57 s incl. ~10 s start-up (about half the old time per frame drawn).
+- Grain baked vs live: 100% pixel identical (2 frames checked, max diff 0). Baking 12 PNGs: 43 s, once.
+- Keyframe source re-encode (pod5, 141 s source): 172 s, once per source, 471 MB in /dev/shm.
+- Bundle to disk: 10 s.
+- Full 1-video timed test with every rule on: still pending.
