@@ -26,8 +26,11 @@ PART A - NEW RULES (2026-12-07)
 
 ## A3. Intro animation (first ~0.4 s)
 - At frame 0 play EITHER the awkward SFX OR the ding SFX (pick one per video).
-- Pair it with an AGGRESSIVE screen shake on the whole frame (big random x/y offset + small
-  rotation, decays to 0 in ~0.4 s).
+- Pair it with an aggressive intro move, done like refs r2/r4 (studied frame by frame 2026-12-07):
+  ONE SMOOTH move, not a jittery random shake. The footage slides UP into place (~620 px) while
+  zooming out (1.38 -> 1.0), ease-out, ~13 frames (0.43 s), with heavy VERTICAL motion blur that is
+  strongest on frame 0 and fades as the move slows. Hook / CTA text does NOT move.
+- r3 starts the awkward SFX at 0.03 s, i.e. on frame 0/1.
 
 ## A4. Celebration placement
 - Use the celebration either as the HOOK (first shot) or at the END of the video.
@@ -58,8 +61,23 @@ PART A - NEW RULES (2026-12-07)
 | Landing, successful | ding / gunshot-sound | GREEN colour flash |
 | Landing, successful, FINAL shot | gunshot-finalshot | GREEN colour flash |
 | Landing, miss | windows error / bell-miss | RED colour flash |
-- Line up the loudest part (peak) of the pre-release SFX on the release frame.
-- Trim the flight SFX so its sound ends on the landing frame.
+- EXACT timing, measured in refs r3/r4 by finding the Drive SFX files inside their audio:
+  - gunreload: its first click starts ~0.1 s (3 frames) BEFORE the dart leaves the hand
+    (the second click falls during the flight). pew / laser / pop: start ON the release frame.
+  - landing sound (ding / gunshot / windows error / bell-miss) and the flash start ON the FIRST-CONTACT
+    frame (the first frame the dart touches the table / target). Never earlier.
+  - flight sound (riser / ngeonggg) runs from the release and its sound ENDS on the first-contact frame.
+  - Skip each file's silent lead-in so the sound starts on the frame (gunreload 0.345 s, ding 0.149,
+    gunshot 0.023, gunshot-finalshot 0.434, windows error 0.088, bell-miss 0.090, pop 0.066, laser 0.013).
+- MEASURE EVERY THROW FRAME BY FRAME (30 fps contact sheet with frame numbers, then a zoomed sheet on
+  the hand and on the table). Release = first frame the dart is clear of the hand. Landing = first
+  frame it touches. Guessed times are not allowed.
+- Compute the output frame from whole frames: Sequence start frame + source frame - clip startFrom frame
+  (segments that start between frames otherwise drift 1 frame).
+- After rendering, check: find each SFX in the output audio (cross-correlation) and look at the frames
+  L-2..L+1 around each landing - the frame before the flash must show the dart still in the air.
+- Check every segment edge against the source's camera cuts / dissolves (ffmpeg scene detect + frames)
+  so no stray frames of the previous shot appear.
 - Local files: me-editing/public/pdref/ gunreload.mp3, hdpew.mp3, laser.mp3, pop.mp3, riser.mp3,
   ngeong.mp3, ding2.mp3, gunshot.mp3, gunfinal.mp3, winerror.mp3, bellmiss.mp3, awkward.mp3.
 
