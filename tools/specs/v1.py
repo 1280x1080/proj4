@@ -8,6 +8,7 @@ AD = (540, 1170, 1500)
 SEGS = [
     dict(s0=0.3, s1=6.2, cams=[(0, AD, 0), (2.0, (530, 1140, 1380), 2.6)]),
     dict(s0=7.3, s1=12.3, tin='whip', cams=[(0, (540, 1120, 1500), 0), (7.4, (540, 1080, 1380), 4.5)]),
+    dict(s0=18.07, s1=19.4, tin='white', cams=[(0, (540, 1120, 1500), 0)]),
 ]
 def events(et):
     L = et(4.867); R = et(4.55)
@@ -23,4 +24,5 @@ def events(et):
         dict(k='flash', c='green', t=L, a=0.55), dict(k='sfx', f='gunshot-finalshot.mp3', t=L, db=-3),
         dict(k='punch', t=L, at=(500, 1120), z=1.3, d=1.25),
         dict(k='sfx', f='swoosh-sound-effects.mp3', t=et(7.3), db=-8),
+        dict(k='sfx', f='swoosh-sound-effects (1).mp3', t=et(18.07), db=-9),
     ]
