@@ -326,10 +326,3 @@ Times marked ≈ still need a frame-by-frame check before use.
 
 - **Black Friday (Nov 2026, ENDED):** "POPDARTS IS UP TO 50% OFF FOR BLACK FRIDAY". Never use it again.
 - **Older BYB-style Pop-Darts edits:** 3:4 box with white moving borders, one-word captions, camera-flash hook transition. These are replaced by the reference style above. Rules that still hold from then: full throws, hook first, no fake quotes, no music, never cut words.
-
-LATEST CLIENT CHANGE (2026-12-07) - BATCH VARIETY
-- No duplicate clips in a batch: each video uses its own source windows;
-  no source second appears in two videos of the same batch.
-- No duplicate background music in a batch: one different song per video.
-- Plan the split first. If a source is quota-blocked, stop on it and split
-  what you have; never reuse a window to fill time.
