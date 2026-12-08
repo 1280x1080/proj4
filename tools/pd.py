@@ -25,7 +25,10 @@ SEGS = spec['SEGS']   # dict(s0,s1,speed=1,cams=[(src_t,(cx,cy,h),ease)], tin='w
 E = []; acc = 0.0
 for sg in SEGS:
     E.append(acc); acc += (sg['s1'] - sg['s0']) / sg.get('speed', 1.0)
-LEN = acc; NF = int(LEN * FPS)
+LEN = acc
+# ANTI VIEWJAIL: whole edit sped up + pitched up
+SPD = spec.get('SPD', 1.0); PITCH = spec.get('PITCH', SPD)
+NF = int(LEN / SPD * FPS)
 LAY = spec['LAYOUT']
 if LAY == 'B': WX, WY, WW, WHh = 0, 555, 1080, 810
 else: WX, WY, WW, WHh = 0, 0, 1080, 1920
@@ -148,7 +151,7 @@ def mblur(img, n, vertical):
     return cv2.filter2D(img, -1, k)
 
 def render(k, srcs):
-    t = k / FPS
+    t = k / FPS * SPD
     i = seg_at(t); sg = SEGS[i]; st = sg['s0'] + (t - E[i]) * sg.get('speed', 1.0)
     cx, cy, ch = cam_at(i, st)
     zo = 1.0; vb = 0; hb = 0; dy = 0
@@ -304,7 +307,7 @@ def build_audio(wav):
     g = (gmean + mrel) - mmean; ins += ['-i', mp]
     fl.append(f"[{n}:a]atrim=start={mst}:duration={LEN:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume={g:.1f}dB,afade=t=out:st={LEN - 0.3:.3f}:d=0.3[mus]")
     mix.append('[mus]')
-    fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,loudnorm=I=-14:TP=-1:LRA=11[out]')
+    fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,asetrate=48000*{PITCH},aresample=48000,atempo={SPD / PITCH:.5f},loudnorm=I=-14:TP=-1:LRA=11[out]')
     subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', wav], check=True)
 
 if __name__ == '__main__':

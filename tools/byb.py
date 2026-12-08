@@ -26,6 +26,8 @@ def font(w, it, size):
 spec = {}
 exec(open(sys.argv[1]).read(), spec)
 OUT = sys.argv[2]
+# ANTI VIEWJAIL (client guideline): speed up + pitch up (voices pitched more than the speed-up, length kept >= 15.5 s)
+SPD = spec.get('SPD', SPD); PITCH = spec.get('PITCH', SPD)
 SRC = spec['SRC']; WORDS = json.load(open(spec['WORDS']))['words']
 SEGS = spec['SEGS']        # list of dict(s0, s1, cams=[(src_t, (cx,cy,h), ease_s)])
 E = []; acc = 0.0
@@ -262,6 +264,7 @@ def render(k, src):
     win = cv2.warpAffine(fr, M, (W, WH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     win = grade(win)
     if blur > 0.3: win = cv2.GaussianBlur(win, (0, 0), blur)
+    if sg.get('mirror'): win = np.ascontiguousarray(win[:, ::-1])   # ANTI VIEWJAIL: mirrored segment, always starts on a cut
     if 0.70 <= tout < 0.87:   # OLD open: white overexposure hit
         e = 0.55 * (1 - (tout - 0.70) / 0.17)
         win = (255 - (255 - win.astype(np.float32)) * (1 - e)).astype(np.uint8)
@@ -393,7 +396,7 @@ def build_audio(wav):
     ins += ['-i', mp]
     fl.append(f"[{n}:a]atrim=start={mst}:duration={EDIT_LEN:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume={g:.1f}dB,afade=t=out:st={EDIT_LEN - 0.4:.3f}:d=0.4[mus]")
     mix.append('[mus]')
-    fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,asetrate=48000*{SPD},aresample=48000,loudnorm=I=-14:TP=-1.5:LRA=11[out]')
+    fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,asetrate=48000*{PITCH},aresample=48000,atempo={SPD / PITCH:.5f},loudnorm=I=-14:TP=-1.5:LRA=11[out]')
     subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', wav], check=True)
 
 if __name__ == '__main__':
