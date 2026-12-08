@@ -11,6 +11,12 @@ Text = deagzzz presets (Lemon Milk). All SFX from whop ai v2.
 FPS = 30
 W_ = 'public/xs/sfx/whop/'
 E = 'xs/emoji/'
+IOS = 'xs/ios/'          # Apple iOS emojis (whop FULL IOS EMOJI PACK, picked with the gen-z emoji guide)
+MEME = 'xs/meme/'
+POPI = 'xs/pop/'
+
+
+def ios(*codes): return [IOS + c.replace('.png', '') + '.png' for c in codes]
 Z_FULL_GAME = 0.75
 Z_FULL_CAM = 2.74
 CHESS_DROP = 91.95
@@ -47,16 +53,21 @@ def seg(a, b, sp, fx=None, src=None, off=0.0, **kw):
     return d
 
 
-def slider(text, emo='1f480.png', dur=3.62, size=54):
-    return dict(kind='slider', at=0.0, dur=dur, text=text, src=E + emo, size=size, y=240)
+def slider(text, emos=('1f62d', '1f480'), dur=3.62, size=72):   # SF Pro Bold Italic + iOS gen-z combo, shadows
+    if isinstance(emos, str): emos = (emos,)
+    return dict(kind='slider', at=0.0, dur=dur, text=text, srcs=ios(*emos), size=size, y=240)
 
 
-def action(at, dur, text, size=61, y=585):      # typed *action* text (checking_orange_type) -> TYPING 2 sfx
-    return dict(kind='action', at=at, dur=dur, text=text, preset='deagzzz_checking_orange_type', size=size, y=y)
+def action(at, dur, text, size=61, **_old):      # typed *action* text (checking_orange_type) -> TYPING 2 sfx; centred, or under the caption
+    return dict(kind='action', at=at, dur=dur, text=text, preset='deagzzz_checking_orange_type', size=size, mode='center')
 
 
-def popup(at, dur, emo, size=280, y=1060):        # centred big pop-up
-    return dict(kind='emoji', at=at, dur=dur, src=E + emo, size=size, x=540, y=y)
+def popup(at, dur, emo, size=280, y=1060):        # centred big iOS emoji pop-up (drawn behind the text)
+    return dict(kind='emoji', at=at, dur=dur, src=IOS + emo + '.png', size=size, x=540, y=y)
+
+
+def meme(at, dur, src, mode='swoosh', size=620, y=960):   # whop POP-OUT ANIMATIONS: 'swoosh' (casual) / 'boom' (shock)
+    return dict(kind='emoji', at=at, dur=dur, src=src, size=size, x=540, y=y, mode=mode)
 
 
 def circle(at, dur, x, y, rx, ry, color='#ff1f1f'):
@@ -75,13 +86,14 @@ def SH(at, d=0.45):
     return dict(kind='poori_shake', at=at, dur=d, intensity=0.50)
 
 
-def ending(t, cx, cy, emo, text, dur=2.90, wash=None):
+def ending(t, cx, cy, emos, text, dur=2.90, wash=None):   # emos = iOS gen-z combo codes
+    if isinstance(emos, str): emos = (emos,)
     fx = [dict(kind='deagend', at=0.0, dur=dur),
           dict(kind='vipfx_shake1', at=0.0, dur=0.70, intensity=0.50),
           dict(kind='speedlines', at=0.0, dur=0.45, intensity=0.9),
           dict(kind='overlay', at=0.0, dur=dur, src='xs/overlays/snow.mp4', opacity=0.24, mode='deagend'),
-          dict(kind='deagend_text', at=0.0, dur=dur, src=E + emo, text=text,
-               preset='deagzzz_ending_gold_sweep', size=66, y=860, echo=True)]
+          dict(kind='deagend_text', at=0.0, dur=dur, srcs=ios(*emos), text=text,
+               preset='deagzzz_ending_gold_sweep', size=66, y=860, emojiSize=150)]
     if wash: fx.insert(1, dict(kind='wash', at=0.0, dur=0.50, color=wash, intensity=0.75))
     return dict(aud=[], tail=dur, v=[(t, cx, cy, Z_FULL_CAM, None, cx)], slowmo=60.0, nocaps=True, fx=fx)
 

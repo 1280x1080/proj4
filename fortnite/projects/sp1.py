@@ -25,24 +25,24 @@ def MV(a, b, fx=None, **kw): return seg(a, b, SP_M, fx, src=M, off=OFF, **kw)
 
 
 SEGS = [
-    T(2.88, 3.85, fx=[slider("HE TRIED TO LIFT THOR'S HAMMER")]),                    # 0 "Pick it up."
+    T(2.88, 3.85, fx=[slider("HE TRIED TO LIFT|THOR'S HAMMER", ('1f62d', '1f480'))]),                    # 0 "Pick it up."
     T(6.05, 8.30, fx=[PZ(0.55), circle(0.50, 1.40, 470, 1300, 150, 175),               # 1 "You're not yet worthy!"
-                      popup(0.55, 0.95, '1f62d.png', y=1080)]),
+                      popup(0.55, 0.95, '1f62d', y=1080)]),
     MV(8.30, 9.45, fx=[action(0.0, 1.15, '*TRIES AGAIN*')]),                           # 2 OhnePixel POV "Watch this"
-    T(10.85, 11.95),                                                                    # 3 "Do it."
+    T(10.85, 11.95, fx=[meme(0.05, 1.00, POPI + 'Thor_s_Mjolnir_Strike.png', size=560)]),  # 3 "Do it." -> Mjolnir item pops up
     T(12.05, 12.55),                                                                    # 4 Huss 1
     MV(13.25, 13.80),                                                                   # 5 Huss 2
     T(15.30, 15.92, fx=[PZ(0.10), SH(0.10)]),                                           # 6 Huss 3
     MV(15.95, 16.55), T(16.65, 17.27), MV(17.27, 17.72), T(17.72, 18.10),               # 7-10 come on x4
-    MV(22.60, 23.95, fx=[popup(0.30, 0.85, '1f480.png', y=1080)]),                     # 11 "I can't do it"
+    MV(22.60, 23.95, fx=[meme(0.20, 1.10, MEME + 'cooked_dog.png', size=600)]),                     # 11 "I can't do it"
     T(35.05, 38.40, fx=[PZ(2.59), SH(2.59), circle(2.55, 0.80, 470, 1300, 150, 175)]), # 12 "faster, harder? ... no no no almost"
-    ending(38.40, 184, 618, '1f62d.png', '*NOT YET WORTHY*'),
+    ending(38.40, 184, 618, ('1f62d', '1f64f', '1f494'), '*NOT YET WORTHY*'),   # gen-z guide: dramatic disappointment
 ]
 SFX = [
     sfx(DING, 1, 0.50, 0.30, 1.0), sfx(POP, 1, 0.55, 0.40),
     sfx(TYPING, 2, 0.0, 0.30, 1.15),
     sfx(HIT, 4, 0.11, 0.36, 0.5), sfx(HIT, 5, 0.11, 0.40, 0.5), sfx(SHOCK, 6, 0.08, 0.30, 0.9),
-    sfx(SWOOSH, 11, 0.30, 0.40),
+    sfx(SWOOSH, 3, 0.05, 0.40), sfx(SWOOSH, 11, 0.20, 0.40),
     sfx(AKWARD, 12, 0.62, 0.34, 1.2),           # "faster, harder?" question
     sfx(DING, 12, 2.55, 0.30, 0.9),
 ]

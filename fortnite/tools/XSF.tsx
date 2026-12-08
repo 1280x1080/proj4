@@ -132,7 +132,7 @@ type Ev = {
   freq?: number; mag?: number; flicker?: number; objPos?: string;
   hits?: (number | string)[][]; hold?: number; items?: (number | string)[][]; rings?: (number | string)[][]; presets?: string[];
   before?: string; after?: string; afterTail?: string; swapAt?: number;
-  beforePreset?: AnyTextPresetId; afterPreset?: AnyTextPresetId; emojiSize?: number; cap?: number;
+  beforePreset?: AnyTextPresetId; afterPreset?: AnyTextPresetId; emojiSize?: number; cap?: number; srcs?: string[];
 };
 export type FData = {
   name: string; fps: number; frames: number; src: string; audio: string;
@@ -833,7 +833,7 @@ const presetEnter = (preset: TextPresetId, t: number, dur: number, maxPopPeak: n
 const Captions: React.FC<{d: FData}> = ({d}) => {
   const f = useCurrentFrame();
   const c = d.caps.find((x) => f >= x.f0 && f < x.f1);
-  if (!c || d.ev.some((e) => (e.kind === 'action' || e.kind === 'textswap') && (e.y === undefined || Math.abs(e.y - d.capY) < 110) && f >= e.f0 && f < e.f1)) return null;
+  if (!c || d.ev.some((e) => (e.kind === 'action' || e.kind === 'textswap') && e.mode !== 'center' && (e.y === undefined || Math.abs(e.y - d.capY) < 110) && f >= e.f0 && f < e.f1)) return null;
   const rawPreset = c.preset ?? d.capStyle?.preset;
   if (isDeagzzzPreset(rawPreset)) {
     const dur = Math.max(0.05, (c.f1 - c.f0) / d.fps);
@@ -928,7 +928,13 @@ const Action: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
   if (isDeagzzzPreset(rawPreset)) {
     const pt = e.pts ? e.pts[Math.min(e.pts.length - 1, f)] : null;
     const posX = pt ? pt[0] - W / 2 : (e.x !== undefined ? e.x - W / 2 : 0);
-    const posY = pt ? pt[1] : (e.y ?? d.capY);
+    let posY = pt ? pt[1] : (e.y ?? d.capY);
+    if (e.mode === 'center') {
+      // improvement 4: typed text sits in the centre (caption spot); if a caption is on screen, right under it
+      const F = e.f0 + f;
+      const c = d.caps.find((x) => F >= x.f0 && F < x.f1);
+      posY = c ? capTop(c, F, d.capY) + c.lines.length * 74 + 24 : d.capY;
+    }
     const trackSc = pt && pt.length >= 3 ? pt[2] : 1;
     const spec = DEAGZZZ_STYLES[rawPreset];
     const baseSc = e.size ? e.size / (spec.font.size || 80) : W / (spec.reference_width || 1440);
@@ -1132,20 +1138,16 @@ const Arrow: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
   const op = interpolate(t, [0, 0.07, Math.max(0.10, dur - 0.10), dur], [0, 1, 1, 0], clamp);
   const tiltP = 1 - Math.pow(1 - Math.min(1, t / 0.45), 3);
   const wob = (e.angle ? e.angle * (1 - tiltP) : 0) + (e.angle && t < 0.45 ? 0 : Math.sin(t * 5.0 + e.f0) * 2.5);
+  // whop TRACKING IMAGES 'curved red arrow with white outline v2.png' (tip points up-right at ~-62 deg; +47 deg keeps the old
+  // SVG's rot convention, whose tip pointed at ~-15 deg). White border glows (white drop-shadows hug the white outline).
+  const ah = s * 418 / 471;
   return (
-    <svg
-      width={s} height={s} viewBox="0 0 200 200"
+    <Img src={staticFile('xs/track/arrow_v2.png')}
       style={{
-        position: 'absolute', left: pt[0] - s / 2, top: pt[1] - s / 2, opacity: op, overflow: 'visible',
-        transform: `rotate(${(rot + wob).toFixed(2)}deg) scale(${(sc * flipX).toFixed(4)}, ${sc.toFixed(4)})`,
-        filter: `${e.angle ? 'drop-shadow(0 0 10px rgba(255,255,255,0.95)) ' : ''}drop-shadow(0 0 12px ${col}aa) drop-shadow(0 6px 10px rgba(0,0,0,0.65))`,
-      }}>
-      {/* Bold curved sticker arrow pointing right-up by default; rotate with e.rot to aim anywhere */}
-      <path
-        d="M 24 168 C 28 100, 68 62, 126 62 L 122 30 L 184 78 L 122 128 L 126 96 C 84 96, 52 122, 34 174 Z"
-        fill={col} stroke="#ffffff" strokeWidth={11} strokeLinejoin="round" paintOrder="stroke fill"
-      />
-    </svg>
+        position: 'absolute', left: pt[0] - s / 2, top: pt[1] - ah / 2, width: s, height: ah, opacity: op,
+        transform: `rotate(${(rot + 47 + wob).toFixed(2)}deg) scale(${(sc * flipX).toFixed(4)}, ${sc.toFixed(4)})`,
+        filter: 'drop-shadow(0 0 4px rgba(255,255,255,1)) drop-shadow(0 0 10px rgba(255,255,255,0.95)) drop-shadow(0 0 22px rgba(255,255,255,0.6)) drop-shadow(0 6px 10px rgba(0,0,0,0.55))',
+      }} />
   );
 };
 
@@ -1246,6 +1248,26 @@ const Emoji: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
     transform: `scale(${echoScale.toFixed(4)})`,
     filter: `blur(${(echoP * 5).toFixed(1)}px) drop-shadow(0 0 28px ${glow})`,
   };
+  if (e.mode === 'swoosh' || e.mode === 'boom') {
+    // whop POP-OUT ANIMATIONS: 1 = swoosh up (ease-out) / swoosh back down (ease-out); 2 = sudden BOOM push-in, fades after 0.5 s over 0.5 s
+    const ww = e.size ?? 620; const cx = e.x ?? W / 2; const cy = e.y ?? 960;
+    const eo = (v: number) => 1 - Math.pow(1 - clamp01(v), 3);
+    let tr = ''; let o = 1;
+    if (e.mode === 'swoosh') {
+      const dy = (1 - eo(t / 0.26)) * 1100 + eo((t - (dur - 0.24)) / 0.24) * 1100;
+      tr = `translate(-50%, calc(-50% + ${dy.toFixed(1)}px))`;
+    } else {
+      const k = eo(t / 0.12);
+      const sc = lerp(1.9, 1.0, k);
+      const jx = t < 0.30 ? Math.sin(t * 90) * 14 * (1 - t / 0.30) : 0;
+      tr = `translate(calc(-50% + ${jx.toFixed(1)}px), -50%) scale(${sc.toFixed(4)})`;
+      o = interpolate(t, [0, 0.05, 0.5, 1.0], [0, 1, 1, 0], clamp);
+    }
+    return (
+      <Img src={staticFile(e.src!)} style={{position: 'absolute', left: cx, top: cy, width: ww, opacity: o, transform: tr,
+        filter: 'drop-shadow(0 14px 22px rgba(0,0,0,0.6))'}} />
+    );
+  }
   if (e.mode === 'photo') {
     // real-photo cut-out: rises from below the frame and eases into place (no tilt, no outline), drops back out at the end
     const ww = e.size ?? 460;
@@ -2006,7 +2028,7 @@ const TitleSlider: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
   const [h] = useState(() => (_helvLoaded ? null : delayRender('helv')));
   useEffect(() => {
     if (h === null) return;
-    loadFont({family: 'HelvBI', url: staticFile('fonts/helv/helv-bi.ttf'), weight: '700', style: 'italic'}).then(() => { _helvLoaded = true; continueRender(h); });
+    loadFont({family: 'SFProBI', url: staticFile('fonts/sfpro/SF-Pro-Display-BoldItalic.otf'), weight: '700', style: 'italic'}).then(() => { _helvLoaded = true; continueRender(h); });
   }, [h]);
   const n = e.f1 - e.f0; const fps = d.fps;
   const inN = Math.round(0.38 * fps), outN = Math.round(0.34 * fps);
@@ -2014,9 +2036,11 @@ const TitleSlider: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
   const top0 = (e.y ?? 240);
   const lines = String(e.text ?? '').split('|');
   // auto-fit: longest line (Helvetica Bold Italic caps ~0.60 em per char, measured on the Thor slider) + emoji must stay inside the frame with 40 px margins
-  const longest = Math.max(...lines.map((l) => l.length));
-  const fs = Math.min(e.size ?? 58, Math.floor((W - 80) / (longest * 0.60 + 1.3)));
-  const barH = Math.round(lines.length * fs * 1.12 + 2 * (fs * 0.55));
+  const emos = e.srcs ?? (e.src ? [e.src] : []);
+  const longest = Math.max(...lines.map((l, i) => l.length + (i === lines.length - 1 ? emos.length * 1.25 + 0.4 : 0)));
+  // SF Pro Display Bold Italic caps ~0.58 em per char; 40 px side margins
+  const fs = Math.min(e.size ?? 72, Math.floor((W - 80) / (longest * 0.58)));
+  const barH = Math.round(lines.length * fs * 1.12 + 2 * (fs * 0.62));
   let p = 1;
   if (f < inN) p = easeOut(f / inN);
   else if (f > n - outN) p = 1 - easeOut((f - (n - outN)) / outN);
@@ -2026,10 +2050,12 @@ const TitleSlider: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
       <div style={{position: 'absolute', left: 0, top: y - top0, width: W, height: barH, background: '#ffffff',
         boxShadow: '0 6px 18px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
         {lines.map((l, i) => (
-          <div key={i} style={{fontFamily: 'HelvBI', fontWeight: 700, fontStyle: 'italic', fontSize: fs, lineHeight: 1.12, color: '#000000',
-            textTransform: 'uppercase', letterSpacing: 0.5, display: 'flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap'}}>
+          <div key={i} style={{fontFamily: 'SFProBI', fontWeight: 700, fontStyle: 'italic', fontSize: fs, lineHeight: 1.12, color: '#000000',
+            textTransform: 'uppercase', letterSpacing: 0.3, display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap',
+            textShadow: '0 4px 8px rgba(0,0,0,0.38), 0 1px 2px rgba(0,0,0,0.30)'}}>
             <span>{l}</span>
-            {i === lines.length - 1 && e.src ? <Img src={staticFile(e.src)} style={{width: fs * 1.05, height: fs * 1.05}} /> : null}
+            {i === lines.length - 1 ? emos.map((src, j) => <Img key={j} src={staticFile(src)} style={{width: fs * 1.12, height: fs * 1.12,
+              filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.45))'}} />) : null}
           </div>
         ))}
       </div>
@@ -2161,7 +2187,16 @@ const DeagEndText: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
       )}
       {showEcho && <Img src={staticFile(e.src!)} style={{position: 'absolute', left: W / 2 - eHalf, top: (e.y ?? 952) - eHalf, width: eSz, height: eSz,
         opacity: echoOp, transform: `scale(${echoSc.toFixed(4)})`, filter: 'drop-shadow(0 0 24px rgba(255,220,120,0.55))'}} />}
-      {e.src && <Img src={staticFile(e.src)} style={{position: 'absolute', left: W / 2 - eHalf, top: (e.y ?? 952) - eHalf, width: eSz, height: eSz,
+      {e.srcs ? (
+        <div style={{position: 'absolute', left: 0, width: W, top: (e.y ?? 952) - eHalf, height: eSz, display: 'flex', justifyContent: 'center', gap: 10,
+          transform: emojiPop !== 1 ? `scale(${emojiPop.toFixed(4)})` : undefined}}>
+          {e.srcs.map((src, j) => {
+            const pj = isMeme ? 1 : popScale(Math.max(0, t - 0.14 - j * 0.09), 1.30);
+            return <Img key={j} src={staticFile(src)} style={{width: eSz, height: eSz, transform: `scale(${pj.toFixed(4)})`,
+              filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.75)) drop-shadow(0 0 22px rgba(255,220,120,0.45))'}} />;
+          })}
+        </div>
+      ) : e.src && <Img src={staticFile(e.src)} style={{position: 'absolute', left: W / 2 - eHalf, top: (e.y ?? 952) - eHalf, width: eSz, height: eSz,
         transform: emojiPop !== 1 ? `scale(${emojiPop.toFixed(4)})` : undefined,
         filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.75)) drop-shadow(0 0 22px rgba(255,220,120,0.45))'}} />}
       <div style={{position: 'absolute', left: 0, width: W, top: textTop, transform: 'translateY(-50%)'}}>
@@ -2435,8 +2470,8 @@ export const XSF: React.FC<{project: string}> = ({project}) => {
       {layer('alert')}
       {layer('hearts')}
       {layer('letterbox')}
-      <Captions d={d} />
       {layer('emoji')}
+      <Captions d={d} />
       {layer('title')}
       {layer('slider')}
       {layer('loading')}
