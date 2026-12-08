@@ -373,8 +373,9 @@ def build_audio(wav):
             fl.append(f"[{n}:a]atrim={sg['s0']}:{sg['s1']},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume={dmean0 + sg.get('db', 0) - hm:.1f}dB,afade=t=in:d=0.012,afade=t=out:st={sg['s1'] - sg['s0'] - 0.015:.3f}:d=0.015[d{j}]")
             parts.append(f'[d{j}]'); n += 1
             continue
-        fl.append(f"[0:a]atrim={sg['s0']}:{sg['s1']},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={sg['s1'] - sg['s0'] - 0.015:.3f}:d=0.015[d{j}]")
-        parts.append(f'[d{j}]')
+        ins += ['-ss', f"{max(0, sg['s0'] - 1):.3f}", '-i', SRC]   # own input per segment: re-using [0:a] stalls on backward jumps (red_d came out 4 s)
+        fl.append(f"[{n}:a]atrim={min(1, sg['s0']):.3f}:{min(1, sg['s0']) + sg['s1'] - sg['s0']:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.012,afade=t=out:st={sg['s1'] - sg['s0'] - 0.015:.3f}:d=0.015[d{j}]")
+        parts.append(f'[d{j}]'); n += 1
     fl.append(''.join(parts) + f'concat=n={len(SEGS)}:v=0:a=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2[dlg]')
     dmean, dmax = vol(SRC)
     mix = ['[dlg]']
