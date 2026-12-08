@@ -1,0 +1,26 @@
+# Standing rules for this repo
+
+## Rendering (ALWAYS, every video, every batch)
+Follow `RENDER_OPTIMIZATION_PROMPT.txt` on every render, no exceptions (user 2026-12-08:
+"always use the render optimization prompt from now on"). Also follow `RENDER_RULES.txt`.
+
+Checklist before starting any render queue:
+1. 30 fps draw + final file `-r 30`.
+2. Overlap prep and render: prep video 1 -> start its render in the background -> prep video 2 while it renders.
+   Still ONE linear render queue, one render at a time.
+3. One generator / shared module per set (e.g. `fortnite/projects/sp_common.py`).
+4. Keyframe every second on every source the renderer reads
+   (`-c:v libx264 -preset fast -crf 12 -g 30 -keyint_min 30 -sc_threshold 0 -pix_fmt yuv420p`).
+5. Baked grain where the template has grain.
+6. Remotion in-between file `--x264-preset veryfast --crf 10`; final encode unchanged.
+7. `--concurrency=4`.
+8. Render from a bundle kept on disk; re-bundle only when code changed.
+
+### ref-texts (Speed Edit / deagzzz pipeline, `XS-<name>` compositions)
+- Build: `python3 tools/xs/build_xsf.py tools/xs/projects/<name>.py` -> writes `src/xs/<name>.json` and `public/xs/<name>_g/*.mp4`.
+- AFTER every build, re-key `public/xs/<name>_g/*.mp4` (rule 4). The builder writes clips with ONE keyframe;
+  without re-keying, Remotion's compositor crashes (`write ECANCELED` / "disk space is low") on freeze/slow-mo endings.
+- Bundle: `npx remotion bundle src/index.ts --public-dir /dev/shm/emptypub --out-dir /home/user/rbundle/xs`
+  then `ln -sfn /home/user/ref-texts/public /home/user/rbundle/xs/public`.
+- Render: `RENDER_BUNDLE=/home/user/rbundle/xs RENDER_CONCURRENCY=4 RENDER_EXTRA="--timeout=120000" tools/render.sh XS-<name> out.mp4`
+  (render.sh: veryfast crf 10 in-between, then export.sh -14 LUFS), then crop 3:4 `crop=1080:1440:0:240`, `-r 30`.
