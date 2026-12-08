@@ -33,3 +33,6 @@ Checklist before starting any render queue:
 - Don't run builds / tests next to a render when RAM is tight; check `free -m` if a render dies.
 - If a render still dies with `Failed to fetch .../proxy?src=..._g/NN.mp4` at concurrency 4 (seen 2026-12-08 on sp1's
   ending, RAM fine), re-render at `RENDER_CONCURRENCY=3` (the ending alone renders fine at 2).
+
+## Captions (ALWAYS, every video sent)
+Read `CAPTION_RULES.txt` before writing any title/description. Tags per client are there (BYB: `#TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot`; Pop-Darts: @popdartsgame, "Get Popdarts for Christmas", `#PopDartsChristmas #ClipHouse`). Describe only what really happens in the clip.
