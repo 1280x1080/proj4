@@ -22,5 +22,7 @@ Checklist before starting any render queue:
   without re-keying, Remotion's compositor crashes (`write ECANCELED` / "disk space is low") on freeze/slow-mo endings.
 - Bundle: `npx remotion bundle src/index.ts --public-dir /dev/shm/emptypub --out-dir /home/user/rbundle/xs`
   then `ln -sfn /home/user/ref-texts/public /home/user/rbundle/xs/public`.
-- Render: `RENDER_BUNDLE=/home/user/rbundle/xs RENDER_CONCURRENCY=4 RENDER_EXTRA="--timeout=120000" tools/render.sh XS-<name> out.mp4`
+- Render: `RENDER_BUNDLE=/home/user/rbundle/xs RENDER_CONCURRENCY=4 RENDER_EXTRA="--timeout=120000 --offthreadvideo-threads=8" tools/render.sh XS-<name> out.mp4`
   (render.sh: veryfast crf 10 in-between, then export.sh -14 LUFS), then crop 3:4 `crop=1080:1440:0:240`, `-r 30`.
+- deagend / vipfx shake endings draw the clip 9x (TileMirror) per frame: ALWAYS pass `--offthreadvideo-threads=8`,
+  otherwise the frame server falls behind and the render dies with `write ECANCELED` (tested 2026-12-08: 8 threads = no crash, 4 workers).
