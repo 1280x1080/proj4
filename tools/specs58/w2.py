@@ -6,7 +6,7 @@ MUSIC = ('FUNK ABNORMAL (Slowed) - DJ V12.mp3', 34.0, -3)
 BD = (540, 900, 810)
 SEGS = [
     dict(s0=0.0, s1=4.4, cams=[(0, BD, 0), (1.0, (560, 930, 740), 1.6)]),
-    dict(s0=2.55, s1=3.45, speed=0.45, tin='white', cams=[(0, (430, 1080, 620), 0)]),
+    dict(s0=2.55, s1=3.45, speed=0.5, tin='white', cams=[(0, (430, 1080, 620), 0)]),
     dict(s0=11.3, s1=13.2, tin='whip', cams=[(0, (540, 1000, 810), 0)]),
     dict(s0=9.13, s1=11.3, tin='whip', cams=[(0, (540, 900, 810), 0)]),
 ]

@@ -281,8 +281,12 @@ def build_audio(wav):
         fl.append(f"[{si}:a]atrim={sg['s0']}:{sg['s1']},asetpts=PTS-STARTPTS{tempo}{mute},aformat=sample_rates=48000:channel_layouts=stereo,afade=t=in:d=0.015,afade=t=out:st={dur - 0.02:.3f}:d=0.02[g{j}]")
         parts.append(f'[g{j}]')
     fl.append(''.join(parts) + f'concat=n={len(SEGS)}:v=0:a=1[game]')
+    # game audio rendered on its own first: amix cuts the mix short when segments jump back in the source
+    gw = wav + '.game.wav'
+    subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[game]', '-ar', '48000', gw], check=True)
+    ins = ['-i', gw]; fl = ['[0:a]anull[game]']
     gmean, gmax = vol(spec['SRC'])
-    mix = ['[game]']; n = len(srcl)
+    mix = ['[game]']; n = 1
     for ev in EV:
         if ev['k'] != 'sfx': continue
         p = S + '/res/sfx/' + ev['f']; po = ev.get('po', peak_off(p)) if not ev.get('end') else 0; _, smax = vol(p)
