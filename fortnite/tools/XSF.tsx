@@ -2013,7 +2013,9 @@ const TitleSlider: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
   const easeOut = (x: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
   const top0 = (e.y ?? 240);
   const lines = String(e.text ?? '').split('|');
-  const fs = e.size ?? 58;
+  // auto-fit: longest line (Helvetica Bold Italic caps ~0.60 em per char, measured on the Thor slider) + emoji must stay inside the frame with 40 px margins
+  const longest = Math.max(...lines.map((l) => l.length));
+  const fs = Math.min(e.size ?? 58, Math.floor((W - 80) / (longest * 0.60 + 1.3)));
   const barH = Math.round(lines.length * fs * 1.12 + 2 * (fs * 0.55));
   let p = 1;
   if (f < inN) p = easeOut(f / inN);
