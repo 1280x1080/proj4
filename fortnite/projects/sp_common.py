@@ -1,5 +1,5 @@
 """Captions follow DEAGZZZ_TEXT_STYLES_PROMPT.md: 1440->1080 sizes (x0.75, ~60 px), centred at 42% of the 3:4 frame
-(y 240 + 0.42*1440 = 845), one line of 1-4 words, normal captions rotate yellow_shine / pink_italic / cyan_italic /
+(user 2026-12-08: main caption CENTERED in the 3:4 frame -> centre y 960, box top 925), one line of 1-4 words, normal captions rotate yellow_shine / pink_italic / cyan_italic /
 white_yellow_accent, *actions* checking_orange_type (typed, a bit above centre), ending ending_gold_sweep.
 
 Shared bits for the Speed Edit x deagzzz Fortnite campaign edits (sp1-sp4).
@@ -112,6 +112,6 @@ def finalize(g):
 BASE = dict(
     SRC_W=2560, SRC_H=1440, VH=1440, FPS=FPS, CROP_PAD=240, TRACK='shots', HEAD_FOLLOW=False, GRADE='null',
     GRADE_AUTO=False, ALLOW_EARLY_FX=True, CENSOR={'FUCK': 'F*CK', 'FUCK?': 'F*CK?', 'FUCKING': 'F*CKING', 'SHIT': 'SH*T'},
-    FIX={}, COLORS={}, LINE_CHARS=22, MAX_WORDS=4, CAP_Y=805, CAP_STYLE=dict(preset='deagzzz_white_yellow_accent', size=60),
+    FIX={}, COLORS={}, LINE_CHARS=22, MAX_WORDS=4, CAP_Y=925, CAP_STYLE=dict(preset='deagzzz_white_yellow_accent', size=60),
     CAP_TRACK=False, DUCK=False, SFX_NORM=True, ENTER=[None], AUTO_FX=False, AUTO_SFX=False,
 )

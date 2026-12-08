@@ -26,3 +26,8 @@ Checklist before starting any render queue:
   (render.sh: veryfast crf 10 in-between, then export.sh -14 LUFS), then crop 3:4 `crop=1080:1440:0:240`, `-r 30`.
 - deagend / vipfx shake endings draw the clip 9x (TileMirror) per frame: ALWAYS pass `--offthreadvideo-threads=8`,
   otherwise the frame server falls behind and the render dies with `write ECANCELED` (tested 2026-12-08: 8 threads = no crash, 4 workers).
+- REAL cause of those crashes (found 2026-12-08, RAM hit 15.2/15 GB): full-screen facecam endings zoom the 2560x1440 clip 3.65x,
+  so each of the 9 mirror copies is a ~9300x5300 px layer. AFTER build (+ re-key), ALWAYS run
+  `python3 tools/xs/crop_zoom_clips.py <name>`: crops every zoomed clip (s > 2) to the on-screen area (same pixels on screen,
+  ~16x smaller layers) and writes it with a keyframe every second.
+- Don't run builds / tests next to a render when RAM is tight; check `free -m` if a render dies.
