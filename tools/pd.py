@@ -31,6 +31,7 @@ SPD = spec.get('SPD', 1.0); PITCH = spec.get('PITCH', SPD)
 NF = int(LEN / SPD * FPS)
 LAY = spec['LAYOUT']
 if LAY == 'B': WX, WY, WW, WHh = 0, 555, 1080, 810
+elif LAY == 'C': WX, WY, WW, WHh = 0, 240, 1080, 1440   # 3:4 portrait window (user 2026-12-11)
 else: WX, WY, WW, WHh = 0, 0, 1080, 1920
 
 def et(src_t, seg=None):
@@ -226,12 +227,12 @@ def render(k, srcs):
                 ov = cv2.GaussianBlur(ov, (0, 0), 4); win = cv2.addWeighted(win, 0.6, ov, 0.4, 0)
                 cv2.polylines(win, [pp], False, (255, 255, 255), 5, cv2.LINE_AA)
     # canvas
-    if LAY == 'B':
+    if LAY in ('B', 'C'):
         can = np.full((H, W, 3), 255, np.uint8); can[WY:WY + WHh, WX:WX + WW] = win
     else: can = win
     for ev in EV:
         if ev['k'] == 'replay' and ev['t0'] <= t < ev['t1']:
-            blit_c(can, TXT_POP.setdefault('REPLAY', np.asarray(replay_img())), 230, WY + 120 if LAY == 'B' else 520)
+            blit_c(can, TXT_POP.setdefault('REPLAY', np.asarray(replay_img())), 230, WY + 120 if LAY in ('B', 'C') else 520)
     # text layers (hook, labels, typed, CTA)
     for ev in EV:
         if ev['k'] == 'text' and ev.get('t0', 0) <= t < ev.get('t1', 1e9):
