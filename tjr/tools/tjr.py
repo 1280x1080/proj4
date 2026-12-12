@@ -39,7 +39,7 @@ def _grab(src, t0, nframes, speed, crop, grade):
     else:
         vf += ",fps=%d" % FPS
     if grade == 'warm':
-        vf += ",eq=contrast=1.10:saturation=1.12:gamma=0.97,colorbalance=rs=0.04:gs=0.01:bs=-0.05:rm=0.03:bm=-0.03"
+        vf += ",eq=contrast=1.06:saturation=1.15"
     elif grade == 'bw':
         vf += ",hue=s=0,eq=contrast=1.15:gamma=0.95"
     elif grade == 'p1':
@@ -98,25 +98,19 @@ with ThreadPoolExecutor(int(os.environ.get('TJR_JOBS', '4'))) as ex:
     for k, r in zip(_record, ex.map(lambda k: _grab(*k), _record)): _cache[k] = r
 RECORD = False; build()
 
-# black flashes: light before the drop, more and stronger after it
-BF = list(spec.get('BLACK_FLASH', []))
-if spec.get('AUTO_BLACK_FLASH', True):
-    for ci, c in enumerate(clips):
-        if ci == 0: continue
-        st = c['start']
-        if st < DROP - 0.01:
-            BF.append((st, 0.55, 2))
-        elif abs(st - DROP) < 0.01:
-            BF.append((st, 1.0, 4))
-        else:
-            BF.append((st, 0.9, 3)); BF.append((st + HOLD / FPS, 0.9, 3))
-        if st >= DROP - 0.01 and c['parts'][0][0]:
-            BF.append((st + c['parts'][0][0], 0.75, 3))  # normal -> slowed switch
+# black flashing = the Speed Edits CC1 "Rectangle 5" flicker (black layer, flicker2 freq 4.37 Hz, mag 0.75):
+# low-opacity black dips spammed over the whole video so it glows / glitters. ~0.24 peak before the drop, ~0.40 after.
+def se_flicker(t, freq=4.37, mag=0.75, seed=0.0):
+    w = 2 * np.pi * freq * t + seed * 3.17
+    raw = 0.58 * np.sin(w) + 0.27 * np.sin(w * 1.63 + 1.1 + seed) + 0.15 * np.cos(w * 2.41 + 2.3)
+    norm = min(1.0, max(0.0, 0.5 - 0.5 * raw))
+    return min(1.0, max(0.0, norm ** 1.75 * mag))
 def black_k(i):
-    k = 0.0
-    for (t0, st, nf) in BF:
-        j = i - int(round(t0 * FPS))
-        if 0 <= j < nf: k = max(k, st * (1 - j / nf))
+    t = i / FPS
+    peak = spec.get('BF_PRE', 0.24) if t < DROP else spec.get('BF_POST', 0.40)
+    k = min(0.62, se_flicker(t) * peak / 0.75)
+    j = i - int(round(DROP * FPS))
+    if 0 <= j < 4: k = max(k, 1.0 - j / 4)  # main black flash on the drop
     return k
 
 # ---- fonts / text ----
