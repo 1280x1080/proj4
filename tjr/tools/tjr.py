@@ -16,6 +16,9 @@ def grab(src, t0, nframes, speed, crop, grade):
     vf = ("fps=%d,setpts=PTS/%.4f," % (FPS, 1.0)) if False else ""
     vf = ("crop='min(iw,ih)*%.3f':'min(iw,ih)*%.3f':'(iw-min(iw,ih)*%.3f)*%.3f':'(ih-min(iw,ih)*%.3f)*%.3f',"
           "scale=1080:1080:flags=lanczos,setpts=PTS*%.4f,fps=%d" % (cs, cs, cs, cx, cs, cy, 1.0 / speed, FPS))
+    if speed < 1:  # slowed: real in-between frames + motion blur instead of duplicated frames
+        vf = vf.rsplit(',fps=', 1)[0] + (",minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
+              "tmix=frames=3:weights='1 2 1'" % (FPS * 2)) + ",fps=%d" % FPS
     if grade == 'warm':
         vf += ",eq=contrast=1.10:saturation=1.12:gamma=0.97,colorbalance=rs=0.04:gs=0.01:bs=-0.05:rm=0.03:bm=-0.03"
     elif grade == 'bw':
@@ -126,7 +129,7 @@ if pipe:
     A = T + '/res/'
     fc = ("[0:a]atrim=0:%.3f,asetpts=PTS-STARTPTS,afade=t=out:st=%.3f:d=0.35[s];"
           "[1:a]adelay=%d|%d,volume=%.2f[m];[s][m]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[a]"
-          % (DUR, DUR - 0.35, int((DROP - 0.12) * 1000), int((DROP - 0.12) * 1000), spec.get('MOG_VOL', 0.9)))
+          % (DUR, DUR - 0.35, int((DROP - 0.12) * 1000), int((DROP - 0.12) * 1000), spec.get('MOG_VOL', 2.4)))
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % spec['SONG_START'], '-i', A + 'legacy_slowed.mp3', '-i', A + 'mogged.mp3',
                     '-i', tmp, '-filter_complex', fc, '-map', '2:v', '-map', '[a]', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17',
                     '-r', '30', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-movflags', '+faststart', out], check=True)
