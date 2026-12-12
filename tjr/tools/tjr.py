@@ -71,8 +71,11 @@ def build():
         s = int(round(c['start'] * FPS))
         e = int(round(clips[ci + 1]['start'] * FPS)) if ci + 1 < len(clips) else N
         SELFSQ = spec.get('SQUARE_MODE') == 'self'  # the square IS this clip shrunk on black, then it snaps to full on the next laser zap
-        ext = HOLD if (ci + 1 < len(clips) and clips[ci + 1].get('inset')) and not SELFSQ else 0  # keeps playing under the next inset
-        full_at = s + ((int(round((c['full'] - c['start']) * FPS)) if 'full' in c else HOLD) if c.get('inset') else 0)
+        GROW = 4  # frames the small square takes to expand to the full 1:1 frame (starts on the next laser zap)
+        nx = clips[ci + 1] if ci + 1 < len(clips) else None
+        ext = ((int(round((nx['full'] - nx['start']) * FPS)) + (GROW if SELFSQ else 0)) if 'full' in nx else HOLD) if (nx and nx.get('inset')) else 0  # keeps playing under the next square
+        grow_at = s + ((int(round((c['full'] - c['start']) * FPS)) if 'full' in c else HOLD) if c.get('inset') else 0)
+        full_at = grow_at + (GROW if (SELFSQ and c.get('inset')) else 0)
         seq = []; t = c['t0']; parts = c['parts']
         for pi, (d, sp, g) in enumerate(parts):
             n = int(round(d * FPS)) if d else (e - s) - len(seq)
@@ -88,7 +91,9 @@ def build():
             if i < full_at:
                 k = i - s; slide = 1.0 if SELFSQ else min(1.0, (k + 1) / 3.0); ease = 1 - (1 - slide) ** 3
                 size = int(SQ * spec.get('INSET_SIZE', 0.54))
-                if SELFSQ: frames[i] = BLACK
+                if SELFSQ and i >= grow_at:  # expand the square to full, ease-out
+                    g = (i - grow_at + 1) / (GROW + 1); g = 1 - (1 - g) ** 3
+                    size = int(size + (SQ - size) * g)
                 x = int((SQ - size) / 2 + (1 - ease) * SQ * 0.30); y = int((SQ - size) / 2)
                 inset_frames[i] = (f, x, y, size)
             else:

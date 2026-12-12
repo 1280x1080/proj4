@@ -13,4 +13,4 @@ CLIPS = [
  dict(start=8.73, full=8.94, inset=True, src='b2', t0=122.3, parts=[(None, 1.0, 'warm')]),
  dict(start=10.04, src='b3', t0=10.5, parts=[(None, 1.0, 'warm')]),
 ]
-STILLS=[5.2,5.33,5.45,5.55,8.6,8.75,8.9,8.97]
+STILLS=[5.2,5.33,5.45,5.57,5.6,5.64,5.7,8.75,8.97,9.0,9.04,9.1]
