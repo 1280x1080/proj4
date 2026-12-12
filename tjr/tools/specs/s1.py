@@ -1,7 +1,7 @@
 DUR = 12.0; SONG_START = 40.35; DROP = 4.0; GLITCH = True
 G = (245, 184, 0, 255); Wt = (255, 255, 255, 255)
-TEXT_PRE = [dict(font='SFD-Black.otf', size=68, y=322, segs=[('Their ', Wt), ('success', G), (':', Wt)])]
-TEXT_POST = [dict(font='SFD-Black.otf', size=68, y=322, segs=[('Our ', Wt), ('success', G), (':', Wt)])]
+TEXT_PRE = [dict(font='capcut_montserrat.ttf', size=66, y=322, segs=[('Their ', Wt), ('success', G), (':', Wt)])]
+TEXT_POST = [dict(font='capcut_montserrat.ttf', size=66, y=322, segs=[('Our ', Wt), ('success', G), (':', Wt)])]
 CLIPS = [
  dict(start=0.0, src='a6', t0=0.3, crop=(0.5, 0.42, 1.0), parts=[(None, 1.0, 'p1')]),
  dict(start=2.0, src='a6', t0=5.6, crop=(0.5, 0.45, 1.0), parts=[(None, 1.0, 'p1')]),

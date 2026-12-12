@@ -8,71 +8,116 @@ spec = {}; exec(open(sys.argv[1]).read(), spec)
 out = sys.argv[2]; mode = sys.argv[3] if len(sys.argv) > 3 else 'full'
 DUR = spec['DUR']; DROP = spec['DROP']
 
+_fps = {}
+def srcfps(path):
+    if path not in _fps:
+        r = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=r_frame_rate',
+                            '-of', 'csv=p=0', path], capture_output=True, text=True).stdout.strip().split('/')
+        _fps[path] = float(r[0]) / float(r[1])
+    return _fps[path]
+
+_cache = {}; _record = []
 def grab(src, t0, nframes, speed, crop, grade):
-    """return list of 1080x1080 RGB arrays: nframes output frames starting at source t0 played at speed"""
+    key = (src, round(t0, 3), nframes, speed, tuple(crop), grade)
+    if key in _cache: return _cache[key]
+    if RECORD: _record.append(key); return [None] * nframes
+    return _grab(*key)
+
+def _grab(src, t0, nframes, speed, crop, grade):
+    """nframes output frames (1080x1080 RGB) starting at source t0 played at speed.
+    Slowed parts and non-30fps sources get real in-between frames (no duplicated frames = no judder);
+    slowed parts also get motion blur. 0.3 s pre-roll so the interpolator never starts cold."""
     path = (T + '/p1s/' if src.startswith('a') else T + '/p2s/') + src + '.mp4'
-    srcdur = nframes / FPS * speed + 0.2
-    cx, cy, cs = crop  # crop center x,y fraction and size fraction of min(w,h)
-    vf = ("fps=%d,setpts=PTS/%.4f," % (FPS, 1.0)) if False else ""
+    pre = min(0.3, t0)
+    cx, cy, cs = crop
     vf = ("crop='min(iw,ih)*%.3f':'min(iw,ih)*%.3f':'(iw-min(iw,ih)*%.3f)*%.3f':'(ih-min(iw,ih)*%.3f)*%.3f',"
-          "scale=1080:1080:flags=lanczos,setpts=PTS*%.4f,fps=%d" % (cs, cs, cs, cx, cs, cy, 1.0 / speed, FPS))
-    if speed < 1:  # slowed: real in-between frames + motion blur instead of duplicated frames
-        vf = vf.rsplit(',fps=', 1)[0] + (",minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,"
-              "tmix=frames=3:weights='1 2 1'" % (FPS * 2)) + ",fps=%d" % FPS
+          "scale=1080:1080:flags=lanczos,setpts=PTS*%.4f" % (cs, cs, cs, cx, cs, cy, 1.0 / speed))
+    if speed < 1:
+        vf += (",minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1,tmix=frames=3:weights='1 2 1',fps=%d" % (FPS * 2, FPS))
+    elif abs(srcfps(path) - FPS) > 0.1:
+        vf += ",minterpolate=fps=%d:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1" % FPS
+    else:
+        vf += ",fps=%d" % FPS
     if grade == 'warm':
         vf += ",eq=contrast=1.10:saturation=1.12:gamma=0.97,colorbalance=rs=0.04:gs=0.01:bs=-0.05:rm=0.03:bm=-0.03"
     elif grade == 'bw':
         vf += ",hue=s=0,eq=contrast=1.15:gamma=0.95"
     elif grade == 'p1':
         vf += ",eq=contrast=1.04:saturation=1.05"
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.3f' % t0, '-i', path, '-t', '%.3f' % srcdur, '-an', '-vf', vf,
-                        '-frames:v', str(nframes), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True)
+    skip = int(round(pre / speed * FPS))
+    srcdur = pre + nframes / FPS * speed + 1.0
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.3f' % (t0 - pre), '-t', '%.3f' % srcdur, '-i', path, '-an', '-vf', vf,
+                        '-frames:v', str(nframes + skip), '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], capture_output=True, check=True)
     a = np.frombuffer(p.stdout, np.uint8).reshape(-1, SQ, SQ, 3)
-    fr = [a[i] for i in range(len(a))]
+    fr = [a[i] for i in range(skip, len(a))]
+    if len(fr) < nframes: print('WARN short grab', src, t0, len(fr), nframes, file=sys.stderr)
     while len(fr) < nframes: fr.append(fr[-1])
     return fr
 
 # ---- build the square-video timeline ----
-# CLIPS: list of dict(start=video time the clip appears, src, t0, crop, parts=[(dur_out, speed, grade), ...], inset=bool)
+# pass 1 records every clip grab, the grabs (single-threaded motion interpolation) then run 4 at a time, pass 2 assembles
 clips = spec['CLIPS']
 N = int(round(DUR * FPS))
-frames = [None] * N
-inset_frames = {}  # frame index -> (array, x, y, size)
-for ci, c in enumerate(clips):
-    s = int(round(c['start'] * FPS))
-    e = int(round(clips[ci + 1]['start'] * FPS)) if ci + 1 < len(clips) else N
-    full_at = s + (int(round(spec.get('INSET_HOLD', 0.33) * FPS)) if c.get('inset') else 0)
-    seq = []; t = c['t0']
-    for (d, sp, g) in c['parts']:
-        n = int(round(d * FPS)) if d else None
-        if n is None: n = (e - s) - len(seq)
-        if n <= 0: continue
-        seq += grab(c['src'], t, n, sp, c.get('crop', (0.5, 0.5, 1.0)), g)
-        t += n / FPS * sp
-    while len(seq) < e - s: seq.append(seq[-1])
-    for i in range(s, e):
-        f = seq[i - s]
-        if i < full_at:
-            # small square inset over the previous clip's frames, sliding in from right of center
-            k = i - s; slide = min(1.0, (k + 1) / 3.0); ease = 1 - (1 - slide) ** 3
-            size = int(SQ * spec.get('INSET_SIZE', 0.54))
-            x = int((SQ - size) / 2 + (1 - ease) * SQ * 0.30); y = int((SQ - size) / 2)
-            inset_frames[i] = (f, x, y, size)
-            # background continues previous clip
-            frames[i] = None
+HOLD = int(round(spec.get('INSET_HOLD', 0.33) * FPS))
+def build():
+    global frames, inset_frames
+    # ---- build the square-video timeline ----
+    clips = spec['CLIPS']
+    N = int(round(DUR * FPS))
+    HOLD = int(round(spec.get('INSET_HOLD', 0.33) * FPS))
+    frames = [None] * N
+    inset_frames = {}
+    for ci, c in enumerate(clips):
+        s = int(round(c['start'] * FPS))
+        e = int(round(clips[ci + 1]['start'] * FPS)) if ci + 1 < len(clips) else N
+        ext = HOLD if (ci + 1 < len(clips) and clips[ci + 1].get('inset')) else 0  # keeps playing under the next inset
+        full_at = s + (HOLD if c.get('inset') else 0)
+        seq = []; t = c['t0']; parts = c['parts']
+        for pi, (d, sp, g) in enumerate(parts):
+            n = int(round(d * FPS)) if d else (e - s) - len(seq)
+            if pi == len(parts) - 1: n += ext
+            if n <= 0: continue
+            seq += grab(c['src'], t, n, sp, c.get('crop', (0.5, 0.5, 1.0)), g)
+            t += n / FPS * sp
+        c['_seq'] = seq; c['_s'] = s
+        for i in range(s, min(e + ext, N)):
+            f = seq[i - s]
+            if i >= e:  # under the next clip's inset
+                frames[i] = f; continue
+            if i < full_at:
+                k = i - s; slide = min(1.0, (k + 1) / 3.0); ease = 1 - (1 - slide) ** 3
+                size = int(SQ * spec.get('INSET_SIZE', 0.54))
+                x = int((SQ - size) / 2 + (1 - ease) * SQ * 0.30); y = int((SQ - size) / 2)
+                inset_frames[i] = (f, x, y, size)
+            else:
+                frames[i] = f
+
+RECORD = True; build()
+from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor(int(os.environ.get('TJR_JOBS', '4'))) as ex:
+    for k, r in zip(_record, ex.map(lambda k: _grab(*k), _record)): _cache[k] = r
+RECORD = False; build()
+
+# black flashes: light before the drop, more and stronger after it
+BF = list(spec.get('BLACK_FLASH', []))
+if spec.get('AUTO_BLACK_FLASH', True):
+    for ci, c in enumerate(clips):
+        if ci == 0: continue
+        st = c['start']
+        if st < DROP - 0.01:
+            BF.append((st, 0.55, 2))
+        elif abs(st - DROP) < 0.01:
+            BF.append((st, 1.0, 4))
         else:
-            frames[i] = f
-    # fill background for inset frames with the previous clip continuing
-    if c.get('inset') and ci > 0:
-        pc = clips[ci - 1]
-        tpr = pc['t0'] + sum((d or 0) * sp for d, sp, g in pc['parts'][:-1])
-        lastsp = pc['parts'][-1][1]; lastg = pc['parts'][-1][2]
-        # time into prev clip's last part at frame s
-        used = sum(int(round(d * FPS)) for d, sp, g in pc['parts'][:-1] if d)
-        ps = int(round(pc['start'] * FPS))
-        cont_t = tpr + (s - ps - used) / FPS * lastsp
-        bg = grab(pc['src'], cont_t, full_at - s, lastsp, pc.get('crop', (0.5, 0.5, 1.0)), lastg)
-        for j, i in enumerate(range(s, full_at)): frames[i] = bg[j]
+            BF.append((st, 0.9, 3)); BF.append((st + HOLD / FPS, 0.9, 3))
+        if st >= DROP - 0.01 and c['parts'][0][0]:
+            BF.append((st + c['parts'][0][0], 0.75, 3))  # normal -> slowed switch
+def black_k(i):
+    k = 0.0
+    for (t0, st, nf) in BF:
+        j = i - int(round(t0 * FPS))
+        if 0 <= j < nf: k = max(k, st * (1 - j / nf))
+    return k
 
 # ---- fonts / text ----
 F = T + '/fonts/'
@@ -114,6 +159,8 @@ for i in range(N):
     wf = spec.get('WHITE_FADE')
     if wf and wf[0] <= t < DROP:
         k = (t - wf[0]) / (DROP - wf[0]); sq = sq * (1 - k) + 255 * k
+    bk = black_k(i)
+    if bk: sq = sq * (1 - bk)
     sq = np.clip(sq, 0, 255).astype(np.uint8)
     if spec.get('GLITCH') and DROP <= t < DROP + 2.0 / FPS:
         sq = glitch(sq, 18 if t < DROP + 1.0 / FPS else 9)
