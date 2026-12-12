@@ -71,7 +71,7 @@ def build():
         s = int(round(c['start'] * FPS))
         e = int(round(clips[ci + 1]['start'] * FPS)) if ci + 1 < len(clips) else N
         SELFSQ = spec.get('SQUARE_MODE') == 'self'  # the square IS this clip shrunk on black, then it snaps to full on the next laser zap
-        GROW = 4  # frames the small square takes to expand to the full 1:1 frame (starts on the next laser zap)
+        GROW = spec.get('GROW', 0)  # frames for an expand animation; 0 = direct cut small -> full
         nx = clips[ci + 1] if ci + 1 < len(clips) else None
         ext = ((int(round((nx['full'] - nx['start']) * FPS)) + (GROW if SELFSQ else 0)) if 'full' in nx else HOLD) if (nx and nx.get('inset')) else 0  # keeps playing under the next square
         grow_at = s + ((int(round((c['full'] - c['start']) * FPS)) if 'full' in c else HOLD) if c.get('inset') else 0)
