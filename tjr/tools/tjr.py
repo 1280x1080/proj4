@@ -70,8 +70,9 @@ def build():
     for ci, c in enumerate(clips):
         s = int(round(c['start'] * FPS))
         e = int(round(clips[ci + 1]['start'] * FPS)) if ci + 1 < len(clips) else N
-        ext = HOLD if (ci + 1 < len(clips) and clips[ci + 1].get('inset')) else 0  # keeps playing under the next inset
-        full_at = s + (HOLD if c.get('inset') else 0)
+        SELFSQ = spec.get('SQUARE_MODE') == 'self'  # the square IS this clip shrunk on black, then it snaps to full on the next laser zap
+        ext = HOLD if (ci + 1 < len(clips) and clips[ci + 1].get('inset')) and not SELFSQ else 0  # keeps playing under the next inset
+        full_at = s + ((int(round((c['full'] - c['start']) * FPS)) if 'full' in c else HOLD) if c.get('inset') else 0)
         seq = []; t = c['t0']; parts = c['parts']
         for pi, (d, sp, g) in enumerate(parts):
             n = int(round(d * FPS)) if d else (e - s) - len(seq)
@@ -85,13 +86,15 @@ def build():
             if i >= e:  # under the next clip's inset
                 frames[i] = f; continue
             if i < full_at:
-                k = i - s; slide = min(1.0, (k + 1) / 3.0); ease = 1 - (1 - slide) ** 3
+                k = i - s; slide = 1.0 if SELFSQ else min(1.0, (k + 1) / 3.0); ease = 1 - (1 - slide) ** 3
                 size = int(SQ * spec.get('INSET_SIZE', 0.54))
+                if SELFSQ: frames[i] = BLACK
                 x = int((SQ - size) / 2 + (1 - ease) * SQ * 0.30); y = int((SQ - size) / 2)
                 inset_frames[i] = (f, x, y, size)
             else:
                 frames[i] = f
 
+BLACK = np.zeros((SQ, SQ, 3), np.uint8)
 RECORD = True; build()
 from concurrent.futures import ThreadPoolExecutor
 with ThreadPoolExecutor(int(os.environ.get('TJR_JOBS', '4'))) as ex:
