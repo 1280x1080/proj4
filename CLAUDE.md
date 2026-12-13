@@ -31,10 +31,11 @@ Checklist before starting any render queue:
   `python3 tools/xs/crop_zoom_clips.py <name>`: crops every zoomed clip (s > 2) to the on-screen area (same pixels on screen,
   ~16x smaller layers) and writes it with a keyframe every second.
 - Don't run builds / tests next to a render when RAM is tight; check `free -m` if a render dies.
-- Jynxzi 1080p edits (2026-12-13): `Failed to fetch .../proxy?src=..._g/NN.mp4` + `write ECANCELED` came from the PZ()
-  poori_zoom elastic effect: it requests the same video frame ~15x per frame and the fetches pile up until one times out.
-  Fix = no PZ() on those edits (use SH()/popups instead). Also render with `TMPDIR=/dev/shm/rtmp` (disk is ~93% full).
-  Test a FRAME RANGE (e.g. --frames=0-200), single stills always pass.
+- Jynxzi 1080p edits (2026-12-13): `Failed to fetch .../proxy?src=..._g/NN.mp4` / `write ECANCELED` / `CancelledError loading image`:
+  (1) a MISSING iOS emoji png (only codes in `public/xs/ios/` exist; check every code before building), (2) PZ() requests the
+  same frame ~15x (dropped it), (3) a full-length render still killed the frame server, while 150-frame ranges render fine ->
+  render in 150-frame chunks as h264-mkv (PCM audio), concat, then export.sh (`jynxzi/tools/render_chunked.sh`).
+  Always `TMPDIR=/dev/shm/rtmp`. Ending zoom must stay tight (s>2 so crop_zoom_clips crops it), or the 9 mirror copies choke.
 - If a render still dies with `Failed to fetch .../proxy?src=..._g/NN.mp4` at concurrency 4 (seen 2026-12-08 on sp1's
   ending, RAM fine), re-render at `RENDER_CONCURRENCY=3` (the ending alone renders fine at 2).
 
