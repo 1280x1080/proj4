@@ -31,9 +31,10 @@ Checklist before starting any render queue:
   `python3 tools/xs/crop_zoom_clips.py <name>`: crops every zoomed clip (s > 2) to the on-screen area (same pixels on screen,
   ~16x smaller layers) and writes it with a keyframe every second.
 - Don't run builds / tests next to a render when RAM is tight; check `free -m` if a render dies.
-- ROOT CAUSE of `Failed to fetch .../proxy?src=..._g/NN.mp4` + `write ECANCELED` (found 2026-12-13): Chrome refuses big frames
-  when the DISK is nearly full (root disk had ~5 GB free of 252 GB). Fix: ALWAYS render with `TMPDIR=/dev/shm/rtmp`
-  (mkdir it first) so Chrome's temp/blob storage lives in RAM. Single stills work either way, so test with a frame range.
+- Jynxzi 1080p edits (2026-12-13): `Failed to fetch .../proxy?src=..._g/NN.mp4` + `write ECANCELED` came from the PZ()
+  poori_zoom elastic effect: it requests the same video frame ~15x per frame and the fetches pile up until one times out.
+  Fix = no PZ() on those edits (use SH()/popups instead). Also render with `TMPDIR=/dev/shm/rtmp` (disk is ~93% full).
+  Test a FRAME RANGE (e.g. --frames=0-200), single stills always pass.
 - If a render still dies with `Failed to fetch .../proxy?src=..._g/NN.mp4` at concurrency 4 (seen 2026-12-08 on sp1's
   ending, RAM fine), re-render at `RENDER_CONCURRENCY=3` (the ending alone renders fine at 2).
 
