@@ -97,7 +97,7 @@ def tcol(x):
     for k, v in {'{R}': '&H003030FF', '{G}': '&H0000FF9A', '{Y}': '&H0000E6FF', '{B}': '&H00FFB040', '{W}': '&H00FFFFFF'}.items():
         x = x.replace(k, '{\\1c' + v + '}')
     return x
-TLH = 80; TY0 = 46
+TLH = 64; _nt = len(spec['TITLE'].split('|')); TY0 = int((VY - _nt * TLH) / 2) - 6
 COLS = ['&H00FFFFFF', '&H0000F0FF', '&H0050FF5A', '&H00FFE000']
 ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 0', '', '[V4+ Styles]',
        'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
@@ -172,10 +172,12 @@ if pops2 or flashes or arrows or loads:
                 im = base.resize((max(1, int(base.size[0] * sc)), max(1, int(base.size[1] * sc))), Image.BILINEAR)
                 if al < 1: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v, al=al: int(v * al)))
                 fr.alpha_composite(im, (int(px - im.size[0] / 2), int(py - im.size[1] / 2))); continue
-            if lt < 0.38: e = ease(lt / 0.38); dy = 110 * (1 - e); al = e; sc = 0.9 + 0.1 * e
-            elif lt > du - 0.32: e = ease((lt - (du - 0.32)) / 0.32); dy = -80 * e; al = 1 - e; sc = 1.0
+            # rises out of the caption: starts hidden behind the caption text, fades in while going up
+            capy = int(VH * 0.70); px = 540; py = capy - base.size[1] / 2 - 75; rise = base.size[1] / 2 + 75
+            if lt < 0.38: e = ease(lt / 0.38); dy = rise * (1 - e); al = e; sc = 0.85 + 0.15 * e
+            elif lt > du - 0.25: e = ease((lt - (du - 0.25)) / 0.25); dy = -40 * e; al = 1 - e; sc = 1.0
             else: dy = 0; al = 1; sc = 1.0
-            dy += 9 * math.sin((lt) * 2 * math.pi / 1.6)
+            dy += 6 * math.sin(max(0, lt - 0.38) * 2 * math.pi / 1.6)
             im = base if sc == 1.0 else base.resize((max(1, int(base.size[0] * sc)), max(1, int(base.size[1] * sc))), Image.BILINEAR)
             if al < 1: im = im.copy(); im.putalpha(im.getchannel('A').point(lambda v, al=al: int(v * al)))
             fr.alpha_composite(im, (int(px - im.size[0] / 2), int(py - im.size[1] / 2 + dy)))

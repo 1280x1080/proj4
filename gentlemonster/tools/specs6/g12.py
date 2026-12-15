@@ -1,5 +1,5 @@
 W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'
-A='/dev/shm/gmx/Lacy/Lacy_02-25-26_1405_gemini.mp4'; WA=W+'Lacy_02-25-26_1405_gemini.json'
+A='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/Lacy_02-25-26_1405_gemini.mp4'; WA=W+'Lacy_02-25-26_1405_gemini.json'
 TITLE='{Y}Gemini{W} answered through|{G}Gentle Monster{W} eyewear|and Lacy {R}lost it{W}'
 MUSIC=('FUNK ABNORMAL (Slowed) - DJ V12.mp3', 0.0, 0.15)
 FIX={}

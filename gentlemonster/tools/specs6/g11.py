@@ -1,4 +1,4 @@
-W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'; G='/dev/shm/gmx/Marlon/'
+W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'; G='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/'
 A=G+'Marlon_00-25-43_1411_translation.mp4'; WA=W+'Marlon_00-25-43_1411_translation.json'
 TITLE='Marlon {R}didn’t expect{W}|{G}Gentle Monster{W} eyewear|to know that'
 MUSIC=('FUNK ABNORMAL (Slowed) - DJ V12.mp3', 0.0, 0.15)

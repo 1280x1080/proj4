@@ -1,5 +1,5 @@
-W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'; G='/dev/shm/gmx/'
-A=G+'StableRonaldo/StableRonaldo_02-43-16_1358_gemini.mp4'; WA=W+'StableRonaldo_02-43-16_1358_gemini.json'
+W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'; G='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/'
+A=G+'StableRonaldo_02-43-16_1358_gemini.mp4'; WA=W+'StableRonaldo_02-43-16_1358_gemini.json'
 TITLE='Ronaldo asked {Y}Gemini{W} through|{G}Gentle Monster{W} eyewear'
 MUSIC=('Ogryzek - AURA (PHONK).mp3', 20.0, 0.14)
 FIX={'STABLE OR AN AUTO':'STABLE RONALDO','FOR FOR TONIGHT':'FOR FORTNITE','BEST -LOOKING':'BEST LOOKING'}

@@ -1,4 +1,4 @@
-W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'; G='/dev/shm/gmx/Lacy/'
+W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'; G='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/'
 A=G+'Lacy_02-43-22_1423_gemini.mp4'; WA=W+'Lacy_02-43-22_1423_gemini.json'
 B=G+'Lacy_02-44-54_1425_gemini.mp4'; WB=W+'Lacy_02-44-54_1425_gemini.json'
 C=G+'Lacy_02-45-24_1425_gemini.mp4'; WC=W+'Lacy_02-45-24_1425_gemini.json'
