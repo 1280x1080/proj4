@@ -49,6 +49,7 @@ for i, sg in enumerate(SEGS):
     if sg.get('shake'):
         f += f",scale={VW + 60}:{VH + 75},crop={VW}:{VH}:'30+18*sin(t*71)':'37+18*cos(t*59)'"
         shocks.append(t)
+    if sg.get('flip'): f += ",hflip"
     if sg.get('flash'):
         f += ",fade=in:st=0:d=0.18:color=white"
     h = sg.get('hold', 0)
