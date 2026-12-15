@@ -97,7 +97,7 @@ def tcol(x):
     for k, v in {'{R}': '&H003030FF', '{G}': '&H0000FF9A', '{Y}': '&H0000E6FF', '{B}': '&H00FFB040', '{W}': '&H00FFFFFF'}.items():
         x = x.replace(k, '{\\1c' + v + '}')
     return x
-TLH = 98; TY0 = 42
+TLH = 80; TY0 = 46
 COLS = ['&H00FFFFFF', '&H0000F0FF', '&H0050FF5A', '&H00FFE000']
 ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 0', '', '[V4+ Styles]',
        'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
