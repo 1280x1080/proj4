@@ -3,7 +3,7 @@ A=G+'Lacy_02-43-22_1423_gemini.mp4'; WA=W+'Lacy_02-43-22_1423_gemini.json'
 B=G+'Lacy_02-44-54_1425_gemini.mp4'; WB=W+'Lacy_02-44-54_1425_gemini.json'
 C=G+'Lacy_02-45-24_1425_gemini.mp4'; WC=W+'Lacy_02-45-24_1425_gemini.json'
 TITLE='Lacy asked {Y}Gemini{W} a question and|{G}Gentle Monster{W} eyewear {R}answered{W}'
-MUSIC=('joyful - chess (slowed).mp3', 0.0, 0.16)
+MUSIC=('kai-cenat-suspense.mp3', 0.0, 0.15)
 FIX={'SEND ME I\'M A WIN BIG TONIGHT':'DOES THAT MEAN I\'M GONNA WIN BIG TONIGHT'}
 SEGS=[dict(src=A,words=WA,a=16.50,b=18.8,x=400,pop=[(0.9,0.5,'/tmp/claude-0/s/873993270388/scratchpad/c5/pop/fortune.png',360,175,380)],load=[(1.4,0.95,760,230)],act=[(1.45,0.9,'*GEMINI IS THINKING*')]),
       dict(src=B,words=WB,a=3.15,b=7.66,x=480,push=0.02,act=[(0.0,1.2,'*GEMINI READS HIS CARDS*')],arrow=[(0.5,1.5,740,280,180)],

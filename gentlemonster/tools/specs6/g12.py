@@ -1,7 +1,7 @@
 W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'
 A='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/Lacy_02-25-26_1405_gemini.mp4'; WA=W+'Lacy_02-25-26_1405_gemini.json'
 TITLE='{Y}Gemini{W} answered through|{G}Gentle Monster{W} eyewear|and Lacy {R}lost it{W}'
-MUSIC=('FUNK ABNORMAL (Slowed) - DJ V12.mp3', 0.0, 0.15)
+MUSIC=('Subway Surfers.mp3', 0.0, 0.15)
 FIX={}
 SEGS=[dict(src=A,words=WA,a=4.35,b=7.85,x=520,snap=False,act=[(0.1,1.4,'*ASKS HIS GLASSES*'),(2.8,0.7,'*GEMINI IS THINKING*')],arrow=[(1.3,1.2,720,430,315)],
            pop=[(0.37,0.8,'/tmp/claude-0/s/873993270388/scratchpad/wv2/emoji/ios160/1f6a8.png',160,200,330)],load=[(2.75,0.75,850,250)]),
