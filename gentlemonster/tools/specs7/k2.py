@@ -1,7 +1,7 @@
 W='/tmp/claude-0/s/873993270388/scratchpad/c5/w4/'; G='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/'; E='/tmp/claude-0/s/873993270388/scratchpad/wv2/emoji/ios160/'; M='/tmp/claude-0/s/873993270388/scratchpad/wv2/meme/'; P='/tmp/claude-0/s/873993270388/scratchpad/c5/pop/'
 A=G+'Lacy_03-04-08_1444_translation.mp4'; WA=W+'Lacy_03-04-08_1444_translation.json'
 TITLE='the Coreboys vs|{G}Gentle Monster’s{W}|intelligent eyewear'
-MUSIC=('@mistfulplays “sus” EXTENDED version ｜ start from 0.00.mp3', 0.0, 0.15)
+MUSIC=('@mistfulplays “sus” EXTENDED version ｜ start from 0.00.mp3', 0.0, 0.5)
 FIX={'SINCHAO, OINGLI, DUNLA,':'XIN CHÀO,'}
 SEGS=[dict(src=A,words=WA,a=2.30,b=5.55,x=900,z=1.15,y=140,act=[(0.1,1.6,'*SWEDISH VS VIETNAMESE*')],pop=[(1.95,1.2,P+'sweden.png',300,0,0)]),
       dict(src=A,words=WA,a=30.85,b=31.95,x=520,act=[(0.05,1.0,'*GLASSES TRANSLATING*')]),

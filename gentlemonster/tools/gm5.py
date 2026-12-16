@@ -237,7 +237,7 @@ fc += f';color=c=black:s=1080x1920:r=30:d={TOTAL:.3f}[bg];[bg][{vlast}]overlay=0
 # audio: speech + ducked music + sfx
 song, off, mvol = spec.get('MUSIC', ('Ogryzek - AURA (PHONK).mp3', 0.0, 0.22))
 inputs += ['-ss', str(off), '-t', f'{TOTAL + 0.5:.3f}', '-i', SONGS + song]; mi = k; k += 1
-fc += f';[ac]asplit=2[sp][sc];[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,volume={mvol},afade=t=out:st={TOTAL - 0.8:.3f}:d=0.8[mu];[mu][sc]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=350[md]'
+fc += f';[ac]asplit=2[sp][sc];[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,volume={mvol},afade=t=out:st={TOTAL - 0.8:.3f}:d=0.8[mu];[mu][sc]sidechaincompress=threshold=0.08:ratio=2.5:attack=20:release=300[md]'
 sfx = [(c, 'swoosh-sound-effects.mp3', 0.35) for c in cuts] + [(b[0], 'swoosh-sound-effects (1).mp3', 0.3) for b in brolls] + [(p, 'pop_7e9Is8L.mp3', 0.45) for p in pops] + \
       [(s0, 'shock sfx.mp3', 0.30) for s0 in shocks] + [(r[1], 'shock sfx.mp3', 0.32) for r in ringin] + \
       [(a0, f, v) for (a0, f, v) in spec.get('SFX', [])] + segsfx + \

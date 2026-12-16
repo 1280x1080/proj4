@@ -1,7 +1,7 @@
 W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'; G='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/'
 A=G+'Marlon_00-25-43_1411_translation.mp4'; WA=W+'Marlon_00-25-43_1411_translation.json'
 TITLE='Marlon {R}didn’t expect{W}|{G}Gentle Monster{W} eyewear|to know that'
-MUSIC=('wtf u tryna say (official video).mp3', 0.0, 0.15)
+MUSIC=('wtf u tryna say (official video).mp3', 0.0, 0.5)
 FIX={'SKÅNE SKÅN':'SKÅNE','I\'M THIS CRAZY':'THIS IS CRAZY'}
 SEGS=[dict(src=A,words=WA,a=5.45,b=10.95,x=560,act=[(0.1,1.4,'*ASKS HIS GLASSES*')],arrow=[(0.6,1.6,640,470,160)],sfx=[(0.64,'akward sfx.mp3',0.45)],
            pop=[(3.26,1.3,'/tmp/claude-0/s/873993270388/scratchpad/c5/pop/sweden.png',300,915,240)]),

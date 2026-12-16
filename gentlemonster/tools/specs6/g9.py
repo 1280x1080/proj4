@@ -1,7 +1,7 @@
 W='/tmp/claude-0/s/873993270388/scratchpad/c5/w3/'; G='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/'
 A=G+'StableRonaldo_02-43-16_1358_gemini.mp4'; WA=W+'StableRonaldo_02-43-16_1358_gemini.json'
 TITLE='Ronaldo asked {Y}Gemini{W} through|{G}Gentle Monster{W} eyewear'
-MUSIC=('Fairy Spring - The Legend of Zelda The Wind Waker OST.mp3', 0.0, 0.15)
+MUSIC=('Fairy Spring - The Legend of Zelda The Wind Waker OST.mp3', 0.0, 0.5)
 FIX={'STABLE OR AN AUTO':'STABLE RONALDO','FOR FOR TONIGHT':'FOR FORTNITE','BEST -LOOKING':'BEST LOOKING'}
 SEGS=[dict(src=A,words=WA,a=20.15,b=22.83,x=320,act=[(0.15,1.6,'*ASKS HIS GLASSES*'),(2.15,1.3,'*GEMINI IS THINKING*')],arrow=[(0.2,1.6,760,400,160)],
            pop=[(0.3,1.6,'/tmp/claude-0/s/873993270388/scratchpad/c5/pop/gsparkle.png',240,540,760)],load=[(2.1,1.35,820,240)]),
