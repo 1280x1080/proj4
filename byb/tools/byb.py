@@ -172,7 +172,7 @@ for ev in EV:
     if ev['k'] == 'pop' and ev['key'] not in pops:
         im = load_rgba(ev['img'])
         if ev.get('pix'):
-            pw = max(4, im.width // ev['pix']); ph = max(4, im.height * pw // im.width)
+            pw = int(ev['pix']); ph = max(4, im.height * pw // im.width)
             im = im.resize((pw, ph), Image.BILINEAR).resize((im.width, im.height), Image.NEAREST).filter(ImageFilter.GaussianBlur(ev.get('pblur', 3)))
         th = int(WH * ev.get('h', 0.7)); tw = int(im.width * th / im.height)
         if tw > W * ev.get('maxw', 0.98): tw = int(W * ev.get('maxw', 0.98)); th = int(im.height * tw / im.width)
