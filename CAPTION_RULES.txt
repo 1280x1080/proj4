@@ -20,6 +20,11 @@ YouTube Shorts: @emmagrede
 One CTA per post, rotate: none / "Full episode on YouTube, Apple Podcasts, Spotify or wherever you listen." /
 "Watch the full conversation on YouTube." Keep it true, no made-up facts. Extra hashtags optional, fitting the clip.
 
+## Gentle Monster x Google (Gemini Core)
+Title = the approved on-screen line used in the video, word for word, + skull emoji.
+Description = ONE approved long caption (Caption 1-30, 2 paragraphs) copied word for word. No hashtags of our own.
+Never "AI" / "smart glasses". Short catch-all captions break the 2-paragraph rule, so use a long one.
+
 ## Fanatics Live x Emma Roberts
 Must say one of the 3 required phrases, include #SummerBreaks #FanaticsLive, mention @collect @summerbreaks @fanatics.
 
