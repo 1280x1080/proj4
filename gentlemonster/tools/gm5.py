@@ -98,15 +98,41 @@ def tcol(x):
     for k, v in {'{R}': '&H003030FF', '{G}': '&H0000FF9A', '{Y}': '&H0000E6FF', '{B}': '&H00FFB040', '{W}': '&H00FFFFFF'}.items():
         x = x.replace(k, '{\\1c' + v + '}')
     return x
-TLH = 64; _nt = len(spec['TITLE'].split('|')); TY0 = int((VY - _nt * TLH) / 2) - 6
+# BYB-style title: big, lines fill the width, block sits right above the video
+from PIL import ImageFont as _IF
+TSZ = spec.get('TSZ', 108)
+_tf = _IF.truetype(TF + '/capcut_montserrat.ttf', 100)
+_K = 0.611   # measured: libass width / PIL(100px) width, per 1.04 size unit
+def _tw(t): return _tf.getlength(t) * _K * TSZ / 100 + 10
+def wrap_title(raw, maxw=990):
+    toks = [t for t in raw.replace('|', ' ').replace('Gentle Monster', 'Gentle\u00a0Monster').split(' ') if t]; lines = [[]]; col = '{W}'
+    for tk in toks:
+        plain = __import__('re').sub(r'\{[RGYBW]\}', '', tk)
+        cand = ' '.join(__import__('re').sub(r'\{[RGYBW]\}', '', x) for x in lines[-1] + [tk])
+        if lines[-1] and _tw(cand) > maxw:
+            lines.append([col + tk if not tk.startswith('{') else tk])
+        else:
+            lines[-1].append(tk)
+        for c in __import__('re').findall(r'\{[RGYBW]\}', tk): col = c
+    return [' '.join(l).replace('\u00a0', ' ') for l in lines]
+TLINES = wrap_title(spec['TITLE'])
+# balance: if last line is much shorter, rewrap narrower
+_pl = lambda l: __import__('re').sub(r'\{[RGYBW]\}', '', l)
+if len(TLINES) > 1 and _tw(_pl(TLINES[-1])) < 0.45 * max(_tw(_pl(l)) for l in TLINES):
+    for _mw in range(990, 640, -10):
+        _L = wrap_title(spec['TITLE'], _mw)
+        if len(_L) != len(TLINES): break
+        TLINES = _L
+        if _tw(_pl(_L[-1])) >= 0.6 * max(_tw(_pl(l)) for l in _L): break
+TLH = int(TSZ * 0.74); TY0 = VY - 22 - int(TSZ * 0.85) - (len(TLINES) - 1) * TLH
 COLS = ['&H00FFFFFF', '&H0000F0FF', '&H0050FF5A', '&H00FFE000']
-ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 0', '', '[V4+ Styles]',
+ass = ['[Script Info]', 'ScriptType: v4.00+', 'PlayResX: 1080', 'PlayResY: 1920', 'WrapStyle: 2', '', '[V4+ Styles]',
        'Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding',
        'Style: W,Luckiest Guy,108,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,8,5,5,40,40,0,1',
        'Style: A,Luckiest Guy,80,&H0050FF5A,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,2,0,1,6,4,5,40,40,0,1',
-       'Style: T,Capcut Montserrat,88,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,5,0,8,30,30,50,1',
+       'Style: T,Capcut Montserrat,' + str(TSZ) + ',&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,0,0,1,5,0,8,30,30,50,1',
        '', '[Events]', 'Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text']
-for li, line in enumerate(spec['TITLE'].split('|')):
+for li, line in enumerate(TLINES):
     ass.append(f"Dialogue: 2,{ts(0)},{ts(TOTAL)},T,,0,0,0,,{{\\an8\\pos(540,{TY0 + li * TLH})}}{tcol(line.strip())}")
 CAPY = VY + int(VH * 0.70); ACTY = VY + int(VH * 0.84); ci = 0
 for st, en, txt in events:
