@@ -1,7 +1,7 @@
 W='/tmp/claude-0/s/873993270388/scratchpad/c5/w4/'; G='/tmp/claude-0/s/873993270388/scratchpad/c5/gmsrc/'; E='/tmp/claude-0/s/873993270388/scratchpad/wv2/emoji/ios160/'; M='/tmp/claude-0/s/873993270388/scratchpad/wv2/meme/'; P='/tmp/claude-0/s/873993270388/scratchpad/c5/pop/'
 A=G+'Marlon_00-47-34_1433_translation.mp4'; WA=W+'Marlon_kiss.json'
 TITLE='Marlon {R}vs the language barrier{W}|with {G}Gentle Monster{W} eyewear'
-MUSIC=('Let Me Know Meme - Best Part Looped (Slowed).mp3', 0.0, 0.5)
+MUSIC=('Let Me Know on Melodica - Meme Sound Effect [l-YqEViY_xE].mp3', 0.0, 0.5)
 FIX={}
 SEGS=[dict(src=A,words=WA,a=37.70,b=39.45,x=700,snap=False,act=[(0.1,1.5,'*GLASSES TRANSLATING*')],arrow=[(0.15,1.5,900,660,180)]),
       dict(src=A,words=WA,a=40.45,b=41.40,x=700,snap=False,pop=[(0.35,0.6,E+'1f633.png',160,0,0)]),
