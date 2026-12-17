@@ -42,5 +42,3 @@ Checklist before starting any render queue:
 ## Captions (ALWAYS, every video sent)
 Read `CAPTION_RULES.txt` before writing any title/description. Tags per client are there (BYB: `#TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot`; Pop-Darts: @popdartsgame, "Get Popdarts for Christmas", `#PopDartsChristmas #ClipHouse`). Describe only what really happens in the clip.
 
-## Editing judgment (ALWAYS, every edit)
-Also follow `EDITING_FRAMEWORK.md` (retention/entertainment layer + Gentle Monster style notes). Campaign rules win on conflict.
