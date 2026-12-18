@@ -234,7 +234,6 @@ A style with `slots` colours parts of the text differently. Each slot overrides 
 - `accent` = the key word.
 - `slot_a`/`slot_b` = first/second half of the text.
 - `punct` = ? ! *
-
 - `quote` = the curly quotes “ ” (U+201C / U+201D) around a name (`color_mode` `"quote_white"`).
 
 `color_mode` says how the slots are assigned.
