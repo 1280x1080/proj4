@@ -256,3 +256,5 @@ ADDED 2026-12-07 (2): HOOKS, AFTER-HOOK CUT, CONVERSATION FLOW
   Each character glows in a darker shade of ITS OWN colour (the white quotes glow white); only the drop shadow is black for all.
   The moving white inside is bright and easy to see (stronger, not wider).
   Light colour still being picked by the user (samples: byb/name_style_samples.png).
+
+- Captions must NEVER block the person: put them under the faces (caption top y 1290 of the 1080x1920 frame, chest / table area). *ACTION* text and names go under the caption, the ending *TEXT* under the face. Pop-ups are BIG (~600-700 px wide), centred under the face.

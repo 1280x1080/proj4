@@ -273,6 +273,7 @@ Turbulence extras: `alpha_k` = how strongly the moving colour shows (default 0.6
 - Names are typed in quotes: Lemon Milk Bold's own curly quotes “ ” (U+201C / U+201D), e.g. “TREVOR LAWRENCE”. The quotes are plain white with a white glow.
 - Each character glows in a darker shade of its own colour (white quotes glow white). Only the drop shadow is black.
 - Typing animation always with TYPING 2 SFX.
+- Captions must NEVER block the person: put them under the faces (caption top y 1290 of the 1080x1920 frame, chest / table area). *ACTION* text and names go under the caption, the ending *TEXT* under the face. Pop-ups are BIG (~600-700 px wide), centred under the face.
 
 ### The 12 styles (exact parameters)
 
