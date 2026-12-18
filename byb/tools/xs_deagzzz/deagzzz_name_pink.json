@@ -1,0 +1,193 @@
+{
+  "name": "deagzzz_name_pink",
+  "display_name": "Name label pink",
+  "base_preset": "poori_text_shine",
+  "usage": "ending",
+  "description": "Names: gold-sweep build recoloured. Fill = light pink, moving texture = white over light pink, glow + shadow = dark pink. Quotes = Lemon Milk Bold own curly quotes U+201C / U+201D, plain white.",
+  "ref": {
+    "video": "limes.mp4",
+    "frame": 2560,
+    "full_frame": 2560,
+    "band": [
+      1140,
+      1460
+    ],
+    "ref_text": "*SCAMMED HIMSELF*",
+    "cx": 700.965,
+    "cy": 134.255,
+    "ref_rot_deg": -0.15
+  },
+  "reference_width": 1440,
+  "font": {
+    "file": "public/fonts/lemonmilk/LEMONMILK-Bold.otf",
+    "family": "LemonMilkBold",
+    "weight": 700,
+    "italic": false,
+    "size": 79.878,
+    "tracking_em": 0.082,
+    "word_gap_em": -0.0124,
+    "line_height": 1.1852,
+    "skew_deg": 0.0,
+    "uppercase": true,
+    "stretch_x": 1.0016,
+    "edge_blur_px": 0.735,
+    "alpha_gamma": 0.923
+  },
+  "layout": {
+    "align": "center",
+    "auto_split_lines": 1,
+    "asterisk_wrap": true,
+    "default_y_ratio": 0.42
+  },
+  "color_mode": "quote_white",
+  "palette": {
+    "fill": {
+      "type": "linear_gradient",
+      "angle_deg": 180,
+      "stops": [
+        [
+          0.0,
+          "#ffafe1"
+        ],
+        [
+          0.5,
+          "#ff8bd3"
+        ],
+        [
+          1.0,
+          "#ff8bd3"
+        ]
+      ]
+    },
+    "glow_color": "#73315a",
+    "glow_scale": 1.0
+  },
+  "bevel": {
+    "enabled": true,
+    "radius": 3.5,
+    "angle_deg": 128.0,
+    "bevel_profile": "round",
+    "highlight_color": "#ffffff",
+    "highlight_strength": 0.25,
+    "highlight_blend": "normal",
+    "shadow_color": "#73315a",
+    "shadow_strength": 0.2,
+    "shadow_blend": "normal",
+    "specular_power": 1.6,
+    "inner_rim_width": 1.5,
+    "inner_rim_color": "#ffafe1",
+    "inner_rim_strength": 0.69,
+    "inner_rim_power": 1.5
+  },
+  "stroke": {
+    "enabled": false,
+    "width": 0.0,
+    "color": "#ffffff",
+    "position": "outside",
+    "softness": 0.7
+  },
+  "shadow": [
+    {
+      "dx": 28.6,
+      "dy": 16.67,
+      "blur": 20.19,
+      "spread": 2.85,
+      "color": "#38182c",
+      "opacity": 0.889,
+      "layer": "back"
+    },
+    {
+      "dx": 12.47,
+      "dy": 11.12,
+      "blur": 4.79,
+      "spread": 3.06,
+      "color": "#38182c",
+      "opacity": 0.844,
+      "layer": "back"
+    },
+    {
+      "dx": -3.79,
+      "dy": 0.59,
+      "blur": 1.0,
+      "color": "#000000",
+      "opacity": 0.185,
+      "layer": "under_fill",
+      "attenuate_glow": 1.0
+    }
+  ],
+  "glow": [
+    {
+      "radius": 22.0,
+      "opacity": 0.95,
+      "color": "#73315a",
+      "blend": "normal"
+    },
+    {
+      "radius": 30.0,
+      "opacity": 1.05,
+      "color": "#38182c",
+      "blend": "normal"
+    },
+    {
+      "radius": 4.0,
+      "opacity": 0.45,
+      "color": "#ff8bd3",
+      "blend": "add"
+    }
+  ],
+  "texture": {
+    "shine_sweep": {
+      "enabled": false
+    },
+    "flicker": {
+      "enabled": false
+    },
+    "turbulence": {
+      "enabled": true,
+      "scale_px": 237.6,
+      "octaves": 2,
+      "evolution_hz": 0.55,
+      "phase_offset": 4.756,
+      "drift_vx": -85.0,
+      "drift_vy": -10.0,
+      "seed": 35,
+      "strength": 0.867,
+      "bias": 0.022,
+      "color_hi": "#ffffff",
+      "color_lo": "#ff8bd3",
+      "blend": "normal"
+    }
+  },
+  "animation": {
+    "entry": "typewriter",
+    "char_stagger_s": 0.055,
+    "char_fade_s": 0.065,
+    "exit_fade_s": 0.06,
+    "scale_start": 1.0,
+    "scale_end": 1.0,
+    "float_amp_px": 1.0,
+    "float_rot_deg": 0.08
+  },
+  "finish": {
+    "edge_soften_px": 0.35,
+    "chroma_bleed": 1.35
+  },
+  "slots": {
+    "quote": {
+      "fill": {
+        "type": "solid",
+        "color": "#ffffff"
+      },
+      "glow_color": "#73315a",
+      "glow_scale": 1.0,
+      "turbulence": {
+        "enabled": false
+      },
+      "bevel": {
+        "highlight_color": "#ffffff",
+        "shadow_color": "#9a9a9a",
+        "inner_rim_color": "#ffffff"
+      }
+    }
+  }
+}
