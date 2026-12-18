@@ -251,5 +251,6 @@ ADDED 2026-12-07 (2): HOOKS, AFTER-HOOK CUT, CONVERSATION FLOW
 - Names on screen (Trevor intro, or any name that is said) are typed in quotes: “TREVOR LAWRENCE”. Use Lemon Milk Bold's own curly quotes
   U+201C (opening) and U+201D (closing), not the straight " mark. The quotes are plain white.
 - Name style (presets deagzzz_name_<colour>) = the deagzzz gold-sweep build: light main colour fill + white glow moving inside the letters,
-  dark main colour as the glow / shadow around the text.
+  a soft darker main-colour glow at low opacity, and a crisp dark drop shadow at the bottom right (ref *PURE AURA*).
+  The moving white inside is bright and easy to see (stronger, not wider).
   Light colour still being picked by the user (samples: byb/name_style_samples.png).
