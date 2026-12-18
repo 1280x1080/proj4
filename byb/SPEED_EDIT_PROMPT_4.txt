@@ -275,6 +275,15 @@ Turbulence extras: `alpha_k` = how strongly the moving colour shows (default 0.6
 - Typing animation always with TYPING 2 SFX.
 - Captions must NEVER block the person: put them under the faces (caption top y 1290 of the 1080x1920 frame, chest / table area). *ACTION* text and names go under the caption, the ending *TEXT* under the face. Pop-ups are BIG (~600-700 px wide), centred under the face.
 
+### BYB campaign touch inside this style (user 2026-12-18: "review whole BYB, you're losing the campaign's touch")
+- Songs ONLY from BYB x Trevor BGSONGS, in their set parts: Wtf u tryna say 0:00-0:15, Ts Pmo 0:00-0:15, Kai suspense 0:00-0:15, Joyful Chess 0:02-0:17, Say Goodbye 0:00-0:15 at -10 to -12 dB. No other songs.
+- 15.50 s minimum. Speed + pitch up ~1.05x (anti viewjail), still over 15.50 s. Finish: sharpen, light denoise, contrast/colour up.
+- Hook types from the refs: straight start with the title as hook, flash-forward (key line first, WHITE flash rewind, line again in its real place), answer tease (blurred/pixelated Delly). Typed action text over the opening ("*DEEPEST QUESTION ON EARTH*", "*GENERATIONAL QUESTION*", "*TALKING BUSINESS*").
+- GREEN flash on Trevor's first shot (name intro), money words, good pop-ups (with cash / ding / correct / akward). RED flash on meme pop-ups, price drops, roasts (with fahh / shocked). WHITE flash on "goat" / "greatest" and on the rewind.
+- GOAT: legends pop-up on "NBA goat", thinking hold 3-4 s (no word captions, typed *thinking*, loading/suspense), Delly on the name, end on "I can feel the tension".
+- Ending *TEXT* = a quote to the viewer: "*COMMENT YOUR NBA GOAT*", "*IS THIS TAKE VALID*", "*DID YOU KNOW THIS*" (no ? on screen).
+- Ear test: the audio alone must sound like one real conversation, every sentence complete.
+
 ### The 12 styles (exact parameters)
 
 #### deagzzz_aura_crimson_bevel
