@@ -250,7 +250,7 @@ ADDED 2026-12-07 (2): HOOKS, AFTER-HOOK CUT, CONVERSATION FLOW
 - On-screen text may use ONLY these punctuation marks: "" (quotes), - (dash), ** (asterisks), ! (exclamation). No ? , . ' : ; etc.
 - Names on screen (Trevor intro, or any name that is said) are typed in quotes: “TREVOR LAWRENCE”. Use Lemon Milk Bold's own curly quotes
   U+201C (opening) and U+201D (closing), not the straight " mark. The quotes are plain white.
-- Name style (presets deagzzz_name_<colour>) = the deagzzz gold-sweep build: light main colour fill + white glow moving inside the letters,
+- Name style (ONE generic preset deagzzz_name_light_glow + color=<any light hex>; byb/tools/xs_deagzzz/deagzzz_name_light_glow.json) = the deagzzz gold-sweep build: light main colour fill + white glow moving inside the letters,
   a soft darker main-colour glow at low opacity, and a crisp dark drop shadow at the bottom right (ref *PURE AURA*).
   Each character glows in a darker shade of ITS OWN colour (the white quotes glow white); only the drop shadow is black for all.
   The moving white inside is bright and easy to see (stronger, not wider).
