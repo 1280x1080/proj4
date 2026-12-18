@@ -92,7 +92,7 @@
       "dy": 9.0,
       "blur": 3.0,
       "spread": 0.0,
-      "color": "#051c1b",
+      "color": "#000000",
       "opacity": 0.95,
       "layer": "back"
     },
@@ -110,13 +110,13 @@
     {
       "radius": 16.0,
       "opacity": 0.5,
-      "color": "#147670",
+      "color": "inherit",
       "blend": "normal"
     },
     {
       "radius": 26.0,
       "opacity": 0.35,
-      "color": "#147670",
+      "color": "inherit",
       "blend": "normal"
     }
   ],
@@ -163,7 +163,7 @@
         "type": "solid",
         "color": "#ffffff"
       },
-      "glow_color": "#126a65",
+      "glow_color": "#ffffff",
       "glow_scale": 1.0,
       "turbulence": {
         "enabled": false

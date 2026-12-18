@@ -252,5 +252,6 @@ ADDED 2026-12-07 (2): HOOKS, AFTER-HOOK CUT, CONVERSATION FLOW
   U+201C (opening) and U+201D (closing), not the straight " mark. The quotes are plain white.
 - Name style (presets deagzzz_name_<colour>) = the deagzzz gold-sweep build: light main colour fill + white glow moving inside the letters,
   a soft darker main-colour glow at low opacity, and a crisp dark drop shadow at the bottom right (ref *PURE AURA*).
+  Each character glows in a darker shade of ITS OWN colour (the white quotes glow white); only the drop shadow is black for all.
   The moving white inside is bright and easy to see (stronger, not wider).
   Light colour still being picked by the user (samples: byb/name_style_samples.png).
