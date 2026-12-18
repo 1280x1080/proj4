@@ -20,6 +20,19 @@ import name_green from '../../tools/textstyles/deagzzz_name_green.json';
 import name_aqua from '../../tools/textstyles/deagzzz_name_aqua.json';
 import name_sky from '../../tools/textstyles/deagzzz_name_sky.json';
 import name_lime from '../../tools/textstyles/deagzzz_name_lime.json';
+import deagzzz_v_action_red_halo from '../../tools/textstyles/deagzzz_v_action_red_halo.json';
+import deagzzz_v_big_3d_number from '../../tools/textstyles/deagzzz_v_big_3d_number.json';
+import deagzzz_v_green_neon_italic from '../../tools/textstyles/deagzzz_v_green_neon_italic.json';
+import deagzzz_v_magenta_neon_italic from '../../tools/textstyles/deagzzz_v_magenta_neon_italic.json';
+import deagzzz_v_name_tag from '../../tools/textstyles/deagzzz_v_name_tag.json';
+import deagzzz_v_neon_marker from '../../tools/textstyles/deagzzz_v_neon_marker.json';
+import deagzzz_v_outline_white from '../../tools/textstyles/deagzzz_v_outline_white.json';
+import deagzzz_v_periwinkle_stroke from '../../tools/textstyles/deagzzz_v_periwinkle_stroke.json';
+import deagzzz_v_quote_word from '../../tools/textstyles/deagzzz_v_quote_word.json';
+import deagzzz_v_salmon_stroke from '../../tools/textstyles/deagzzz_v_salmon_stroke.json';
+import deagzzz_v_timer_glow from '../../tools/textstyles/deagzzz_v_timer_glow.json';
+import deagzzz_v_timer_pointer from '../../tools/textstyles/deagzzz_v_timer_pointer.json';
+import deagzzz_v_white_tagged from '../../tools/textstyles/deagzzz_v_white_tagged.json';
 import name_pink from '../../tools/textstyles/deagzzz_name_pink.json';
 
 export type FillSpec =
@@ -136,7 +149,7 @@ export type DeagzzzStyleJson = {
     asterisk_wrap?: boolean;
     default_y_ratio?: number;
   };
-  color_mode?: 'uniform' | 'quote_white' | 'split_two' | 'accent_last_word' | 'flag_tricolor_two_line' | 'two_line_dual';
+  color_mode?: 'uniform' | 'tagged' | 'quote_white' | 'split_two' | 'accent_last_word' | 'flag_tricolor_two_line' | 'two_line_dual';
   split_ratio?: number;
   palette: {
     fill: FillSpec;
@@ -199,6 +212,19 @@ export const DEAGZZZ_STYLES = {
   deagzzz_name_sky: name_sky as unknown as DeagzzzStyleJson,
   deagzzz_name_lime: name_lime as unknown as DeagzzzStyleJson,
   deagzzz_name_pink: name_pink as unknown as DeagzzzStyleJson,
+  deagzzz_v_action_red_halo: deagzzz_v_action_red_halo as unknown as DeagzzzStyleJson,
+  deagzzz_v_big_3d_number: deagzzz_v_big_3d_number as unknown as DeagzzzStyleJson,
+  deagzzz_v_green_neon_italic: deagzzz_v_green_neon_italic as unknown as DeagzzzStyleJson,
+  deagzzz_v_magenta_neon_italic: deagzzz_v_magenta_neon_italic as unknown as DeagzzzStyleJson,
+  deagzzz_v_name_tag: deagzzz_v_name_tag as unknown as DeagzzzStyleJson,
+  deagzzz_v_neon_marker: deagzzz_v_neon_marker as unknown as DeagzzzStyleJson,
+  deagzzz_v_outline_white: deagzzz_v_outline_white as unknown as DeagzzzStyleJson,
+  deagzzz_v_periwinkle_stroke: deagzzz_v_periwinkle_stroke as unknown as DeagzzzStyleJson,
+  deagzzz_v_quote_word: deagzzz_v_quote_word as unknown as DeagzzzStyleJson,
+  deagzzz_v_salmon_stroke: deagzzz_v_salmon_stroke as unknown as DeagzzzStyleJson,
+  deagzzz_v_timer_glow: deagzzz_v_timer_glow as unknown as DeagzzzStyleJson,
+  deagzzz_v_timer_pointer: deagzzz_v_timer_pointer as unknown as DeagzzzStyleJson,
+  deagzzz_v_white_tagged: deagzzz_v_white_tagged as unknown as DeagzzzStyleJson,
 } as const;
 
 export type DeagzzzStyleName = keyof typeof DEAGZZZ_STYLES;
@@ -216,6 +242,8 @@ const fontLoadPromise = Promise.all([
     weight: '700',
     style: 'italic',
   }),
+  loadFont({family: 'Anton', url: staticFile('fonts/anton-400-normal.woff2'), weight: '400', style: 'normal'}),
+  loadFont({family: 'PermanentMarker', url: staticFile('fonts/permanent-marker-400-normal.woff2'), weight: '400', style: 'normal'}),
 ]);
 
 const useDeagzzzFonts = () => {
@@ -270,13 +298,44 @@ const splitLines = (text: string, style: DeagzzzStyleJson): string[] => {
 };
 
 // user rule 2026-12-18: punctuation marks on screen always have WHITE as their main colour (white glow too)
-const PUNCT_WHITE = '"\u201c\u201d!-*,.?\':;';
+const PUNCT_WHITE = '"\u201c\u201d!-*,?\'';
 const assignCharSlots = (lines: string[], style: DeagzzzStyleJson): string[][] =>
   assignCharSlotsBase(lines, style).map((row, li) =>
     row.map((sl, ci) => (PUNCT_WHITE.includes(Array.from(lines[li])[ci] ?? '') ? 'punct_white' : sl)));
 
+// ---- tagged colours (deagzzz refs 2026-12-18): "THIS [M]ME[/] AND [G]YOU[/] BRO!" -> accent slot per tag letter
+export const ACCENT_TAGS: Record<string, string> = {
+  G: '#22ff22', R: '#ff1a1a', M: '#ff22e0', C: '#22e6ff', Y: '#ffef1a', P: '#b45cff', K: '#ff7a8c', O: '#ff8a1a', B: '#5a8cff', W: '#ffffff',
+};
+const TAG_RE = /\[([A-Z]|\/)\]/g;
+const parseTags = (lines: string[]): {clean: string[]; tags: string[][]} => {
+  let cur = '';
+  const clean: string[] = [];
+  const tags: string[][] = [];
+  for (const ln of lines) {
+    let out = '';
+    const tg: string[] = [];
+    let last = 0;
+    for (const m of ln.matchAll(TAG_RE)) {
+      const seg = ln.slice(last, m.index);
+      for (const ch of Array.from(seg)) { out += ch; tg.push(cur); }
+      cur = m[1] === '/' ? '' : m[1];
+      last = (m.index ?? 0) + m[0].length;
+    }
+    for (const ch of Array.from(ln.slice(last))) { out += ch; tg.push(cur); }
+    clean.push(out.replace(/ +/g, ' '));
+    tags.push(tg.slice(0, Array.from(out).length));
+  }
+  return {clean, tags};
+};
+let TAGS_CTX: string[][] | null = null;
+
 const assignCharSlotsBase = (lines: string[], style: DeagzzzStyleJson): string[][] => {
   const mode = style.color_mode ?? 'uniform';
+  if (mode === 'tagged' || TAGS_CTX) {
+    const T = TAGS_CTX;
+    return lines.map((ln, li) => Array.from(ln, (_c, ci) => (T && T[li]?.[ci] ? 'tag_' + T[li][ci] : 'default')));
+  }
   if (mode === 'uniform') {
     return lines.map((ln) => Array.from(ln, () => 'default'));
   }
@@ -422,7 +481,12 @@ const PUNCT_WHITE_SLOT: SlotOverrideSpec = {
 } as unknown as SlotOverrideSpec;
 
 const resolveSlot = (style: DeagzzzStyleJson, slot: string) => {
-  const ov = slot === 'punct_white' ? PUNCT_WHITE_SLOT : style.slots?.[slot];
+  const tagCol = slot.startsWith('tag_') ? ACCENT_TAGS[slot.slice(4)] : undefined;
+  const ov = slot === 'punct_white' ? PUNCT_WHITE_SLOT : style.slots?.[slot] ?? (tagCol ? ({
+    fill: {type: 'solid', color: tagCol}, glow_color: tagCol, glow_scale: 1.0,
+    turbulence: {enabled: false}, shine_sweep: {enabled: false},
+    bevel: {highlight_color: '#ffffff', shadow_color: tagCol, inner_rim_color: tagCol},
+  } as unknown as SlotOverrideSpec) : undefined);
   return {
     fill: ov?.fill ?? style.palette.fill,
     glow_color: ov?.glow_color ?? style.palette.glow_color,
@@ -447,6 +511,7 @@ const estLineWidthEm = (ln: string, trackingEm: number): number => {
   return Math.max(0.5, w);
 };
 
+const isHollow = (fill: FillSpec) => fill.type === 'solid' && /^#[0-9a-f]{6}00$/i.test(fill.color);
 const fillToCssBackground = (fill: FillSpec): string => {
   if (fill.type === 'linear_gradient') {
     const ang = fill.angle_deg ?? 180;
@@ -531,7 +596,12 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
 
   const targetW = widthProp ?? videoW;
   const rawSc = scaleOverride ?? targetW / (spec.reference_width || 1440);
-  const lines = splitLines(text, spec);
+  // a line that starts with "~" is drawn italic (deagzzz: line 2 in italic)
+  const rawLines = splitLines(text, spec);
+  const italicSet = new Set(rawLines.map((l, i) => (l.startsWith('~') ? i : -1)).filter((i) => i >= 0));
+  const parsed = parseTags(rawLines.map((l) => l.replace(/^~/, '')));
+  const lines = parsed.clean;
+  const hasTags = parsed.tags.some((r) => r.some(Boolean));
   const stretchX0 = (spec.font as {stretch_x?: number}).stretch_x ?? 1;
   const estMaxW = Math.max(
     1,
@@ -591,7 +661,9 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
     flickerMult = Math.max(0.55, 1 - fd * (0.5 - 0.5 * wave));
   }
 
+  TAGS_CTX = hasTags ? parsed.tags : null;
   const charSlots = assignCharSlots(lines, spec);
+  TAGS_CTX = null;
   const charOps = computeCharOpacities(lines, t, dur, spec, noEntry, wordStartTimes);
 
   const fontSizePx = spec.font.size * sc;
@@ -685,7 +757,7 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
     };
 
     return (
-      <div key={li} style={{position: 'relative', display: 'inline-block'}}>
+      <div key={li} style={{position: 'relative', display: 'inline-block', transform: italicSet.has(li) ? 'skewX(-11deg)' : undefined}}>
         {/* Layer 1: Shadows + Deep Glow */}
         <div style={rowStyle}>
           {runs.map((r, ri) => {
@@ -700,7 +772,7 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
                   color: sl.fill.type === 'solid' ? sl.fill.color : sl.fill.stops[0][1],
                   WebkitTextStroke: stW > 0 ? `${stW.toFixed(1)}px ${sl.stroke.color ?? '#ffffff'}` : undefined,
                   paintOrder: 'stroke fill',
-                  textShadow: buildShadowCss(r.slot),
+                  textShadow: isHollow(sl.fill) ? undefined : buildShadowCss(r.slot),
                 }}>
                 {r.text}
               </span>
@@ -721,7 +793,8 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
                   style={{
                     ...baseFontStyle,
                     opacity: r.op,
-                    color: enabled ? (sl.stroke.color ?? '#ffffff') : 'transparent',
+                    color: enabled && !isHollow(sl.fill) ? (sl.stroke.color ?? '#ffffff') : 'transparent',
+                    filter: isHollow(sl.fill) ? `drop-shadow(0px 0px ${(5 * sc).toFixed(1)}px ${sl.glow_color}) drop-shadow(${(4 * sc).toFixed(1)}px ${(5 * sc).toFixed(1)}px ${(4 * sc).toFixed(1)}px rgba(0,0,0,0.55))` : undefined,
                     WebkitTextStroke: enabled ? `${stW.toFixed(1)}px ${sl.stroke.color ?? '#ffffff'}` : undefined,
                     paintOrder: 'stroke fill',
                   }}>
@@ -906,6 +979,15 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
         </svg>
       )}
       {lines.map((ln, li) => renderLine(ln, li))}
+      {(spec as {pointer?: {size?: number; color?: string; dy?: number}}).pointer && (() => {
+        const pt = (spec as {pointer: {size?: number; color?: string; dy?: number}}).pointer;
+        const pc = pt.color && pt.color !== 'inherit' ? pt.color : (spec.palette.fill.type === 'solid' ? spec.palette.fill.color : spec.palette.fill.stops[spec.palette.fill.stops.length - 1][1]);
+        const ps = (pt.size ?? 34) * sc;
+        return (
+          <div style={{width: 0, height: 0, marginTop: (pt.dy ?? 4) * sc, borderLeft: `${ps * 0.62}px solid transparent`, borderRight: `${ps * 0.62}px solid transparent`,
+            borderTop: `${ps * 0.62}px solid ${pc}`, filter: `drop-shadow(0 0 ${6 * sc}px ${pc}) drop-shadow(${3 * sc}px ${4 * sc}px ${3 * sc}px rgba(0,0,0,0.8))`, opacity: charOps[0]?.[0] ?? 1}} />
+        );
+      })()}
     </div>
   );
 };
