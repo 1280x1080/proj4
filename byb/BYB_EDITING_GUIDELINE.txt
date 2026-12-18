@@ -248,6 +248,7 @@ ADDED 2026-12-07 (2): HOOKS, AFTER-HOOK CUT, CONVERSATION FLOW
 ## On-screen text rules (user 2026-12-18)
 - On-screen hook text must be DIFFERENT from the video title, but just as strong a hook. Never copy the title onto the screen.
 - On-screen text may use ONLY these punctuation marks: "" (quotes), - (dash), ** (asterisks), ! (exclamation). No ? , . ' : ; etc.
+- Punctuation marks used must always have WHITE as their main color (quotes, dash, asterisks, exclamation), whatever colour the words are.
 - Names on screen (Trevor intro, or any name that is said) are typed in quotes: “TREVOR LAWRENCE”. Use Lemon Milk Bold's own curly quotes
   U+201C (opening) and U+201D (closing), not the straight " mark. The quotes are plain white.
 - Name style (ONE generic preset deagzzz_name_light_glow + color=<any light hex>; byb/tools/xs_deagzzz/deagzzz_name_light_glow.json) = the deagzzz gold-sweep build: light main colour fill + white glow moving inside the letters,

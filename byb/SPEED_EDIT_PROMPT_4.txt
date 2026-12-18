@@ -269,6 +269,7 @@ Turbulence extras: `alpha_k` = how strongly the moving colour shows (default 0.6
 ### On-screen text rules (user, BYB)
 - The on-screen hook text must be DIFFERENT from the video title, but just as strong at hooking the audience.
 - Use ONLY these punctuation marks on screen: "" - ** !
+- Punctuation marks used must always have WHITE as their main color (“ ” - * !), whatever colour the words are.
 - Names are typed in quotes: Lemon Milk Bold's own curly quotes “ ” (U+201C / U+201D), e.g. “TREVOR LAWRENCE”. The quotes are plain white with a white glow.
 - Each character glows in a darker shade of its own colour (white quotes glow white). Only the drop shadow is black.
 - Typing animation always with TYPING 2 SFX.
