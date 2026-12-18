@@ -244,3 +244,10 @@ ADDED 2026-12-07 (2): HOOKS, AFTER-HOOK CUT, CONVERSATION FLOW
   the price drop / "coaster"; punch-in on the card on "exquisite"; money rain +
   green "$" typed caption ("*2,000$ gift btw*", "*flexxing his 20,000$ card*");
   quote at the end ("*Do you know this card?*", "*Did you know this?*").
+
+## On-screen text rules (user 2026-12-18)
+- On-screen hook text must be DIFFERENT from the video title, but just as strong a hook. Never copy the title onto the screen.
+- On-screen text may use ONLY these punctuation marks: "" (quotes), - (dash), ** (asterisks), ! (exclamation). No ? , . ' : ; etc.
+- Names on screen (Trevor intro, or any name that is said) are typed in quotes: "TREVOR LAWRENCE". The quotes are plain white.
+- Name style = the deagzzz gold-sweep look recoloured to a light colour (green / aqua / light), with a white glow moving inside the letters.
+  Light colour still being picked by the user (samples: byb/name_style_samples.png).
