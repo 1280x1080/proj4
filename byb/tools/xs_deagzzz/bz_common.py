@@ -30,12 +30,12 @@ def img(at, dur, name, size=360, y=1330, mode='swoosh'):   # BYB EDITING RESOURC
     return dict(kind='emoji', at=at, dur=dur, src=IMG + name + '.png', size=size, x=540, y=y, mode=mode)
 
 
-def intro(at=0.15, dur=2.5, x=540, y=1000, ax=880, ay=760, arot=-165):
+def intro(at=0.15, dur=2.5, x=540, y=1000, ax=880, ay=760, arot=-165, color='#28ebe1'):
     """Trevor intro: dark corners except him (spotlight), Whop curved red arrow w/ white outline, typed TREVOR LAWRENCE with a moving white shine.
     Use on a segment framed on Trevor with zoom=0.22 (smooth ease-in push)."""
     return [dict(kind='spotlight', at=at, dur=dur, x=x, y=y, rx=380, ry=640, dim=0.66, feather=50),
             dict(kind='arrow', at=at + 0.10, dur=dur - 0.10, x=ax, y=ay, rot=arot, size=230, angle=-38, color='#ee1b24'),
-            dict(kind='action', at=at + 0.10, dur=dur - 0.10, text='TREVOR LAWRENCE', preset='deagzzz_gold_sweep_type', size=64, y=1250)]
+            dict(kind='action', at=at + 0.10, dur=dur - 0.10, text='\u201cTREVOR LAWRENCE\u201d', preset='deagzzz_name_light_glow', color=color, size=64, y=1250)]
 
 
 def intro_sfx(seg, at=0.15):
@@ -44,3 +44,7 @@ def intro_sfx(seg, at=0.15):
 
 def byb_music(g, song, start, rel_db=-7.0):
     g['MUSIC'] = dict(src='public/music/byb/' + song, start=start, rate=1.0, rel_db=rel_db, fade_out=0.45)
+
+
+def name(at, dur, text, color='#28ebe1', y=1250, size=60):   # any name said on screen: typed, curly quotes, name_light_glow (+ TYPING 2 sfx)
+    return dict(kind='action', at=at, dur=dur, text='\u201c' + text + '\u201d', preset='deagzzz_name_light_glow', color=color, size=size, y=y)
