@@ -293,13 +293,15 @@ class Src:
         return self.fr
 
 HOOKSRC = {}
+SWOOSH = spec.get('SWOOSH', False)
+sys.path.insert(0, '/home/user/proj4/anims/capcut_swoosh_in'); from swoosh_in import apply as swoosh_apply
 def render(k, src):
     tout = k / FPS; t = tout * SPD
     i = seg_at(t); sg = SEGS[i]; st = sg['s0'] + (t - E[i])
     cx, cy, ch = cam_at(i, st)
     # opening punch-in blur
     zo = 1.0; blur = 0.0
-    if tout < 0.43: f = tout / 0.43; zo = 1.10 - 0.10 * f; blur = 24 * (1 - f) ** 1.3
+    if tout < 0.43 and not SWOOSH: f = tout / 0.43; zo = 1.10 - 0.10 * f; blur = 24 * (1 - f) ** 1.3
     ch = ch / zo
     cw = ch * W / WH
     cx = min(max(cx, cw / 2), 1920 - cw / 2); cy = min(max(cy, ch / 2), 1080 - ch / 2)
@@ -318,7 +320,9 @@ def render(k, src):
     win = grade(win)
     if blur > 0.3: win = cv2.GaussianBlur(win, (0, 0), blur)
     if sg.get('mirror'): win = np.ascontiguousarray(win[:, ::-1])   # ANTI VIEWJAIL: mirrored segment, always starts on a cut
-    if 0.70 <= tout < 0.87:   # OLD open: white overexposure hit
+    if SWOOSH and tout < 0.5:   # CapCut Swoosh IN (whop ai v2 > custom animations > swoosh_in.py) on the clip window
+        win = cv2.cvtColor(swoosh_apply(cv2.cvtColor(win, cv2.COLOR_BGR2RGB), tout), cv2.COLOR_RGB2BGR)
+    if 0.70 <= tout < 0.87 and not SWOOSH:   # OLD open: white overexposure hit
         e = 0.55 * (1 - (tout - 0.70) / 0.17)
         win = (255 - (255 - win.astype(np.float32)) * (1 - e)).astype(np.uint8)
     # white double-exposure cut
@@ -393,7 +397,7 @@ def render(k, src):
     # canvas + borders + title (V7, V8)
     can = np.zeros((H, W, 3), np.uint8)
     can[WT:WB] = win
-    f = ease(tout / 0.77)
+    f = 1.0 if SWOOSH else ease(tout / 0.77)
     top = int(609 + (WT - 609) * f); bot = int(1310 + (WB - 1310) * f)
     can[:top] = 0; can[bot:] = 0
     ta = np.asarray(TITLE)
