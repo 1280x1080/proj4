@@ -46,6 +46,11 @@ def et(src_t, seg=None):
     raise ValueError(f'src {src_t} not in edit')
 spec['et'] = et
 EV = spec['events'](et) if callable(spec.get('events')) else []
+# CapCut Camera Flash transition (whop ai v2 > CapCut Animations Replicated > camera_flash.py): ev t = the cut (edit time)
+# 0.3 s OUTPUT time centred on the cut + its sfx from the transition start (file in-point 0.10 s, 0.3 s long)
+for _e in list(EV):
+    if _e['k'] == 'cflash':
+        EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), db=_e.get('db', 0), start=True, ss=0.10, dur=0.30, nofade=True))
 
 def seg_at(t):
     for i in range(len(SEGS) - 1, -1, -1):
@@ -295,6 +300,7 @@ class Src:
 HOOKSRC = {}
 SWOOSH = spec.get('SWOOSH', False)
 sys.path.insert(0, '/home/user/proj4/anims/capcut_swoosh_in'); from swoosh_in import apply as swoosh_apply
+sys.path.insert(0, '/home/user/proj4/anims/capcut_camera_flash'); from camera_flash import apply as cflash_apply
 def render(k, src):
     tout = k / FPS; t = tout * SPD
     i = seg_at(t); sg = SEGS[i]; st = sg['s0'] + (t - E[i])
@@ -322,6 +328,10 @@ def render(k, src):
     if sg.get('mirror'): win = np.ascontiguousarray(win[:, ::-1])   # ANTI VIEWJAIL: mirrored segment, always starts on a cut
     if SWOOSH and tout < 0.5:   # CapCut Swoosh IN (whop ai v2 > custom animations > swoosh_in.py) on the clip window
         win = cv2.cvtColor(swoosh_apply(cv2.cvtColor(win, cv2.COLOR_BGR2RGB), tout), cv2.COLOR_RGB2BGR)
+    for ev in EV:
+        if ev['k'] == 'cflash':
+            tr = (t - ev['t']) / SPD + 0.15
+            if 0 <= tr < 0.3: win = cflash_apply(win, tr)
     if 0.70 <= tout < 0.87 and not SWOOSH:   # OLD open: white overexposure hit
         e = 0.55 * (1 - (tout - 0.70) / 0.17)
         win = (255 - (255 - win.astype(np.float32)) * (1 - e)).astype(np.uint8)
@@ -453,10 +463,10 @@ def build_audio(wav):
         p = S + '/res/sfx/' + ev['f']; po = peak_off(p); _, smax = vol(p)
         start = ev['t'] - po if not ev.get('start') else ev['t']
         g = (dmax + ev.get('db', -6)) - smax
-        trim = f"atrim=start={-start:.3f}," if start < 0 else ''
+        trim = f"atrim=start={ev.get('ss', 0) + max(0, -start):.3f}," if (start < 0 or ev.get('ss')) else ''
         dl = int(max(0, start) * 1000)
         dur = f",atrim=0:{ev['dur']}" if ev.get('dur') else ''
-        fo = f",afade=t=out:st={max(0, ev['dur'] - 0.2)}:d=0.2" if ev.get('dur') else ''
+        fo = f",afade=t=out:st={max(0, ev['dur'] - 0.2)}:d=0.2" if ev.get('dur') and not ev.get('nofade') else ''
         ins += ['-i', p]
         fl.append(f"[{n}:a]{trim}asetpts=PTS-STARTPTS{dur}{fo},aformat=sample_rates=48000:channel_layouts=stereo,volume={g:.1f}dB,adelay={dl}|{dl}[s{n}]")
         mix.append(f'[s{n}]'); n += 1
