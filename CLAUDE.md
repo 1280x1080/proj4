@@ -47,6 +47,10 @@ Checklist before starting any render queue:
   Rebuild `/dev/shm/k` and rerun; don't wait on a dead render.
 - Every BYB must be 15+ seconds long (user 2026-12-20). Check the length before delivering.
 
+## Clip selection (ALWAYS, every Short / BYB / clipping campaign)
+Follow `.claude/skills/funny-shorts-clip-selection/SKILL.md` (user 2026-12-20): scan the whole source, log 5+ candidates,
+score each on the 20-point rubric, show the ranked table, then edit. The campaign's own workflow/template still decides HOW to edit.
+
 ## Captions (ALWAYS, every video sent)
 Read `CAPTION_RULES.txt` before writing any title/description. Tags per client are there (BYB: `#TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot`; Pop-Darts: @popdartsgame, "Get Popdarts for Christmas", `#PopDartsChristmas #ClipHouse`). Describe only what really happens in the clip.
 
