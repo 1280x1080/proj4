@@ -68,7 +68,8 @@ def cam_at(i, src_t):
 # ---------------------------------------------------------------- captions (one word, random colour)
 FIX = spec.get('WORDFIX', {})
 caps = []
-rng = random.Random(spec.get('SEED', 7)); last = []
+rng = random.Random(spec.get('SEED', 7)); last = []; caps_prev = []
+CB_COLS = [(253, 254, 27), (7, 253, 253), (255, 255, 255)]   # CapCut Color Bounce: yellow, cyan, white
 words = []
 for (a, b, w) in WORDS:
     k = round(a, 2)
@@ -87,15 +88,18 @@ for i, sg in enumerate(SEGS):
         t1 = min(E[i] + min(b, sg['s1']) - sg['s0'] + 0.15, nxt)
         if nxt - t0 > 0.9: t1 = min(t1, t0 + 0.7)
         t1 = max(t1, t0 + 0.12)
-        txt = re.sub(r'[,.?!]+$', '', w) if not w.endswith('?') else w
+        txt = re.sub(r'[,.?!"]+$', '', w)
+        prevw = ws[j - 1][2] if j > 0 else (caps_prev[0] if caps_prev else '.')
+        if re.search(r'[.?!]$', prevw) and not re.match(r"^I('|$)", txt): txt = txt[:1].lower() + txt[1:]   # CapCut: sentence starts lower case
+        caps_prev[:] = [w]
         if sg.get('censor') and a >= sg['censor'][0] - 0.05 and b <= sg['censor'][1] + 0.08: txt = '???'
         if not txt: continue
-        choices = [YEL, LIM, CYA]
+        choices = CB_COLS
         if len(last) >= 2 and last[-1] == last[-2]: choices = [c for c in choices if c != last[-1]]
         col = rng.choice(choices); last.append(col)
         caps.append((t0, t1, txt, col))
 for ex in spec.get('EXTRA_CAPS', []):     # e.g. ("hahaha", t0, t1)
-    col = rng.choice([YEL, LIM, CYA]); caps.append((ex[1], ex[2], ex[0], col))
+    col = rng.choice(CB_COLS); caps.append((ex[1], ex[2], ex[0], col))
 caps.sort()
 
 def text_img(txt, fnt, fill, stroke=0, stroke_fill=(0, 0, 0), shadow=None, extra=None):
@@ -118,13 +122,45 @@ def text_img(txt, fnt, fill, stroke=0, stroke_fill=(0, 0, 0), shadow=None, extra
             d.text((x + ox, y), sub, font=fnt, fill=col, stroke_width=stroke, stroke_fill=stroke_fill)
     return im
 
-CAPF = cc(64)
+CAP_SIZE = 64                      # same size as before (user 2026-12-19: change style only, not size)
+CAPF = cc(CAP_SIZE)
 cap_cache = {}
 def cap_img(txt, col):
+    """CapCut Color Bounce look (src/captions/StretchPopCaption.tsx scaled to 64 px): round black outline,
+    two soft drop shadows (3,5 px blur 22 a.62 + 0,2 px blur 10 a.30 at 167 px)"""
     k = (txt, col)
     if k not in cap_cache:
-        cap_cache[k] = text_img(txt, CAPF, col + (255,), stroke=6, stroke_fill=(0, 0, 0, 255), shadow=(0, 2, 9, 240))
+        r = CAP_SIZE / 167.0
+        st = max(2, round(13 * r))
+        pad = 40
+        bb = CAPF.getbbox(txt, stroke_width=st)
+        w, h = bb[2] - bb[0] + 2 * pad, bb[3] - bb[1] + 2 * pad
+        x, y = pad - bb[0], pad - bb[1]
+        txt_l = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(txt_l).text((x, y), txt, font=CAPF, fill=col + (255,), stroke_width=st, stroke_fill=(0, 0, 0, 255))
+        a = txt_l.split()[3]
+        out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+        for (dx, dy, blur, alpha) in [(3 * r, 5 * r, 22 * r, 0.62), (0, 2 * r, 22 * r * 0.45, 0.30)]:
+            sh = Image.new('L', (w, h), 0); sh.paste(a, (round(dx), round(dy)))
+            sh = sh.filter(ImageFilter.GaussianBlur(blur / 2)).point(lambda v: int(v * alpha))
+            out = Image.alpha_composite(out, Image.merge('RGBA', (Image.new('L', (w, h), 0),) * 3 + (sh,)))
+        cap_cache[k] = Image.alpha_composite(out, txt_l)
     return cap_cache[k]
+CB_ST = [0, 17, 33, 50, 67, 83, 100, 117, 133, 150, 167, 183]
+CB_SV = [0.865, 0.88, 0.93, 1.0, 1.06, 1.088, 1.08, 1.06, 1.04, 1.02, 1.005, 1.0]
+CB_BT = [0, 33, 67, 100, 117]; CB_BV = [22, 16, 8, 2, 0]
+def cap_frame(txt, col, ms):
+    """Color Bounce motion: horizontal stretch 0.865 -> 1.088 -> 1.0 in 183 ms + horizontal motion blur 22 -> 0 px in 117 ms"""
+    im = cap_img(txt, col)
+    sx = float(np.interp(ms, CB_ST, CB_SV)); bl = float(np.interp(ms, CB_BT, CB_BV))
+    if abs(sx - 1) > 1e-3: im = im.resize((max(1, round(im.width * sx)), im.height), Image.BICUBIC)
+    if bl > 0.2:
+        arr = np.asarray(im).astype(np.float32)
+        pm = arr.copy(); pm[..., :3] *= arr[..., 3:4] / 255.0
+        pm = cv2.GaussianBlur(pm, (0, 0), sigmaX=bl, sigmaY=0.01)
+        al = np.maximum(pm[..., 3:4], 1e-3); pm[..., :3] = np.clip(pm[..., :3] * 255.0 / al, 0, 255)
+        im = Image.fromarray(pm.clip(0, 255).astype(np.uint8), 'RGBA')
+    return im
 
 # ---------------------------------------------------------------- title
 RED_T = (240, 30, 40, 255)
@@ -328,13 +364,9 @@ def render(k, src):
     for (t0, t1, txt, col) in caps:
         if t0 <= t < t1:
             d = t - t0
-            # previous (BYB53) colour bounce: 2 blurred frames, small -> overshoot -> settle
-            fi = int(d * FPS + 1e-6); im = cap_img(txt, col)
-            if fi == 0: s, bl, al = 0.9, 6, 0.6
-            elif fi == 1: s, bl, al = 1.05, 2.5, 1.0
-            else: s, bl, al = 1.0, 0, 1.0
-            if bl: im = im.filter(ImageFilter.GaussianBlur(bl))
-            blit(win, im, W / 2, 955 - WT, al, s)
+            # CapCut Color Bounce (user 2026-12-19), same 64 px size and position as before
+            fi = int(d * FPS + 1e-6)
+            blit(win, cap_frame(txt, col, fi * 1000.0 / FPS), W / 2, 955 - WT, 1.0, 1.0)
             break
     # canvas + borders + title (V7, V8)
     can = np.zeros((H, W, 3), np.uint8)
