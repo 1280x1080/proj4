@@ -69,19 +69,20 @@ const fontReady = loadFont({family: STRETCH_POP.font, url: staticFile(STRETCH_PO
 const lerpMs = (ms: number, T: number[], V: number[]) =>
   interpolate(ms, T, V, {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 
-export const StretchPopWord: React.FC<{text: string; color: string; ageMs: number; W: number; H: number; id: string}> = ({text, color, ageMs, W, H, id}) => {
+export const StretchPopWord: React.FC<{text: string; color: string; ageMs: number; W: number; H: number; id: string; sizePx?: number; yFrac?: number}> = ({text, color, ageMs, W, H, id, sizePx, yFrac}) => {
   const P = STRETCH_POP;
   const k = W / 1080;
   const sx = lerpMs(ageMs, P.scaleT, P.scaleV);
-  const blur = lerpMs(ageMs, P.blurT, P.blurV) * k;
+  const blur = lerpMs(ageMs, P.blurT, P.blurV) * k;  // blur stays in canvas px (motion, not glyph-relative)
   const op = lerpMs(ageMs, P.fadeT, P.fadeV);
-  const size = P.sizeFrac * W;
-  const stroke = P.strokeFrac * W;
-  const g = P.glowFrac * W;
+  const size = sizePx ?? P.sizeFrac * W;
+  const r = size / (P.sizeFrac * W);      // outline / glow scale with the font size
+  const stroke = P.strokeFrac * W * r;
+  const g = P.glowFrac * W * r;
   return (
-    <div style={{position: 'absolute', left: 0, width: W, top: P.yFrac * H - size * 0.5, height: size,
+    <div style={{position: 'absolute', left: 0, width: W, top: (yFrac ?? P.yFrac) * H - size * 0.5, height: size,
       transform: `scaleX(${sx})`, transformOrigin: '50% 50%', opacity: op,
-      filter: `${blur > 0.2 ? `url(#${id}) ` : ''}drop-shadow(${3 * k}px ${5 * k}px ${g}px rgba(0,0,0,${P.glowAlpha})) drop-shadow(0 ${2 * k}px ${g * 0.45}px rgba(0,0,0,${P.glowInnerAlpha}))`}}>
+      filter: `${blur > 0.2 ? `url(#${id}) ` : ''}drop-shadow(${3 * k * r}px ${5 * k * r}px ${g}px rgba(0,0,0,${P.glowAlpha})) drop-shadow(0 ${2 * k * r}px ${g * 0.45}px rgba(0,0,0,${P.glowInnerAlpha}))`}}>
       {blur > 0.2 && (
         <svg width={0} height={0} style={{position: 'absolute'}}>
           <filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={`${blur} 0`} /></filter>
