@@ -46,6 +46,12 @@ Checklist before starting any render queue:
   `/dev/shm` -> `/dev/shm/k/*.mp4` missing -> workers die and the audio ffmpeg hangs), `free -m`, `df -h /`.
   Rebuild `/dev/shm/k` and rerun; don't wait on a dead render.
 - Every BYB must be 15+ seconds long (user 2026-12-20). Check the length before delivering.
+- BYB look = CapCut "4K" + "Rich Color" filter, ALWAYS (user 2026-12-20): bake it into the keyframed sources
+  (`/dev/shm/k/<name>_f.mp4`, kenc5.sh: `-vf "$(python3 anims/capcut_4k_richcolor/capcut_4k_richcolor.py --vf <src>)"`),
+  so it costs no render time. Specs use `KSRC = '/dev/shm/k/<name>_f.mp4'`.
+- Colour flashes = CapCut colour flash replica (`anims/capcut_color_flash`): `dict(k='flash', c='green'|'red', t=<hit>)`,
+  t = the 80% frame; byb.py adds the synced sfx itself (green -> ding, red -> fah, first loud point on the 80% frame).
+  Also use Swoosh IN at the start and Camera Flash (`k='cflash'`) on key cuts.
 
 ## Clip selection (ALWAYS, every Short / BYB / clipping campaign)
 Follow `.claude/skills/funny-shorts-clip-selection/SKILL.md` (user 2026-12-20): scan the whole source, log 5+ candidates,

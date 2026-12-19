@@ -13,6 +13,7 @@ FPS, SPD = 30, 1.05
 YEL, LIM, CYA = (248, 253, 41), (78, 250, 30), (14, 252, 247)
 GREEN_FL = np.array([0, 247, 170], np.float32)   # BGR of green.png (#AAF700)
 RED_FL = np.array([58, 42, 255], np.float32)     # BGR #FF2A3A
+CF_GREEN = np.array([0, 247, 170], np.float32); CF_RED = np.array([0, 0, 255], np.float32)   # BGR of green.png / red.png
 
 CAPCUT = S + '/res/fonts/CapcutMontserrat.ttf'
 def cc(size): return ImageFont.truetype(CAPCUT, size)
@@ -48,6 +49,16 @@ spec['et'] = et
 EV = spec['events'](et) if callable(spec.get('events')) else []
 # CapCut Camera Flash transition (whop ai v2 > CapCut Animations Replicated > camera_flash.py): ev t = the cut (edit time)
 # 0.3 s OUTPUT time centred on the cut + its sfx from the transition start (file in-point 0.10 s, 0.3 s long)
+sys.path.insert(0, '/home/user/proj4/anims/capcut_color_flash'); import color_flash as _cf
+_FL = {}
+def _first_loud(f):
+    if f not in _FL: _FL[f] = _cf.first_loud(S + '/res/sfx/' + f)
+    return _FL[f]
+for _e in list(EV):
+    if _e['k'] == 'flash':   # CapCut colour flash (whop ai v2 > CapCut Animations Replicated > color_flash.py); t = the 80% frame
+        _e.setdefault('d', 0.5 if _e['c'] == 'green' else 25 / 60)
+        _sf = _e.get('sfx', 'ding sfx.mp3' if _e['c'] == 'green' else 'fahhh sfx.mp3')
+        if _sf: EV.append(dict(k='sfx', f=_sf, t=_e['t'] - _first_loud(_sf), db=_e.get('db', -4), start=True))
 for _e in list(EV):
     if _e['k'] == 'cflash':
         EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), db=_e.get('db', 0), start=True, ss=0.10, dur=0.30, nofade=True))
@@ -264,14 +275,16 @@ def blit_at(dst, a, x0, y0, alpha=1.0):
     dst[Y0:Y1, X0:X1] = (d * (1 - al) + rgb * al).astype(np.uint8)
 
 G = spec.get('GRADE', dict(c=1.10, s=1.16, warm=0.02))
+SHARP = 0.0 if spec.get('KSRC', '').endswith('_f.mp4') else 0.6
 def grade(img):
     f = img.astype(np.float32)
     f = (f - 128) * G['c'] + 128 + G.get('b', 0)
     gray = f.mean(axis=2, keepdims=True)
     f = gray + (f - gray) * G['s']
     f[..., 2] *= 1 + G['warm']; f[..., 0] *= 1 - G['warm']
-    bl = cv2.GaussianBlur(f, (0, 0), 1.3)
-    f = f + 0.6 * (f - bl)
+    if SHARP:   # filtered sources (*_f.mp4 = CapCut 4K + Rich Color baked in) are already sharpened
+        bl = cv2.GaussianBlur(f, (0, 0), 1.3)
+        f = f + SHARP * (f - bl)
     return np.clip(f, 0, 255).astype(np.uint8)
 
 def flash_alpha(ev, t):
@@ -343,6 +356,13 @@ def render(k, src):
                 e = 0.82 * (1 - abs(d) / 0.25) if d >= 0 else 0.82 * (1 - abs(d + 0.0) / 0.3)
                 e = max(0.45, e)
                 win = (255 - (255 - win.astype(np.float32)) * (1 - e)).astype(np.uint8)
+    # flashes (V3)
+    for ev in EV:
+        if ev['k'] == 'flash':
+            a = _cf.alpha((t - ev['t']) / SPD + _cf.KF, ev['d'])
+            if a > 0:
+                col = CF_GREEN if ev['c'] == 'green' else CF_RED
+                win = np.clip(win.astype(np.float32) * (1 - a) + col * a + 0.5, 0, 255).astype(np.uint8)
     # pop-ups (V2)
     for ev in EV:
         if ev['k'] == 'pop' and ev['t0'] - 0.001 <= t < ev['t1']:
@@ -366,13 +386,6 @@ def render(k, src):
             if ev.get('anchor') == 'bottom': yc = WH - im.height * sc2 / 2 + ev.get('dy', 0)
             if ev.get('slide') and out < 0.25: yc += (0.25 - out) / 0.25 * 300
             blit(win, pim, W / 2 + ev.get('dx', 0), yc, al, sc2)
-    # flashes (V3)
-    for ev in EV:
-        if ev['k'] == 'flash':
-            a = flash_alpha(ev, t)
-            if a > 0:
-                col = GREEN_FL if ev['c'] == 'green' else RED_FL
-                win = (win.astype(np.float32) * (1 - a) + col * a).astype(np.uint8)
     # Trevor label + arrow (V4)
     for ev in EV:
         if ev['k'] == 'label' and ev['t'] <= t < ev['t'] + ev.get('d', 1.15):
