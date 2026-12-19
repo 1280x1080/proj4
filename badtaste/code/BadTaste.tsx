@@ -43,7 +43,7 @@ const Title: React.FC<{d: BTData}> = ({d}) => {
       justifyContent: 'flex-end', alignItems: 'center', fontFamily: 'CapcutMontserrat', fontSize: 66, lineHeight: 1.18, color: fg,
       textAlign: 'center', letterSpacing: -0.5}}>
       {d.title.map((line, i) => (
-        <div key={i} style={{whiteSpace: 'nowrap'}}>
+        <div key={i} style={{whiteSpace: 'nowrap', fontSize: Math.min(66, Math.floor(66 * 31 / Math.max(31, line.reduce((n, p) => n + (p.t ? p.t.length : 2), 0))))}}>
           {line.map((p, j) => p.e
             ? <Img key={j} src={staticFile(`xs/ios/${p.e}.png`)} style={{height: 70, width: 70, verticalAlign: '-12px', marginLeft: 6}} />
             : <span key={j} style={{color: p.c ?? fg}}>{p.t}</span>)}
@@ -67,12 +67,15 @@ const Pop: React.FC<{img: string; age: number; kind: string; dur: number; fit: s
     rot = interpolate(age, [0, 2 / 30, 4 / 30], [-4, 1.5, 0], {extrapolateRight: 'clamp'});
     o = interpolate(age, [0, 0.5, 1.0], [1, 1, 0], {extrapolateRight: 'clamp'});
   } else {
-    // swoosh: ease out up from below, hold, ease back down
-    ty = interpolate(age, [0, 0.22, dur - 0.22, dur], [VS, 0, 0, VS], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)});
+    // swoosh (animation 1): eases out up from below, holds, eases back down. Used for images whose background is removed.
+    ty = age < dur / 2
+      ? interpolate(age, [0, 0.22], [VS, 0], {extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic)})
+      : interpolate(age, [dur - 0.22, dur], [0, VS], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: Easing.in(Easing.cubic)});
   }
   return (
     <AbsoluteFill style={{backgroundColor: bg ?? (kind === 'boom' ? '#000' : 'transparent'), opacity: o, transform: `translateY(${ty}px) scale(${s}) rotate(${rot}deg)`}}>
-      <Img src={staticFile(img)} style={{width: '100%', height: '100%', objectFit: fit as 'cover' | 'contain'}} />
+      <Img src={staticFile(img)} style={kind === 'boom' ? {width: '100%', height: '100%', objectFit: fit as 'cover' | 'contain'}
+        : {position: 'absolute', left: '10%', top: '12%', width: '80%', height: '80%', objectFit: 'contain', filter: 'drop-shadow(0 10px 24px rgba(0,0,0,0.6))'}} />
     </AbsoluteFill>
   );
 };
@@ -109,13 +112,13 @@ export const BadTaste: React.FC<{d: BTData}> = ({d}) => {
           <div key={i} style={{position: 'absolute', left: 0, right: 0, top: (x.y ?? 0.2) * VS, textAlign: 'center', fontFamily: 'CapcutMontserrat',
             fontSize: 50, color: '#fff', textShadow: '0 0 10px rgba(0,0,0,0.9), 0 2px 3px #000'}}>{x.text}</div>
         ))}
+        {(d.flashes ?? []).filter((f) => t >= f.at && t < f.at + (f.dur ?? 0.4)).map((f, i) => (
+          <Flash key={i} color={f.color} age={t - f.at} dur={f.dur ?? 0.4} peak={f.peak ?? 0.92} />
+        ))}
         {wi >= 0 && (
           <StretchPopWord key={wi} id={`btw${wi}`} text={capcutCase(d.words[wi].w, wi, d.words)} color={d.words[wi].color ?? pickColor(wi, 11)}
             ageMs={(t - d.words[wi].s) * 1000} W={VS} H={VS} sizePx={d.capSize ?? 92} yFrac={d.capY ?? 0.58} />
         )}
-        {(d.flashes ?? []).filter((f) => t >= f.at && t < f.at + (f.dur ?? 0.4)).map((f, i) => (
-          <Flash key={i} color={f.color} age={t - f.at} dur={f.dur ?? 0.4} peak={f.peak ?? 0.92} />
-        ))}
         {(d.pops ?? []).filter((p) => t >= p.at && t < p.at + (p.kind === 'swoosh' ? (p.dur ?? 1.2) : 1.0)).map((p, i) => (
           <Pop key={i} img={p.img} age={t - p.at} kind={p.kind ?? 'boom'} dur={p.dur ?? 1.2} fit={p.fit ?? 'cover'} bg={p.bg} />
         ))}

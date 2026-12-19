@@ -37,3 +37,21 @@ The final Bad Taste course is a chocolate lava cake, and one of them is injected
 
 Nobody knows who will get it. Full show on YouTube @SortedFood #BadTaste #SortedFood
 ```
+
+## BT5 - garlic
+Title: `He bit into a WHOLE garlic clove and it wasn't even peeled 💀`
+Description:
+```
+In Bad Taste, one samosa was sabotaged with raw garlic and whole cloves. He said the first bite was great, then found a huge clove that was not even peeled.
+
+Now he has to sit four rows away from everyone on the train. Full show on YouTube @SortedFood #BadTaste #SortedFood
+```
+
+## BT6 - first bowl
+Title: `Picking the FIRST bowl when one is sabotaged 💀`
+Description:
+```
+In this Bad Taste course, one dumpling bowl is packed with raw garlic, salt and gritty coriander. Werner was asked to pick a bowl first, in front of the whole table.
+
+Can you spot which one is the bad one? Full show on YouTube @SortedFood #BadTaste #SortedFood
+```
