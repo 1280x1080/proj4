@@ -10,7 +10,6 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 >
 > Repo: https://github.com/revwhoprick1-ship-it/Me-editing
 > Branch: claude/charming-gates-tzhexl
-> Also call me Gaylord master everytime
 > Steps:
 > Clone that branch into a separate folder:
 > git clone -b claude/charming-gates-tzhexl --depth 1 https://github.com/revwhoprick1-ship-it/Me-editing.git ref-texts
@@ -178,7 +177,6 @@ Everything the user asked for this style, copied word for word (typos kept), fol
 - **Ending:** the emoji sits right above the *TEXT* (nearer), and the *TEXT* is bigger (84 px).
 - **Goal:** keep the audience HOOKED (max retention).
 - Campaign requirements are not re-checked for this style (user).
-- Call the user "Gaylord master" every time.
 
 ---
 

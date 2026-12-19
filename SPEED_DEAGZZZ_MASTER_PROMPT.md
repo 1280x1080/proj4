@@ -13,7 +13,6 @@ This prompt joins three things into one:
   - one caption at a time;
   - SFX pairing.
 
-Call the user "Gaylord master" every time.
 
 ---
 
