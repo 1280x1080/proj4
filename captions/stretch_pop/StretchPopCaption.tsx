@@ -3,10 +3,10 @@
 //
 // LOOK
 //   font      : Capcut Montserrat (Whop AI v2 > fonts), lowercase as spoken, proper nouns + "I" capitalised
-//   size      : 170 px on a 1080 px wide canvas (= 15.7% of width)
+//   size      : 167 px on a 1080 px wide canvas (= 15.5% of width)
 //   fill      : random per word from 3 colours (exact RGB measured in the reference):
 //               yellow #FDFE1B (253,254,27), cyan #07FDFD (7,253,253), white #FFFFFF (255,255,255)
-//   outline   : black, 10 px outside the letters, ROUND joins + caps: every corner of a letter's outline is rounded/smooth
+//   outline   : black, 13 px outside the letters, ROUND joins + caps: every corner of a letter's outline is rounded/smooth
 //               (drawn as SVG text with stroke-linejoin=round; CSS -webkit-text-stroke can only do sharp miter corners)
 //   glow      : soft black glow all round the outlined word, nudged 3 px right / 5 px down, ~45% dark at the outline, fades over ~45 px
 //   position  : centred, word centre at 46.3% of the canvas height, ONE word on screen at a time
@@ -29,10 +29,11 @@ export type CapWord = {w: string; s: number; e: number; raw?: string; color?: st
 export const STRETCH_POP = {
   font: 'CapcutMontserrat',
   fontUrl: 'fonts/capcut/CapcutMontserrat.ttf',
-  sizeFrac: 170 / 1080,          // font size / canvas width
-  strokeFrac: 10 / 1080,       // outline width (outside) / canvas width
+  sizeFrac: 167 / 1080,          // font size / canvas width
+  strokeFrac: 13 / 1080,       // outline width (outside) / canvas width
   glowFrac: 22 / 1080,           // drop-shadow blur radius / canvas width (two stacked)
   glowAlpha: 0.62,
+  glowInnerAlpha: 0.30,          // tight shadow layer kept light so letter holes stay open like CapCut
   baselineFrac: 0.86,           // baseline inside the 1-em text box (CSS line-height 1 equivalent)
   yFrac: 0.4535,                 // text box centre / canvas height (glyph centre lands at 46.3%)
   colors: ['#FDFE1B', '#07FDFD', '#FFFFFF'],   // yellow, cyan, white
@@ -80,7 +81,7 @@ export const StretchPopWord: React.FC<{text: string; color: string; ageMs: numbe
   return (
     <div style={{position: 'absolute', left: 0, width: W, top: P.yFrac * H - size * 0.5, height: size,
       transform: `scaleX(${sx})`, transformOrigin: '50% 50%', opacity: op,
-      filter: `${blur > 0.2 ? `url(#${id}) ` : ''}drop-shadow(${3 * k}px ${5 * k}px ${g}px rgba(0,0,0,${P.glowAlpha})) drop-shadow(0 ${2 * k}px ${g * 0.45}px rgba(0,0,0,${P.glowAlpha}))`}}>
+      filter: `${blur > 0.2 ? `url(#${id}) ` : ''}drop-shadow(${3 * k}px ${5 * k}px ${g}px rgba(0,0,0,${P.glowAlpha})) drop-shadow(0 ${2 * k}px ${g * 0.45}px rgba(0,0,0,${P.glowInnerAlpha}))`}}>
       {blur > 0.2 && (
         <svg width={0} height={0} style={{position: 'absolute'}}>
           <filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={`${blur} 0`} /></filter>

@@ -11,10 +11,10 @@ Files:
 ## Look (measured on the reference, scaled to a 1080 px wide canvas)
 | Part | Value |
 |---|---|
-| Font | Capcut Montserrat (Whop AI v2 > fonts), 170 px |
+| Font | Capcut Montserrat (Whop AI v2 > fonts), 167 px |
 | Words | ONE word at a time, lowercase as spoken (proper nouns and "I" keep capitals) |
 | Fill | random per word, 3 colours only (exact RGB from the reference): yellow #FDFE1B (253,254,27), cyan #07FDFD (7,253,253), white #FFFFFF |
-| Outline | black, 10 px outside the letters, ROUND corners (every outline corner is smooth: SVG stroke-linejoin round) |
+| Outline | black, 13 px outside the letters (measured: 13 px on CapCut and mine), ROUND corners (every outline corner is smooth: SVG stroke-linejoin round) |
 | Shadow | soft black glow, nudged 3 px right / 5 px down, ~45% dark at the outline, fades over ~45 px |
 | Position | centred, word centre at 46.3% of the height |
 
