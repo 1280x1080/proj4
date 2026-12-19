@@ -5,6 +5,7 @@ Files:
 - `align_words.py`: word timings that copy CapCut's sync. `python3 align_words.py audio.wav words.json`
 - `sample_words.json`: timings used by the 5 s sample
 - `stretch_pop_sample.mp4`: my version alone (1080x1560, the reference's canvas shape)
+- `round_corners_check.png`: zoom on the corners, CapCut (left of each pair) vs mine
 - `stretch_pop_side_by_side.mp4`: CapCut reference (left) vs my code (right), same audio
 
 ## Look (measured on the reference, scaled to a 1080 px wide canvas)
@@ -12,8 +13,8 @@ Files:
 |---|---|
 | Font | Capcut Montserrat (Whop AI v2 > fonts), 170 px |
 | Words | ONE word at a time, lowercase as spoken (proper nouns and "I" keep capitals) |
-| Fill | random per word: cyan #00FFFF, yellow #FAFA1E, green #42FA14, white #FFFFFF |
-| Outline | black, 10 px outside the letters |
+| Fill | random per word, 3 colours only (exact RGB from the reference): yellow #FDFE1B (253,254,27), cyan #07FDFD (7,253,253), white #FFFFFF |
+| Outline | black, 10 px outside the letters, ROUND corners (every outline corner is smooth: SVG stroke-linejoin round) |
 | Shadow | soft black glow, nudged 3 px right / 5 px down, ~45% dark at the outline, fades over ~45 px |
 | Position | centred, word centre at 46.3% of the height |
 

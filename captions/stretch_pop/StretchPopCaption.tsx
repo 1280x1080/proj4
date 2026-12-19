@@ -4,8 +4,10 @@
 // LOOK
 //   font      : Capcut Montserrat (Whop AI v2 > fonts), lowercase as spoken, proper nouns + "I" capitalised
 //   size      : 170 px on a 1080 px wide canvas (= 15.7% of width)
-//   fill      : random per word from 4 colours: cyan #00FFFF, yellow #FAFA1E, green #42FA14, white #FFFFFF
-//   outline   : black, 10 px outside the letters (round joins)
+//   fill      : random per word from 3 colours (exact RGB measured in the reference):
+//               yellow #FDFE1B (253,254,27), cyan #07FDFD (7,253,253), white #FFFFFF (255,255,255)
+//   outline   : black, 10 px outside the letters, ROUND joins + caps: every corner of a letter's outline is rounded/smooth
+//               (drawn as SVG text with stroke-linejoin=round; CSS -webkit-text-stroke can only do sharp miter corners)
 //   glow      : soft black glow all round the outlined word, nudged 3 px right / 5 px down, ~45% dark at the outline, fades over ~45 px
 //   position  : centred, word centre at 46.3% of the canvas height, ONE word on screen at a time
 //
@@ -31,8 +33,9 @@ export const STRETCH_POP = {
   strokeFrac: 10 / 1080,       // outline width (outside) / canvas width
   glowFrac: 22 / 1080,           // drop-shadow blur radius / canvas width (two stacked)
   glowAlpha: 0.62,
+  baselineFrac: 0.86,           // baseline inside the 1-em text box (CSS line-height 1 equivalent)
   yFrac: 0.4535,                 // text box centre / canvas height (glyph centre lands at 46.3%)
-  colors: ['#00FFFF', '#FAFA1E', '#42FA14', '#FFFFFF'],
+  colors: ['#FDFE1B', '#07FDFD', '#FFFFFF'],   // yellow, cyan, white
   // in animation, ms -> value
   scaleT: [0, 17, 33, 50, 67, 83, 100, 117, 133, 150, 167, 183],
   scaleV: [0.865, 0.88, 0.93, 1.0, 1.06, 1.088, 1.08, 1.06, 1.04, 1.02, 1.005, 1.0],
@@ -74,10 +77,6 @@ export const StretchPopWord: React.FC<{text: string; color: string; ageMs: numbe
   const size = P.sizeFrac * W;
   const stroke = P.strokeFrac * W;
   const g = P.glowFrac * W;
-  const base: React.CSSProperties = {
-    position: 'absolute', left: 0, right: 0, top: 0, textAlign: 'center', whiteSpace: 'nowrap',
-    fontFamily: P.font, fontSize: size, lineHeight: 1, letterSpacing: 0,
-  };
   return (
     <div style={{position: 'absolute', left: 0, width: W, top: P.yFrac * H - size * 0.5, height: size,
       transform: `scaleX(${sx})`, transformOrigin: '50% 50%', opacity: op,
@@ -87,9 +86,13 @@ export const StretchPopWord: React.FC<{text: string; color: string; ageMs: numbe
           <filter id={id} x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={`${blur} 0`} /></filter>
         </svg>
       )}
-      {/* outline layer: stroke is centred on the glyph edge, so 2x width = outline outside the fill */}
-      <div style={{...base, color: '#000', WebkitTextStroke: `${stroke * 2}px #000`, strokeLinejoin: 'round'} as React.CSSProperties}>{text}</div>
-      <div style={{...base, color}}>{text}</div>
+      {/* outline + fill in one SVG text: paint-order draws the stroke first, so half of it (= stroke px) sits outside the fill,
+          and round joins/caps make every outline corner smooth like CapCut */}
+      <svg width={W} height={size * 2} style={{position: 'absolute', left: 0, top: -size * 0.5, overflow: 'visible'}}>
+        <text x={W / 2} y={size * 0.5 + size * P.baselineFrac} textAnchor="middle" fontFamily={P.font} fontSize={size}
+          fill={color} stroke="#000" strokeWidth={stroke * 2} strokeLinejoin="round" strokeLinecap="round"
+          style={{paintOrder: 'stroke fill'}}>{text}</text>
+      </svg>
     </div>
   );
 };
