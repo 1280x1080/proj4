@@ -163,7 +163,7 @@ def cap_frame(txt, col, ms):
     return im
 
 # ---------------------------------------------------------------- title
-RED_T = (240, 30, 40, 255)
+RED_T = (240, 30, 40, 255); GREEN_T = (60, 235, 60, 255); YEL_T = (255, 222, 0, 255)
 def make_title(lines):
     # OLD BYB title: CapCut Montserrat 58 px, line pitch 58, white; the ALL CAPS word
     # (or a word wrapped in *stars*) is RED; skull emoji 60 px right after the text.
@@ -172,13 +172,17 @@ def make_title(lines):
     im = Image.new('RGBA', (W, pitch * len(lines) + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for i, ln in enumerate(lines):
         skull = ln.endswith('💀'); t = ln.replace('💀', '').rstrip()
-        words = t.split(' '); plain = ' '.join(w.strip('*') for w in words)
+        words = t.split(' '); plain = ' '.join(w.strip('*^~') for w in words)
         tw = f.getlength(plain) + (52 if skull else 0)
         x = (W - tw) / 2; y = i * pitch
         for j, w in enumerate(words):
-            red = w.startswith('*') or (len(w.strip('*$,.!?')) > 1 and w.strip('*$,.!?').isupper() and w.strip('*$,.!?').isalpha())
-            ww = w.strip('*') + (' ' if j < len(words) - 1 else '')
-            d.text((x, y), ww, font=f, fill=RED_T if red else (255, 255, 255, 255)); x += f.getlength(ww)
+            core = w.strip('*^~')
+            if w.startswith('^'): col = GREEN_T
+            elif w.startswith('~'): col = YEL_T
+            elif w.startswith('*') or (len(core.strip('$,.!?')) > 1 and core.strip('$,.!?').isupper() and core.strip('$,.!?').isalpha()): col = RED_T
+            else: col = (255, 255, 255, 255)
+            ww = core + (' ' if j < len(words) - 1 else '')
+            d.text((x, y), ww, font=f, fill=col); x += f.getlength(ww)
         if skull: im.alpha_composite(sk, (int(x + 2), y + 6))
     return im
 TITLE = make_title(spec['TITLE'])
@@ -204,7 +208,7 @@ def sharpen_pil(im, amt=1.0):
 pops = {}
 for ev in EV:
     if ev['k'] == 'pop' and ev.get('pix'): ev['key'] = ev['img'] + '#pix%d' % ev['pix']
-    if ev['k'] == 'pop': ev.setdefault('key', ev['img'])
+    if ev['k'] == 'pop': ev.setdefault('key', ev['img'] + ('#boom' if ev.get('boom') else ''))
     if ev['k'] == 'pop' and ev['key'] not in pops:
         im = load_rgba(ev['img'])
         if ev.get('pix'):
@@ -212,7 +216,14 @@ for ev in EV:
             im = im.resize((pw, ph), Image.BILINEAR).resize((im.width, im.height), Image.NEAREST).filter(ImageFilter.GaussianBlur(ev.get('pblur', 3)))
         th = int(WH * ev.get('h', 0.7)); tw = int(im.width * th / im.height)
         if tw > W * ev.get('maxw', 0.98): tw = int(W * ev.get('maxw', 0.98)); th = int(im.height * tw / im.width)
-        pops[ev['key']] = sharpen_pil(im.resize((tw, th), Image.LANCZOS), 0.0 if ev.get('pix') else 1.0)
+        pim = sharpen_pil(im.resize((tw, th), Image.LANCZOS), 0.0 if ev.get('pix') else 1.0)
+        if ev.get('boom'):
+            bw = 10; fr = Image.new('RGBA', (tw + 2 * bw + 40, th + 2 * bw + 40), (0, 0, 0, 0))
+            sh = Image.new('RGBA', fr.size, (0, 0, 0, 0)); ImageDraw.Draw(sh).rectangle((26, 30, 26 + tw + 2 * bw, 30 + th + 2 * bw), fill=(0, 0, 0, 170))
+            fr.alpha_composite(sh.filter(ImageFilter.GaussianBlur(10)))
+            ImageDraw.Draw(fr).rectangle((20, 20, 20 + tw + 2 * bw - 1, 20 + th + 2 * bw - 1), fill=(255, 255, 255, 255))
+            fr.alpha_composite(pim, (20 + bw, 20 + bw)); pim = fr
+        pops[ev['key']] = pim
 
 TYF = cc(46)
 typ_cache = {}
@@ -322,6 +333,17 @@ def render(k, src):
     for ev in EV:
         if ev['k'] == 'pop' and ev['t0'] - 0.001 <= t < ev['t1']:
             im = pops[ev['key']]; d = t - ev['t0']; out = ev['t1'] - t
+            if ev.get('boom'):
+                # aggressive slap-in synced to the boom sfx: 1.45x -> 0.94 -> 1.0 in 0.12 s, shake, hold, 0.5 s fade
+                if d < 0.06: sc2 = 1.45 - 0.51 * (d / 0.06)
+                elif d < 0.12: sc2 = 0.94 + 0.06 * smooth((d - 0.06) / 0.06)
+                else: sc2 = 1.0 + 0.03 * (d - 0.12)
+                al = 1.0 if out > 0.5 else max(0.0, out / 0.5)
+                sh = max(0.0, 1 - d / 0.25); rng = np.random.default_rng(int(t * 1000))
+                jx, jy = (rng.uniform(-14, 14, 2) * sh) if sh > 0 else (0, 0)
+                yc = WH / 2 + ev.get('dy', 0)
+                blit(win, im, W / 2 + ev.get('dx', 0) + jx, yc + jy, al, sc2)
+                continue
             sc2 = 0.6 + 0.4 * ease(d / 0.2) if d < 0.2 else 1.0
             al = 1.0 if out > 0.25 else max(0.0, out / 0.25)
             pim = im
@@ -419,9 +441,9 @@ def build_audio(wav):
             BLEEPS.append((E[j] + ca, cb - ca))
         fl.append(f"[{n}:a]atrim={min(1, sg['s0']):.3f}:{min(1, sg['s0']) + sg['s1'] - sg['s0']:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo{cz},afade=t=in:d=0.012,afade=t=out:st={sg['s1'] - sg['s0'] - 0.015:.3f}:d=0.015[d{j}]")
         parts.append(f'[d{j}]'); n += 1
-    fl.append(''.join(parts) + f'concat=n={len(SEGS)}:v=0:a=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2[dlg]')
+    fl.append(''.join(parts) + f'concat=n={len(SEGS)}:v=0:a=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,asetrate=48000*{PITCH},aresample=48000,atempo={SPD / PITCH:.5f}[dlg]')
     dmean, dmax = vol(SRC)
-    mix = ['[dlg]']
+    mix = []
     for ev in EV:
         if ev['k'] != 'sfx': continue
         p = S + '/res/sfx/' + ev['f']; po = peak_off(p); _, smax = vol(p)
@@ -444,8 +466,10 @@ def build_audio(wav):
     g = (dmean + mrel) - mmean
     ins += ['-i', mp]
     fl.append(f"[{n}:a]atrim=start={mst}:duration={EDIT_LEN:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume={g:.1f}dB,afade=t=out:st={EDIT_LEN - 0.4:.3f}:d=0.4[mus]")
-    mix.append('[mus]')
-    fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,asetrate=48000*{PITCH},aresample=48000,atempo={SPD / PITCH:.5f},loudnorm=I=-14:TP=-1.5:LRA=11[out]')
+    mix.insert(0, '[mus]')
+    # user 2026-12-19: never pitch the background (music + sfx) -> speed only; voice = pitch + speed
+    fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,atempo={SPD:.5f}[bgm]')
+    fl.append('[dlg][bgm]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11[out]')
     subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', wav], check=True)
 
 if __name__ == '__main__':
