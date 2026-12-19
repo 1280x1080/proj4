@@ -468,7 +468,7 @@ def build_audio(wav):
     mf, mst, mrel = spec['MUSIC']
     mp = S + '/res/songs/' + mf; mmean, _ = vol(mp, mst, EDIT_LEN)
     g = (dmean + mrel) - mmean
-    ins += ['-i', mp]
+    ins += ['-stream_loop', '-1', '-i', mp]   # loop: music must cover the whole video
     fl.append(f"[{n}:a]atrim=start={mst}:duration={EDIT_LEN:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo,volume={g:.1f}dB,afade=t=out:st={EDIT_LEN - 0.4:.3f}:d=0.4[mus]")
     mix.insert(0, '[mus]')
     # user 2026-12-19: never pitch the background (music + sfx) -> speed only; voice = pitch + speed

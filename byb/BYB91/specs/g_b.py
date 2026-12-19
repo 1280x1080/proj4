@@ -14,9 +14,9 @@ SEGS = [
     dict(mirror=True, s0=0.00, s1=1.80, cams=[(0, L_MED, 0)]),
     dict(s0=2.24, s1=3.66, cams=[(0, T_MED, 0)]),
     dict(s0=4.38, s1=5.30, cams=[(0, L_MED, 0)]),
-    dict(mirror=True, s0=8.60, s1=12.40, cams=[(0, T_MED, 0), (9.0, (990, 545, 560), 3.2)]),
+    dict(mirror=True, s0=8.10, s1=12.40, cams=[(0, T_MED, 0), (8.6, (990, 545, 560), 3.2)]),
     dict(s0=13.10, s1=15.70, cams=[(0, T_CL, 0)]),
-    dict(mirror=True, s0=15.70, s1=16.70, cams=[(0, WIDE, 0)]),
+    dict(mirror=True, s0=15.70, s1=17.05, cams=[(0, WIDE, 0)]),
     dict(s0=17.05, s1=18.70, cams=[(0, T_MED, 0)]),
 ]
 EXTRA_CAPS = []

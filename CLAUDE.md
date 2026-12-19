@@ -39,6 +39,14 @@ Checklist before starting any render queue:
 - If a render still dies with `Failed to fetch .../proxy?src=..._g/NN.mp4` at concurrency 4 (seen 2026-12-08 on sp1's
   ending, RAM fine), re-render at `RENDER_CONCURRENCY=3` (the ending alone renders fine at 2).
 
+### BYB / casual python renderer (`byb/tools/byb.py`, scratch copy `bin/byb.py`) — same optimized render rules
+- ALWAYS: 30 fps, 4 render workers (= concurrency 4), sources pre-encoded with a keyframe every second into
+  `/dev/shm/k/` (`kenc3.sh`: libx264 fast crf 12 -g 24), one linear queue (`q<N>.sh`), final export -14 LUFS.
+- A render of a 15 s BYB takes ~55 s. If it takes much longer, CHECK FIRST: `uptime` (a container restart wipes
+  `/dev/shm` -> `/dev/shm/k/*.mp4` missing -> workers die and the audio ffmpeg hangs), `free -m`, `df -h /`.
+  Rebuild `/dev/shm/k` and rerun; don't wait on a dead render.
+- Every BYB must be 15+ seconds long (user 2026-12-20). Check the length before delivering.
+
 ## Captions (ALWAYS, every video sent)
 Read `CAPTION_RULES.txt` before writing any title/description. Tags per client are there (BYB: `#TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot`; Pop-Darts: @popdartsgame, "Get Popdarts for Christmas", `#PopDartsChristmas #ClipHouse`). Describe only what really happens in the clip.
 
