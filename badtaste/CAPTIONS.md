@@ -15,7 +15,7 @@ Watch him explain the moment he looked inside his chicken. Full show on YouTube 
 Title: `He FAKE gagged to fool the whole table 💀`
 Description:
 ```
-In this Bad Taste round everyone had to act disgusted, so the player with the horseradish roast could hide in plain sight. Then Jamie pulled out a fake gag and the table called it straight away.
+In this Bad Taste round everyone had to act disgusted, so the player with the horseradish roast could hide in plain sight. Then one of them pulled out a fake gag and the table called it straight away.
 
 Can you tell who is bluffing? Full show on YouTube @SortedFood #BadTaste #SortedFood
 ```
