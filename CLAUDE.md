@@ -39,6 +39,8 @@ score each on the 20-point rubric, show the ranked table, then edit. The campaig
 
 ## Captions (ALWAYS, every video sent)
 Read `CAPTION_RULES.txt` before writing any title/description (per-client tags live there). Describe only what really happens in the clip.
+Then follow `.claude/skills/human-shorts-titles/SKILL.md` (user 2026-12-20) to write them human: 8 candidates, run
+`scripts/check_titles.py`, keep 85+. Client rules in CAPTION_RULES.txt (required tags, @, wording) ALWAYS win over the skill.
 
 ## Delivery order (ALWAYS, every batch, user 2026-12-20)
 Batch downloads come out in random order, so ALWAYS:

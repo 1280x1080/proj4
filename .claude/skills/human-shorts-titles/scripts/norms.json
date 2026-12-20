@@ -1,0 +1,151 @@
+{
+ "Animals": {
+  "p10_words": 7.0,
+  "median_words": 12.0,
+  "p90_words": 15.0,
+  "emoji_pct": 12.2,
+  "hashtag_pct": 17.8,
+  "title_case_pct": 77.9,
+  "all_caps_pct": 0.2,
+  "question_pct": 4.6,
+  "exclaim_pct": 5.2,
+  "colon_pct": 0.7
+ },
+ "Animation": {
+  "p10_words": 3.0,
+  "median_words": 7.0,
+  "p90_words": 12.0,
+  "emoji_pct": 45.6,
+  "hashtag_pct": 58.3,
+  "title_case_pct": 42.8,
+  "all_caps_pct": 4.8,
+  "question_pct": 13.6,
+  "exclaim_pct": 6.2,
+  "colon_pct": 5.4
+ },
+ "Beauty / Fashion": {
+  "p10_words": 3.0,
+  "median_words": 6.0,
+  "p90_words": 10.0,
+  "emoji_pct": 56.7,
+  "hashtag_pct": 54.4,
+  "title_case_pct": 18.1,
+  "all_caps_pct": 11.0,
+  "question_pct": 8.9,
+  "exclaim_pct": 12.8,
+  "colon_pct": 1.1
+ },
+ "Challenges / Pranks / Family": {
+  "p10_words": 3.0,
+  "median_words": 6.0,
+  "p90_words": 10.0,
+  "emoji_pct": 72.7,
+  "hashtag_pct": 60.5,
+  "title_case_pct": 9.1,
+  "all_caps_pct": 7.9,
+  "question_pct": 12.1,
+  "exclaim_pct": 20.8,
+  "colon_pct": 0.6
+ },
+ "Comedy / Entertainment": {
+  "p10_words": 3.0,
+  "median_words": 6.0,
+  "p90_words": 12.0,
+  "emoji_pct": 51.6,
+  "hashtag_pct": 19.9,
+  "title_case_pct": 22.1,
+  "all_caps_pct": 5.6,
+  "question_pct": 14.3,
+  "exclaim_pct": 13.9,
+  "colon_pct": 2.0
+ },
+ "DIY / Art / Craft": {
+  "p10_words": 3.0,
+  "median_words": 7.0,
+  "p90_words": 10.0,
+  "emoji_pct": 48.0,
+  "hashtag_pct": 47.5,
+  "title_case_pct": 34.2,
+  "all_caps_pct": 1.8,
+  "question_pct": 8.7,
+  "exclaim_pct": 18.4,
+  "colon_pct": 2.4
+ },
+ "Fitness / Health / Medical": {
+  "p10_words": 4.0,
+  "median_words": 6.0,
+  "p90_words": 9.0,
+  "emoji_pct": 51.8,
+  "hashtag_pct": 17.6,
+  "title_case_pct": 30.7,
+  "all_caps_pct": 0.4,
+  "question_pct": 19.2,
+  "exclaim_pct": 49.2,
+  "colon_pct": 0.6
+ },
+ "Food / Cooking": {
+  "p10_words": 3.0,
+  "median_words": 7.0,
+  "p90_words": 13.0,
+  "emoji_pct": 38.4,
+  "hashtag_pct": 32.0,
+  "title_case_pct": 24.6,
+  "all_caps_pct": 3.7,
+  "question_pct": 16.2,
+  "exclaim_pct": 28.9,
+  "colon_pct": 2.5
+ },
+ "Lifestyle / Vlog": {
+  "p10_words": 3.0,
+  "median_words": 6.0,
+  "p90_words": 12.0,
+  "emoji_pct": 34.4,
+  "hashtag_pct": 17.9,
+  "title_case_pct": 45.7,
+  "all_caps_pct": 3.7,
+  "question_pct": 24.9,
+  "exclaim_pct": 13.0,
+  "colon_pct": 1.3
+ },
+ "Science / Education": {
+  "p10_words": 5.0,
+  "median_words": 8.0,
+  "p90_words": 13.0,
+  "emoji_pct": 22.3,
+  "hashtag_pct": 49.1,
+  "title_case_pct": 52.1,
+  "all_caps_pct": 0.1,
+  "question_pct": 19.6,
+  "exclaim_pct": 14.1,
+  "colon_pct": 2.7
+ },
+ "Sports": {
+  "p10_words": 2.0,
+  "median_words": 6.0,
+  "p90_words": 11.0,
+  "emoji_pct": 73.0,
+  "hashtag_pct": 48.0,
+  "title_case_pct": 17.6,
+  "all_caps_pct": 12.0,
+  "question_pct": 10.6,
+  "exclaim_pct": 3.4,
+  "colon_pct": 1.3
+ },
+ "Tech / Gaming": {
+  "p10_words": 3.0,
+  "median_words": 6.0,
+  "p90_words": 10.0,
+  "emoji_pct": 37.6,
+  "hashtag_pct": 66.1,
+  "title_case_pct": 27.8,
+  "all_caps_pct": 14.0,
+  "question_pct": 16.0,
+  "exclaim_pct": 14.4,
+  "colon_pct": 1.4
+ },
+ "_all": {
+  "p10_words": 3.0,
+  "median_words": 6.0,
+  "p90_words": 12.0
+ }
+}
