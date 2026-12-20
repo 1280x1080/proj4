@@ -521,6 +521,7 @@ def build_audio(wav):
         parts.append(f'[d{j}]'); n += 1
     fl.append(''.join(parts) + f'concat=n={len(SEGS)}:v=0:a=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,asetrate=48000*{PITCH},aresample=48000,atempo={SPD / PITCH:.5f}[dlg]')
     dmean, dmax = vol(SRC)
+    ND = len(fl)   # fl[:ND] = dialogue graph
     mix = []
     for ev in EV:
         if ev['k'] != 'sfx': continue
@@ -548,8 +549,11 @@ def build_audio(wav):
     mix.insert(0, '[mus]')
     # user 2026-12-19: never pitch the background (music + sfx) -> speed only; voice = pitch + speed
     fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,atempo={SPD:.5f}[bgm]')
-    fl.append('[dlg][bgm]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11[out]')
-    subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', wav], check=True)
+    # 2026-12-20: one big graph deadlocked (bt4fx); render dialogue and bed as separate wavs, then mix
+    for lab in ('dlg', 'bgm'):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl[:ND] if lab == 'dlg' else fl[ND:]), '-map', f'[{lab}]', '-ar', '48000', wav + f'.{lab}.wav'], check=True, timeout=300)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', wav + '.dlg.wav', '-i', wav + '.bgm.wav', '-filter_complex',
+                    '[0:a][1:a]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11[out]', '-map', '[out]', '-ar', '48000', wav], check=True, timeout=300)
 
 if __name__ == '__main__':
     T0 = time.time()
