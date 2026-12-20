@@ -2,7 +2,8 @@ S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = KSRC = '/dev/shm/k/bta.mkv'; WORDS = S + '/camp10/clips/bta.json'
 O = 740.0
 def r(t): return round(t - O, 3)
-LAYOUT = 'win'; TITLE_STYLE = 'bar_white'; TITLE_SIZE = 64
+CAP_Y = 1340
+LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; TITLE_SIZE = 64
 TITLE = ['Everyone blamed *HER* but he', 'had the mayo dessert {1f62d}{1f64f}']
 WM = (S + '/camp10/src/wm.png', 540, 1572, 520)
 SEED = 101; SPD, PITCH = 1.05, 1.07; SWOOSH = True

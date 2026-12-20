@@ -1,14 +1,14 @@
 S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = KSRC = '/dev/shm/k/tatB.mkv'; WORDS = S + '/camp10/clips/tatB.json'
-LAYOUT = 'split'; FT = 598; FACE = (75, 436, 325, 180)
+LAYOUT = 'split'; SPLIT_T = 420; FT = 800; SPLIT_B = 1500; FACE = (30, 445, 440, 155)
 TITLE_STYLE = 'box_white'; TITLE_SIZE = 54; TITLE_UP = 60
 TITLE = ['Post Malone walked in with *AURA*', 'and ^TimTheTatman had ONE bullet {1f480}']
-CAP_Y = 1300
-WORDFIX = {16.52: None, 7.92: '70,', 8.28: '71'}
+CAP_Y = 1360
+WORDFIX = {16.52: None, 43.52: None, 7.92: '70,', 8.28: '71'}
 SEED = 302; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.04, s=1.06, warm=0.0)
 MUSIC = ('Ogryzek - AURA (PHONK).mp3', 0.0, -17)
-G = (960, 540, 1080); Z = (960, 540, 820)
+G = (1200, 540, 933); Z = (1100, 540, 700)
 SEGS = [
     dict(s0=7.80, s1=9.50, voff=33.4, cams=[(0, Z, 0)]),
     dict(s0=14.30, s1=18.60, voff=4.3, cams=[(0, G, 0)]),

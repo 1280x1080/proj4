@@ -14,5 +14,5 @@ SEGS = [
 def events(et):
     return [
         dict(k='sfx', f='ding sfx.mp3', t=0.0, db=-12, start=True),
-        dict(k='cflash', t=et(32.95, 1), db=-8),
+        dict(k='cflash', t=et(32.95, 1), db=2),
     ]

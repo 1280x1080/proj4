@@ -31,7 +31,7 @@ _c = cv2.VideoCapture(spec['KSRC']); SW = int(_c.get(cv2.CAP_PROP_FRAME_WIDTH));
 LAYOUT = spec.get('LAYOUT', 'win')
 if LAYOUT == 'win': WT, WB = spec.get('WIN', (420, 1495))
 elif LAYOUT == 'full': WT, WB = 0, H
-else: WT, WB = spec['FT'], H          # split: facecam rect on top (0..FT), gameplay window below
+else: WT, WB = spec['FT'], spec.get('SPLIT_B', H)          # SPLIT_T/SPLIT_B: facecam+gameplay stacked inside a box (1:1) on black; split: facecam rect on top (0..FT), gameplay window below
 WH = WB - WT
 EMO = S + '/camp10/emoji/'
 # ANTI VIEWJAIL (client guideline): speed up + pitch up (voices pitched more than the speed-up, length kept >= 15.5 s)
@@ -68,7 +68,7 @@ for _e in list(EV):
         if _sf: EV.append(dict(k='sfx', f=_sf, t=_e['t'] - _first_loud(_sf), db=_e.get('db', -4), start=True))
 for _e in list(EV):
     if _e['k'] == 'cflash':
-        EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), db=_e.get('db', 0), start=True, ss=0.10, dur=0.30, nofade=True))
+        EV.append(dict(k='sfx', f='camera flash cut.wav', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), db=_e.get('db', 0), start=True))   # pre-cut 0.10-0.40 s (atrim in the graph stalled ffmpeg)
 
 def seg_at(t):
     for i in range(len(SEGS) - 1, -1, -1):
@@ -462,15 +462,17 @@ def render(k, src):
         ta = np.asarray(TITLE); blit_at(can, ta, 0, spec.get('TITLE_Y', 110))
     else:
         fx, fy, fw, fh = spec['FACE']
-        top = cv2.resize(src.get(st + sg.get('voff', 0.0))[fy:fy + fh, fx:fx + fw], (W, WT), interpolation=cv2.INTER_CUBIC)
+        top = cv2.resize(src.get(st + sg.get('voff', 0.0))[fy:fy + fh, fx:fx + fw], (W, WT - spec.get('SPLIT_T', 0)), interpolation=cv2.INTER_CUBIC)
         top = grade(top)
         if SWOOSH and tout < 0.5: top = cv2.cvtColor(swoosh_apply(cv2.cvtColor(top, cv2.COLOR_BGR2RGB), tout), cv2.COLOR_RGB2BGR)
         for ev in EV:
             if ev['k'] == 'cflash':
                 tr = (t - ev['t']) / SPD + 0.15
                 if 0 <= tr < 0.3: top = cflash_apply(top, tr)
-        can[:WT] = top
-        ta = np.asarray(TITLE); blit_at(can, ta, 0, WT - spec.get('TITLE_UP', 40))
+        ST = spec.get('SPLIT_T', 0); can[ST:WT] = top
+        ta = np.asarray(TITLE)
+        if ST: blit_at(can, ta, 0, ST - 17 - (ta.shape[0] - 30))   # title on the black above the box
+        else: blit_at(can, ta, 0, WT - spec.get('TITLE_UP', 40))
     if WM is not None: blit(can, Image.fromarray(WM[0]), WM[1], WM[2])
     return can
 
@@ -534,11 +536,8 @@ def build_audio(wav):
         ins += ['-f', 'lavfi', '-i', f'sine=frequency=1000:sample_rate=48000:duration={bd:.3f}']
         fl.append(f"[{n}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={dmax - 9:.1f}dB,afade=t=in:d=0.01,afade=t=out:st={bd - 0.02:.3f}:d=0.02,adelay={dl}|{dl}[s{n}]")
         mix.append(f'[s{n}]'); n += 1
-    if not spec.get('MUSIC'):
-        fl.append(''.join(mix) + f'amix=inputs={len(mix)}:normalize=0:duration=first,atempo={SPD:.5f}[bgm]' if mix else f'anullsrc=r=48000:cl=stereo,atrim=0:{EDIT_LEN:.3f},atempo={SPD:.5f}[bgm]')
-        fl.append('[dlg][bgm]amix=inputs=2:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11[out]')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y'] + ins + ['-filter_complex', ';'.join(fl), '-map', '[out]', '-ar', '48000', wav], check=True); return
-    mf, mst, mrel = spec['MUSIC']
+    # no music: run the music path on a silent track (the old no-music branch dropped/stalled the sfx bus)
+    mf, mst, mrel = spec.get('MUSIC') or ('Say Goodbye - Lodoni.mp3', 0.0, -90)   # inaudible bed (-90 dB)
     mp = S + '/res/songs/' + mf; mmean, _ = vol(mp, mst, EDIT_LEN)
     g = (dmean + mrel) - mmean
     ins += ['-stream_loop', '-1', '-i', mp]   # loop: music must cover the whole video

@@ -1,14 +1,14 @@
 S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = KSRC = '/dev/shm/k/tatA.mkv'; WORDS = S + '/camp10/clips/tatA.json'
-LAYOUT = 'split'; FT = 598; FACE = (75, 436, 325, 180)
+LAYOUT = 'split'; SPLIT_T = 420; FT = 800; SPLIT_B = 1500; FACE = (30, 445, 440, 155)
 TITLE_STYLE = 'box_white'; TITLE_SIZE = 54; TITLE_UP = 60
 TITLE = ['These kids eliminated ^TimTheTatman', 'then ran into him *AGAIN* {1f480}']
-CAP_Y = 1300
-WORDFIX = {12.98: None, 15.24: None, 65.12: None}
+CAP_Y = 1360
+WORDFIX = {12.98: None, 15.24: None, 21.34: None, 65.12: None}
 SEED = 301; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.04, s=1.06, warm=0.0)
 MUSIC = ('Sentamento Agressivo.mp3', 0.0, -17)
-G = (960, 540, 1080); Z = (960, 540, 860)
+G = (1200, 540, 933); Z = (1100, 540, 740)
 SEGS = [
     dict(s0=11.70, s1=13.45, voff=-3.0, cams=[(0, G, 0)]),
     dict(s0=14.50, s1=18.10, cams=[(0, G, 0)]),
