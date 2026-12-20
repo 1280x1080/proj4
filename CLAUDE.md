@@ -39,8 +39,13 @@ score each on the 20-point rubric, show the ranked table, then edit. The campaig
 
 ## Captions (ALWAYS, every video sent)
 Read `CAPTION_RULES.txt` before writing any title/description (per-client tags live there). Describe only what really happens in the clip.
-Then follow `.claude/skills/human-shorts-titles/SKILL.md` (user 2026-12-20) to write them human: 8 candidates, run
-`scripts/check_titles.py`, keep 85+. Client rules in CAPTION_RULES.txt (required tags, @, wording) ALWAYS win over the skill.
+Title/description FORMAT (user 2026-12-20, permanent, overrides the skill's description format):
+- TITLE: human-shorts-titles skill (`.claude/skills/human-shorts-titles/SKILL.md`: 8 candidates, run `scripts/check_titles.py`,
+  keep 85+) + campaign rules. @ allowed in the title; NO # in the title unless the campaign rules say so.
+- DESCRIPTION: 2 paragraphs, each 3-4 sentences. Explain what happens in the video in an educative way (only what really
+  happens). The VERY LAST sentence is comment bait (e.g. "What would you do in this situation? Comment!").
+  Put the campaign's required # and @ after it.
+Client rules in CAPTION_RULES.txt (required tags, @, wording) ALWAYS win.
 
 ## Delivery order (ALWAYS, every batch, user 2026-12-20)
 Batch downloads come out in random order, so ALWAYS:

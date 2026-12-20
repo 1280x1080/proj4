@@ -1,5 +1,11 @@
 # CAPTION / DESCRIPTION RULES (permanent, every video sent)
 
+## FORMAT FOR EVERY VIDEO (user 2026-12-20, permanent)
+- Title: human-shorts-titles skill + campaign rules. @ allowed in the title; # only in the description unless the campaign says otherwise.
+- Description: 2 paragraphs x 3-4 sentences, educative explanation of what really happens in the video.
+  Last sentence = comment bait ("What would you do in this situation? Comment!"). Campaign # and @ go after it.
+
+
 Every video: title in its own code block + description in its own code block.
 Title: natural casing, one ALL CAPS word allowed, ends with skull emoji, under 70 chars.
 Description: 2 paragraphs, 2-3 sentences EACH, educative, explains what happens, SEO keywords,
