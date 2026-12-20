@@ -60,3 +60,10 @@ score each on the 20-point rubric, show the ranked table, then edit. The campaig
 ## Captions (ALWAYS, every video sent)
 Read `CAPTION_RULES.txt` before writing any title/description. Tags per client are there (BYB: `#TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot`; Pop-Darts: @popdartsgame, "Get Popdarts for Christmas", `#PopDartsChristmas #ClipHouse`). Describe only what really happens in the clip.
 
+
+## Delivery order (ALWAYS, every batch, user 2026-12-20)
+Batch downloads come out in random order, so ALWAYS:
+1. Copy the batch into `deliver/<batch>/` renamed `01 - <name>.mp4`, `02 - ...` (zero-padded, in send order).
+2. Zip it (`zip -0`) and send the ONE zip with SendUserFile (`deliver/` is gitignored; videos stay committed in their project folders).
+3. Paste titles + descriptions in the SAME numbered order (01, 02, ...), each as copyable code blocks, and write a
+   numbered `CAPTIONS.md` inside `deliver/<batch>/` too.
