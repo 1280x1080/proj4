@@ -33,6 +33,13 @@ Read `RENDER_NOTES_XS.md` before ANY XS build or render (build -> re-key -> crop
   t = the 80% frame; byb.py adds the synced sfx itself (green -> ding, red -> fah, first loud point on the 80% frame).
   Also use Swoosh IN at the start and Camera Flash (`k='cflash'`) on key cuts.
 
+## Flashes + SFX placement (ALWAYS, every edit, user 2026-12-20)
+Follow `.claude/skills/color-flash-sfx/SKILL.md` for WHERE / WHICH colour / WHEN: flash on the keyword's first syllable
+(never before), ~1 per 5 s, none <1 s apart, first one at 1.3-5 s, something hitting in the last 5 s, SFX at 0.0 s,
+every flash gets an SFX, flash colour = caption highlight colour, vary the SFX.
+The EFFECT itself stays the user's CapCut replicas (green/red Colour Flash, Camera Flash = the white/scene-jump flash).
+Note: `scripts/check_flash_sfx.py` misses our CapCut flashes (80% opacity png, below its detection threshold); check by eye.
+
 ## Clip selection (ALWAYS, every Short / BYB / clipping campaign)
 Follow `.claude/skills/funny-shorts-clip-selection/SKILL.md` (user 2026-12-20): scan the whole source, log 5+ candidates,
 score each on the 20-point rubric, show the ranked table, then edit. The campaign's own workflow/template still decides HOW to edit.
