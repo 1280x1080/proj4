@@ -48,11 +48,12 @@ Title/description FORMAT (user 2026-12-20, permanent, overrides the skill's desc
 Client rules in CAPTION_RULES.txt (required tags, @, wording) ALWAYS win.
 
 ## Delivery order (ALWAYS, every batch, user 2026-12-20)
-Batch downloads come out in random order, so ALWAYS:
-1. Copy the batch into `deliver/<batch>/` renamed `01 - <name>.mp4`, `02 - ...` (zero-padded, in send order).
-2. Zip it (`zip -0`) and send the ONE zip with SendUserFile (`deliver/` is gitignored; videos stay committed in their project folders).
-3. Paste titles + descriptions in the SAME numbered order (01, 02, ...), each as copyable code blocks, and write a
-   numbered `CAPTIONS.md` inside `deliver/<batch>/` too.
+NO zip. Send the videos in chat, in order:
+1. Copy the batch into `deliver/<batch>/` renamed `01 - <name>.mp4`, `02 - ...` (zero-padded, in send order; `deliver/` is gitignored,
+   videos stay committed in their project folders).
+2. Send them ONE SendUserFile call per video, one after another (01, 02, ...), caption = "<NN> - <title>".
+3. Paste titles + descriptions in the SAME numbered order, each as copyable code blocks, and write a numbered
+   `CAPTIONS.md` inside `deliver/<batch>/` too.
 
 ## Campaign clips (Bad Taste / CoCo Jones / TimTheTatman / other clipping campaigns)
 - Renderer: `campaigns/dec20/camp.py` (scratch copy `bin/camp.py`), specs in `campaigns/dec20/specs/`.
