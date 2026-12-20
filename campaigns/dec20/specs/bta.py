@@ -2,7 +2,7 @@ S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = KSRC = '/dev/shm/k/bta.mkv'; WORDS = S + '/camp10/clips/bta.json'
 O = 740.0
 def r(t): return round(t - O, 3)
-CAP_Y = 1340
+CAP_Y = 960
 LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; TITLE_SIZE = 64
 TITLE = ['Everyone blamed *HER* but he', 'had the mayo dessert {1f62d}{1f64f}']
 WM = (S + '/camp10/src/wm.png', 540, 1572, 520)
@@ -11,7 +11,7 @@ GRADE = dict(c=1.06, s=1.10, warm=0.0)
 MUSIC = ('@mistfulplays “sus” EXTENDED version ｜ start from 0.00.mp3', 0.0, -13)
 def C(cx, h=1080, cy=540): return (cx, cy, h)
 SEGS = [
-    dict(s0=r(810.22), s1=r(811.70), cams=[(0, C(1000, 1000, 520), 0)]),
+    dict(s0=r(810.22), s1=r(811.70), cams=[(0, C(1000, 820, 650), 0)]),
     dict(s0=r(813.92), s1=r(814.72), cams=[(0, C(1100), 0)]),
     dict(s0=r(756.54), s1=r(759.05), cams=[(0, C(960), 0)]),
     dict(s0=r(875.58), s1=r(879.95), cams=[(0, C(720), 0)]),
@@ -19,7 +19,7 @@ SEGS = [
     dict(s0=r(891.00), s1=r(892.98), cams=[(0, C(1000), 0)]),
     dict(s0=r(898.00), s1=r(900.67), cams=[(0, C(960), 0)]),
     dict(s0=r(900.67), s1=r(908.60), cams=[(0, C(900), 0)]),
-    dict(s0=r(944.81), s1=r(945.90), cams=[(0, C(900, 1000, 500), 0)]),
+    dict(s0=r(944.81), s1=r(945.90), cams=[(0, C(900, 900, 450), 0)]),
 ]
 def events(et):
     return [

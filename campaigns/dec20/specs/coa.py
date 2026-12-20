@@ -17,4 +17,5 @@ def events(et):
         dict(k='sfx', f='ding sfx.mp3', t=0.0, db=-10, start=True),
         dict(k='cflash', t=et(50.95, 1), db=0),
         dict(k='cflash', t=et(62.85, 2), db=0),
+        dict(k='flash', c='green', t=et(57.80, 1)),
     ]
