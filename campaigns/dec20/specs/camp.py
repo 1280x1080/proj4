@@ -109,7 +109,7 @@ for i, sg in enumerate(SEGS):
         t0 = E[i] + max(a, sg['s0']) - sg['s0']
         nxt = (E[i] + ws[j + 1][0] - sg['s0']) if j + 1 < len(ws) else E[i] + sg['s1'] - sg['s0']
         t1 = min(E[i] + min(b, sg['s1']) - sg['s0'] + 0.15, nxt)
-        if nxt - t0 > 0.9: t1 = min(t1, t0 + 0.7)
+        if nxt - t0 > 0.9 and not spec.get('CAP_HOLD'): t1 = min(t1, t0 + 0.7)
         t1 = max(t1, t0 + 0.12)
         txt = re.sub(r'[,.?!"]+$', '', w)
         prevw = ws[j - 1][2] if j > 0 else (caps_prev[0] if caps_prev else '.')
