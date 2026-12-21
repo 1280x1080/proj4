@@ -24,8 +24,8 @@ def events(et):
         dict(k='sfx', f='akward sfx.mp3', t=0.0, db=-10, start=True),
         dict(k='flash', c='red', t=et(r(51.98), 0)),
         dict(k='cflash', t=et(r(11.57), 1)),
-        dict(k='ipop', img='an iq too high.jpeg', t=et(r(23.00), 2), ax=0.0, sfx='vine-boom.mp3', db=-10),
+        dict(k='ipop', img='an iq too high.jpeg', t=et(r(23.00), 2), ax=0.0, sfx='vine-boom.mp3'),
         dict(k='flash', c='red', t=et(r(38.32), 5)),
         dict(k='flash', c='red', t=et(r(48.28), 6)),
-        dict(k='ipop', img='patrick star water jug head.jpeg', t=et(r(50.68), 6), sfx='windows-error-sound_9PcNR0C.mp3', db=-9),
+        dict(k='ipop', img='patrick star water jug head.jpeg', t=et(r(50.68), 6), sfx='windows-error-sound_9PcNR0C.mp3'),
     ]

@@ -42,9 +42,22 @@ KEYS = np.array([
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_SFX = os.path.join(HERE, 'shock sfx.mp3')
 
-def prepare(img, w, h, ax=0.5, ay=0.5):
-    """cover-fit an RGB(A) image into w x h (scale to fill, crop; ax/ay 0..1 = which part stays, 0.5 = centre). returns float32."""
-    ih, iw = img.shape[:2]; s = max(w / iw, h / ih)
+def prepare(img, w, h, ax=0.5, ay=0.5, fit='auto', bg=0):
+    """fit an RGB(A) image into w x h, never stretched. returns float32.
+    fit='cover'  : scale to fill, crop (ax/ay 0..1 = which part stays, 0.5 = centre)
+    fit='contain': whole image visible, centred, rest filled with bg (black)
+    fit='auto'   : cover, unless cover would cut more than 15 % of the image -> contain (user 2026-12-21: the whole
+                   pop-up must be visible, e.g. 'an iq too high' keeps the raven)"""
+    ih, iw = img.shape[:2]
+    if fit == 'auto':
+        fit = 'contain' if min(w / iw, h / ih) / max(w / iw, h / ih) < 0.85 else 'cover'
+    if fit == 'contain':
+        s = min(w / iw, h / ih); nw, nh = max(1, round(iw * s)), max(1, round(ih * s))
+        r = cv2.resize(img[..., :3], (nw, nh), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
+        out = np.full((h, w, 3), bg, np.float32); y0 = (h - nh) // 2; x0 = (w - nw) // 2
+        out[y0:y0 + nh, x0:x0 + nw] = r
+        return out
+    s = max(w / iw, h / ih)
     r = cv2.resize(img[..., :3], (max(w, round(iw * s)), max(h, round(ih * s))), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
     y0 = int(round((r.shape[0] - h) * ay)); x0 = int(round((r.shape[1] - w) * ax))
     return r[y0:y0 + h, x0:x0 + w].astype(np.float32)
@@ -88,12 +101,12 @@ def main():
     ap.add_argument('bg'); ap.add_argument('img'); ap.add_argument('out')
     ap.add_argument('--at', type=float, default=0.0); ap.add_argument('--dur', type=float, default=1.0)
     ap.add_argument('--in', dest='tin', type=float, default=0.3); ap.add_argument('--out', dest='tout', type=float, default=0.6)
-    ap.add_argument('--box', default='auto'); ap.add_argument('--sfx', default=DEFAULT_SFX); ap.add_argument('--sfx-db', type=float, default=0.0)
+    ap.add_argument('--fit', default='auto'); ap.add_argument('--box', default='auto'); ap.add_argument('--sfx', default=DEFAULT_SFX); ap.add_argument('--sfx-db', type=float, default=0.0)
     a = ap.parse_args()
     w, h, fps, rate = probe(a.bg)
     box = find_box(a.bg, w, h, a.at) if a.box == 'auto' else (0, 0, w, h) if a.box == 'full' else tuple(int(v) for v in a.box.split(','))
     x0, y0, bw, bh = box; print('popup box', box, file=sys.stderr)
-    pop = prepare(cv2.cvtColor(cv2.imread(a.img, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB), bw, bh)
+    pop = prepare(cv2.cvtColor(cv2.imread(a.img, cv2.IMREAD_COLOR), cv2.COLOR_BGR2RGB), bw, bh, fit=a.fit)
     has_a = bool(subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', a.bg],
                                 capture_output=True, text=True).stdout.strip())
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{w}x{h}', '-r', rate, '-i', '-', '-i', a.bg]

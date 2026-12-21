@@ -25,8 +25,8 @@ def events(et):
         dict(k='flash', c='red', t=et(r(37.54), 0)),
         dict(k='cflash', t=et(r(13.42), 1)),
         dict(k='flash', c='red', t=et(r(17.24), 1)),
-        dict(k='ipop', img='speed trying not to scream.jpeg', t=et(r(24.50), 2), sfx='shock sfx.mp3', db=-9),
+        dict(k='ipop', img='speed trying not to scream.jpeg', t=et(r(24.50), 2), sfx='shock sfx.mp3'),
         dict(k='flash', c='red', t=et(r(34.96), 6)),
         dict(k='flash', c='green', t=et(r(38.34), 6)),
-        dict(k='ipop', img='absolute cinema.jpeg', t=et(r(40.18), 6), sfx='vine-boom.mp3', db=-10),
+        dict(k='ipop', img='absolute cinema.jpeg', t=et(r(40.18), 6), sfx='vine-boom.mp3'),
     ]

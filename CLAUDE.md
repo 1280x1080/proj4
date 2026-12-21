@@ -44,6 +44,18 @@ Note: `scripts/check_flash_sfx.py` misses our CapCut flashes (80% opacity png, b
 Follow `.claude/skills/funny-shorts-clip-selection/SKILL.md` (user 2026-12-20): scan the whole source, log 5+ candidates,
 score each on the 20-point rubric, show the ranked table, then edit. The campaign's own workflow/template still decides HOW to edit.
 
+## Rate BEFORE editing (ALWAYS, user 2026-12-21) - one linear workflow, no takebacks / reruns
+Before editing ANY clip: imagine the finished edit beat by beat (hook, story, payoff, what the viewer sees and hears) and
+rate it as a HUMAN viewer would (not me): is it actually funny / entertaining to a normal person scrolling? Only edit clips
+that pass. A plain "it happened" clip (e.g. someone just renamed themselves) is NOT entertaining: skip it before editing.
+Never cut words, and never cut so the meaning/context changes or the viewer loses what's going on. Check transcripts at every
+cut BEFORE rendering so the first render is the final one.
+
+## SFX loudness (ALWAYS, user 2026-12-21)
+SFX (fah, ding, booms, pop-up sfx) must stay audible but QUIETER than the person speaking, never covering words.
+Over speech: extra low (camp.py ducks any sfx that starts on a spoken word). Use the SFX from EDITING RESOURCES V2 > SFX
+(= scratchpad `res/sfx`), varied, per the color-flash-sfx skill.
+
 ## Captions (ALWAYS, every video sent)
 Read `CAPTION_RULES.txt` before writing any title/description (per-client tags live there). Describe only what really happens in the clip.
 Title/description FORMAT (user 2026-12-20, permanent, overrides the skill's description format):
@@ -66,7 +78,8 @@ NO zip. Send the videos in chat, in order:
 - Renderer: `campaigns/dec20/camp.py` (scratch copy `bin/camp.py`), specs in `campaigns/dec20/specs/`.
 - ALL campaign videos are 1:1 style (user 2026-12-20): video in a square window y 420-1500 on a 1080x1920 black canvas.
 - Image pop-ups WITH a background (whop ai v2 > EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS, pick by its docx guide) = CapCut aggressive pop-up
-  replica `anims/capcut_popup_punch` (swoosh in 0.3 + fade out 0.6, sfx on frame 1); camp.py event `dict(k='ipop', img=..., t=..., sfx=...)`.
+  replica `anims/capcut_popup_punch` (swoosh in 0.3 + fade out 0.6, sfx on frame 1). The WHOLE image must stay visible
+  (fit auto: contain when cover would crop >15 %, e.g. 'an iq too high' keeps the raven; never stretch); camp.py event `dict(k='ipop', img=..., t=..., sfx=...)`.
 - Animations: ONLY the CapCut replicas (Swoosh IN + ding/awkward sfx at start, Camera Flash with its sfx on key cuts,
   green/red Colour Flash, Color Bounce captions in CapCut Montserrat). Never invent own animations.
 - 4K + Rich Color filter is BYB only.
