@@ -73,6 +73,26 @@ Before writing anything:
 - **Lowercase is fine** in Comedy, Lifestyle, Beauty and DIY.
 - **Never claim something the clip doesn't show.**
 
+### On-screen hook text (the title burned into the video) — user's lessons, 2026-12-21
+The on-screen text is the hook. It must create a "WAIT, WHAT?" in the first second, so the viewer
+has to watch to find out. Rules learned from the user's own rewrites:
+- **Lead with the contradiction, not the plain action.** Name WHO they are when it clashes with
+  WHAT they do. "she ate meat for $250" -> viewer thinks "so what, normal". "Vegan ate MEAT for
+  $250" -> "a VEGAN ate meat??" -> must watch.
+- **Put the action in the place where it's forbidden.** "Bro ate his DOG in a VEGAN class":
+  the setting (vegan class) makes the act (eating meat, and worse, his dog) insane, and the
+  viewer wants to see the room's reaction.
+- **Hint at the consequence, hide the cause.** "Bro is going to hell" / "Bro aint gonna see the
+  gate": a verdict with no reason. The viewer needs the whole video to learn what he did.
+- **Hide the reveal behind a CAPS pronoun.** "Bro interrupted the class for THIS": THIS is not
+  explained, but the caps say the reason is insane.
+- **Tease, don't spoil the payoff.** "and then this happened..." beats telling the ending
+  ("and never got paid").
+- **Talk like a viewer:** "Bro", "fr", "aint". Short, casual, slangy.
+- **Color the shock words:** the contradiction or money word gets a highlight colour (green for
+  money/good, red for the bad/insane word). Keep the user's emoji choice.
+- Test: read it as a stranger. If the reaction is "ok, and?", rewrite it until it is "WAIT WHAT?".
+
 ## Step 3: Description
 
 Read 5–10 from the same topic first:

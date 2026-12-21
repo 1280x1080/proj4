@@ -7,7 +7,7 @@ def r(t):
     raise ValueError(t)
 CAP_Y = 1300
 LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; TITLE_SIZE = 58
-TITLE = ['He won *$10K* and refused', 'to split it with them {1f62d}{1f64f}']
+TITLE = ['Bro is going to hell {1f62d}{1f64f}']
 WM = (S + '/nico/wm.png', 540, 1580, 330)
 WORDFIX = {}
 SEED = 21; SPD, PITCH = 1.05, 1.07; SWOOSH = True

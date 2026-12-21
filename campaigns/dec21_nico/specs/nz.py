@@ -4,7 +4,7 @@ O = 700.0
 def r(t): return round(t - O, 3)
 CAP_Y = 1300
 LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; TITLE_SIZE = 58
-TITLE = ['He turned the whole class *RED*', 'then said "I didnt touch it" {1f62d}']
+TITLE = ['Bro interrupted the', 'class for THIS {1f62d}']
 WM = (S + '/nico/wm.png', 540, 1580, 330)
 WORDFIX = {}
 SEED = 21; SPD, PITCH = 1.05, 1.07; SWOOSH = True
