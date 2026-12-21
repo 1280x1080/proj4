@@ -42,11 +42,11 @@ KEYS = np.array([
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_SFX = os.path.join(HERE, 'shock sfx.mp3')
 
-def prepare(img, w, h):
-    """cover-fit an RGB(A) image into w x h (scale to fill, centre crop). returns float32 RGB."""
+def prepare(img, w, h, ax=0.5, ay=0.5):
+    """cover-fit an RGB(A) image into w x h (scale to fill, crop; ax/ay 0..1 = which part stays, 0.5 = centre). returns float32."""
     ih, iw = img.shape[:2]; s = max(w / iw, h / ih)
     r = cv2.resize(img[..., :3], (max(w, round(iw * s)), max(h, round(ih * s))), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_CUBIC)
-    y0 = (r.shape[0] - h) // 2; x0 = (r.shape[1] - w) // 2
+    y0 = int(round((r.shape[0] - h) * ay)); x0 = int(round((r.shape[1] - w) * ax))
     return r[y0:y0 + h, x0:x0 + w].astype(np.float32)
 
 def state(t, dur=1.0, tin=0.3, tout=0.6):

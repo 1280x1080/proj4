@@ -65,6 +65,8 @@ NO zip. Send the videos in chat, in order:
 ## Campaign clips (Bad Taste / CoCo Jones / TimTheTatman / other clipping campaigns)
 - Renderer: `campaigns/dec20/camp.py` (scratch copy `bin/camp.py`), specs in `campaigns/dec20/specs/`.
 - ALL campaign videos are 1:1 style (user 2026-12-20): video in a square window y 420-1500 on a 1080x1920 black canvas.
+- Image pop-ups WITH a background (whop ai v2 > EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS, pick by its docx guide) = CapCut aggressive pop-up
+  replica `anims/capcut_popup_punch` (swoosh in 0.3 + fade out 0.6, sfx on frame 1); camp.py event `dict(k='ipop', img=..., t=..., sfx=...)`.
 - Animations: ONLY the CapCut replicas (Swoosh IN + ding/awkward sfx at start, Camera Flash with its sfx on key cuts,
   green/red Colour Flash, Color Bounce captions in CapCut Montserrat). Never invent own animations.
 - 4K + Rich Color filter is BYB only.

@@ -70,6 +70,11 @@ for _e in list(EV):
     if _e['k'] == 'cflash':
         EV.append(dict(k='sfx', f='camera flash cut.wav', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), db=_e.get('db', 0), start=True))   # pre-cut 0.10-0.40 s (atrim in the graph stalled ffmpeg)
 
+sys.path.insert(0, '/home/user/proj4/anims/capcut_popup_punch'); import popup_punch as _pp
+for _e in list(EV):
+    if _e['k'] == 'ipop' and _e.get('sfx', 'shock sfx.mp3'):   # sfx starts on the popup's first frame (CapCut timeline)
+        EV.append(dict(k='sfx', f=_e.get('sfx', 'shock sfx.mp3'), t=_e['t'], db=_e.get('db', -8), start=True))
+
 def seg_at(t):
     for i in range(len(SEGS) - 1, -1, -1):
         if t >= E[i] - 1e-9: return i
@@ -399,6 +404,14 @@ def render(k, src):
             if a > 0:
                 col = CF_GREEN if ev['c'] == 'green' else CF_RED
                 win = np.clip(win.astype(np.float32) * (1 - a) + col * a + 0.5, 0, 255).astype(np.uint8)
+    # CapCut aggressive image pop-up (anims/capcut_popup_punch): swoosh in 0.3 s + linear fade out 0.6 s, cover-fit on the window
+    for ev in EV:
+        if ev['k'] == 'ipop':
+            tr = (t - ev['t']) / SPD
+            if 0 <= tr < ev.get('dur', 1.0):
+                if '_pop' not in ev:
+                    ev['_pop'] = _pp.prepare(cv2.imread(S + '/ipop/' + ev['img']), W, WH, ev.get('ax', 0.5), ev.get('ay', 0.5))
+                win = _pp.frame_at(win, ev['_pop'], tr, ev.get('dur', 1.0))
     # pop-ups (V2)
     for ev in EV:
         if ev['k'] == 'pop' and ev['t0'] - 0.001 <= t < ev['t1']:
