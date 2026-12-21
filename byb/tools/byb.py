@@ -449,7 +449,26 @@ def vol(p, ss=None, dur=None):
     mv = float(re.search(r'mean_volume: (-?[\d.]+)', r).group(1)); mx = float(re.search(r'max_volume: (-?[\d.]+)', r).group(1))
     return mv, mx
 
+def speaking(t_edit, win=0.5):
+    """True if someone is talking in the edit between t_edit and t_edit+win (source-time words mapped through SEGS)."""
+    for i, sg in enumerate(SEGS):
+        if 'hook' in sg: continue
+        a = sg['s0'] + max(0.0, t_edit - E[i]); b = sg['s0'] + (t_edit + win - E[i])
+        if b <= sg['s0'] or a >= sg['s1']: continue
+        b = min(b, sg['s1'])
+        if any(w0 < b and w1 > a for (w0, w1, _w) in WORDS): return True
+    return False
+
+def act_rms(path, ss=0, dur=None, pct=70):
+    """loudness of the active part of a file (dB RMS of 0.1 s frames above -45 dB, given percentile)."""
+    cmd = ['ffmpeg', '-v', 'error', '-ss', str(ss or 0)] + (['-t', str(dur)] if dur else []) + ['-i', path, '-ac', '1', '-ar', '16000', '-f', 's16le', '-']
+    a = np.frombuffer(subprocess.check_output(cmd), np.int16).astype(np.float32) / 32768
+    fr = a[:len(a) // 1600 * 1600].reshape(-1, 1600)
+    db = 20 * np.log10(np.sqrt((fr ** 2).mean(1)) + 1e-9); db = db[db > -45]
+    return float(np.percentile(db, pct)) if len(db) else -30.0
+
 def build_audio(wav):
+    SPEECH_REF = float(np.median([act_rms(SRC, sg['s0'], sg['s1'] - sg['s0'], 70) for sg in SEGS if 'hook' not in sg]))
     ins = ['-i', SRC]; fl = []; n = 1; BLEEPS = []
     parts = []
     dmean0, _ = vol(SRC)
@@ -475,7 +494,8 @@ def build_audio(wav):
         if ev['k'] != 'sfx': continue
         p = S + '/res/sfx/' + ev['f']; po = peak_off(p); _, smax = vol(p)
         start = ev['t'] - po if not ev.get('start') else ev['t']
-        g = (dmax + ev.get('db', -6)) - smax
+        # user 2026-12-21: sfx audible but QUIETER than the voice, extra low over speech
+        g = SPEECH_REF + ev.get('rel', -4.0) - (4.0 if speaking(start) else 0.0) - act_rms(p, ev.get('ss', 0), ev.get('dur'), 90)
         trim = f"atrim=start={ev.get('ss', 0) + max(0, -start):.3f}," if (start < 0 or ev.get('ss')) else ''
         dl = int(max(0, start) * 1000)
         dur = f",atrim=0:{ev['dur']}" if ev.get('dur') else ''
