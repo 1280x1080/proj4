@@ -89,8 +89,9 @@ has to watch to find out. Rules learned from the user's own rewrites:
 - **Tease, don't spoil the payoff.** "and then this happened..." beats telling the ending
   ("and never got paid").
 - **Talk like a viewer:** "Bro", "fr", "aint". Short, casual, slangy.
-- **Color the shock words:** the contradiction or money word gets a highlight colour (green for
-  money/good, red for the bad/insane word). Keep the user's emoji choice.
+- **Use several colours, not one** (user 2026-12-21): ONLY lime green, red and light cyan.
+  Light cyan = who (Bro / Vegan), red = the bad/insane word (MEAT, DOG, hell, THIS), lime green =
+  money or the clash/action word ($250, VEGAN, interrupted). Keep the user's emoji choice.
 - Test: read it as a stranger. If the reaction is "ok, and?", rewrite it until it is "WAIT WHAT?".
 
 ## Step 3: Description

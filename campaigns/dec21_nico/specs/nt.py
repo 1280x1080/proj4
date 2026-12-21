@@ -4,7 +4,7 @@ O = 550.0
 def r(t): return round(t - O, 3)
 CAP_Y = 1300
 LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; TITLE_SIZE = 58
-TITLE = ['Vegan ate ^MEAT ^for ^$250', 'and then this happened... {1f62d}{1f64f}']
+TITLE = ['%Vegan ate *MEAT for ^$250', 'and then this happened... {1f62d}{1f64f}']
 WM = (S + '/nico/wm.png', 540, 1580, 330)
 WORDFIX = {}
 SEED = 21; SPD, PITCH = 1.05, 1.07; SWOOSH = True

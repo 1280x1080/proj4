@@ -186,13 +186,13 @@ def cap_frame(txt, col, ms):
     return im
 
 # ---------------------------------------------------------------- title
-RED_T = (240, 30, 40, 255); GREEN_T = (60, 235, 60, 255); YEL_T = (255, 222, 0, 255)
+RED_T = (240, 30, 40, 255); GREEN_T = (130, 255, 20, 255); CYAN_T = (110, 235, 255, 255); YEL_T = (255, 222, 0, 255)   # lime green, light cyan (user 2026-12-21)
 TS = spec.get('TITLE_STYLE', 'plain')   # plain (white on black bar) | bar_white | box_white | box_black | stroke
 TFS = spec.get('TITLE_SIZE', 58)
 def _emo(code, h):
     im = Image.open(EMO + code + '.png').convert('RGBA'); return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
 def make_title(lines):
-    # markup: ^green *red ~yellow word, ALL CAPS word -> red, {code} = Apple emoji png
+    # markup: ^lime green *red %light cyan ~yellow word, ALL CAPS word -> red, {code} = Apple emoji png
     f = cc(TFS); pitch = int(TFS * 1.08)
     dark = TS in ('bar_white', 'box_white')
     base = (0, 0, 0, 255) if dark else (255, 255, 255, 255)
@@ -206,8 +206,9 @@ def make_title(lines):
             if tk.startswith('{'): items.append(('E', tk[1:-1])); continue
             for j, w in enumerate(tk.split(' ')):
                 if w == '': items.append(('T', ' ', base)); continue
-                core = w.strip('*^~')
+                core = w.strip('*^~%')
                 if w.startswith('^'): col = green
+                elif w.startswith('%'): col = CYAN_T if not dark else (0, 150, 190, 255)
                 elif w.startswith('~'): col = YEL_T if not dark else (230, 160, 0, 255)
                 elif w.startswith('*') or (len(core.strip("$,.!?'")) > 1 and core.strip("$,.!?'").isupper() and core.strip("$,.!?'").isalpha()): col = red
                 else: col = base
