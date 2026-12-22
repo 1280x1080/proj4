@@ -1,6 +1,6 @@
 S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = KSRC = '/dev/shm/k/winB.mkv'; WORDS = S + '/tfue/winB.json'
-LAYOUT = 'split'; SPLIT_T = 0; FT = 840; SPLIT_B = 1920; FACE = (1500, 246, 298, 232); TITLE_STYLE = 'box_white'; TITLE_SIZE = 54; TITLE_UP = 75; CAP_Y = 1120
+LAYOUT = 'split'; SPLIT_T = 0; FT = 840; SPLIT_B = 1920; FACE = (1500, 246, 298, 232); TITLE_STYLE = 'stroke'; TITLE_SIZE = 58; TITLE_UP = 75; CAP_Y = 1120
 TITLE = ['*1 *GUY left in a ^$100K cup', 'and NOBODY can find him {1f62d}{1f64f}']
 SEED = 404; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.05, s=1.06, warm=0.0)

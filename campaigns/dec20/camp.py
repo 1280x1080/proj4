@@ -194,6 +194,9 @@ def cap_frame(txt, col, ms):
 RED_T = (240, 30, 40, 255); GREEN_T = (130, 255, 20, 255); CYAN_T = (110, 235, 255, 255); YEL_T = (255, 222, 0, 255)   # lime green, light cyan (user 2026-12-21)
 TS = spec.get('TITLE_STYLE', 'plain')   # plain (white on black bar) | bar_white | box_white | box_black | stroke
 TFS = spec.get('TITLE_SIZE', 58)
+# facecam/gameplay split that fills the screen: title sits exactly on the border of the two parts (user 2026-12-22)
+MID = LAYOUT == 'split' and not spec.get('SPLIT_T', 0)
+if MID: TS = 'stroke'   # yellow line is unreadable on a white box
 def _emo(code, h):
     im = Image.open(EMO + code + '.png').convert('RGBA'); return im.resize((int(im.width * h / im.height), h), Image.LANCZOS)
 def make_title(lines):
@@ -204,7 +207,7 @@ def make_title(lines):
     red = (225, 20, 30, 255) if dark else RED_T
     green = (40, 200, 40, 255) if dark else GREEN_T
     rows = []
-    for ln in lines:
+    for li, ln in enumerate(lines):
         toks = re.split(r'(\{[0-9a-f-]+\})', ln); items = []
         for tk in toks:
             if not tk: continue
@@ -220,6 +223,7 @@ def make_title(lines):
                 items.append(('T', core, col))
                 items.append(('T', ' ', base))
         while items and items[-1][0] == 'T' and items[-1][1] == ' ': items.pop()
+        if MID and li > 0: items = [(it[0], it[1], YEL_T) if it[0] == 'T' else it for it in items]   # seam title: whole 2nd line yellow (user 2026-12-22)
         wsum = sum(f.getlength(it[1]) if it[0] == 'T' else TFS * 1.02 for it in items)
         rows.append((items, wsum))
     st = 6 if TS == 'stroke' else 0
@@ -488,7 +492,8 @@ def render(k, src):
         ST = spec.get('SPLIT_T', 0); can[ST:WT] = top
         ta = np.asarray(TITLE)
         if ST: blit_at(can, ta, 0, ST - 17 - (ta.shape[0] - 30))   # title on the black above the box
-        else: blit_at(can, ta, 0, WT - spec.get('TITLE_UP', 40))
+        else:   # centre of the VISIBLE title (alpha bbox) = the border
+            ys = np.where(ta[..., 3].max(axis=1) > 128)[0]; blit_at(can, ta, 0, WT - int(round((ys[0] + ys[-1]) / 2)))
     if WM is not None: blit(can, Image.fromarray(WM[0]), WM[1], WM[2])
     if capim is not None and spec.get('CAP_CANVAS'): blit(can, capim, W / 2, spec['CAP_Y'], 1.0, 1.0)   # e.g. centred on the facecam/gameplay split
     return can

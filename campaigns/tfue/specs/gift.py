@@ -1,7 +1,7 @@
 S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = KSRC = '/dev/shm/k/gift.mkv'; WORDS = S + '/tfue/gift.json'
 LAYOUT = 'split'; SPLIT_T = 0; FT = 840; SPLIT_B = 1920; FACE = (90, 36, 326, 254); TITLE_STYLE = 'stroke'; TITLE_SIZE = 62; TITLE_UP = 150; CAP_Y = 1120
-TITLE = ['NEVER let %Ron near', 'the ^gift ^button {1f62d}{1f64f}']
+TITLE = ['NEVER let %Ron near', 'the gift button {1f62d}{1f64f}']
 SEED = 402; SPD, PITCH = 1.05, 1.06; SWOOSH = True
 GRADE = dict(c=1.05, s=1.08, warm=0.0)
 MUSIC = ('fat little chud song.mp3', 0.0, -15)
