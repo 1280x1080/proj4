@@ -1,7 +1,7 @@
 S = '/tmp/claude-0/s/873993270388/scratchpad'
 SRC = KSRC = '/dev/shm/k/winA.mkv'; WORDS = S + '/tfue/winA.json'
 LAYOUT = 'split'; SPLIT_T = 0; FT = 840; SPLIT_B = 1920; FACE = (1500, 246, 298, 232); TITLE_STYLE = 'stroke'; TITLE_SIZE = 58; TITLE_UP = 150; CAP_Y = 1120
-TITLE = ['%Tfue made a ^$100K tournament', 'and won his OWN game {1f62d}{1f64f}']
+TITLE = ['%Tfue made a ^$100K tournament', 'and won his *OWN game {1f62d}{1f64f}']
 SEED = 403; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.05, s=1.06, warm=0.0)
 MUSIC = ('Ogryzek - AURA (PHONK).mp3', 0.0, -15)

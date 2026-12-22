@@ -207,7 +207,9 @@ def make_title(lines):
     red = (225, 20, 30, 255) if dark else RED_T
     green = (40, 200, 40, 255) if dark else GREEN_T
     rows = []
+    base0 = base
     for li, ln in enumerate(lines):
+        base = (251, 255, 0, 255) if MID and li > 0 else base0   # seam title: 2nd line's normal words yellow, highlights keep their colour (user 2026-12-22)
         toks = re.split(r'(\{[0-9a-f-]+\})', ln); items = []
         for tk in toks:
             if not tk: continue
@@ -223,7 +225,6 @@ def make_title(lines):
                 items.append(('T', core, col))
                 items.append(('T', ' ', base))
         while items and items[-1][0] == 'T' and items[-1][1] == ' ': items.pop()
-        if MID and li > 0: items = [(it[0], it[1], YEL_T) if it[0] == 'T' else it for it in items]   # seam title: whole 2nd line yellow (user 2026-12-22)
         wsum = sum(f.getlength(it[1]) if it[0] == 'T' else TFS * 1.02 for it in items)
         rows.append((items, wsum))
     st = 6 if TS == 'stroke' else 0

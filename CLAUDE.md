@@ -80,7 +80,7 @@ NO zip. Send the videos in chat, in order:
 - Renderer: `campaigns/dec20/camp.py` (scratch copy `bin/camp.py`), specs in `campaigns/dec20/specs/`.
 - ALL campaign videos are 1:1 style (user 2026-12-20): video in a square window y 420-1500 on a 1080x1920 black canvas.
 - Titles on a facecam/gameplay split that fills the screen (user 2026-12-22): title sits EXACTLY on the border of the two parts
-  (centre of the title = the border), whole 2nd line YELLOW, highlights (red/lime/cyan) only in the 1st line. camp.py does it by itself when `SPLIT_T = 0`.
+  (centre of the title = the border), 2nd line's normal words YELLOW rgb(251,255,0), 1st line's normal words white, highlights (red/lime/cyan) keep their colour in both lines. camp.py does it by itself when `SPLIT_T = 0`.
 - Image pop-ups WITH a background (whop ai v2 > EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS, pick by its docx guide) = CapCut aggressive pop-up
   replica `anims/capcut_popup_punch` (swoosh in 0.3 + fade out 0.6, sfx on frame 1). The WHOLE image must stay visible
   (fit auto: contain when cover would crop >15 %, e.g. 'an iq too high' keeps the raven; never stretch); camp.py event `dict(k='ipop', img=..., t=..., sfx=...)`.
