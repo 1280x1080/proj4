@@ -74,7 +74,9 @@ NO zip. Send the videos in chat, in order:
 3. Paste titles + descriptions in the SAME numbered order, each as copyable code blocks, and write a numbered
    `CAPTIONS.md` inside `deliver/<batch>/` too.
 
-## Campaign clips (Bad Taste / CoCo Jones / TimTheTatman / other clipping campaigns)
+## Campaign clips (CoCo Jones / TimTheTatman / NicoIsCold / other clipping campaigns)
+- Bad Taste is DROPPED (user 2026-12-22): make no more of it, also not in "another set".
+- Tfue tournament: read `campaigns/tfue/STUDY.md` first.
 - Renderer: `campaigns/dec20/camp.py` (scratch copy `bin/camp.py`), specs in `campaigns/dec20/specs/`.
 - ALL campaign videos are 1:1 style (user 2026-12-20): video in a square window y 420-1500 on a 1080x1920 black canvas.
 - Image pop-ups WITH a background (whop ai v2 > EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS, pick by its docx guide) = CapCut aggressive pop-up
