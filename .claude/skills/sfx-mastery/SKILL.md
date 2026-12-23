@@ -26,7 +26,8 @@ Read when needed: `references/trigger-map.md` (trigger -> sound -> timing -> lou
 7. **Line up the sound's PEAK with the action, not the start of the file.** Trim the silence at the start.
    - Short sounds (ding, awkward, pop, shock, rizz, camera flash): first audible moment on the frame of the flash or word. Their peak follows 15 to 80 ms later, like in the references.
    - Slow sounds (risers, suspense, long builds): the peak or the end lands on the frame.
-   - `camp.py`: `start=True` puts the FILE start at `t`, so write `t = hit - start` with `start` from `sfx-library.md`. Without `start=True` it lines up the loudest peak. `flash`, `cflash` and `riser` events sync themselves.
+   - `camp.py`: `start=True` puts the FILE start at `t`, so write `t = hit - start` with `start` from `sfx-library.md`. Without `start=True` it lines up the loudest peak. `flash`, `cflash` and `riser` events sync themselves (a flash uses the first loudest moment, or the first audible one when the file peaks late, like money, tuco, wow).
+   - Transcript times can be wrong by more than 0.5 s on screams and laughs. Check the real start in the waveform and the face before placing anything on them.
 8. **Set the loudness so every word stays clear.** Values in the trigger map.
 9. **Export, measure again, fix.** `python3 scripts/check_plan.py VIDEO plan.json SFX_DIR --bg voicefree.wav`. Fix every gap over 67 ms.
 

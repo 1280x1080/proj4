@@ -27,3 +27,7 @@ Song: Ts Pmo for both videos (user 2026-12-23).
 Riser under the whole hook, its end = first frame of the camera flash, camera flash + its sfx covers the cut to the main video.
 camp.py does the sync: `dict(k='riser', t=et(<start>, 1)), dict(k='cflash', t=et(<start>, 1))` with the same t. No colour flash inside the hook (too close to the camera flash).
 Swoosh IN at 0.0 always keeps its awkward / ding sfx (CLAUDE.md), also when a riser runs under the hook.
+
+## SFX redone with the sfx-mastery skill (2026-12-23)
+Plans with a reason for every sound: `specs/sa_sfxplan.json`, `specs/sb_sfxplan.json`. Silent on purpose: normal cuts, screams, cuts with voice over them.
+Fixed: money sfx started 1.4 s before its flash (late-peak file), Minecraft hit 0.13 s late, scream caption 0.7 s late, hook now starts on the scream.

@@ -10,20 +10,21 @@ GRADE = dict(c=1.04, s=1.06, warm=0.0)
 MUSIC = ('Ts Pmo.mp3', 0.0, -7)
 G = (900, 600, 940); T = (960, 600, 760)
 SEGS = [
-    dict(s0=14.30, s1=16.45, cams=[(0, G, 0), (14.75, T, 0.25)]),
+    dict(s0=13.66, s1=16.45, cams=[(0, G, 0), (14.75, T, 0.25)]),      # hook starts ON the scream (13.70)
     dict(s0=4.10, s1=7.55, cams=[(0, G, 0)]),
     dict(s0=8.35, s1=19.00, cams=[(0, G, 0), (14.75, T, 0.25), (16.5, G, 0.25)]),
     dict(s0=21.00, s1=23.15, cams=[(0, G, 0)]),
     dict(s0=25.40, s1=27.20, cams=[(0, G, 0)]),
     dict(s0=29.20, s1=31.40, cams=[(0, G, 0)]),
 ]
+# SFX plan (sfx-mastery skill): every sound has a reason, normal cuts stay silent
 def events(et):
     return [
-        dict(k='sfx', f='akward sfx.mp3', t=0.0, start=True),
-        dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1)),
-        dict(k='flash', c='green', t=et(11.92, 2), sfx='money sfx.mp3'),
-        dict(k='flash', c='red', t=et(14.92, 2), sfx='metal-gear-solid-alert-sound-effect.mp3'),
-        dict(k='cflash', t=et(21.00, 3)),
-        dict(k='sfx', f='minecraft_hit_soundmp3converter.mp3', t=et(25.52, 4), start=True),
-        dict(k='flash', c='green', t=et(30.70, 5)),
+        dict(k='sfx', f='akward sfx.mp3', t=0.0, start=True, rel=-8),                          # Swoosh IN keeps its awkward (house rule)
+        dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1)),                       # hook -> main video, time jump (house rule)
+        dict(k='flash', c='green', t=et(10.78, 2), sfx='money sfx.mp3', sdur=0.6, rel=-6),     # "unless you got SOMETHING": she wants a bribe
+        dict(k='flash', c='red', t=et(13.50, 2), sfx='metal-gear-solid-alert-sound-effect.mp3', rel=-6, noduck=True),   # she SEES the thief, just before the scream. Never on the scream
+        # cut at 21.00: same chase, voice runs over it -> silent
+        dict(k='sfx', f='minecraft_hit_soundmp3converter.mp3', t=et(25.54, 4) - 0.13, start=True, rel=-7, noduck=True),  # hand touches the thief, just before "smack"
+        dict(k='flash', c='green', t=et(30.72, 5), sfx='correct sfx.mp3', rel=-6),             # "NICE try": base locked, she won
     ]

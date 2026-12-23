@@ -54,11 +54,17 @@ _FL = {}
 def _first_loud(f):
     if f not in _FL: _FL[f] = _cf.first_loud(S + '/res/sfx/' + f)
     return _FL[f]
+def _sync(f):
+    """point of the file that lands on the flash: first loudest moment (CapCut rule). Files that start quiet and peak late
+    (money, tuco, wow, suspense...) use the first audible moment, otherwise they would start long before the flash (user video 2026-12-23)."""
+    fl = _first_loud(f); x = np.abs(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'quiet', '-i', S + '/res/sfx/' + f, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32))
+    n = len(x) // 480; e = np.sqrt((x[:n * 480].reshape(n, 480) ** 2).mean(1)); st = float(np.where(e > e.max() * 10 ** (-25 / 20))[0][0] * 0.01)
+    return fl if fl - st <= 0.06 else st   # 2 frames
 for _e in list(EV):
     if _e['k'] == 'flash':   # CapCut colour flash (whop ai v2 > CapCut Animations Replicated > color_flash.py); t = the 80% frame
         _e.setdefault('d', 0.5 if _e['c'] == 'green' else 25 / 60)
         _sf = _e.get('sfx', 'ding sfx.mp3' if _e['c'] == 'green' else 'fahhh sfx.mp3')
-        if _sf: EV.append(dict(k='sfx', f=_sf, t=_e['t'] - _first_loud(_sf), db=_e.get('db', -4), start=True))
+        if _sf: EV.append(dict(k='sfx', f=_sf, t=_e['t'] - _sync(_sf), rel=_e.get('rel', -4.0), noduck=_e.get('noduck', False), start=True, **({'dur': _e['sdur']} if 'sdur' in _e else {})))
 for _e in list(EV):
     if _e['k'] == 'cflash':
         EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), rel=-2.0 + 7.0 + _e.get('rel', 0.0), noduck=True, start=True, ss=0.10, dur=0.30, nofade=True))   # user 2026-12-23: camera flash sfx +7 dB, never ducked

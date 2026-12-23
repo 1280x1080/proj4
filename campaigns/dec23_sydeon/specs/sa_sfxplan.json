@@ -1,0 +1,32 @@
+[
+ {
+  "t": 0.0,
+  "sfx": "akward sfx.mp3",
+  "why": "Swoosh IN"
+ },
+ {
+  "t": 2.507,
+  "sfx": "camera flash cut.wav",
+  "why": "hook into main video"
+ },
+ {
+  "t": 8.257,
+  "sfx": "money sfx.mp3",
+  "why": "SOMETHING = bribe"
+ },
+ {
+  "t": 10.848,
+  "sfx": "metal-gear-solid-alert-sound-effect.mp3",
+  "why": "she sees the thief"
+ },
+ {
+  "t": 18.267,
+  "sfx": "minecraft_hit_soundmp3converter.mp3",
+  "why": "hand hits the thief"
+ },
+ {
+  "t": 21.295,
+  "sfx": "correct sfx.mp3",
+  "why": "NICE try, she won"
+ }
+]
