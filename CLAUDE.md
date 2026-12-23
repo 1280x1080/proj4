@@ -83,6 +83,10 @@ NO zip. Send the videos in chat, in order:
 3. Paste titles + descriptions in the SAME numbered order, each as copyable code blocks, and write a numbered
    `CAPTIONS.md` inside `deliver/<batch>/` too.
 
+## Streamer Half (style name, user 2026-12-23)
+"Streamer Half" = two POVs split top / bottom with the title on the cut line. Follow `STREAMER_HALF.md` (complete: rules, numbers, script): title font **Bebas Neue**,
+line 1 white, line 2 yellow, red / lime / cyan highlights. Render with the script inside that file, not camp.py. Sync the 2nd person by the LOWEST offset (their own voice), else their lips are early.
+
 ## Campaign clips (CoCo Jones / TimTheTatman / NicoIsCold / other clipping campaigns)
 - Bad Taste is DROPPED (user 2026-12-22): make no more of it, also not in "another set".
 - Tfue tournament: read `campaigns/tfue/STUDY.md` first.

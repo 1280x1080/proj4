@@ -1,3 +1,4 @@
+fonts/BebasNeue-Regular.otf
 fonts/CapcutMontserrat.ttf
 fonts/LEMONMILK-Bold.otf
 hooks/1 of 1 whos the man.mp4

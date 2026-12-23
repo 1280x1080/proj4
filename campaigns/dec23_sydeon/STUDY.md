@@ -32,3 +32,7 @@ Swoosh IN at 0.0 always keeps its awkward / ding sfx (CLAUDE.md), also when a ri
 Plans with a reason for every sound: `specs/sa_sfxplan.json`, `specs/sb_sfxplan.json`. Silent on purpose: normal cuts, screams, cuts with voice over them.
 2026-12-23 (user): kaching instead of correct (01 at 21.3) and money (02 at 15.0), slap sfx + purple flash rgb(161, 20, 222) on the smack (01 at 18.3).
 Fixed: money sfx started 1.4 s before its flash (late-peak file), Minecraft hit 0.13 s late, scream caption 0.7 s late, hook now starts on the scream.
+
+## Lip sync fix (2026-12-23)
+QuarterJade time = Sydeon time + 731.9 s was measured while Sydeon talks. While QuarterJade talks it is 0.49 s less (each hears the other late), so her lips were 0.49 s early in `2 SYDEON sister vbucks.mp4`,
+and the captions "You should" came up to 1 s early (word times fixed in `specs/sb.json`). `streamer_half/B - sister vbucks (Bebas).mp4` has both fixed. Rule: `STREAMER_HALF.md` step 2 and 3.
