@@ -68,6 +68,12 @@ def _sync(f):
     Files that peak late (money, kaching, tuco, wow...) would start long before the flash: use their first strong hit, else the first audible moment."""
     fl = _first_loud(f); p = S + '/res/sfx/' + f; hit = _cf.first_loud(p, 0.6); st = _cf.first_loud(p, 0.06)
     return fl if fl - st <= 0.15 else hit if hit - st <= 0.15 else st
+# Swoosh IN sound (user 2026-12-23: +7 dB, ding came too late). Awkward / ding at 0.0 are heard 0.03 s after the first frame (silence at the
+# start of the file is skipped), both at the same loudness, a bit over the voice and never ducked.
+SW_REL = {'akward sfx.mp3': -5.0, 'ding sfx.mp3': -1.0}
+for _e in EV:
+    if spec.get('SWOOSH') and _e['k'] == 'sfx' and _e.get('start') and _e['t'] == 0 and _e['f'] in SW_REL:
+        _e.update(t=0.03 - _cf.first_loud(S + '/res/sfx/' + _e['f'], 0.06), rel=SW_REL[_e['f']] + _e.get('swrel', 0.0), noduck=True)
 for _e in list(EV):
     if _e['k'] == 'flash':   # CapCut colour flash (whop ai v2 > CapCut Animations Replicated > color_flash.py); t = the 80% frame
         _e.setdefault('d', 0.5 if _e['c'] == 'green' else 25 / 60)

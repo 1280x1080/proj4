@@ -19,7 +19,7 @@ SEGS = [
 # SFX plan (sfx-mastery skill): every sound has a reason, normal cuts stay silent
 def events(et):
     return [
-        dict(k='sfx', f='ding sfx.mp3', t=0.0, start=True, rel=-8),                            # Swoosh IN keeps its ding (house rule)
+        dict(k='sfx', f='ding sfx.mp3', t=0.0, start=True),   # Swoosh IN keeps its ding, camp.py sets +7 dB and timing (house rule)
         dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1)),                       # hook -> main video, time jump (house rule)
         dict(k='sfx', f='akward sfx.mp3', t=et(11.17, 1) - 0.03, start=True, rel=-9, noduck=True),   # joke on a finished sentence: right after "my brainrots"
         # cut at 18.25: normal cut -> silent. cut at 24.85: voice runs over it -> silent

@@ -52,8 +52,8 @@ Read when needed: `references/trigger-map.md` (trigger -> sound -> timing -> lou
 - Sounds with no visual, spoken or emotional reason
 
 ## House rules (the user's own, stronger than the references)
-- Every SFX stays quieter than the voice, except the camera flash (+7 dB, never ducked).
-- Swoosh IN at 0.0 always keeps its awkward or ding sound.
+- Every SFX stays quieter than the voice, except the camera flash and the awkward / ding on the opening Swoosh IN (+7 dB, never ducked).
+- Swoosh IN at 0.0 always keeps its awkward or ding sound, heard 0.03 s after the first frame (skip the silence in the ding file).
 - Hook into main video: riser under the hook, its end is the first frame of the camera flash.
 - Only the CapCut replica animations. Only sounds from the user's SFX folder.
 - Music 10 to 12 dB under the voice (the references are louder, about 5 dB under. The user's rule wins).

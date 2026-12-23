@@ -61,7 +61,8 @@ Follow `.claude/skills/sfx-mastery/SKILL.md` for WHICH sound, WHY, on which fram
 ## SFX loudness (ALWAYS, user 2026-12-21)
 SFX (fah, ding, booms, pop-up sfx) must stay audible but QUIETER than the person speaking, never covering words.
 Over speech: extra low (camp.py ducks any sfx that starts on a spoken word). EXCEPTION (user 2026-12-23): the camera flash sfx is +7 dB,
-louder than the voice and never ducked, so it can be heard (built into camp.py and byb.py). Use the SFX from EDITING RESOURCES V2 > SFX
+louder than the voice and never ducked, so it can be heard (built into camp.py and byb.py). SAME for the awkward / ding on the opening Swoosh IN
+(user 2026-12-23): +7 dB, never ducked, heard 0.03 s after the first frame. Both renderers do it by themselves for `dict(k='sfx', f='akward sfx.mp3'|'ding sfx.mp3', t=0.0, start=True)`. Use the SFX from EDITING RESOURCES V2 > SFX
 (= scratchpad `res/sfx`), varied, per the color-flash-sfx skill.
 
 ## Captions (ALWAYS, every video sent)

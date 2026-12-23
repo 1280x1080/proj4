@@ -20,7 +20,7 @@ SEGS = [
 # SFX plan (sfx-mastery skill): every sound has a reason, normal cuts stay silent
 def events(et):
     return [
-        dict(k='sfx', f='akward sfx.mp3', t=0.0, start=True, rel=-8),                          # Swoosh IN keeps its awkward (house rule)
+        dict(k='sfx', f='akward sfx.mp3', t=0.0, start=True),   # Swoosh IN keeps its awkward, camp.py sets +7 dB and timing (house rule)
         dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1)),                       # hook -> main video, time jump (house rule)
         dict(k='flash', c='green', t=et(10.78, 2), sfx='money sfx.mp3', sdur=0.6, rel=-6),     # "unless you got SOMETHING": she wants a bribe
         dict(k='flash', c='red', t=et(13.50, 2), sfx='metal-gear-solid-alert-sound-effect.mp3', rel=-6, noduck=True),   # she SEES the thief, just before the scream. Never on the scream
