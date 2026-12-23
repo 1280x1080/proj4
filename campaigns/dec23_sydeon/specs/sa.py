@@ -7,7 +7,7 @@ TITLE_SIZE = 50
 CAP_Y = 1060; CAP_CANVAS = True
 SEED = 5; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.04, s=1.06, warm=0.0)
-MUSIC = ('Subway Surfers.mp3', 0.0, -17)
+MUSIC = ('Subway Surfers.mp3', 0.0, -7)
 G = (900, 600, 940); T = (960, 600, 760)
 SEGS = [
     dict(s0=14.30, s1=16.45, cams=[(0, G, 0), (14.75, T, 0.25)]),

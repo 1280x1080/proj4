@@ -18,3 +18,6 @@ Title: always on the border (camp.py MID), 2nd line light yellow, highlights red
 ## How to sync the VODs
 Same moment: QuarterJade time = Sydeon time + 731.9 s, Masayoshi time = Sydeon time - 437.5 s (check with audio cross-correlation, ffmpeg copy-cuts start on a segment border).
 Facecams at 1080p: Sydeon x 0-433 y 766-1080, QuarterJade x 0-417 y 465-807, Masayoshi top left. Discord names on Masayoshi's screen show who is talking (Jodi = QuarterJade).
+
+## Music
+Allowed (the brief has no music rule). Use MUSIC rel -7 on these streams: -17 came out about 20 dB under the voices and the user heard no music. Check: music 10-12 dB under the voice.

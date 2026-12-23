@@ -8,7 +8,7 @@ TITLE = ["%Sydeon's *39 year old sister", 'still gets ^V-BUCKS for Christmas {1f
 CAP_Y = 835; CAP_CANVAS = True
 SEED = 11; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.04, s=1.06, warm=0.0)
-MUSIC = ('sinking tung.mp3', 0.0, -17)
+MUSIC = ('fat little chud song.mp3', 0.0, -7)
 J = (1620, 480, 960); JZ = (1620, 440, 820)
 SEGS = [
     dict(s0=13.35, s1=16.60, cams=[(0, J, 0)]),
