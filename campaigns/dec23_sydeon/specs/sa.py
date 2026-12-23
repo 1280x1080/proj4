@@ -7,7 +7,7 @@ TITLE_SIZE = 50
 CAP_Y = 1060; CAP_CANVAS = True
 SEED = 5; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.04, s=1.06, warm=0.0)
-MUSIC = ('Subway Surfers.mp3', 0.0, -7)
+MUSIC = ('Ts Pmo.mp3', 0.0, -7)
 G = (900, 600, 940); T = (960, 600, 760)
 SEGS = [
     dict(s0=14.30, s1=16.45, cams=[(0, G, 0), (14.75, T, 0.25)]),
@@ -19,9 +19,8 @@ SEGS = [
 ]
 def events(et):
     return [
-        dict(k='sfx', f='akward sfx.mp3', t=0.0, start=True),
-        dict(k='flash', c='red', t=et(15.74, 0)),
-        dict(k='sfx', f='swoosh-sound-effects.mp3', t=et(4.10, 1), start=True),
+        dict(k='sfx', f='swoosh-sound-effects (1).mp3', t=0.0, start=True),
+        dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1), rel=2),
         dict(k='flash', c='green', t=et(11.92, 2), sfx='money sfx.mp3'),
         dict(k='flash', c='red', t=et(14.92, 2), sfx='metal-gear-solid-alert-sound-effect.mp3'),
         dict(k='cflash', t=et(21.00, 3)),

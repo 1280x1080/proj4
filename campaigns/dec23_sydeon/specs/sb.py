@@ -8,7 +8,7 @@ TITLE = ["%Sydeon's *39 year old sister", 'still gets ^V-BUCKS for Christmas {1f
 CAP_Y = 835; CAP_CANVAS = True
 SEED = 11; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.04, s=1.06, warm=0.0)
-MUSIC = ('fat little chud song.mp3', 0.0, -7)
+MUSIC = ('Ts Pmo.mp3', 0.0, -7)
 J = (1620, 480, 960); JZ = (1620, 440, 820)
 SEGS = [
     dict(s0=13.35, s1=16.60, cams=[(0, J, 0)]),
@@ -18,9 +18,8 @@ SEGS = [
 ]
 def events(et):
     return [
-        dict(k='sfx', f='akward sfx.mp3', t=0.0, start=True),
-        dict(k='flash', c='red', t=et(15.60, 0)),
-        dict(k='sfx', f='swoosh-sound-effects.mp3', t=et(4.10, 1), start=True),
+        dict(k='sfx', f='swoosh-sound-effects (1).mp3', t=0.0, start=True),
+        dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1), rel=2),
         dict(k='flash', c='green', t=et(10.64, 1), sfx='anime-wow-sound-effect.mp3'),
         dict(k='sfx', f='pop_7e9Is8L.mp3', t=et(18.25, 2), start=True),
         dict(k='cflash', t=et(24.85, 3)),

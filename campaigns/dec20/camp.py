@@ -66,9 +66,20 @@ for _e in list(EV):
         _e.setdefault('d', 0.5 if _e['c'] == 'green' else 25 / 60)
         _sf = _e.get('sfx', 'ding sfx.mp3' if _e['c'] == 'green' else 'fahhh sfx.mp3')
         if _sf: EV.append(dict(k='sfx', f=_sf, t=_e['t'] - _first_loud(_sf), db=_e.get('db', -12), start=True))   # user 2026-12-21: fah/ding quieter than the voice
+def _riser(sec):
+    """'riser sfx.mp3' cut at its peak (sound stops there) and stretched to exactly sec seconds of edit time"""
+    src = S + '/res/sfx/riser sfx.mp3'; out = f'_riser_{sec:.3f}.wav'
+    x = np.abs(np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', '48000', '-f', 's16le', '-']), np.int16).astype(np.float32)) / 32768
+    end = (np.where(x > 0.05)[0][-1] + 1) / 48000
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f'atrim=0:{end:.4f},asetpts=PTS-STARTPTS,aresample=48000,atempo={end / sec:.5f},apad,atrim=0:{sec:.4f},afade=t=out:st={sec - 0.01:.4f}:d=0.01', S + '/res/sfx/' + out], check=True)
+    return out
+for _e in list(EV):
+    if _e['k'] == 'riser':   # user 2026-12-23: riser under the whole hook, its end = first frame of the camera flash. t = the hook cut (same t as the cflash)
+        _t1 = _e['t'] - 0.15 * SPD; _t0 = _e.get('t0', 0.0)
+        EV.append(dict(k='sfx', f=_riser(_t1 - _t0), t=_t0, rel=_e.get('rel', 0.0), start=True))
 for _e in list(EV):
     if _e['k'] == 'cflash':
-        EV.append(dict(k='sfx', f='camera flash cut.wav', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), db=_e.get('db', 0), start=True))   # pre-cut 0.10-0.40 s (atrim in the graph stalled ffmpeg)
+        EV.append(dict(k='sfx', f='camera flash cut.wav', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), rel=_e.get('rel', -4.0), start=True))   # pre-cut 0.10-0.40 s (atrim in the graph stalled ffmpeg)
 
 sys.path.insert(0, '/home/user/proj4/anims/capcut_popup_punch'); import popup_punch as _pp
 for _e in list(EV):
