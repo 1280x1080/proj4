@@ -541,7 +541,8 @@ if __name__ == '__main__':
         src = Src(spec['KSRC'])
         for tt in sys.argv[4].split(','):
             cv2.imwrite(f'{tmp}/still_{tt}.jpg', render(int(float(tt) * FPS), src))
-        sys.exit()
+        print(f'length {NF / FPS:.1f} s'); sys.exit()
+    if not 15 <= NF / FPS <= 25 and not spec.get('LEN_OK'): sys.exit(f'STOP: {NF / FPS:.1f} s. Videos must be 15 to 25 s (user 2026-12-23): keep only the most entertaining segments. Campaign asks for another length? LEN_OK = "why" in the spec')
     from multiprocessing import Process
     wav = tmp + '/a.wav'
     pa = Process(target=build_audio, args=(wav,)); pa.start()

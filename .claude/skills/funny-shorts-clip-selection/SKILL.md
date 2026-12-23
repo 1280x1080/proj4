@@ -39,7 +39,7 @@ Decision:
 Before editing, show the user a short ranked table (timestamp, one-line description, score, which criteria are weak) and say which one you're editing. If running unattended, pick the top scorer and say so.
 
 ## Step 3 — Structure the Short
-- Length: funny Shorts usually work best around 15–30s. If a template fixes the length, fit the story to it.
+- Length: **15–25s, always** (user 2026-12-23), unless the campaign's own rules ask for another length. Keep only the most entertaining segments, never cut inside a sentence.
 - Open on the most intriguing frame, not the beginning of the conversation. Reordering is allowed: tease the reaction or the absurd line first, then show the setup, then the full payoff.
 - Shape: HOOK (0–2s) → SETUP (only what's needed) → ESCALATION → PAYOFF (last ~3s) → instant end. No outro, no "watch the full video".
 - Re-hook before any natural exit point: if a beat resolves mid-video, add a zoom, cut, pop-up or SFX right there to pull forward.

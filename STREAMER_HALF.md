@@ -158,6 +158,7 @@ still gets ^V-Bucks for Christmas {1f62d}
 - On a purple flash the word must be white (`caption_colors`), or nobody can read it.
 
 ## 8. Structure
+**The whole video is 15 to 25 s** (user 2026-12-23), unless the campaign rules ask for another length. Keep only the most entertaining segments.
 
 | Part | Length | What |
 |---|---|---|
@@ -219,6 +220,7 @@ Colour flashes:
 MP4, H.264, 1080x1920, 30 fps, CRF 16 (at most 14 Mbit/s), light noise removal, AAC 192k. A 25 s video takes about 1.5 minutes with 4 CPU cores.
 
 ## 12. Check before sending
+- [ ] 15 to 25 s long
 - [ ] Cut line runs exactly between title line 1 and line 2
 - [ ] Title is Bebas Neue, line 1 white, line 2 yellow, 2 or 3 highlights
 - [ ] Title readable on a phone, not over a mouth
@@ -516,6 +518,7 @@ def sound(o):
     mix.tofile(TMP + '/m.f32'); ff('-f', 'f32le', '-ac', 2, '-ar', SR, '-i', TMP + '/m.f32', '-af', 'loudnorm=I=-14:TP=-2:LRA=11', '-ar', SR, o)
 
 if __name__ == '__main__':
+    if sys.argv[1] == 'render' and not 15 <= LEN <= 25 and not SP.get('len_ok'): sys.exit('STOP: %.1f s. Videos must be 15 to 25 s: keep only the most entertaining segments (or "len_ok": "why" when the campaign asks for another length)' % LEN)
     if min(A0 + SP[n].get('offset', 0) for n in ('top', 'bottom')) < 0: sys.exit('one source starts too late for this offset: choose a later moment')
     ps = [Process(target=prepare, args=(n,)) for n in ('top', 'bottom')]; [p.start() for p in ps]; [p.join() for p in ps]
     TITLE = title(); ys = np.where(TITLE[..., 3].any(1))[0]; TY = int(ys[0]); TITLE = TITLE[TY:ys[-1] + 1]; CAPS = captions(); print('length %.1f s, hook ends at %.2f s' % (LEN, HOOK_CUT))
