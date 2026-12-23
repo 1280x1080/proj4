@@ -34,7 +34,7 @@ Read when needed: `references/trigger-map.md` (trigger -> sound -> timing -> lou
 ## The rules that matter most
 1. Normal cuts get no sound (127 plain cuts checked: as a group no louder than random moments).
 2. The sound starts on the same frame as the visual, within 2 frames. Early or late is wrong.
-3. Flash colour and sound mean the same thing: green = yes / win, red = hit / loss, yellow = that was the joke, purple = close or emotional, light cyan = funny smack or hit that needs extra emphasis (user, 2026-12-23).
+3. Flash colour and sound mean the same thing: green = yes / win, red = hit / loss, yellow = that was the joke, purple = close or emotional. The user also wants purple rgb(161, 20, 222) for a funny smack or hit that needs extra emphasis (2026-12-23).
 4. A caption that shows an action in progress and is typed out gets quiet typing. A caption that shows a RESULT pops in at once with a flash and a hit, no typing.
 5. Time or place jump: one transition sound on the white, b/w or burn effect. About 4 in 10 b/w or white blinks stay silent.
 6. End card: cut the music to near silence for about 0.5 to 1 s, then bring it back on the beat drop on the first frame of the card.

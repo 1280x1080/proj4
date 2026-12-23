@@ -93,7 +93,7 @@ NO zip. Send the videos in chat, in order:
   replica `anims/capcut_popup_punch` (swoosh in 0.3 + fade out 0.6, sfx on frame 1). The WHOLE image must stay visible
   (fit auto: contain when cover would crop >15 %, e.g. 'an iq too high' keeps the raven; never stretch); camp.py event `dict(k='ipop', img=..., t=..., sfx=...)`.
 - Animations: ONLY the CapCut replicas (Swoosh IN + ding/awkward sfx at start, Camera Flash with its sfx on key cuts,
-  green/red Colour Flash, light cyan Colour Flash for a funny smack/hit (user 2026-12-23, `c='cyan'`), Color Bounce captions in CapCut Montserrat). Never invent own animations.
+  green/red Colour Flash, purple rgb(161, 20, 222) Colour Flash for a funny smack/hit (user 2026-12-23, `c='purple'`), Color Bounce captions in CapCut Montserrat). Never invent own animations.
 - 4K + Rich Color filter is BYB only.
 
 ## Talking to the user

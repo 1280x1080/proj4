@@ -14,7 +14,7 @@ Timing, loudness and sound match are measured. The reason behind a sound is alwa
 | Red flash: big hook, loss, knockout | MISSING deep-boom. Now: `shock sfx` | -10 to +23 | not separable | -4 dB | RULE (3) | REF01 1.27, REF07 25.37 "my phone fell", REF11 1.48 and 36.18 |
 | Red flash: insult or twist | `shock sfx` | +21 to +25 | -12 to -5 dB | -5 dB | TENTATIVE (2) | REF01 22.80, REF08 14.02 |
 | Red flash: FAILED | MISSING fail-buzzer. Now: `windows-error-sound` | +7 to +10 | not separable | -6 dB | TENTATIVE (1) | REF04 10.48, 15.95 |
-| Slap or smack with the hand, funny | `slap-sound-effect-funny-memes` + LIGHT CYAN flash, caption word in cyan | user choice | user choice | -2 dB, before the word, never on it | USER RULE | Sydeon 01 at 18.27 "smack" |
+| Slap or smack with the hand, funny | `slap-sound-effect-funny-memes` + PURPLE flash rgb(161, 20, 222), caption word in white (purple on purple is hard to read) | user choice | user choice | -2 dB, before the word, never on it | USER RULE | Sydeon 01 at 18.27 "smack" |
 | Hit, kick, slam lands | MISSING impacts. Now: `slap-sound-effect-funny-memes` (funny), `hd-pew` (dry), with `shock sfx` low | -10 to +40 | not separable | -4 dB | RULE (3) | REF03 10.73, REF09 1.07, REF11 18.43 |
 | Fast move right before a hit | MISSING fast-whoosh. Now: `swoosh-sound-effects` | +10 | not separable | -8 dB | TENTATIVE (1) | REF11 24.45, 36.18, 42.75 |
 | Caption typed letter by letter, action nobody says | `typing 2 sfx` from 3.6 s in the file, as long as letters appear | first key +35 to +52 | -18 to -5 dB | -13 dB | RULE (11) | REF02 9.47, REF04 8.55, REF09 32.03, REF12 26.80 |

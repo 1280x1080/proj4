@@ -14,7 +14,7 @@ YEL, LIM, CYA = (248, 253, 41), (78, 250, 30), (14, 252, 247)
 GREEN_FL = np.array([0, 247, 170], np.float32)   # BGR of green.png (#AAF700)
 RED_FL = np.array([58, 42, 255], np.float32)     # BGR #FF2A3A
 CF_GREEN = np.array([0, 247, 170], np.float32); CF_RED = np.array([0, 0, 255], np.float32)   # BGR of green.png / red.png
-CF_COL = {'green': CF_GREEN, 'red': CF_RED, 'cyan': np.array([255, 235, 110], np.float32)}   # light cyan = the title's cyan (user: emphasis hit, smack)
+CF_COL = {'green': CF_GREEN, 'red': CF_RED, 'purple': np.array([222, 20, 161], np.float32)}   # purple = rgb(161, 20, 222) (user 2026-12-23: emphasis hit, smack)
 
 CAPCUT = S + '/res/fonts/CapcutMontserrat.ttf'
 def cc(size): return ImageFont.truetype(CAPCUT, size)

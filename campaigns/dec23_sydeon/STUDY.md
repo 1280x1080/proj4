@@ -30,5 +30,5 @@ Swoosh IN at 0.0 always keeps its awkward / ding sfx (CLAUDE.md), also when a ri
 
 ## SFX redone with the sfx-mastery skill (2026-12-23)
 Plans with a reason for every sound: `specs/sa_sfxplan.json`, `specs/sb_sfxplan.json`. Silent on purpose: normal cuts, screams, cuts with voice over them.
-2026-12-23 (user): kaching instead of correct (01 at 21.3) and money (02 at 15.0), slap sfx + light cyan flash on the smack (01 at 18.3).
+2026-12-23 (user): kaching instead of correct (01 at 21.3) and money (02 at 15.0), slap sfx + purple flash rgb(161, 20, 222) on the smack (01 at 18.3).
 Fixed: money sfx started 1.4 s before its flash (late-peak file), Minecraft hit 0.13 s late, scream caption 0.7 s late, hook now starts on the scream.
