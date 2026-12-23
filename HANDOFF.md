@@ -1,0 +1,55 @@
+# HANDOFF: start here in a new session (written 2026-12-23)
+
+Read `CLAUDE.md` first (all standing rules). This file is only: how to set the machine up, what exists, what is used, what is open.
+
+## 1. Set up (once per machine)
+```bash
+python3 handoff/setup.py /path/to/private_pack.zip
+```
+- The user uploads `private_pack.zip` in chat (campaign links, fonts, small assets). It is NOT in the repo because **this repo is public**.
+  Without it, run `python3 handoff/setup.py`; ask the user for the pack if fonts/links are missing.
+- It rebuilds `/tmp/claude-0/s/873993270388/scratchpad` (= "S"). That path is hardcoded in `camp.py`, `byb.py` and every spec, so keep it
+  even if the new session has another scratchpad.
+- Never commit private links, fonts, music or source footage here. Push only to the branch the session was given.
+- Whisper: first run without `HF_HUB_OFFLINE=1` so `small.en` downloads (`HF_HOME=$S/fw HF_HUB_CACHE=$S/fw`), after that offline.
+- Python needs `faster-whisper`, `opencv-python`, `pillow`, `numpy`, and `yt-dlp` (pip install if missing).
+- `/dev/shm` is wiped on every container restart: check `ls /dev/shm/k` before rendering.
+- Disk: about 70 GB really usable, whatever `df` says. Render into `/dev/shm`, delete `*.parts` after. A full disk broke a render on 2026-12-22.
+
+## 2. Tools (after setup, run from S)
+| What | Command |
+|---|---|
+| Campaign render (Nico, Tim, Tfue) | `bash qc.sh SPEC.py OUT.mp4` (prints time, length, LUFS) |
+| BYB render | `python3 bin/byb.py SPEC.py OUT.mp4` |
+| Stills before rendering | add `still 1,5,9` -> `OUT.mp4.parts/still_5.jpg` |
+| BYB sources (4K + Rich Color, keyed) | `bash kenc5.sh` -> `/dev/shm/k/goat_f.mp4`, `redeem_f.mp4` |
+| Queue example | `queue_example.sh` (one linear queue, background) |
+| Drive file / folder listing | `bash bin/gdl.sh ID OUT` / `python3 bin/lsdrive.py FOLDERID 3` |
+| Transcribe with word times | `python3 bin/trw.py FILE OUT.json` |
+
+Nico, run from `S/nico`: `mkclip.py SRC - T0 T1 NAME` (cut) -> write spec (`gen8.py` = last example) -> `shots.py specs/N.py` -> `autocrop.py N` ->
+hand fixes in `N_ov.json` `{"seg.shot": [cx, cy, side]}` -> `cropsheet.py N` (LOOK at it) -> `applycams.py N`.
+Whole-VOD transcripts already made: `handoff/nico/mr/` (`c23_full.json` = the whole 2023 compilation; the others only around the most replayed parts).
+
+Lessons from the last sets:
+- Nico single cam: side about 870, cy 435 hides the burned-in captions; the grid view needs one face cropped by hand. The active speaker has a yellow ring.
+- Captions low (`CAP_Y = 1410`) so they don't sit on mouths. Look at stills of ALL videos before rendering.
+- Whisper mishears: check every caption word, keep all spoken words.
+- Tim's VOD is slow in yt-dlp: download its 10 s segments directly with curl.
+- If Drive says quota exceeded: stop on that file, tell the user, use other footage.
+
+## 3. What is where
+- Specs of every finished campaign video: `campaigns/*/specs/`, BYB: `byb/BYB9x/specs/`
+- Redemption source video could NOT be downloaded from Drive any more on 2026-12-23. The user has the file: ask them to upload it, save as
+  `$S/res/byb_src/TREVOR LEARNS ABOUT REDEMPTIONS .mp4` before `kenc5.sh`.
+- Clips already used: `handoff/USED_CLIPS.md`. Check it before picking moments, run `python3 handoff/used_clips.py` after every batch.
+- Tfue rules and formats: `campaigns/tfue/STUDY.md` (campaign bans AI edits: practice only, don't submit)
+- Old transcripts for BYB: `handoff/tr/`
+- Speed Edit / deagzzz (Remotion, other repo `ref-texts`): `handoff/ref-texts/`. Base commit in `BASE_COMMIT`;
+  `git apply changes.patch`, copy `new/*` over the repo, then `private_pack/ref-texts/*`. Read `RENDER_NOTES_XS.md`.
+
+## 4. State
+- Last delivered: `campaigns/dec22_mix2/` (2 Nico, Tfue, Tim, 2 BYB). Nothing is half done.
+- Bad Taste is dropped.
+- BYB: GOAT and redemption footage has no unused lines left. New BYB needs new footage or a new order. Ask the user.
+- The user can ask for a send order (last time reversed). Titles and descriptions always follow the same order as the videos.

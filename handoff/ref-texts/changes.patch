@@ -1,0 +1,680 @@
+diff --git a/src/Root.tsx b/src/Root.tsx
+index 1a5820c..d13e3b5 100644
+--- a/src/Root.tsx
++++ b/src/Root.tsx
+@@ -1,4 +1,13 @@
+ import {Composition} from 'remotion';
++import {BadTaste, BTData} from './bt/BadTaste';
++import btWorms from './bt/data/worms.json';
++import btGag from './bt/data/gag.json';
++import btBowels from './bt/data/bowels.json';
++import btReaper from './bt/data/reaper.json';
++import btGarlic from './bt/data/garlic.json';
++import btBowl from './bt/data/bowl.json';
++import {StretchPopSample, STRETCH_SAMPLE_FRAMES} from './captions/StretchPopCaption';
++import {TextSheet, VarOne} from './textstyles/TextSheet';
+ import {Main} from './Main';
+ import {TestEdit, TEST_EDIT_FRAMES} from './testedit/TestEdit';
+ import {LJClip, CLIPS, outFrames} from './lj/LJClip';
+@@ -14,6 +23,15 @@ import {PresetSheet, SHEETS, sheetHeight} from './xs/PresetSheet';
+ // Add compositions here. Main is an empty vertical canvas to start from.
+ export const Root: React.FC = () => (
+   <>
++    <Composition id="VarOne" component={VarOne} defaultProps={{preset: 'deagzzz_v_white_tagged', text: 'HI'}} durationInFrames={600} fps={30} width={1080} height={360} />
++    <Composition id="TextSheet" component={TextSheet} defaultProps={{preset: 'deagzzz_yellow_shine'}} durationInFrames={600} fps={30} width={1080} height={620} />
++    <Composition id="BT-worms" component={BadTaste} durationInFrames={Math.round((btWorms as unknown as BTData).dur * 30)} fps={30} width={1080} height={1920} defaultProps={{d: btWorms as unknown as BTData}} />
++    <Composition id="BT-gag" component={BadTaste} durationInFrames={Math.round((btGag as unknown as BTData).dur * 30)} fps={30} width={1080} height={1920} defaultProps={{d: btGag as unknown as BTData}} />
++    <Composition id="BT-bowels" component={BadTaste} durationInFrames={Math.round((btBowels as unknown as BTData).dur * 30)} fps={30} width={1080} height={1920} defaultProps={{d: btBowels as unknown as BTData}} />
++    <Composition id="BT-reaper" component={BadTaste} durationInFrames={Math.round((btReaper as unknown as BTData).dur * 30)} fps={30} width={1080} height={1920} defaultProps={{d: btReaper as unknown as BTData}} />
++    <Composition id="BT-garlic" component={BadTaste} durationInFrames={Math.round((btGarlic as unknown as BTData).dur * 30)} fps={30} width={1080} height={1920} defaultProps={{d: btGarlic as unknown as BTData}} />
++    <Composition id="BT-bowl" component={BadTaste} durationInFrames={Math.round((btBowl as unknown as BTData).dur * 30)} fps={30} width={1080} height={1920} defaultProps={{d: btBowl as unknown as BTData}} />
++    <Composition id="StretchPopSample" component={StretchPopSample} durationInFrames={STRETCH_SAMPLE_FRAMES} fps={30} width={1080} height={1560} />
+     <Composition id="Main" component={Main} durationInFrames={30 * 15} fps={30} width={1080} height={1920} />
+     <Composition id="TestEdit" component={TestEdit} durationInFrames={TEST_EDIT_FRAMES} fps={30} width={1080} height={1920} />
+     {Object.values(CLIPS).map((c) => (
+diff --git a/src/textstyles/DeagzzzText.tsx b/src/textstyles/DeagzzzText.tsx
+index 33dc775..42acc44 100644
+--- a/src/textstyles/DeagzzzText.tsx
++++ b/src/textstyles/DeagzzzText.tsx
+@@ -13,6 +13,27 @@ import auraCrimsonBevel from '../../tools/textstyles/deagzzz_aura_crimson_bevel.
+ import moneyLime from '../../tools/textstyles/deagzzz_money_lime.json';
+ import checkingOrangeType from '../../tools/textstyles/deagzzz_checking_orange_type.json';
+ import endingGoldSweep from '../../tools/textstyles/deagzzz_ending_gold_sweep.json';
++import whiteShineType from '../../tools/textstyles/deagzzz_white_shine_type.json';
++import goldSweepType from '../../tools/textstyles/deagzzz_gold_sweep_type.json';
++import nameLightGlow from '../../tools/textstyles/deagzzz_name_light_glow.json';
++import name_green from '../../tools/textstyles/deagzzz_name_green.json';
++import name_aqua from '../../tools/textstyles/deagzzz_name_aqua.json';
++import name_sky from '../../tools/textstyles/deagzzz_name_sky.json';
++import name_lime from '../../tools/textstyles/deagzzz_name_lime.json';
++import deagzzz_v_action_red_halo from '../../tools/textstyles/deagzzz_v_action_red_halo.json';
++import deagzzz_v_big_3d_number from '../../tools/textstyles/deagzzz_v_big_3d_number.json';
++import deagzzz_v_green_neon_italic from '../../tools/textstyles/deagzzz_v_green_neon_italic.json';
++import deagzzz_v_magenta_neon_italic from '../../tools/textstyles/deagzzz_v_magenta_neon_italic.json';
++import deagzzz_v_name_tag from '../../tools/textstyles/deagzzz_v_name_tag.json';
++import deagzzz_v_neon_marker from '../../tools/textstyles/deagzzz_v_neon_marker.json';
++import deagzzz_v_outline_white from '../../tools/textstyles/deagzzz_v_outline_white.json';
++import deagzzz_v_periwinkle_stroke from '../../tools/textstyles/deagzzz_v_periwinkle_stroke.json';
++import deagzzz_v_quote_word from '../../tools/textstyles/deagzzz_v_quote_word.json';
++import deagzzz_v_salmon_stroke from '../../tools/textstyles/deagzzz_v_salmon_stroke.json';
++import deagzzz_v_timer_glow from '../../tools/textstyles/deagzzz_v_timer_glow.json';
++import deagzzz_v_timer_pointer from '../../tools/textstyles/deagzzz_v_timer_pointer.json';
++import deagzzz_v_white_tagged from '../../tools/textstyles/deagzzz_v_white_tagged.json';
++import name_pink from '../../tools/textstyles/deagzzz_name_pink.json';
+ 
+ export type FillSpec =
+   | {type: 'solid'; color: string}
+@@ -128,7 +149,7 @@ export type DeagzzzStyleJson = {
+     asterisk_wrap?: boolean;
+     default_y_ratio?: number;
+   };
+-  color_mode?: 'uniform' | 'split_two' | 'accent_last_word' | 'flag_tricolor_two_line' | 'two_line_dual';
++  color_mode?: 'uniform' | 'tagged' | 'quote_white' | 'split_two' | 'accent_last_word' | 'flag_tricolor_two_line' | 'two_line_dual';
+   split_ratio?: number;
+   palette: {
+     fill: FillSpec;
+@@ -183,6 +204,27 @@ export const DEAGZZZ_STYLES = {
+   deagzzz_money_lime: moneyLime as unknown as DeagzzzStyleJson,
+   deagzzz_checking_orange_type: checkingOrangeType as unknown as DeagzzzStyleJson,
+   deagzzz_ending_gold_sweep: endingGoldSweep as unknown as DeagzzzStyleJson,
++  deagzzz_white_shine_type: whiteShineType as unknown as DeagzzzStyleJson,
++  deagzzz_gold_sweep_type: goldSweepType as unknown as DeagzzzStyleJson,
++  deagzzz_name_light_glow: nameLightGlow as unknown as DeagzzzStyleJson,
++  deagzzz_name_green: name_green as unknown as DeagzzzStyleJson,
++  deagzzz_name_aqua: name_aqua as unknown as DeagzzzStyleJson,
++  deagzzz_name_sky: name_sky as unknown as DeagzzzStyleJson,
++  deagzzz_name_lime: name_lime as unknown as DeagzzzStyleJson,
++  deagzzz_name_pink: name_pink as unknown as DeagzzzStyleJson,
++  deagzzz_v_action_red_halo: deagzzz_v_action_red_halo as unknown as DeagzzzStyleJson,
++  deagzzz_v_big_3d_number: deagzzz_v_big_3d_number as unknown as DeagzzzStyleJson,
++  deagzzz_v_green_neon_italic: deagzzz_v_green_neon_italic as unknown as DeagzzzStyleJson,
++  deagzzz_v_magenta_neon_italic: deagzzz_v_magenta_neon_italic as unknown as DeagzzzStyleJson,
++  deagzzz_v_name_tag: deagzzz_v_name_tag as unknown as DeagzzzStyleJson,
++  deagzzz_v_neon_marker: deagzzz_v_neon_marker as unknown as DeagzzzStyleJson,
++  deagzzz_v_outline_white: deagzzz_v_outline_white as unknown as DeagzzzStyleJson,
++  deagzzz_v_periwinkle_stroke: deagzzz_v_periwinkle_stroke as unknown as DeagzzzStyleJson,
++  deagzzz_v_quote_word: deagzzz_v_quote_word as unknown as DeagzzzStyleJson,
++  deagzzz_v_salmon_stroke: deagzzz_v_salmon_stroke as unknown as DeagzzzStyleJson,
++  deagzzz_v_timer_glow: deagzzz_v_timer_glow as unknown as DeagzzzStyleJson,
++  deagzzz_v_timer_pointer: deagzzz_v_timer_pointer as unknown as DeagzzzStyleJson,
++  deagzzz_v_white_tagged: deagzzz_v_white_tagged as unknown as DeagzzzStyleJson,
+ } as const;
+ 
+ export type DeagzzzStyleName = keyof typeof DEAGZZZ_STYLES;
+@@ -200,6 +242,8 @@ const fontLoadPromise = Promise.all([
+     weight: '700',
+     style: 'italic',
+   }),
++  loadFont({family: 'Anton', url: staticFile('fonts/anton-400-normal.woff2'), weight: '400', style: 'normal'}),
++  loadFont({family: 'PermanentMarker', url: staticFile('fonts/permanent-marker-400-normal.woff2'), weight: '400', style: 'normal'}),
+ ]);
+ 
+ const useDeagzzzFonts = () => {
+@@ -253,11 +297,52 @@ const splitLines = (text: string, style: DeagzzzStyleJson): string[] => {
+   return [up];
+ };
+ 
+-const assignCharSlots = (lines: string[], style: DeagzzzStyleJson): string[][] => {
++// user rule 2026-12-18: punctuation marks on screen always have WHITE as their main colour (white glow too)
++const PUNCT_WHITE = '"\u201c\u201d!-*,?\'';
++const assignCharSlots = (lines: string[], style: DeagzzzStyleJson): string[][] =>
++  assignCharSlotsBase(lines, style).map((row, li) =>
++    row.map((sl, ci) => (PUNCT_WHITE.includes(Array.from(lines[li])[ci] ?? '') ? 'punct_white' : sl)));
++
++// ---- tagged colours (deagzzz refs 2026-12-18): "THIS [M]ME[/] AND [G]YOU[/] BRO!" -> accent slot per tag letter
++export const ACCENT_TAGS: Record<string, string> = {
++  G: '#22ff22', R: '#ff1a1a', M: '#ff22e0', C: '#22e6ff', Y: '#ffef1a', P: '#b45cff', K: '#ff7a8c', O: '#ff8a1a', B: '#5a8cff', W: '#ffffff',
++};
++const TAG_RE = /\[([A-Z]|\/)\]/g;
++const parseTags = (lines: string[]): {clean: string[]; tags: string[][]} => {
++  let cur = '';
++  const clean: string[] = [];
++  const tags: string[][] = [];
++  for (const ln of lines) {
++    let out = '';
++    const tg: string[] = [];
++    let last = 0;
++    for (const m of ln.matchAll(TAG_RE)) {
++      const seg = ln.slice(last, m.index);
++      for (const ch of Array.from(seg)) { out += ch; tg.push(cur); }
++      cur = m[1] === '/' ? '' : m[1];
++      last = (m.index ?? 0) + m[0].length;
++    }
++    for (const ch of Array.from(ln.slice(last))) { out += ch; tg.push(cur); }
++    clean.push(out.replace(/ +/g, ' '));
++    tags.push(tg.slice(0, Array.from(out).length));
++  }
++  return {clean, tags};
++};
++let TAGS_CTX: string[][] | null = null;
++
++const assignCharSlotsBase = (lines: string[], style: DeagzzzStyleJson): string[][] => {
+   const mode = style.color_mode ?? 'uniform';
++  if (mode === 'tagged' || TAGS_CTX) {
++    const T = TAGS_CTX;
++    return lines.map((ln, li) => Array.from(ln, (_c, ci) => (T && T[li]?.[ci] ? 'tag_' + T[li][ci] : 'default')));
++  }
+   if (mode === 'uniform') {
+     return lines.map((ln) => Array.from(ln, () => 'default'));
+   }
++  if (mode === 'quote_white') {
++    // name labels: "TREVOR LAWRENCE" -> the quote marks use slot 'quote' (plain white), the name the main palette
++    return lines.map((ln) => Array.from(ln, (ch) => ('"\u201c\u201d'.includes(ch) ? 'quote' : 'default')));
++  }
+   if (mode === 'split_two') {
+     const ratio = style.split_ratio ?? 0.57;
+     return lines.map((ln) => {
+@@ -386,8 +471,22 @@ const computeCharOpacities = (
+   return lines.map((ln) => Array.from(ln, () => exitOp));
+ };
+ 
++const PUNCT_WHITE_SLOT: SlotOverrideSpec = {
++  fill: {type: 'solid', color: '#ffffff'},
++  glow_color: '#ffffff',
++  glow_scale: 1.0,
++  turbulence: {enabled: false},
++  shine_sweep: {enabled: false},
++  bevel: {highlight_color: '#ffffff', shadow_color: '#9a9a9a', inner_rim_color: '#ffffff'},
++} as unknown as SlotOverrideSpec;
++
+ const resolveSlot = (style: DeagzzzStyleJson, slot: string) => {
+-  const ov = style.slots?.[slot];
++  const tagCol = slot.startsWith('tag_') ? ACCENT_TAGS[slot.slice(4)] : undefined;
++  const ov = slot === 'punct_white' ? PUNCT_WHITE_SLOT : style.slots?.[slot] ?? (tagCol ? ({
++    fill: {type: 'solid', color: tagCol}, glow_color: tagCol, glow_scale: 1.0,
++    turbulence: {enabled: false}, shine_sweep: {enabled: false},
++    bevel: {highlight_color: '#ffffff', shadow_color: tagCol, inner_rim_color: tagCol},
++  } as unknown as SlotOverrideSpec) : undefined);
+   return {
+     fill: ov?.fill ?? style.palette.fill,
+     glow_color: ov?.glow_color ?? style.palette.glow_color,
+@@ -412,6 +511,7 @@ const estLineWidthEm = (ln: string, trackingEm: number): number => {
+   return Math.max(0.5, w);
+ };
+ 
++const isHollow = (fill: FillSpec) => fill.type === 'solid' && /^#[0-9a-f]{6}00$/i.test(fill.color);
+ const fillToCssBackground = (fill: FillSpec): string => {
+   if (fill.type === 'linear_gradient') {
+     const ang = fill.angle_deg ?? 180;
+@@ -432,8 +532,34 @@ export interface DeagzzzTextProps {
+   className?: string;
+   wordStartTimes?: number[];
+   maxWidthPx?: number;
++  mainColor?: string;   // for styles with main_color: recolour the whole style from one colour
+ }
+ 
++// ---- any-colour styles (user 2026-12-18): a style JSON may set "main_color" and use colour tokens
++// "$light" (main + 25% white), "$main", "$dark" (main + 50% black), "$rim" (main + 45% white). Pass mainColor to recolour it.
++const hexRgb = (h: string): number[] => {
++  const x = h.replace('#', '');
++  const f = x.length === 3 ? x.split('').map((c) => c + c).join('') : x;
++  return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16));
++};
++const rgbHex = (c: number[]): string => '#' + c.map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
++const mixHex = (a: string, b: string, t: number): string => {
++  const A = hexRgb(a), B = hexRgb(b);
++  return rgbHex(A.map((v, i) => v * (1 - t) + B[i] * t));
++};
++export const themeDeagzzzStyle = (style: DeagzzzStyleJson, color?: string): DeagzzzStyleJson => {
++  const base = (style as {main_color?: string}).main_color;
++  if (!base) return style;
++  const main = color ?? base;
++  const tok: Record<string, string> = {
++    '$light': mixHex(main, '#ffffff', 0.25),
++    '$main': main,
++    '$dark': mixHex(main, '#000000', 0.5),
++    '$rim': mixHex(main, '#ffffff', 0.45),
++  };
++  return JSON.parse(JSON.stringify(style).replace(/"\$(light|main|dark|rim)"/g, (_m, k) => JSON.stringify(tok['$' + k])));
++};
++
+ // "DeagzDefault" text look (user): a bit more neon glow + deeper shadow. Not too much.
+ export const DEAGZ_DEFAULT = {
+   glowMult: 1.0,       // style glow layers as designed (toned down from 1.6)
+@@ -459,17 +585,23 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
+   className,
+   wordStartTimes,
+   maxWidthPx,
++  mainColor,
+ }) => {
+   useDeagzzzFonts();
+   const frame = useCurrentFrame();
+   const {fps, width: videoW, durationInFrames} = useVideoConfig();
+ 
+-  const spec: DeagzzzStyleJson =
+-    typeof styleProp === 'string' ? DEAGZZZ_STYLES[styleProp] : styleProp;
++  const spec: DeagzzzStyleJson = themeDeagzzzStyle(
++    typeof styleProp === 'string' ? DEAGZZZ_STYLES[styleProp] : styleProp, mainColor);
+ 
+   const targetW = widthProp ?? videoW;
+   const rawSc = scaleOverride ?? targetW / (spec.reference_width || 1440);
+-  const lines = splitLines(text, spec);
++  // a line that starts with "~" is drawn italic (deagzzz: line 2 in italic)
++  const rawLines = splitLines(text, spec);
++  const italicSet = new Set(rawLines.map((l, i) => (l.startsWith('~') ? i : -1)).filter((i) => i >= 0));
++  const parsed = parseTags(rawLines.map((l) => l.replace(/^~/, '')));
++  const lines = parsed.clean;
++  const hasTags = parsed.tags.some((r) => r.some(Boolean));
+   const stretchX0 = (spec.font as {stretch_x?: number}).stretch_x ?? 1;
+   const estMaxW = Math.max(
+     1,
+@@ -529,7 +661,9 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
+     flickerMult = Math.max(0.55, 1 - fd * (0.5 - 0.5 * wave));
+   }
+ 
++  TAGS_CTX = hasTags ? parsed.tags : null;
+   const charSlots = assignCharSlots(lines, spec);
++  TAGS_CTX = null;
+   const charOps = computeCharOpacities(lines, t, dur, spec, noEntry, wordStartTimes);
+ 
+   const fontSizePx = spec.font.size * sc;
+@@ -563,7 +697,7 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
+       const D = DEAGZ_DEFAULT;
+       parts.push(`0px 0px ${(D.neonRadius * sc).toFixed(1)}px ${rgba(sl.glow_color, clamp01(D.neonOpacity * sl.glow_scale * flickerMult))}`);
+       for (const g of spec.glow ?? []) {
+-        const gCol = g.color && g.color !== 'inherit' ? g.color : sl.glow_color;
++        const gCol = slotName === 'punct_white' ? '#ffffff' : g.color && g.color !== 'inherit' ? g.color : sl.glow_color;
+         const r = Math.max(1, (g.radius ?? 14) * 1.65 * sc);
+         const op = clamp01((g.opacity ?? 0.5) * D.glowMult * sl.glow_scale * flickerMult);
+         parts.push(`0px 0px ${r.toFixed(1)}px ${rgba(gCol, op)}`);
+@@ -623,7 +757,7 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
+     };
+ 
+     return (
+-      <div key={li} style={{position: 'relative', display: 'inline-block'}}>
++      <div key={li} style={{position: 'relative', display: 'inline-block', transform: italicSet.has(li) ? 'skewX(-11deg)' : undefined}}>
+         {/* Layer 1: Shadows + Deep Glow */}
+         <div style={rowStyle}>
+           {runs.map((r, ri) => {
+@@ -638,7 +772,7 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
+                   color: sl.fill.type === 'solid' ? sl.fill.color : sl.fill.stops[0][1],
+                   WebkitTextStroke: stW > 0 ? `${stW.toFixed(1)}px ${sl.stroke.color ?? '#ffffff'}` : undefined,
+                   paintOrder: 'stroke fill',
+-                  textShadow: buildShadowCss(r.slot),
++                  textShadow: isHollow(sl.fill) ? undefined : buildShadowCss(r.slot),
+                 }}>
+                 {r.text}
+               </span>
+@@ -659,7 +793,8 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
+                   style={{
+                     ...baseFontStyle,
+                     opacity: r.op,
+-                    color: enabled ? (sl.stroke.color ?? '#ffffff') : 'transparent',
++                    color: enabled && !isHollow(sl.fill) ? (sl.stroke.color ?? '#ffffff') : 'transparent',
++                    filter: isHollow(sl.fill) ? `drop-shadow(0px 0px ${(5 * sc).toFixed(1)}px ${sl.glow_color}) drop-shadow(${(4 * sc).toFixed(1)}px ${(5 * sc).toFixed(1)}px ${(4 * sc).toFixed(1)}px rgba(0,0,0,0.55))` : undefined,
+                     WebkitTextStroke: enabled ? `${stW.toFixed(1)}px ${sl.stroke.color ?? '#ffffff'}` : undefined,
+                     paintOrder: 'stroke fill',
+                   }}>
+@@ -762,14 +897,15 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
+               const w3 = 0.5 + 0.5 * Math.sin(2 * Math.PI * hz * 0.43 * t + ph * 2.3);
+               const driftX = (tb.drift_vx ?? 0) * t * 0.08;
+               const cHi = tb.color_hi ?? '#ffffff';
+-              const str = clamp01((tb.strength ?? 0.5) * 0.65);
++              const str = clamp01((tb.strength ?? 0.5) * ((tb as {alpha_k?: number}).alpha_k ?? 0.65));
++              const bs = (tb as {blob_scale?: number}).blob_scale ?? 1;
+               const p1 = (((22 + driftX) % 100) + 100) % 100;
+               const p2 = (((54 + driftX) % 100) + 100) % 100;
+               const p3 = (((82 + driftX) % 100) + 100) % 100;
+               const cloudBg = [
+-                `radial-gradient(ellipse 34% 72% at ${p1.toFixed(1)}% ${(36 + 18 * w1).toFixed(1)}%, ${rgba(cHi, str * (0.35 + 0.65 * w1))} 0%, transparent 72%)`,
+-                `radial-gradient(ellipse 30% 68% at ${p2.toFixed(1)}% ${(44 + 18 * w2).toFixed(1)}%, ${rgba(cHi, str * (0.35 + 0.65 * w2))} 0%, transparent 72%)`,
+-                `radial-gradient(ellipse 32% 70% at ${p3.toFixed(1)}% ${(38 + 18 * w3).toFixed(1)}%, ${rgba(cHi, str * (0.35 + 0.65 * w3))} 0%, transparent 72%)`,
++                `radial-gradient(ellipse ${(34 * bs).toFixed(1)}% 72% at ${p1.toFixed(1)}% ${(36 + 18 * w1).toFixed(1)}%, ${rgba(cHi, str * (0.35 + 0.65 * w1))} 0%, transparent 72%)`,
++                `radial-gradient(ellipse ${(30 * bs).toFixed(1)}% 68% at ${p2.toFixed(1)}% ${(44 + 18 * w2).toFixed(1)}%, ${rgba(cHi, str * (0.35 + 0.65 * w2))} 0%, transparent 72%)`,
++                `radial-gradient(ellipse ${(32 * bs).toFixed(1)}% 70% at ${p3.toFixed(1)}% ${(38 + 18 * w3).toFixed(1)}%, ${rgba(cHi, str * (0.35 + 0.65 * w3))} 0%, transparent 72%)`,
+               ].join(', ');
+               return (
+                 <span
+@@ -843,6 +979,15 @@ export const DeagzzzText: React.FC<DeagzzzTextProps> = ({
+         </svg>
+       )}
+       {lines.map((ln, li) => renderLine(ln, li))}
++      {(spec as {pointer?: {size?: number; color?: string; dy?: number}}).pointer && (() => {
++        const pt = (spec as {pointer: {size?: number; color?: string; dy?: number}}).pointer;
++        const pc = pt.color && pt.color !== 'inherit' ? pt.color : (spec.palette.fill.type === 'solid' ? spec.palette.fill.color : spec.palette.fill.stops[spec.palette.fill.stops.length - 1][1]);
++        const ps = (pt.size ?? 34) * sc;
++        return (
++          <div style={{width: 0, height: 0, marginTop: (pt.dy ?? 4) * sc, borderLeft: `${ps * 0.62}px solid transparent`, borderRight: `${ps * 0.62}px solid transparent`,
++            borderTop: `${ps * 0.62}px solid ${pc}`, filter: `drop-shadow(0 0 ${6 * sc}px ${pc}) drop-shadow(${3 * sc}px ${4 * sc}px ${3 * sc}px rgba(0,0,0,0.8))`, opacity: charOps[0]?.[0] ?? 1}} />
++        );
++      })()}
+     </div>
+   );
+ };
+diff --git a/src/xs/XSF.tsx b/src/xs/XSF.tsx
+index 417ba2c..aef20e5 100644
+--- a/src/xs/XSF.tsx
++++ b/src/xs/XSF.tsx
+@@ -7,6 +7,7 @@ import {AbsoluteFill, Audio, continueRender, delayRender, Img, interpolate, Offt
+ import {loadFont} from '@remotion/fonts';
+ import {XSLine, xsFontFaces, XS_DEFAULT, XSStyle, lineFit, measureLineWidth, parseToken, resolveFont, resolvePooriStyle, TextPresetId, POORI_TEXT_PRESETS} from './textStyle';
+ import {DeagzzzText, DEAGZZZ_STYLES, DeagzzzStyleName} from '../textstyles/DeagzzzText';
++import {StretchPopWord, pickColor, capcutCase, CapWord} from '../captions/StretchPopCaption';
+ 
+ type AnyTextPresetId = TextPresetId | DeagzzzStyleName;
+ const isDeagzzzPreset = (p?: string): p is DeagzzzStyleName => Boolean(p && p in DEAGZZZ_STYLES);
+@@ -89,6 +90,51 @@ import gm3 from './gm3.json';
+ import gm4 from './gm4.json';
+ import gm5 from './gm5.json';
+ import gm6 from './gm6.json';
++import sp1 from './sp1.json';
++import sp2 from './sp2.json';
++import sp3 from './sp3.json';
++import sp4 from './sp4.json';
++import jx1 from './jx1.json';
++import jx2 from './jx2.json';
++import jx3 from './jx3.json';
++import jx4 from './jx4.json';
++import jx5 from './jx5.json';
++import jx6 from './jx6.json';
++import jx7 from './jx7.json';
++import jx8 from './jx8.json';
++import jx9 from './jx9.json';
++import jx10 from './jx10.json';
++import jx11 from './jx11.json';
++import bz1 from './bz1.json';
++import bz2 from './bz2.json';
++import bz3 from './bz3.json';
++import bz4 from './bz4.json';
++import bz5 from './bz5.json';
++import bz6 from './bz6.json';
++import bz7 from './bz7.json';
++import bz8 from './bz8.json';
++import bz9 from './bz9.json';
++import bz10 from './bz10.json';
++import bz11 from './bz11.json';
++import bz12 from './bz12.json';
++import bz13 from './bz13.json';
++import bz14 from './bz14.json';
++import bz15 from './bz15.json';
++import bz16 from './bz16.json';
++import bz17 from './bz17.json';
++import bz18 from './bz18.json';
++import bz19 from './bz19.json';
++import bz20 from './bz20.json';
++import bz21 from './bz21.json';
++import bz22 from './bz22.json';
++import bz23 from './bz23.json';
++import bz24 from './bz24.json';
++import bzs from './bzs.json';
++import cr1 from './cr1.json';
++import cr2 from './cr2.json';
++import cr3 from './cr3.json';
++import cr4 from './cr4.json';
++
+ import a19 from './a19.json';
+ import a18 from './a18.json';
+ import a17 from './a17.json';
+@@ -128,18 +174,19 @@ type Ev = {
+   freq?: number; mag?: number; flicker?: number; objPos?: string;
+   hits?: (number | string)[][]; hold?: number; items?: (number | string)[][]; rings?: (number | string)[][]; presets?: string[];
+   before?: string; after?: string; afterTail?: string; swapAt?: number;
+-  beforePreset?: AnyTextPresetId; afterPreset?: AnyTextPresetId; emojiSize?: number;
++  beforePreset?: AnyTextPresetId; afterPreset?: AnyTextPresetId; emojiSize?: number; cap?: number; srcs?: string[];
+ };
+ export type FData = {
+   name: string; fps: number; frames: number; src: string; audio: string;
+   clips: Clip[]; caps: Cap[]; ev: Ev[]; capY: number;
+-  capStyle?: {italic?: boolean; size?: number; font?: string; shine?: number; preset?: AnyTextPresetId};
++  capStyle?: {italic?: boolean; size?: number; font?: string; shine?: number; preset?: AnyTextPresetId; colorBounce?: boolean};
+ };
+ export const FPROJECTS: Record<string, FData> = {
+   m1: m1 as unknown as FData, m2: m2 as unknown as FData, m3: m3 as unknown as FData, m4: m4 as unknown as FData,
+   r1: r1 as unknown as FData, b1: b1 as unknown as FData, b2: b2 as unknown as FData, e1: e1 as unknown as FData,
+   c1: c1 as unknown as FData, c2: c2 as unknown as FData, b3: b3 as unknown as FData, b4: b4 as unknown as FData, b5: b5 as unknown as FData,
+   m5: m5 as unknown as FData, m2b: m2b as unknown as FData, m6: m6 as unknown as FData, a1: a1 as unknown as FData, a2: a2 as unknown as FData, a3: a3 as unknown as FData, a4: a4 as unknown as FData, a5: a5 as unknown as FData, a6: a6 as unknown as FData, mb1: mb1 as unknown as FData, a7: a7 as unknown as FData, a8: a8 as unknown as FData, a9: a9 as unknown as FData, a10: a10 as unknown as FData, a11: a11 as unknown as FData, a12: a12 as unknown as FData, a13: a13 as unknown as FData, a14: a14 as unknown as FData, a20: a20 as unknown as FData, a21: a21 as unknown as FData, a22: a22 as unknown as FData, a23: a23 as unknown as FData, a24: a24 as unknown as FData, a25: a25 as unknown as FData, a26: a26 as unknown as FData, tjr1: tjr1 as unknown as FData, tjr2: tjr2 as unknown as FData, tjr3: tjr3 as unknown as FData, tjr4: tjr4 as unknown as FData, tjr5: tjr5 as unknown as FData, tjr6: tjr6 as unknown as FData, tjr7: tjr7 as unknown as FData, tjr8: tjr8 as unknown as FData, tjr9: tjr9 as unknown as FData, tjr10: tjr10 as unknown as FData, tjr11: tjr11 as unknown as FData, tjr13: tjr13 as unknown as FData, gm1: gm1 as unknown as FData, gm2: gm2 as unknown as FData, gm3: gm3 as unknown as FData, gm4: gm4 as unknown as FData, gm5: gm5 as unknown as FData, gm6: gm6 as unknown as FData, a19: a19 as unknown as FData, a18: a18 as unknown as FData, a17: a17 as unknown as FData, a16: a16 as unknown as FData, a15: a15 as unknown as FData, prowler: prowler as unknown as FData,
++  sp1: sp1 as unknown as FData, sp2: sp2 as unknown as FData, sp3: sp3 as unknown as FData, sp4: sp4 as unknown as FData, jx1: jx1 as unknown as FData, jx2: jx2 as unknown as FData, jx3: jx3 as unknown as FData, jx4: jx4 as unknown as FData, jx5: jx5 as unknown as FData, jx6: jx6 as unknown as FData, jx7: jx7 as unknown as FData, jx8: jx8 as unknown as FData, jx9: jx9 as unknown as FData, jx10: jx10 as unknown as FData, jx11: jx11 as unknown as FData, cr1: cr1 as unknown as FData, cr2: cr2 as unknown as FData, cr3: cr3 as unknown as FData, cr4: cr4 as unknown as FData, bz1: bz1 as unknown as FData, bz2: bz2 as unknown as FData, bz3: bz3 as unknown as FData, bz4: bz4 as unknown as FData, bz5: bz5 as unknown as FData, bz6: bz6 as unknown as FData, bz7: bz7 as unknown as FData, bz8: bz8 as unknown as FData, bz9: bz9 as unknown as FData, bz10: bz10 as unknown as FData, bz11: bz11 as unknown as FData, bz12: bz12 as unknown as FData, bz13: bz13 as unknown as FData, bz14: bz14 as unknown as FData, bz15: bz15 as unknown as FData, bz16: bz16 as unknown as FData, bz17: bz17 as unknown as FData, bz18: bz18 as unknown as FData, bz19: bz19 as unknown as FData, bz20: bz20 as unknown as FData, bz21: bz21 as unknown as FData, bz22: bz22 as unknown as FData, bz23: bz23 as unknown as FData, bz24: bz24 as unknown as FData, bzs: bzs as unknown as FData,
+ };
+ 
+ const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
+@@ -828,7 +875,25 @@ const presetEnter = (preset: TextPresetId, t: number, dur: number, maxPopPeak: n
+ const Captions: React.FC<{d: FData}> = ({d}) => {
+   const f = useCurrentFrame();
+   const c = d.caps.find((x) => f >= x.f0 && f < x.f1);
+-  if (!c || d.ev.some((e) => (e.kind === 'action' || e.kind === 'textswap') && (e.y === undefined || Math.abs(e.y - d.capY) < 110) && f >= e.f0 && f < e.f1)) return null;
++  if (!c || d.ev.some((e) => (e.kind === 'action' || e.kind === 'textswap') && e.mode !== 'center' && (e.y === undefined || Math.abs(e.y - d.capY) < 110) && f >= e.f0 && f < e.f1)) return null;
++  if (d.capStyle?.colorBounce) {
++    // CapCut Color Bounce (StretchPopWord): one word at a time, same font size as the normal captions (capStyle.size)
++    const ws = c.lines.flat();
++    let wi = -1;
++    for (let i = 0; i < ws.length; i++) if (f >= ws[i].f) wi = i;
++    if (wi < 0) return null;
++    const flat: CapWord[] = d.caps.flatMap((x) => x.lines.flat().map((w) => ({w: w.t, s: w.f / d.fps, e: 0, raw: w.t})));
++    const gi = flat.findIndex((x) => Math.round(x.s * d.fps) === ws[wi].f && x.w === ws[wi].t);
++    const size = d.capStyle.size ?? 60;
++    const word = ws[wi].t.toLowerCase().replace(/^i('|$)/, (m) => m.toUpperCase());
++    const shown = capcutCase(word, gi < 0 ? wi : gi, flat.map((x) => ({...x, w: x.w.toLowerCase()})));
++    return (
++      <div style={{position: 'absolute', left: capOffX(c, f), top: 0, width: W, height: H}}>
++        <StretchPopWord key={`${c.f0}_${wi}`} id={`cb${c.f0}_${wi}`} text={shown} color={pickColor(gi < 0 ? c.f0 + wi : gi, 11)}
++          ageMs={((f - ws[wi].f) / d.fps) * 1000} W={W} H={H} sizePx={size} yFrac={(capTop(c, f, d.capY) + size * 0.6) / H} />
++      </div>
++    );
++  }
+   const rawPreset = c.preset ?? d.capStyle?.preset;
+   if (isDeagzzzPreset(rawPreset)) {
+     const dur = Math.max(0.05, (c.f1 - c.f0) / d.fps);
+@@ -923,7 +988,13 @@ const Action: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
+   if (isDeagzzzPreset(rawPreset)) {
+     const pt = e.pts ? e.pts[Math.min(e.pts.length - 1, f)] : null;
+     const posX = pt ? pt[0] - W / 2 : (e.x !== undefined ? e.x - W / 2 : 0);
+-    const posY = pt ? pt[1] : (e.y ?? d.capY);
++    let posY = pt ? pt[1] : (e.y ?? d.capY);
++    if (e.mode === 'center') {
++      // improvement 4: typed text sits in the centre (caption spot); if a caption is on screen, right under it
++      const F = e.f0 + f;
++      const c = d.caps.find((x) => F >= x.f0 && F < x.f1);
++      posY = c ? capTop(c, F, d.capY) + c.lines.length * 74 + 24 : d.capY;
++    }
+     const trackSc = pt && pt.length >= 3 ? pt[2] : 1;
+     const spec = DEAGZZZ_STYLES[rawPreset];
+     const baseSc = e.size ? e.size / (spec.font.size || 80) : W / (spec.reference_width || 1440);
+@@ -941,6 +1012,7 @@ const Action: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
+           width={W}
+           scale={baseSc}
+           maxWidthPx={940}
++          mainColor={(e as {color?: string}).color}
+         />
+       </div>
+     );
+@@ -1125,21 +1197,18 @@ const Arrow: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
+   const col = parseToken(e.color ?? '#ee1b24').col;
+   const sc = interpolate(t, [0, 0.10, 0.20], [0.25, 1.14, 1.0], clamp);
+   const op = interpolate(t, [0, 0.07, Math.max(0.10, dur - 0.10), dur], [0, 1, 1, 0], clamp);
+-  const wob = Math.sin(t * 5.0 + e.f0) * 2.5;
++  const tiltP = 1 - Math.pow(1 - Math.min(1, t / 0.45), 3);
++  const wob = (e.angle ? e.angle * (1 - tiltP) : 0) + (e.angle && t < 0.45 ? 0 : Math.sin(t * 5.0 + e.f0) * 2.5);
++  // whop TRACKING IMAGES 'curved red arrow with white outline v2.png' (tip points up-right at ~-62 deg; +47 deg keeps the old
++  // SVG's rot convention, whose tip pointed at ~-15 deg). White border glows (white drop-shadows hug the white outline).
++  const ah = s * 418 / 471;
+   return (
+-    <svg
+-      width={s} height={s} viewBox="0 0 200 200"
++    <Img src={staticFile('xs/track/arrow_v2.png')}
+       style={{
+-        position: 'absolute', left: pt[0] - s / 2, top: pt[1] - s / 2, opacity: op, overflow: 'visible',
+-        transform: `rotate(${(rot + wob).toFixed(2)}deg) scale(${(sc * flipX).toFixed(4)}, ${sc.toFixed(4)})`,
+-        filter: `drop-shadow(0 0 12px ${col}aa) drop-shadow(0 6px 10px rgba(0,0,0,0.65))`,
+-      }}>
+-      {/* Bold curved sticker arrow pointing right-up by default; rotate with e.rot to aim anywhere */}
+-      <path
+-        d="M 24 168 C 28 100, 68 62, 126 62 L 122 30 L 184 78 L 122 128 L 126 96 C 84 96, 52 122, 34 174 Z"
+-        fill={col} stroke="#ffffff" strokeWidth={11} strokeLinejoin="round" paintOrder="stroke fill"
+-      />
+-    </svg>
++        position: 'absolute', left: pt[0] - s / 2, top: pt[1] - ah / 2, width: s, height: ah, opacity: op,
++        transform: `rotate(${(rot + 47 + wob).toFixed(2)}deg) scale(${(sc * flipX).toFixed(4)}, ${sc.toFixed(4)})`,
++        filter: 'drop-shadow(0 0 4px rgba(255,255,255,1)) drop-shadow(0 0 10px rgba(255,255,255,0.95)) drop-shadow(0 0 22px rgba(255,255,255,0.6)) drop-shadow(0 6px 10px rgba(0,0,0,0.55))',
++      }} />
+   );
+ };
+ 
+@@ -1240,6 +1309,26 @@ const Emoji: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
+     transform: `scale(${echoScale.toFixed(4)})`,
+     filter: `blur(${(echoP * 5).toFixed(1)}px) drop-shadow(0 0 28px ${glow})`,
+   };
++  if (e.mode === 'swoosh' || e.mode === 'boom') {
++    // whop POP-OUT ANIMATIONS: 1 = swoosh up (ease-out) / swoosh back down (ease-out); 2 = sudden BOOM push-in, fades after 0.5 s over 0.5 s
++    const ww = e.size ?? 620; const cx = e.x ?? W / 2; const cy = e.y ?? 960;
++    const eo = (v: number) => 1 - Math.pow(1 - clamp01(v), 3);
++    let tr = ''; let o = 1;
++    if (e.mode === 'swoosh') {
++      const dy = (1 - eo(t / 0.26)) * 1100 + eo((t - (dur - 0.24)) / 0.24) * 1100;
++      tr = `translate(-50%, calc(-50% + ${dy.toFixed(1)}px))`;
++    } else {
++      const k = eo(t / 0.12);
++      const sc = lerp(1.9, 1.0, k);
++      const jx = t < 0.30 ? Math.sin(t * 90) * 14 * (1 - t / 0.30) : 0;
++      tr = `translate(calc(-50% + ${jx.toFixed(1)}px), -50%) scale(${sc.toFixed(4)})`;
++      o = interpolate(t, [0, 0.05, 0.5, 1.0], [0, 1, 1, 0], clamp);
++    }
++    return (
++      <Img src={staticFile(e.src!)} style={{position: 'absolute', left: cx, top: cy, width: ww, opacity: o, transform: tr,
++        filter: 'drop-shadow(0 14px 22px rgba(0,0,0,0.6))'}} />
++    );
++  }
+   if (e.mode === 'photo') {
+     // real-photo cut-out: rises from below the frame and eases into place (no tilt, no outline), drops back out at the end
+     const ww = e.size ?? 460;
+@@ -1992,6 +2081,63 @@ const BarHook: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
+   );
+ };
+ 
++// Speed Edit title slider: FULL-WIDTH white bar flush with the top edge of the visible 3:4 frame, slides down (ease-out),
++// holds, slides back up (ease-out). Bold italic Helvetica caps + emoji.
++let _helvLoaded = false;
++const TitleSlider: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
++  const f = useCurrentFrame();
++  const [h] = useState(() => (_helvLoaded ? null : delayRender('helv')));
++  useEffect(() => {
++    if (h === null) return;
++    loadFont({family: 'SFProBI', url: staticFile('fonts/sfpro/SF-Pro-Display-BoldItalic.otf'), weight: '700', style: 'italic'}).then(() => { _helvLoaded = true; continueRender(h); });
++  }, [h]);
++  const n = e.f1 - e.f0; const fps = d.fps;
++  const inN = Math.round(0.38 * fps), outN = Math.round(0.34 * fps);
++  const easeOut = (x: number) => 1 - Math.pow(1 - Math.max(0, Math.min(1, x)), 3);
++  const top0 = (e.y ?? 240);
++  const lines = String(e.text ?? '').split('|');
++  // auto-fit: longest line (Helvetica Bold Italic caps ~0.60 em per char, measured on the Thor slider) + emoji must stay inside the frame with 40 px margins
++  const emos = e.srcs ?? (e.src ? [e.src] : []);
++  const longest = Math.max(...lines.map((l, i) => l.length + (i === lines.length - 1 ? emos.length * 1.25 + 0.4 : 0)));
++  // SF Pro Display Bold Italic caps ~0.58 em per char; 40 px side margins
++  const fs = Math.min(e.size ?? 72, Math.floor((W - 80) / (longest * 0.58)));
++  const barH = Math.round(lines.length * fs * 1.12 + 2 * (fs * 0.62));
++  let p = 1;
++  if (f < inN) p = easeOut(f / inN);
++  else if (f > n - outN) p = 1 - easeOut((f - (n - outN)) / outN);
++  const y = top0 - barH + barH * p;
++  return (
++    <div style={{position: 'absolute', left: 0, top: top0, width: W, height: barH, overflow: 'hidden'}}>
++      <div style={{position: 'absolute', left: 0, top: y - top0, width: W, height: barH, background: '#ffffff',
++        boxShadow: '0 6px 18px rgba(0,0,0,0.35)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center'}}>
++        {lines.map((l, i) => (
++          <div key={i} style={{fontFamily: 'SFProBI', fontWeight: 700, fontStyle: 'italic', fontSize: fs, lineHeight: 1.12, color: '#000000',
++            textTransform: 'uppercase', letterSpacing: 0.3, display: 'flex', alignItems: 'center', gap: 8, whiteSpace: 'nowrap',
++            textShadow: '0 4px 8px rgba(0,0,0,0.38), 0 1px 2px rgba(0,0,0,0.30)'}}>
++            <span>{l}</span>
++            {i === lines.length - 1 ? emos.map((src, j) => <Img key={j} src={staticFile(src)} style={{width: fs * 1.12, height: fs * 1.12,
++              filter: 'drop-shadow(0 4px 6px rgba(0,0,0,0.45))'}} />) : null}
++          </div>
++        ))}
++      </div>
++    </div>
++  );
++};
++
++// Speed Edit idle "loading" circle: spinning white ring centred while nothing happens
++const Loading: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
++  const f = useCurrentFrame(); const t = f / d.fps; const n = Math.max(1, e.f1 - e.f0); const dur = n / d.fps;
++  const s = e.size ?? 170; const op = interpolate(t, [0, 0.12, Math.max(0.15, dur - 0.12), dur], [0, 1, 1, 0], clamp);
++  const x = e.x ?? W / 2, y = e.y ?? H / 2;
++  return (
++    <svg width={s} height={s} viewBox="0 0 100 100" style={{position: 'absolute', left: x - s / 2, top: y - s / 2, opacity: op,
++      transform: `rotate(${(t * 400) % 360}deg)`, filter: 'drop-shadow(0 0 8px rgba(255,255,255,0.8)) drop-shadow(0 3px 6px rgba(0,0,0,0.7))'}}>
++      <circle cx={50} cy={50} r={38} fill="none" stroke="rgba(255,255,255,0.25)" strokeWidth={10} />
++      <circle cx={50} cy={50} r={38} fill="none" stroke="#ffffff" strokeWidth={10} strokeLinecap="round" strokeDasharray="70 170" />
++    </svg>
++  );
++};
++
+ // Standalone Speed Edits Black Flashing effect (`kind='blackflash'`, cc.xml CC1 Rectangle 5 flicker2)
+ const BlackFlash: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
+   const f = useCurrentFrame();
+@@ -2001,7 +2147,7 @@ const BlackFlash: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
+   const peak = e.opacity ?? 0.28;
+   const a = evalSeFlicker(absT, freq, mag, e.f0 * 0.01) * (peak / Math.max(0.1, mag)) * (e.intensity ?? 1.0);
+   if (a < 0.005) return null;
+-  return <AbsoluteFill style={{background: '#000000', opacity: Math.min(0.65, a), pointerEvents: 'none'}} />;
++  return <AbsoluteFill style={{background: '#000000', opacity: Math.min(e.cap ?? 0.65, a), pointerEvents: 'none'}} />;
+ };
+ 
+ // deagzzz "Limes" full-frame colour wash (red '???' / green '*BOUGHT IT*'): strong tint held ~30% then eased out
+@@ -2102,7 +2248,16 @@ const DeagEndText: React.FC<{e: Ev; d: FData}> = ({e, d}) => {
+       )}
+       {showEcho && <Img src={staticFile(e.src!)} style={{position: 'absolute', left: W / 2 - eHalf, top: (e.y ?? 952) - eHalf, width: eSz, height: eSz,
+         opacity: echoOp, transform: `scale(${echoSc.toFixed(4)})`, filter: 'drop-shadow(0 0 24px rgba(255,220,120,0.55))'}} />}
+-      {e.src && <Img src={staticFile(e.src)} style={{position: 'absolute', left: W / 2 - eHalf, top: (e.y ?? 952) - eHalf, width: eSz, height: eSz,
++      {e.srcs ? (
++        <div style={{position: 'absolute', left: 0, width: W, top: (e.y ?? 952) - eHalf, height: eSz, display: 'flex', justifyContent: 'center', gap: 10,
++          transform: emojiPop !== 1 ? `scale(${emojiPop.toFixed(4)})` : undefined}}>
++          {e.srcs.map((src, j) => {
++            const pj = isMeme ? 1 : popScale(Math.max(0, t - 0.14 - j * 0.09), 1.30);
++            return <Img key={j} src={staticFile(src)} style={{width: eSz, height: eSz, transform: `scale(${pj.toFixed(4)})`,
++              filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.75)) drop-shadow(0 0 22px rgba(255,220,120,0.45))'}} />;
++          })}
++        </div>
++      ) : e.src && <Img src={staticFile(e.src)} style={{position: 'absolute', left: W / 2 - eHalf, top: (e.y ?? 952) - eHalf, width: eSz, height: eSz,
+         transform: emojiPop !== 1 ? `scale(${emojiPop.toFixed(4)})` : undefined,
+         filter: 'drop-shadow(0 8px 22px rgba(0,0,0,0.75)) drop-shadow(0 0 22px rgba(255,220,120,0.45))'}} />}
+       <div style={{position: 'absolute', left: 0, width: W, top: textTop, transform: 'translateY(-50%)'}}>
+@@ -2315,6 +2470,8 @@ export const XSF: React.FC<{project: string}> = ({project}) => {
+         : k === 'hearts' ? <Hearts e={e} d={d} />
+         : k === 'watermark' ? <Watermark e={e} />
+         : k === 'title' ? <Title e={e} d={d} />
++        : k === 'slider' ? <TitleSlider e={e} d={d} />
++        : k === 'loading' ? <Loading e={e} d={d} />
+         : k === 'fire' ? <Fire e={e} d={d} />
+         : k === 'poori_cc' ? <PooriCC e={e} d={d} />
+         : k === 'vipfx_cc' ? <VipfxCC e={e} d={d} />
+@@ -2374,9 +2531,11 @@ export const XSF: React.FC<{project: string}> = ({project}) => {
+       {layer('alert')}
+       {layer('hearts')}
+       {layer('letterbox')}
+-      <Captions d={d} />
+       {layer('emoji')}
++      <Captions d={d} />
+       {layer('title')}
++      {layer('slider')}
++      {layer('loading')}
+       {layer('count')}
+       {layer('action')}
+       {layer('textswap')}
+diff --git a/tools/render.sh b/tools/render.sh
+index 7db035d..5dbdecc 100755
+--- a/tools/render.sh
++++ b/tools/render.sh
+@@ -12,8 +12,8 @@ comp="$1"; out="$2"
+ B=$(ls /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell 2>/dev/null | head -1)
+ C=${RENDER_CONCURRENCY:-$(nproc)}
+ raw="${out%.mp4}_raw.mp4"
+-npx remotion render src/index.ts "$comp" "$raw" ${B:+--browser-executable="$B"} \
+-  --concurrency="$C" --x264-preset=ultrafast --crf=12 \
+-  --offthreadvideo-cache-size-in-bytes=4000000000 --jpeg-quality=90 --log=error
++npx remotion render ${RENDER_BUNDLE:-src/index.ts} "$comp" "$raw" ${B:+--browser-executable="$B"} \
++  --concurrency="$C" --x264-preset=veryfast --crf=10 \
++  --offthreadvideo-cache-size-in-bytes=4000000000 --jpeg-quality=90 --log=error ${RENDER_EXTRA}
+ tools/export.sh "$raw" "$out"
+ rm -f "$raw"
+diff --git a/tools/xs/build_xsf.py b/tools/xs/build_xsf.py
+index c53f8e6..6be2b15 100644
+--- a/tools/xs/build_xsf.py
++++ b/tools/xs/build_xsf.py
+@@ -114,7 +114,7 @@ def snap_in(a):
+     lo = min(a0 - 0.04, max(a0 - 0.6, prv - 0.04)); e = env(lo, a0); q = np.where(e < quiet_thr(a0))[0]
+     return round(lo + 0.01 * (q[-1] if len(q) else int(np.argmin(e))) - 0.01, 3)
+ 
+-DET = cv2.FaceDetectorYN.create('models/yunet.onnx', '', (960, 540), 0.6, 0.3, 5000)
++DET = cv2.FaceDetectorYN.create('models/yunet.onnx', '', (960, 540), 0.6, 0.3, 5000) if os.path.isfile('models/yunet.onnx') else None
+ def gs(a, sigma):
+     a = np.asarray(a, float)
+     if len(a) < 3: return a

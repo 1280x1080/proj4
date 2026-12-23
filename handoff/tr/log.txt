@@ -1,0 +1,6 @@
+tr/goat.json 36
+tr/redeem.json 115
+tr/ticket.json 321
+tr/tiger.json 98
+tr/auto.json 163
+tr/packs.json 104

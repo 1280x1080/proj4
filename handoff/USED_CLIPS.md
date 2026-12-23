@@ -1,0 +1,97 @@
+# Clips already used (do NOT repeat these moments)
+Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
+
+## dec20
+- **bt3**: She had the SALT bomb and got ZERO votes
+- **bt3fx**: She had the SALT bomb and got ZERO votes
+- **bt4**: His dumpling was RAW GARLIC and nobody voted for him
+- **bt4fx**: His dumpling was RAW GARLIC and nobody voted for him
+- **bta**: Everyone blamed HER but he had the mayo dessert
+- **btb**: She ate a ~600,000 scoville cake and didn't even SWEAT
+- **camp**: make_title(spec['TITLE'])
+- **coa**: Road trips hit different when CoCo Jones takes the aux
+  - said: Heyyy watching them snowflakes falling waiting on you to call watching them snowflakes falling waiting on you toooo / I get it for myself 'cause baby santa is meeee meeeeeee / santa is me yeahhh hahaha yeah okay now
+- **cob**: Watch the church behind CoCo Jones when she hits this note
+  - said: No matter what I've been through I know that you will / He will He will love me through my ups and downs you will but I can count on you to love
+- **coc**: CoCo Jones turned a car ride into a Christmas concert
+- **cod**: POV: CoCo Jones sits next to you in church
+  - said: but he's still gonna love me He's still gonna love me He's still gonna love me / to love me to love me to love me love me love me
+- **tta**: These kids eliminated TimTheTatman then ran into him AGAIN
+- **ttb**: Post Malone walked in with AURA and TimTheTatman had ONE bullet
+- **ttc**: How TimTheTatman kept his 34 WIN STREAK alive
+- **ttd**: TimTheTatman thought they were BOTS until this
+
+## dec21_nico
+- **an**: Bro stole her NAME in a Zoom class
+  - said: My name is Marie also, but what? You know, it's not me. / So basically, Sub just turned his camera off and changed his name to someone in the meeting. / So he basically changes his name to Anne and type something crazy in the chat. / And it looks like Anne said it and everyone just starts looking at her weird. / I'm going to change my name to Marie. / There's some nasty language going on in the chat. / Could you plea
+- **ba**: Bro joined a SATANIC class with a BIBLE
+  - said: Did they go by any pronouns? Are you a fucking idiot?! / So, is this like a cult that you guys do? Yes. / It means that you sell your soul to the dark ones. / Hey! Love you! Who are you? / Hey, best! It's Bob. How are you doing tonight? You just interrupted an apartment! / I actually have the Bible here, and it says that spirits do indeed have pronouns. Get that out of here. Get / No, it's time to drink the blood of 
+- **bd**: Bro joined a SPIRITUAL circle and said THIS
+  - said: so I'm tripping off acid / what happens in the circle stays in the circle together in community so / what is up snapchat today we're gonna be rating bald people on my screen first up we got Joshua head not that shiny I'll give it a six out of ten we / sorry JJ we can't have you talking over us oh sorry guys I thought I was muted that / I recorded that delete that now you damn what please flip please / I'm being recor
+- **bs**: Bro got SUED by a Satanist and still went BACK
+  - said: I'm getting sued by a Satanist apparently so / done everything to keep you guys from this call everything / who gave you the link did Frankie give you the link uh / yeah Frankie actually sent it over he was more interested in the DMS you know / the only way you could possibly join this community is if you drink the blood of / what I'm not really interested in that does lemonade work think I'm good on that no / no you
+- **ft**: Bro got blamed for asking for THIS
+  - said: yeah don't play victim buddy we know what you did / yeah i got some inappropriate messages from michael asking me to show my toes / but now it's jojo i'm getting messages from you michael about showing me your feet now / that's weird / did we just get flashed / i got messages from michael but i don't think michael was saying that / and looking at pretending to meditate now yeah don't play victim buddy we know what yo
+- **gl**: Bro whacked a TURKEY for a VEGAN class
+  - said: So I whacked a turkey over the head last night for nothing. / the gills is what they call it scraping those out / I'm sorry, would you recommend tuna or salmon gills? / we're plant -based So we don't use any any animal products or anything / Wait, so how do we cook up? / I'm confused on that part. We don't cook up steak or anything / Turkey I Was gonna say I'm also pretty confused because I just ordered a bunch of tu
+- **hj**: Bro made her SNAP in a Zoom meeting
+  - said: You know how ridiculous you look? / How did you find us? / say it. I sent this to JJ on Grindr / but I want to invite everybody to come to our free store anniversary. / No promoting. / No promoting All right. I'm gonna boot these two / He has nothing better to do. Other / She didn't give you permission. No, shut the fuck up. Stupid boys who think they can come into our meeting.
+- **ng**: Bro is going to hell
+  - said:  / to keep it for myself. Yeah, I got my family I / hear whatever was gonna do this for hold on / didn't even hear Michelle or Abe Like they didn't even give their / I'm done man. /  /  /  /  /  /  / 
+- **nj**: Bro ate his DOG in a VEGAN class
+- **nt**: Vegan ate MEAT for $250 and then this happened...
+- **nz**: Bro interrupted the class for THIS
+- **pr**: Bro said his name was THIS in a pronoun class
+  - said: Can you repeat his name again? I think it might be a spammer. Mike Oxlong. / JJ. Hey everyone, I'm JJ. My pronouns are they slash was, and I'm zooming in from Alaska. Wow. / JJ, what was that again? They was? They was, yes. / Hey guys, it's Bob. I'm calling in California. My pronouns are he, she. Thank you, Bob. He, she. / Oh, my name is Mike Oxlong and you are having problems getting a twerk. / I think it's referrin
+- **vm**: Bro put MEAT on a VEGAN livestream
+  - said: That's too far She's throwing up You guys are stupid She's throwing up I / Be honest though have you guys ever had like a steak though? / On to a vegan livestream and put meat in the camera I / I put meat on the screen Okay, where is it? Alright, bet. Let me show you right now Oh / What the hell? / You're not even in the kitchen like where are you? In my uh, meat house / Look at this bro like how can you not enjoy fo
+
+## dec21_mix
+- **bk**: Bro said where he was REALLY calling in FROM
+  - said: He's the kid that said ball sack boot him. / J. Where are you coming in from? I'm actually coming in for my dad's ball sack. / No, I'm just kidding Alaska. / He's the kid that said ball sack boot him. / Excuse me. It was just a simple joke innocent joke I'm not a bomb. Yeah, you're an idiot. Just boot the guy. Listen up here pal. Don't call me an idiot John / Wendy? He just called me an idiot. I've never met this man
+- **bt5**: He secretly ate WORMS and called it pleasure
+- **tte**: TimTheTatman explained his death like THIS
+- **uf**: Bro got ROASTED for trolling a Zoom call
+  - said: Yeah, you just hang out here, dickhead. / you're being a distraction right now Joe. Come on. Let's go. Let's get out of here, buddy Hold on a second guys. Hey get a life pal. / Who is this moron on here? Get out of here jackass. Moron. / Joe, what are you trying to do to me? What are you just sit on here all day and make fun of people? Go find a girlfriend. / And obviously, hopefully, someday they'll get out of their
+
+## dec22_mix
+- **bt6**: He ate 2 MILLION scoville and had to act NORMAL
+- **nv**: Bro was vegan for 2 HOURS and then did THIS
+  - said: I've been in the Navy for 17 years the / Hey, I'm JJ. I'm new here. Hi JJ. / How long have you been vegan? I'm a vegan in a couple hours now, actually. Okay, great / Not JJ. I've seen you before. / No, no, no, I've seen your little tiktoks. / you don't know what you're messing with. I've been in the Navy for 17 years the shit Thank you for your service miss, but / I'm just here to be vegan. You know, I eat my turkey 
+- **sc**: Bro is 21 and joined a SENIOR CITIZENS group
+  - said: I identify as 67 / Hello, this is a group for senior citizens. I don't know if you guys are I'm a grandparent. Yeah, I'm senior citizen Okay, so let's go around and tell our ages. Okay, / I'm 21 62. Okay, so you're not a grain No, but I I listen I identify as 67 I'm a grandparent though. My child has a child heck off. Okay, honey. I'm gonna end this call I have a question, I have a question. I'm gonna end the call. T
+- **ttf**: Bro put HOT SAUCE on WHAT in front of TimTheTatman
+
+## tfue
+- **call**: Jynxzi forgot the $100K tournament 28 MINUTES before
+  - said: I'm getting a call by Jynxzi right now / you f*cking bastard / are you playing or not / playing in what / the Fortnite tournament / that's today / it's in 28 minutes / there's a Fortnite wait Tfue's Fortnite tournament / YES / I have to lie to him I have to lie to him to get him here
+- **gift**: NEVER let Ron near the gift button
+  - said: wait oh my god I just put a gift who is that oh my god I didn't mean to put a gift what the f*ck I didn't mean I clicked / I didn't I dumbass clicked the gift by accident I didn't / you just sent some shirtless man
+- **winA**: Tfue made a $100K tournament and won his OWN game
+  - said: let's go good shit / I see him I see him shoot the rock out shoot the rock out / where you on where you on come on boys and girls / he might be healing off let's go good shit nice oh my God we needed that yes
+- **winB**: 1 GUY left in a $100K cup and NOBODY can find him
+  - said: your beams nice guys / they're in zone they're in zone 2v2 2v2 2v1 I don't know where he is he's in zone somewhere / he could be in the tree he could be in the tree in the tree / break it break it break it break it break it let's go nice good shit let's go dude
+
+## dec22_mix2
+- **ct**: Bro asked if this was a CULT and they said THIS
+  - said: so this is a cult essentially / We thank you for the cooperation in your efforts to stick to the one tap mindset principles. / Is this a cult? / Excuse me? / so this is a cult essentially No, we just started the program like literally today. How can it be a cult? It seems like a cult to me / it carries many characteristics of it, but I mean I'm cool I'm trying to join that's actually kind of what I was looking for. /
+- **g_k7**: This NBA GOAT answer should be ILLEGAL 💀
+  - said: Oh no. / I can feel the tension. / Who is your NBA goat? / NBA goat? / Greatest of all time, NBA player. /  / Gotta be Matthew Del Vadova. / Oh no.
+- **jr**: Ron LIED to get Jynxzi in a $100K tournament
+  - said: I have to lie to him I have to lie to him to get him here / are you playing or not / playing in what / the Fortnite tournament / that's today? / it's in 28 minutes / wait Tfue's Fortnite tournament / yes / it's you Stompin Frantic and Valkyrae / wait Stompin's on me? / yes / I swear to God I'll play yeah wait I'm on the team with Stompin / yes / that's the only way Jynxzi gets on
+- **r_k7**: You can pull a card that DOESN'T EXIST yet 💀
+  - said: So then people actually very much dislike that in the hobby. / So why is it a, why do you have to redeem it and get it here? / Because sometimes the players, if you know, do you sign like on time? / I see. You feel me? / On time. So if they don't finish on time and they're produced, like say a product releases. I got it. / So they just don't have it yet. They don't have it yet. They haven't packed yet. / So then peop
+- **tk**: He told Tim "you just KILLED my BROTHER"
+  - said: Tim you just killed my brother /  / Tim you just killed my brother he almost killed all of you / good thought almost is called losing bro / you know what I mean don't tell him good shit though man
+- **vz**: Bro said he lives in a city that does NOT EXIST
+  - said: it's off the map you can't find that online / Hi, you're calling in to join the Toastmasters meeting? / Where are you physically? no only on Tuesdays / where are you I'm in New Zealand oh wow yeah we're out in New Zealand Visa so / you said you're from where in New Zealand again. oh I'm actually out in Visa it's off the map you can't find that online / yeah 'cause I'm looking here and not seeing that I'm trying to fi
+
+## BYB (byb/BYB90 and up)
+- BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
+- BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
+- BYB92: 1 Mills neck roast; 2 Anthony Richardson ant auto; 3 Ticket of himself; 4 Tiger Woods coaster
+- BYB93: 1 NBA GOAT tension; 2 NBA GOAT thinking; 3 Redemption twist; 4 Redemption 500
+- BYB94: 1 NBA GOAT oh no; 2 NBA GOAT never guess; 3 Redemption hobby hates; 4 Redemption 20000
+- BYB95: 1 NBA GOAT repeat; 2 NBA GOAT who; 3 Redemption most expensive; 4 Redemption on time
+- BYB96: 1 NBA GOAT asking Trevor; 2 Redemption own cards
+- BYB98: 1 NBA GOAT over LeBron; 2 REDEMPTION lost 19500

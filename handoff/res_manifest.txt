@@ -1,0 +1,136 @@
+fonts/CapcutMontserrat.ttf
+fonts/LEMONMILK-Bold.otf
+hooks/1 of 1 whos the man.mp4
+hooks/banggg.mp4
+hooks/cmon thats the best player oat.mp4
+hooks/cmon.mp4
+hooks/costco guys boom.mp4
+hooks/friendship.mp4
+hooks/funny scream.mp4
+hooks/gangster.mp4
+hooks/holy scream.mp4
+hooks/i feel like a dinasour.mp4
+hooks/it burns.mp4
+hooks/no way he did it!.mp4
+hooks/oh my god! our first one!.mp4
+hooks/omg we cant be hotter.mp4
+hooks/rip table.mp4
+hooks/rise up and bring the earth down.mp4
+hooks/scream yessir.mp4
+hooks/scream.mp4
+hooks/thats the goat.mp4
+hooks/the greatest player.mp4
+hooks/theyre gonna say its rigged!.mp4
+hooks/this product is unbelievable.mp4
+hooks/trip + mind boggling.mp4
+img/bandage heart.png
+img/bg_curry.jpg
+img/bg_delly.jpg
+img/bg_jordan.jpg
+img/bg_lebron.jpg
+img/black.png
+img/card1.png
+img/circle arrow.png
+img/circle.png
+img/crying sob.png
+img/curved red arrow with white outline v2.png
+img/delly 2 no bg.png
+img/delly 3 no bg.png
+img/delly 4 no bg.png
+img/delly no bg.png
+img/goat funny 2 no bg.png
+img/goat funny 3 no bg.png
+img/goat funny no bg.png
+img/goat22 no bg.png
+img/goats no bg.png
+img/goats3 nobg.png
+img/green.png
+img/laugh.png
+img/red.png
+img/rizz.png
+img/skull.png
+img/think.png
+img/white.png
+meme/W take!.png
+meme/clueless monkey.png
+meme/cooked dog.png
+meme/cooked.png
+meme/genuinely shocked.png
+meme/green FN (basketball).png
+meme/hidden gem.png
+meme/ishowspeed-kinda-homeless.png
+meme/me.png
+meme/shock.png
+meme/true.png
+meme/trying not to laugh.png
+sfx/Impostor Syndrome.mp3
+sfx/NCTS - NEXT!.mp3
+sfx/Riser - Sound Effect (Free).mp3
+sfx/akward sfx.mp3
+sfx/anime-ahh.mp3
+sfx/anime-wow-sound-effect.mp3
+sfx/apple-pay-sound-effect-original.mp3
+sfx/bell-miss.mp3
+sfx/camera flash cut.wav
+sfx/camera flash sfx.mp3
+sfx/camera flash.mp3
+sfx/camera nice.mp3
+sfx/ceeday-huh-sound-effect (1).mp3
+sfx/correct sfx.mp3
+sfx/ding sfx.mp3
+sfx/fahhh sfx.mp3
+sfx/gunreload.mp3
+sfx/gunshot-finalshot.mp3
+sfx/gunshot-sound.mp3
+sfx/hd-pew.mp3
+sfx/impostor-sus.mp3
+sfx/javex-breast-twitch.mp3
+sfx/laser-shooting.mp3
+sfx/loading-meme.mp3
+sfx/metal-gear-solid-alert-sound-effect.mp3
+sfx/metal-slug-thank-you-tenkiu.mp3
+sfx/minecraft_hit_soundmp3converter.mp3
+sfx/mogged bp sfx.mp3
+sfx/money sfx.mp3
+sfx/ngeonggg.mp3
+sfx/pop-mouth-pop-bottle.mp3
+sfx/pop_7e9Is8L.mp3
+sfx/riser sfx.mp3
+sfx/rizz sfx.mp3
+sfx/shock sfx.mp3
+sfx/studio-audience-awwww-sound-fx.mp3
+sfx/sudden-suspense-sound-effect.mp3
+sfx/swoosh-sound-effects (1).mp3
+sfx/swoosh-sound-effects.mp3
+sfx/syfmm.mp3
+sfx/tuco-get-out.mp3
+sfx/typing 2 sfx.mp3
+sfx/typing sfx.mp3
+sfx/vine-boom.mp3
+sfx/windows-error-sound_9PcNR0C.mp3
+songs/@mistfulplays “sus” EXTENDED version ｜ start from 0.00.mp3
+songs/A-Wall - Loverboy Lyrics.mp3
+songs/FUNK ABNORMAL (Slowed) - DJ V12.mp3
+songs/Fairy Spring - The Legend of Zelda The Wind Waker OST.mp3
+songs/Leaving [7kyfGV7a1xo] start from 1.00.mp3
+songs/Let Me Know Meme - Best Part Looped (Slowed).mp3
+songs/Let Me Know on Melodica - Meme Sound Effect [l-YqEViY_xE].mp3
+songs/MONTAGEM ALQUIMIA (SLOWED).mp3
+songs/Ogryzek - AURA (PHONK).mp3
+songs/Ogryzek - EMPIRE Slowed (Official Visualiser).mp3
+songs/One Piece OST - Mother Sea (First Part) [Extended Version] [o231fOo8cNg] start from 0.50.mp3
+songs/QKThr [9wCfNFmpL1s] start from 0.75.mp3
+songs/Say Goodbye - Lodoni.mp3
+songs/Say Walahi Bro.mp3
+songs/Sentamento Agressivo.mp3
+songs/Subway Surfers.mp3
+songs/The Legend of Zelda Ocarina of Time Title Theme 近藤浩治 [Koji Kondo].mp3
+songs/Ts Pmo.mp3
+songs/__silence.wav
+songs/fat little chud song.mp3
+songs/james doakes dexter meme [kIte0CuJZ5E] start from 0.00.mp3
+songs/joyful - chess (slowed).mp3
+songs/kai-cenat-suspense.mp3
+songs/sinking tung.mp3
+songs/wtf u tryna say (official video).mp3
+byb_src/TREVORS NBA GOAT .mp4

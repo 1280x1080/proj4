@@ -1,5 +1,8 @@
 # Standing rules for this repo
 
+New session or new machine: read `HANDOFF.md` and run `handoff/setup.py` first. Check `handoff/USED_CLIPS.md` before picking clips.
+This repo is PUBLIC: never commit private links, fonts, music or source footage.
+
 ## Rendering (ALWAYS, every video, every batch)
 Follow `RENDER_OPTIMIZATION_PROMPT.txt` on every render, no exceptions (user 2026-12-08:
 "always use the render optimization prompt from now on"). Also follow `RENDER_RULES.txt`.

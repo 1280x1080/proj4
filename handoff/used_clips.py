@@ -1,0 +1,25 @@
+"""Writes USED_CLIPS.md: the words each campaign spec already used. Rerun after every batch."""
+import os, re, json, glob
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); H = R + '/handoff'
+o = ['# Clips already used (do NOT repeat these moments)', 'Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.', '']
+for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2'):
+    o.append(f'## {d}')
+    for p in sorted(glob.glob(f'{R}/campaigns/{d}/specs/*.py')):
+        s = open(p).read(); n = os.path.basename(p)[:-3]
+        t = re.search(r'^TITLE = (.*)$', s, re.M)
+        if not t or 'SEGS' not in s: continue
+        try: ti = ' '.join(eval(t[1]))
+        except Exception: ti = t[1]
+        ti = re.sub(r'\{[0-9a-f]+\}', '', re.sub(r'[%*^]', '', ti)).strip()
+        w = re.search(r"WORDS = (?:S \+ )?'([^']+)'", s); W = []
+        if w:
+            b = os.path.basename(w[1])
+            for c in (f'{os.path.dirname(p)}/{b}', f'{H}/nico/clips/{b}', f'{H}/tr/{b}'):
+                if os.path.exists(c): W = json.load(open(c)); W = W['words'] if isinstance(W, dict) else W; break
+        seg = [(float(a), float(b)) for a, b in re.findall(r's0=(?:r\()?([\d.]+)\)?, *s1=(?:r\()?([\d.]+)', s)]
+        said = ' / '.join(' '.join(x[2] for x in W if a - .05 <= x[0] < b) for a, b in seg)
+        o.append(f'- **{n}**: {ti}' + (f'\n  - said: {said[:420]}' if said.strip(' /') else ''))
+    o.append('')
+o.append('## BYB (byb/BYB90 and up)')
+for d in sorted(glob.glob(f'{R}/byb/BYB9*')): o.append(f'- {os.path.basename(d)}: ' + '; '.join(sorted(f[:-4] for f in os.listdir(d) if f.endswith('.mp4'))))
+open(f'{H}/USED_CLIPS.md', 'w').write('\n'.join(o) + '\n')
