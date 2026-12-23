@@ -58,7 +58,7 @@ def _sync(f):
     """point of the file that lands on the 80% flash frame = its first loudest moment (user rule: loudest part of the sfx on the strongest flash frame).
     Files that peak late (money, kaching, tuco, wow...) would start long before the flash: use their first strong hit, else the first audible moment."""
     fl = _first_loud(f); p = S + '/res/sfx/' + f; hit = _cf.first_loud(p, 0.6); st = _cf.first_loud(p, 0.06)
-    return fl if fl - st <= 0.15 else hit if hit - st <= 0.15 else st
+    return fl if fl - st <= 0.067 else hit if hit - st <= 0.15 else st
 # Swoosh IN sound (user 2026-12-23: +7 dB, ding came too late). Awkward / ding at 0.0 are heard 0.03 s after the first frame (silence at the
 # start of the file is skipped), both at the same loudness, a bit over the voice and never ducked.
 SW_REL = {'akward sfx.mp3': -5.0, 'ding sfx.mp3': -1.0}
@@ -286,7 +286,7 @@ def blit_at(dst, a, x0, y0, alpha=1.0):
     dst[Y0:Y1, X0:X1] = (d * (1 - al) + rgb * al).astype(np.uint8)
 
 G = spec.get('GRADE', dict(c=1.10, s=1.16, warm=0.02))
-SHARP = 0.0 if spec.get('KSRC', '').endswith('_f.mp4') else 0.6
+SHARP = 0.0 if spec.get('KSRC', '').endswith(('_f.mp4', '_f.mkv')) else 0.6
 def grade(img):
     f = img.astype(np.float32)
     f = (f - 128) * G['c'] + 128 + G.get('b', 0)
@@ -372,7 +372,7 @@ def render(k, src):
         if ev['k'] == 'flash':
             a = _cf.alpha((t - ev['t']) / SPD + _cf.KF, ev['d'])
             if a > 0:
-                col = CF_GREEN if ev['c'] == 'green' else CF_RED
+                col = CF_GREEN if ev['c'] == 'green' else np.array([222, 20, 161], np.float32) if ev['c'] == 'purple' else CF_RED   # frames are BGR; purple rgb(161, 20, 222) = funny / close moment
                 win = np.clip(win.astype(np.float32) * (1 - a) + col * a + 0.5, 0, 255).astype(np.uint8)
     # pop-ups (V2)
     for ev in EV:

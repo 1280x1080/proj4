@@ -1,0 +1,126 @@
+{
+ "out": "sd.mp4",
+ "assets": [
+  "/tmp/claude-0/s/873993270388/scratchpad/res/fonts",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/sfx",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/songs",
+  "/tmp/claude-0/s/873993270388/scratchpad/camp10/emoji",
+  "/dev/shm/k"
+ ],
+ "split": 800,
+ "top": {
+  "file": "sd.mkv",
+  "crop": [
+   0,
+   768,
+   419,
+   310
+  ]
+ },
+ "bottom": {
+  "file": "sd.mkv",
+  "crop": [
+   447,
+   130,
+   906,
+   940
+  ]
+ },
+ "segments": [
+  [
+   0.6,
+   2.83
+  ],
+  [
+   4.0333,
+   9.2633
+  ],
+  [
+   10.4667,
+   14.3067
+  ],
+  [
+   15.5333,
+   23.9033
+  ],
+  [
+   25.1333,
+   27.6733
+  ],
+  [
+   28.9,
+   32.42
+  ],
+  [
+   33.6333,
+   38.2333
+  ],
+  [
+   39.4333,
+   40.2533
+  ]
+ ],
+ "words": "words.json",
+ "title": [
+  "%Sydeon *stole his brainrot and",
+  "slammed the ^door in his face {1f62d}"
+ ],
+ "caption_y": 1060,
+ "seed": 21,
+ "caption_colors": {
+  "PUNCHED": [
+   255,
+   255,
+   255
+  ]
+ },
+ "music": {
+  "file": "Ts Pmo.mp3",
+  "start": 0,
+  "level": -11
+ },
+ "opening_sfx": "akward sfx.mp3",
+ "events": [
+  {
+   "at": 8.8733,
+   "seg": 1,
+   "flash": "red",
+   "sfx": "bell-miss.mp3",
+   "level": -6
+  },
+  {
+   "at": 13.6967,
+   "seg": 2,
+   "flash": "green",
+   "sfx": "kaching-sound-fx.mp3",
+   "level": -6
+  },
+  {
+   "at": 23.2333,
+   "seg": 3,
+   "flash": "purple",
+   "sfx": "slap-sound-effect-funny-memes.mp3",
+   "level": -2
+  },
+  {
+   "at": 27.6133,
+   "seg": 4,
+   "sfx": "akward sfx.mp3",
+   "level": -4
+  },
+  {
+   "at": 31.14,
+   "seg": 5,
+   "flash": "red",
+   "sfx": "tuco-get-out.mp3",
+   "level": -3
+  },
+  {
+   "at": 39.7333,
+   "seg": 7,
+   "flash": "red",
+   "sfx": "vine-boom.mp3",
+   "level": -2
+  }
+ ]
+}

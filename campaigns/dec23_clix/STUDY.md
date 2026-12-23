@@ -21,7 +21,7 @@ Pay $1.25 / 1K views, from 5,000 views, max $500 per video. TikTok, Instagram, Y
 | 1 | Offered the ref $1,000 -> "I could beat everybody" -> cooked -> "sun's in my eyes" -> "3-1" "4-1" | 18 | made (c2) |
 | 2 | "HOT SAUCE!" -> Hot Sauce walks in -> trick -> fails -> "First try. Done." | 18 | made (c3) |
 | 3 | Faked out -> waiter with wings -> "shooting sleeve?" -> reveal -> 1v1 -> "I thought you were a worker" | 17 | made (c1) |
-| 4 | "Chicken nuggets at your grown age" (1:08:40 to 1:10:48) -> his order (1:37:47) | 14 | free, most food talk |
+| 4 | "Chicken nuggets at your grown age" (1:08:40 to 1:10:48) -> his order (1:37:47) | 14 | made (dec23_set2 cl) |
 | 5 | Professor's crossover lesson (2:23:00 to 2:24:41) | 13 | free, used by 2 viral clips |
 | 6 | Pro dunker, "are you 6'1?" / 8 months to dunk (1:16:30 to 1:37:20) | 12 | free, little food |
 | 7 | Shirley Temple drinks with everybody (2:36:50 to 2:37:20) | 9 | free, nothing funny happens |

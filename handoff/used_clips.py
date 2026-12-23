@@ -2,7 +2,7 @@
 import os, re, json, glob
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); H = R + '/handoff'
 o = ['# Clips already used (do NOT repeat these moments)', 'Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.', '']
-for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2', 'dec23_sydeon', 'dec23_clix'):
+for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2', 'dec23_sydeon', 'dec23_clix', 'dec23_set2'):
     o.append(f'## {d}')
     for p in sorted(glob.glob(f'{R}/campaigns/{d}/specs/*.py')):
         s = open(p).read(); n = os.path.basename(p)[:-3]
@@ -19,6 +19,9 @@ for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2',
         seg = [(float(a), float(b)) for a, b in re.findall(r's0=(?:r\()?([\d.]+)\)?, *s1=(?:r\()?([\d.]+)', s)]
         said = ' / '.join(' '.join(x[2] for x in W if a - .05 <= x[0] < b) for a, b in seg) or ' '.join(x[2] for x in W if 'PIECES' in s)
         o.append(f'- **{n}**: {ti}' + (f'\n  - said: {said[:420]}' if said.strip(' /') else ''))
+    for p in sorted(glob.glob(f'{R}/campaigns/{d}/specs/*/spec.json')):   # Streamer Half specs
+        t = json.load(open(p)); W = json.load(open(os.path.dirname(p) + '/' + t['words'])); W = W['words'] if isinstance(W, dict) else W
+        o.append(f"- **{os.path.basename(os.path.dirname(p))}** (Streamer Half): " + re.sub(r'\{[0-9a-f]+\}|[%*^]', '', ' '.join(t['title'])).strip() + '\n  - said: ' + ' '.join(x[2] for x in W)[:420])
     o.append('')
 o.append('## BYB (byb/BYB90 and up)')
 import subprocess   # names from git, not from disk: a light clone has no old mp4 files

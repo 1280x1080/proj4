@@ -67,7 +67,7 @@ def _sync(f):
     """point of the file that lands on the 80% flash frame = its first loudest moment (user rule: loudest part of the sfx on the strongest flash frame).
     Files that peak late (money, kaching, tuco, wow...) would start long before the flash: use their first strong hit, else the first audible moment."""
     fl = _first_loud(f); p = S + '/res/sfx/' + f; hit = _cf.first_loud(p, 0.6); st = _cf.first_loud(p, 0.06)
-    return fl if fl - st <= 0.15 else hit if hit - st <= 0.15 else st
+    return fl if fl - st <= 0.067 else hit if hit - st <= 0.15 else st
 # Swoosh IN sound (user 2026-12-23: +7 dB, ding came too late). Awkward / ding at 0.0 are heard 0.03 s after the first frame (silence at the
 # start of the file is skipped), both at the same loudness, a bit over the voice and never ducked.
 SW_REL = {'akward sfx.mp3': -5.0, 'ding sfx.mp3': -1.0}
@@ -91,7 +91,7 @@ def _riser(sec):
     return out
 for _e in list(EV):
     if _e['k'] == 'riser':   # user 2026-12-23: riser under the whole hook, its end = first frame of the camera flash. t = the hook cut (same t as the cflash)
-        _t1 = _e['t'] - 0.15 * SPD; _t0 = _e.get('t0', 0.0)
+        _t1 = _e['t'] - 0.15 * SPD; _t0 = max(_e.get('t0', 0.0), _t1 - 3.5)   # the file can only be stretched to 3.5 s: longer hook = riser starts later
         EV.append(dict(k='sfx', f=_riser(_t1 - _t0), t=_t0, rel=_e.get('rel', 0.0), start=True))
 for _e in list(EV):
     if _e['k'] == 'cflash':

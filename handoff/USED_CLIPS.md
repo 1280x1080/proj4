@@ -100,6 +100,18 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **c3**: ["Clix asked for hot sauce", "and a LEGEND walked in "]; TITLE_SIZE = 68
   - said: Wait, I can literally scream it? HOT SAUCE! I'm not gonna lie my favorite thing, okay I lied to you. It's not just ranch. It's messed up. I love hot sauce. HOT SAUCE! What up man, I heard you looking for some hot sauce. Are you sure it's hot sauce? I heard you're a legend. All day, man. The world's greatest ankle breaker. Roll it, pop it up. Yo! Whoa. Whoa. What did you just do? Hit the top of the ball. No no. First 
 
+## dec23_set2
+- **cl**: ["Clix ordered chicken tenders", "and chat was NOT having it "]; TITLE_SIZE = 62
+  - said: Chicken NUGGETS at your grown age? All right dude chat, don't do that. Wait, can we get some chicken tenders? You want to ask for chicken tenders? What, chicken tenders? Yeah, but you said it out loud. Can we get some chicken tenders? HEY, can we get some chicken TENDERS? Yeah, I think that worked. I think that worked. What are you? I get a classic honey barbecue, honey barbecue and um lemon pepper. I've never had th
+- **dv**: Bro waited for the host to LEAVE and then said THIS
+  - said: Alright, now that he's gone, who the f*ck is actually here to learn about this sh*t? 'Cause I'm not. / Okay, waiting for a few more folk, and I think I'm gonna go get myself a beer. / No, I might do the same. Make it three actually. You know what? F*ck it. / Easy on the language. Oh f*ck sorry. That one's on me. / Alright, now that he's gone, who the f*ck is actually here to learn about this sh*t? 'Cause I'm not. / H
+- **gm**: Bro kept asking to watch the GAME until he got KICKED
+  - said: Can I watch the game please, Deb? / I'm here to watch the game. Is that okay? Can I watch the game, Deb? / You're one of our trolls, so no. No I'm not. No, I'm here to watch the game. / We're not broadcasting the game so I'm... Yeah, I know, I have it pulled up on my second monitor. How 'bout those Chiefs? / I've got a quick question. Uh, when are we gonna broadcast the game? So Bob, I don't know if you heard Deb abo
+- **t1**: Tim said no saving his streak then did it the NEXT GAME
+  - said: it's real to me dammit! It's real! I said I was doing it raw. Like I was doing a raw 30. Everybody else is doing it. I'm not doing it bro. You got me thinking, should I not do it raw? I've never actually used this. Level protected. Thank you. How do I know if I did it? Okay, well listen, good news is we saved it. It's a fake 30 but I got it bro. You know what I'm saying? Fake 30? It's real. Real. It's real to me damm
+- **half** (Streamer Half): Sydeon stole his brainrot and slammed the door in his face
+  - said: I slammed the door in his face and PUNCHED him. This guy is trying to come back and get his thing but he can't have it. You can't have it. You can't have it. It's MINE! I think I stole his big money low key. Oh my God I'm RICH! I think I actually took this guy's big kahuna and I feel kind of bad because every time he tried to come back and get it, I slammed the door in his face and PUNCHED him. I'm starting to feel a
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
@@ -109,3 +121,4 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB95: 1 NBA GOAT repeat; 2 NBA GOAT who; 3 Redemption most expensive; 4 Redemption on time
 - BYB96: 1 NBA GOAT asking Trevor; 2 Redemption own cards
 - BYB98: 1 NBA GOAT over LeBron; 2 REDEMPTION lost 19500
+- BYB99: 1 ALL HAIL THE KING; 2 KNEELED then roasted Mills
