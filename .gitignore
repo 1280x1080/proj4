@@ -1,2 +1,4 @@
 __pycache__/
 deliver/
+.claude/skills/sfx-mastery/references/missing-sfx/*.mp4
+.claude/skills/sfx-mastery/references/missing-sfx/*.mp3

@@ -8,6 +8,8 @@ python3 handoff/setup.py /path/to/private_pack.zip
 ```
 - The user uploads `private_pack.zip` in chat (campaign links, fonts, small assets). It is NOT in the repo because **this repo is public**.
   Without it, run `python3 handoff/setup.py`; ask the user for the pack if fonts/links are missing.
+- The user also has `sfx_private.zip` (clips of missing SFX). Pass it to `setup.py` too, it fills `.claude/skills/sfx-mastery/references/missing-sfx/`.
+- SFX analysis scripts in `.claude/skills/sfx-mastery/scripts/` need `scipy`, `soundfile`, `demucs` and CPU `torch` (pip install) on top of the list below.
 - It rebuilds `/tmp/claude-0/s/873993270388/scratchpad` (= "S"). That path is hardcoded in `camp.py`, `byb.py` and every spec, so keep it
   even if the new session has another scratchpad.
 - Never commit private links, fonts, music or source footage here. Push only to the branch the session was given.

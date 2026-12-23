@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""New session setup. Usage: python3 handoff/setup.py [private_pack.zip] [--no-download]
+"""New session setup. Usage: python3 handoff/setup.py [private_pack.zip] [sfx_private.zip] [--no-download]
 Rebuilds the scratch folder the renderers and specs expect (path is hardcoded in camp.py / byb.py / every spec),
 unpacks the private pack (links, fonts, small assets) and downloads res/ from the user's Drive folder."""
 import os, re, sys, shutil, subprocess, zipfile
@@ -19,6 +19,8 @@ for a in args:
         if n.startswith('res/') or n == 'LINKS.md':
             assert os.path.realpath(f'{S}/{n}').startswith(root); z.extract(n, S)
         elif n.startswith('ref-texts/'): z.extract(n, f'{S}/private_pack')
+        elif n.startswith('missing-sfx/') and '..' not in n and not n.endswith('/'):   # sfx_private.zip: clips of sounds we don't have yet (not in git: public repo)
+            z.extract(n, f'{R}/.claude/skills/sfx-mastery/references')
 print('files in place:', S)
 if '--no-download' in sys.argv: sys.exit()
 TOP = '1RaG8_bxkILaASbDVF-XFgfRJdxJQIYbC'   # whop ai v2 (shared folder)

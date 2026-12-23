@@ -54,6 +54,10 @@ that pass. A plain "it happened" clip (e.g. someone just renamed themselves) is 
 Never cut words, and never cut so the meaning/context changes or the viewer loses what's going on. Check transcripts at every
 cut BEFORE rendering so the first render is the final one.
 
+## SFX choice (ALWAYS, every edit, user 2026-12-23)
+Follow `.claude/skills/sfx-mastery/SKILL.md` for WHICH sound, WHY, on which frame and when to stay silent. Missing sounds: send the clip from its
+`references/missing-sfx/` (media comes from `sfx_private.zip` via `handoff/setup.py`, never commit it) and the timestamp where it would go.
+
 ## SFX loudness (ALWAYS, user 2026-12-21)
 SFX (fah, ding, booms, pop-up sfx) must stay audible but QUIETER than the person speaking, never covering words.
 Over speech: extra low (camp.py ducks any sfx that starts on a spoken word). EXCEPTION (user 2026-12-23): the camera flash sfx is +7 dB,
