@@ -79,6 +79,9 @@ for _e in list(EV):
         _e.setdefault('d', 0.5 if _e['c'] == 'green' else 25 / 60)
         _sf = _e.get('sfx', 'ding sfx.mp3' if _e['c'] == 'green' else 'fahhh sfx.mp3')
         if _sf: EV.append(dict(k='sfx', f=_sf, t=_e['t'] - _sync(_sf), rel=_e.get('rel', -4.0), noduck=_e.get('noduck', False), start=True, **({'dur': _e['sdur']} if 'sdur' in _e else {})))   # user 2026-12-21: fah/ding quieter than the voice
+for _e in list(EV):
+    if _e['k'] == 'hit':   # sfx without a flash: its first audible moment lands on t
+        EV.append(dict(k='sfx', f=_e['f'], t=_e['t'] - _cf.first_loud(S + '/res/sfx/' + _e['f'], 0.06), rel=_e.get('rel', -4.0), noduck=_e.get('noduck', False), start=True, **({'dur': _e['dur']} if 'dur' in _e else {})))
 def _riser(sec):
     """'riser sfx.mp3' cut at its peak (sound stops there) and stretched to exactly sec seconds of edit time"""
     src = S + '/res/sfx/riser sfx.mp3'; out = f'_riser_{sec:.3f}.wav'
@@ -142,7 +145,7 @@ for i, sg in enumerate(SEGS):
         t1 = max(t1, t0 + 0.12)
         txt = re.sub(r'[,.?!"]+$', '', w)
         prevw = ws[j - 1][2] if j > 0 else (caps_prev[0] if caps_prev else '.')
-        if re.search(r'[.?!]$', prevw) and not re.match(r"^I('|$)", txt): txt = txt[:1].lower() + txt[1:]   # CapCut: sentence starts lower case
+        if re.search(r'[.?!]$', prevw) and not re.match(r"^I('|$)", txt) and not (len(txt) > 1 and txt.isupper()): txt = txt[:1].lower() + txt[1:]   # CapCut: sentence starts lower case
         caps_prev[:] = [w]
         if sg.get('censor') and a >= sg['censor'][0] - 0.05 and b <= sg['censor'][1] + 0.08: txt = '???'
         if not txt: continue
@@ -473,6 +476,13 @@ def render(k, src):
             px = (hx - cx) * sc + W / 2; py = (hy - cy) * sc + WH / 2
             blit_at(win, np.asarray(ARROW), ARROW_XY[0], ARROW_XY[1] - WT)
             blit(win, LABEL, LABEL_C[0], LABEL_C[1] - WT)
+    # name tag that follows a head (user 2026-12-23): dict(k='track', seg=i, text='*The Professor*', c=(r, g, b), keys=[(src_t, x, y), ...]); x, y = top of the head in source px
+    for ev in EV:
+        if ev['k'] == 'track' and ev['seg'] == i and ev['keys'][0][0] <= st <= ev['keys'][-1][0]:
+            K = ev['keys']; ks = [q[0] for q in K]; hx = float(np.interp(st, ks, [q[1] for q in K])); hy = float(np.interp(st, ks, [q[2] for q in K]))
+            tim = cap_frame(ev['text'], ev.get('c', (130, 255, 20)), int((st - ks[0]) / SPD * FPS + 1e-6) * 1000.0 / FPS)
+            hw = cap_img(ev['text'], ev.get('c', (130, 255, 20))).width / 2 - 30
+            blit(win, tim, min(max((hx - cx) * sc + W / 2, hw), W - hw), max((hy - cy) * sc + WH / 2 - ev.get('up', 50), 50))
     # typed action / quote captions (V5)
     for ev in EV:
         if ev['k'] == 'typed' and ev['t0'] <= t < ev['t1']:

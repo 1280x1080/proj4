@@ -92,6 +92,14 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **sb**: Sydeon's 39 year old sister still gets V-BUCKS for Christmas
   - said: the viewers at home my sister is 39 years old / I texted my sister and told her we played it and we loved it and she was like oh my gosh if you guys get into it I can give you some of my brainrots / this is not a younger sister I'm talking about / You should give her V-Bucks for Christmas I know I did I do like oh for every occasion I'm not even kidding I get her V-Bucks and it's probably one of the favorite parts of
 
+## dec23_clix
+- **c1**: ["Clix had no idea his waiter", "was The Professor "]; TITLE_SIZE = 68
+  - said: Bring us some wings. What do we got here? Got some wings for you, some nuggets. I'll be right back. I think he had a shooting sleeve on. Is that what they used to cook? Yo! the Professor! Yo that's bad. That was pretty bad. I thought you were a Buffalo Wild Wings worker when you first came in. I was working at first.
+- **c2**: ["Clix offered the ref $1,000", "and still got COOKED "]; TITLE_SIZE = 68
+  - said: $1,000 in Buffalo Wild Wings credit if you fully rig the game. I was just telling my chat I could beat everybody in a 1v1. I don't think the ref can save me. Yo the sun bruh! Sun's in my eyes! I versed the Professor. He beat me 3-1. 4-1.
+- **c3**: ["Clix asked for hot sauce", "and a LEGEND walked in "]; TITLE_SIZE = 68
+  - said: Wait, I can literally scream it? HOT SAUCE! I'm not gonna lie my favorite thing, okay I lied to you. It's not just ranch. It's messed up. I love hot sauce. HOT SAUCE! What up man, I heard you looking for some hot sauce. Are you sure it's hot sauce? I heard you're a legend. All day, man. The world's greatest ankle breaker. Roll it, pop it up. Yo! Whoa. Whoa. What did you just do? Hit the top of the ball. No no. First 
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
