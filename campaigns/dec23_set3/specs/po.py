@@ -12,7 +12,7 @@ PIECES = [
  ('c23', 2766.95, 2768.75, 1.0, [(2766.95, (1250, 435, 868), 0)], []),
 ]
 T, SEGS = setup('po', PIECES)
-KSRC = SRC = '/dev/shm/k/po.mkv'; WORDS = D + 'po.json'; CAP_Y = 1410
+KSRC = SRC = '/dev/shm/k/po.mkv'; WORDS = D + 'po.json'
 LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; TITLE_SIZE = 62
 TITLE = ['%Bro asked to go ^POTTY in the', 'middle of a *SPEECH {1f62d}']
 WM = (S + '/nico/wm.png', 540, 1580, 330)

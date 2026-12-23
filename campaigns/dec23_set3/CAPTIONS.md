@@ -25,7 +25,7 @@ They also played a 1v1 at Buffalo Wild Wings, and Clix got dunked on again. He a
 Sydeon was mad at kids until one gave her THIS 💀
 ```
 ```
-Sydeon, QuarterJade and Masayoshi were playing Steal an Egg in Fortnite, a game where you grab eggs, run home and hatch them into pets. Another player kept coming after them, so they joked that he is probably 12. They told him they hope he gets coal for Christmas and a bunch of chores. All of that was said to each other on their call.
+Sydeon, QuarterJade and Masayoshi were playing Steal an Egg in Fortnite, a game where you grab eggs, run home and hatch them into pets. Another player kept coming after them, so they joked that he is probably 12. They said they hope he gets coal for Christmas and a bunch of chores. They only said that to each other on their call.
 
 Then somebody left a giant egg right in front of Sydeon's base. It needed 18 minutes to hatch, so she used her V-Bucks to open it right away. She got a Silver Iguana that makes 320K a second, and after that everybody loved Dorito Kid. Would you give away your best egg? Comment!
 #fortnitecreative #uefn

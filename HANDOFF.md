@@ -35,7 +35,7 @@ Whole-VOD transcripts already made: `handoff/nico/mr/` (`c23_full.json` = the wh
 
 Lessons from the last sets:
 - Nico single cam: side about 870, cy 435 hides the burned-in captions; the grid view needs one face cropped by hand. The active speaker has a yellow ring.
-- Captions low (`CAP_Y = 1410`) so they don't sit on mouths. Look at stills of ALL videos before rendering.
+- Captions exactly in the centre of the square, lowercase, no punctuation (user 2026-12-23, see CLAUDE.md; replaces the old low `CAP_Y = 1410`). Look at stills of ALL videos before rendering.
 - Whisper mishears: check every caption word, keep all spoken words.
 - Tim's VOD is slow in yt-dlp: download its 10 s segments directly with curl.
 - If Drive says quota exceeded: stop on that file, tell the user, use other footage.

@@ -152,7 +152,7 @@ still gets ^V-Bucks for Christmas {1f62d}
 - CapCut Montserrat, size 64. **One word at a time**, exactly when it is said.
 - Black outline 5 px and two soft shadows.
 - Colours change at random: yellow `rgb(253,254,27)`, cyan `rgb(7,253,253)`, white. Never the same one 3 times in a row.
-- No punctuation. A sentence starts in lower case, except "I". Put names in `names` so they keep their capital.
+- **All lowercase, no punctuation at all** (user 2026-12-23): no apostrophe, comma, point or star. `I'm` = `im`, `y'all` = `yall`, `f*ck` = `fck`. Names too. The script does it by itself. The title keeps its capitals.
 - A word stays until the next word. In a pause it leaves 0.14 s after it ends.
 - Animation "Color Bounce", 0.18 s: the word starts blurred sideways at 87 % width, grows to 109 % and settles at 100 %.
 - On a purple flash the word must be white (`caption_colors`), or nobody can read it.
@@ -312,7 +312,7 @@ Story: Sydeon tells QuarterJade that her 39 year old sister gets V-Bucks for eve
 | `audio` | `"top"` (normal) or `"bottom"`: whose sound is used |
 | `segments` | `[start, end]` in the order they play. The first one is the hook |
 | `zooms` | `half`, `from`, `to`, `crop` |
-| `words`, `names`, `caption_colors`, `seed` | word file, names that keep their capital, fixed colour for a word, another number = other random colours |
+| `words`, `caption_colors`, `seed` | word file, fixed colour for a word (write it in lowercase), another number = other random colours |
 | `title` | the two lines with `*` `^` `%` marks |
 | `music` | `file`, `start`, `level` |
 | `opening_sfx` | awkward or ding |
@@ -400,6 +400,10 @@ def title():
 
 # ---------------------------------------------------------------- captions: CapCut Montserrat, one word at a time, "Color Bounce"
 CAPC = [(253, 254, 27), (7, 253, 253), (255, 255, 255)]
+def clean(w):
+    """caption text (user 2026-12-23): all lowercase, no apostrophes, commas or any other punctuation. $ % and the point inside a number stay, a dash becomes a space."""
+    w = re.sub(r'(?<=\d)\.(?=\d)', '\x00', re.sub(r'[-\u2013\u2014/]', ' ', str(w)))
+    return re.sub(r'\s+', ' ', re.sub(r'[^\w\s$%\x00]|_', '', w)).strip().replace('\x00', '.').lower()
 def captions():
     o = []; last = []; rng = random.Random(SP.get('seed', 7)); wd = json.load(open(asset(SP['words'])))
     for i, (a, b) in enumerate(SEG):
@@ -407,8 +411,8 @@ def captions():
         for j, (s, e, txt) in enumerate(ws):
             t0 = out(max(s, a), i); nx = out(ws[j + 1][0], i) if j + 1 < len(ws) else out(b, i); t1 = min(out(min(e, b), i) + .14, nx)
             if nx - t0 > .85: t1 = min(t1, t0 + .67)
-            pv = next((w[2] for w in reversed(wd) if w[0] < s), '.'); txt = re.sub(r'[,.?!"]+$', '', txt)                 # no punctuation, a sentence starts in lower case
-            if pv[-1] in '.?!' and txt not in SP.get('names', []) and not re.match(r"I('|$)", txt): txt = txt[:1].lower() + txt[1:]
+            txt = clean(txt)
+            if not txt: continue
             c = rng.choice([c for c in CAPC if not (len(last) > 1 and last[-1] == last[-2] == c)]); last.append(c)
             o.append((t0, max(t1, t0 + .11), txt, tuple(SP.get('caption_colors', {}).get(txt.lower(), c))))
     return o

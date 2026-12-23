@@ -94,6 +94,10 @@ def cam_at(i, src_t):
 
 # ---------------------------------------------------------------- captions (one word, random colour)
 FIX = spec.get('WORDFIX', {})
+def cap_clean(w):
+    """caption text (user 2026-12-23): all lowercase, no apostrophes, commas or any other punctuation. $ % and the point inside a number stay, a dash becomes a space."""
+    w = re.sub(r'(?<=\d)\.(?=\d)', '\x00', re.sub(r'[-\u2013\u2014/]', ' ', str(w)))
+    return re.sub(r'\s+', ' ', re.sub(r'[^\w\s$%\x00]|_', '', w)).strip().replace('\x00', '.').lower()
 caps = []
 rng = random.Random(spec.get('SEED', 7)); last = []; caps_prev = []
 CB_COLS = [(253, 254, 27), (7, 253, 253), (255, 255, 255)]   # CapCut Color Bounce: yellow, cyan, white
@@ -115,9 +119,7 @@ for i, sg in enumerate(SEGS):
         t1 = min(E[i] + min(b, sg['s1']) - sg['s0'] + 0.15, nxt)
         if nxt - t0 > 0.9: t1 = min(t1, t0 + 0.7)
         t1 = max(t1, t0 + 0.12)
-        txt = re.sub(r'[,.?!"]+$', '', w)
-        prevw = ws[j - 1][2] if j > 0 else (caps_prev[0] if caps_prev else '.')
-        if re.search(r'[.?!]$', prevw) and not re.match(r"^I('|$)", txt): txt = txt[:1].lower() + txt[1:]   # CapCut: sentence starts lower case
+        txt = cap_clean(w)
         caps_prev[:] = [w]
         if sg.get('censor') and a >= sg['censor'][0] - 0.05 and b <= sg['censor'][1] + 0.08: txt = '???'
         if not txt: continue
@@ -126,8 +128,10 @@ for i, sg in enumerate(SEGS):
         col = rng.choice(choices); last.append(col)
         caps.append((t0, t1, txt, col))
 for ex in spec.get('EXTRA_CAPS', []):     # e.g. ("hahaha", t0, t1)
-    col = rng.choice(CB_COLS); caps.append((ex[1], ex[2], ex[0], col))
+    col = rng.choice(CB_COLS); caps.append((ex[1], ex[2], cap_clean(ex[0]), col))
 caps.sort()
+for _e in EV:   # typed captions follow the same rule
+    if _e['k'] == 'typed': _e['green'] = [cap_clean(g) for g in _e.get('green', [])]; _e['text'] = cap_clean(_e['text'])
 
 def text_img(txt, fnt, fill, stroke=0, stroke_fill=(0, 0, 0), shadow=None, extra=None):
     """RGBA PIL image of one line; extra = list of (substr, colour) recolouring"""
@@ -426,7 +430,7 @@ def render(k, src):
             d = t - t0
             # CapCut Color Bounce (user 2026-12-19), same 64 px size and position as before
             fi = int(d * FPS + 1e-6)
-            blit(win, cap_frame(txt, col, fi * 1000.0 / FPS), W / 2, 955 - WT, 1.0, 1.0)
+            blit(win, cap_frame(txt, col, fi * 1000.0 / FPS), W / 2, (WB - WT) / 2, 1.0, 1.0)   # exactly the centre of the square (user 2026-12-23)
             break
     # canvas + borders + title (V7, V8)
     can = np.zeros((H, W, 3), np.uint8)

@@ -65,6 +65,11 @@ louder than the voice and never ducked, so it can be heard (built into camp.py a
 (user 2026-12-23): +7 dB, never ducked, heard 0.03 s after the first frame. Both renderers do it by themselves for `dict(k='sfx', f='akward sfx.mp3'|'ding sfx.mp3', t=0.0, start=True)`. Use the SFX from EDITING RESOURCES V2 > SFX
 (= scratchpad `res/sfx`), varied, per the color-flash-sfx skill.
 
+## On-screen word captions (ALWAYS, every edit, user 2026-12-23)
+- **All lowercase, no punctuation at all**: no apostrophes, commas, points, stars. `I'm` = `im`, `y'all` = `yall`, `f*ck` = `fck`, `20,000$` = `20000$`. Typed captions too. Built into camp.py, byb.py and the Streamer Half script (`cap_clean`), so specs can keep normal words. Titles keep their capitals.
+- **1:1 videos: exactly the centre of the square** (y 960). Tim (facecam + gameplay inside the square): exactly on the split between facecam and gameplay. The renderers do it by themselves, a spec does not set `CAP_Y`.
+- Somebody gets dunked on (basketball): red Colour Flash + fah on the frame the ball goes in, every dunk, also in the hook. Make the hook long enough: 1 s between that flash and the camera flash.
+
 ## Captions (ALWAYS, every video sent)
 Read `CAPTION_RULES.txt` before writing any title/description (per-client tags live there). Describe only what really happens in the clip.
 Title/description FORMAT (user 2026-12-20, permanent, overrides the skill's description format):

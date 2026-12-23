@@ -3,7 +3,7 @@ import sys, json, os; D = '/home/user/proj4/campaigns/dec23_set3/specs/'; sys.pa
 HQ = '/tmp/claude-0/s/601448848441/scratchpad/clix/hq/'   # M = stream 1:15:48.4, N = 1:26:28.6, O = 1:32:28.6 (1080p60). Sub counter + red logo x > 1705, score board y > 815: cropped out
 R = (1060, 540, 1080)
 PIECES = [
- ('M', 39.95, 41.95, 1.25, [(39.95, R, 0), (41.4, (1160, 540, 1080), .3)], []),
+ ('M', 39.95, 42.60, 1.25, [(39.95, R, 0), (41.4, (1160, 540, 1080), .3)], [(42.02, 'YO')]),
  ('M', 22.45, 25.90, 1.35, [(22.45, (1150, 540, 1080), 0), (23.45, (700, 540, 1080), .15), (24.0, (1040, 540, 1080), .15), (24.75, (960, 540, 1080), .15), (25.45, (1170, 540, 1080), .2)], [(22.52, "I'm"), (22.66, 'gonna'), (22.74, 'show'), (22.84, 'you'), (22.92, 'a'), (22.98, 'move.'), (23.22, "I'm"), (23.28, 'gonna'), (23.34, 'show'), (23.46, 'you'), (23.52, 'a'), (23.58, 'move.'), (23.92, 'Hey,'), (24.42, 'show'), (24.66, 'me'), (24.82, 'a'), (24.96, 'move'), (25.12, 'where'), (25.27, 'I'), (25.42, 'can'), (25.56, 'learn.')]),
  ('M', 38.10, 41.95, 1.25, [(38.1, (820, 540, 1000), 0), (39.1, (900, 540, 1080), .12), (39.6, R, .2), (41.4, (1160, 540, 1080), .3)], []),
  ('M', 44.65, 48.30, 1.25, [(44.65, (1000, 560, 1000), 0), (47.15, (870, 540, 1000), .2), (47.75, (1030, 500, 860), .3)], [(44.76, 'YO!'), (45.2, 'Why'), (45.32, 'you'), (45.56, 'running'), (46.36, 'at'), (46.68, 'me?'), (47.36, 'Yo,'), (47.52, 'what'), (47.62, 'just'), (47.76, 'happened'), (48.02, 'to'), (48.14, 'me?')]),
@@ -20,7 +20,7 @@ PIECES = [
  ('O', 303.45, 308.72, 1.9, [(303.45, (1240, 500, 900), 0), (306.5, (1240, 480, 760), .4)], [(303.52, 'Yo,'), (303.7, "everyone's"), (304.02, 'saying,'), (304.42, 'bro,'), (304.66, 'I'), (304.76, "didn't,"), (305.26, 'it'), (305.42, "wasn't"), (305.74, 'lowered.'), (306.58, 'It'), (306.88, "WASN'T"), (307.22, 'lowered.'), (307.86, 'Why'), (308.0, "y'all"), (308.18, 'LYING?')]),
 ]
 T, SEGS = setup('dk', PIECES)
-KSRC = SRC = '/dev/shm/k/dk.mkv'; WORDS = D + 'dk.json'; WIN = (420, 1500); CAP_Y = 1360; SWOOSH = True; SEED = 8
+KSRC = SRC = '/dev/shm/k/dk.mkv'; WORDS = D + 'dk.json'; WIN = (420, 1500); SWOOSH = True; SEED = 8
 TITLE = ["%Clix looked up and got *DUNKED", "on by the world's ^BEST ^dunker {1f62d}"]; TITLE_SIZE = 58
 WM = ('/tmp/claude-0/s/601448848441/scratchpad/clix/logo/white.png', 540, 1602, 340)
 GRADE = dict(c=1.05, s=1.08, warm=0.0); MUSIC = ('Ts Pmo.mp3', 0.0, -9)
@@ -29,12 +29,14 @@ def events(et):
     t = lambda i, a: et(T(i, a), i)
     return [
         dict(k='sfx', f='akward sfx.mp3', t=0.0, start=True), dict(k='riser', t=t(1, 22.45)), dict(k='cflash', t=t(1, 22.45)),
+        # every dunk on Clix = red flash + fah (user 2026-12-23)
+        dict(k='flash', c='red', t=t(0, 41.25), sfx='fahhh sfx.mp3', rel=-2.0), dict(k='flash', c='red', t=t(7, 318.95), sfx='fahhh sfx.mp3', rel=-2.0),
         dict(k='track', seg=2, text='*best dunker in the world*', c=G, keys=[(T(2, a), x, y) for a, x, y in ((38.15, 870, 330), (38.5, 825, 330), (38.8, 735, 330), (39.0, 745, 390), (39.1, 750, 400))]),
         dict(k='hit', f='metal-gear-solid-alert-sound-effect.mp3', t=t(2, 38.2), rel=-6.0),
-        dict(k='flash', c='red', t=t(2, 41.2), sfx='vine-boom.mp3', rel=-3.0),
+        dict(k='flash', c='red', t=t(2, 41.25), sfx='fahhh sfx.mp3', rel=-2.0),
         dict(k='hit', f='akward sfx.mp3', t=t(4, 52.14), rel=-6.0),
         dict(k='flash', c='green', t=t(5, 59.5), sfx='ding sfx.mp3', rel=-6.0),
-        dict(k='flash', c='red', t=t(6, 35.45), sfx='fahhh sfx.mp3', rel=-4.0),
+        dict(k='flash', c='red', t=t(6, 35.33), sfx='fahhh sfx.mp3', rel=-2.0),
         dict(k='hit', f='shock sfx.mp3', t=t(8, 322.04), rel=-7.0),
         dict(k='hit', f='bell-miss.mp3', t=t(10, 100.86), rel=-5.0),
         dict(k='flash', c='green', t=t(13, 277.3), sfx='kaching-sound-fx.mp3', rel=-6.0),

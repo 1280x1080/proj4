@@ -16,7 +16,7 @@ PIECES = [
  ('c23', 2526.50, 2528.36, 1.0, [(2526.5, (990, 480, 780), 0), (2528.0, (1013, 435, 868), 0)], [(2526.56, 'I'), (2526.64, 'guess'), (2526.8, "we're"), (2526.98, 'losing'), (2527.24, 'some'), (2527.44, 'folks'), (2527.62, 'tonight,'), (2527.88, 'no?')]),
 ]
 T, SEGS = setup('md', PIECES)
-KSRC = SRC = '/dev/shm/k/md.mkv'; WORDS = D + 'md.json'; CAP_Y = 1410
+KSRC = SRC = '/dev/shm/k/md.mkv'; WORDS = D + 'md.json'
 LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; TITLE_SIZE = 60
 TITLE = ["%Bro's *MOM texted him in the", 'middle of a ^MEDITATION class {1f62d}']
 WM = (S + '/nico/wm.png', 540, 1580, 330)

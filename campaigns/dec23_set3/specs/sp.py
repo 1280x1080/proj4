@@ -20,7 +20,7 @@ PIECES = [
 T, SEGS = setup('sp', PIECES)
 KSRC = SRC = '/dev/shm/k/sp.mkv'; WORDS = D + 'sp.json'
 LAYOUT = 'split'; SPLIT_T = 420; FT = 890; SPLIT_B = 1500; FACE = (110, 449, 362, 157)   # cuts off his logo (no logos in this campaign)
-TITLE_STYLE = 'stroke'; TITLE_SIZE = 60; CAP_Y = 1360; CAP_CANVAS = True; SWOOSH = True; SEED = 14
+TITLE_STYLE = 'stroke'; TITLE_SIZE = 60; SWOOSH = True; SEED = 14
 TITLE = ['%Tim got ^EMOTIONAL over a', 'tiny Fortnite *SPRITE {1f480}']
 GRADE = dict(c=1.04, s=1.04, warm=0.0); MUSIC = ('Subway Surfers.mp3', 0.0, -9)
 def events(et):

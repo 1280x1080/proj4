@@ -26,3 +26,4 @@ Build: `python3 build.py SPEC.py`, then camp.py; eg: `python3 eg.py DIR`, then t
 - Check that the last sound has at least 0.4 s of video after it (`plan.py` times against the length). Tim and QuarterJade had it cut off, found before sending.
 - Never run builds, stills and a render at the same time: load 30 on 4 cores, a 60 s render took 170 s.
 - Other people's full names stay off the screen in Zoom clips: crop them out.
+- Version 2 (user 2026-12-23): captions lowercase without punctuation, centre of the square / on Tim's split, red flash + fah on all 4 dunks on Clix (hook made 0.6 s longer for it).

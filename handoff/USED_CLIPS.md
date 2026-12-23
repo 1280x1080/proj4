@@ -114,7 +114,7 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 
 ## dec23_set3
 - **dk**: ["Clix looked up and got DUNKED", "on by the world's BEST dunker "]; TITLE_SIZE = 58
-  - said: I'm gonna show you a move. I'm gonna show you a move. Hey, show me a move where I can learn. YO! Why you running at me? Yo, what just happened to me? Yo, did I just get dunked bro? Yeah you did. Wait, I think I know you bro. Where do I know you from? World's BEST DUNKER. What's that, FIVE dunks on you? He's so strong bro. Five dunks! How many months would it take me to DUNK? I give you EIGHT months. Wait, actually? H
+  - said: YO I'm gonna show you a move. I'm gonna show you a move. Hey, show me a move where I can learn. YO! Why you running at me? Yo, what just happened to me? Yo, did I just get dunked bro? Yeah you did. Wait, I think I know you bro. Where do I know you from? World's BEST DUNKER. What's that, FIVE dunks on you? He's so strong bro. Five dunks! How many months would it take me to DUNK? I give you EIGHT months. Wait, actually
 - **md**: Bro's MOM texted him in the middle of a MEDITATION class
   - said: Text from MOM. You left your dirty PANTIES on the counter, you f*cking IDIOT. So I'll start. I'm Joe Martin. I'm gonna be hosting tonight. If we could go to JJ next. Hey everyone. I'm JJ. I'm currently a CERTIFIED W at meditation actually. I'm one of the best out there. I meditate 14 to 15 hours a day. That's all. So um, I'll pull up the music and then we can get it started. Text from MOM. You left your dirty PANTIES
 - **po**: Bro asked to go POTTY in the middle of a SPEECH
