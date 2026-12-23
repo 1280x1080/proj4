@@ -86,6 +86,12 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **vz**: Bro said he lives in a city that does NOT EXIST
   - said: it's off the map you can't find that online / Hi, you're calling in to join the Toastmasters meeting? / Where are you physically? no only on Tuesdays / where are you I'm in New Zealand oh wow yeah we're out in New Zealand Visa so / you said you're from where in New Zealand again. oh I'm actually out in Visa it's off the map you can't find that online / yeah 'cause I'm looking here and not seeing that I'm trying to fi
 
+## dec23_sydeon
+- **sa**: Bro tried to STEAL from Sydeon and instantly REGRETTED it
+  - said: ahhh! he's stealing my he's stealing my / Can I can I store some brainrots in somebody's base? / I got no room unless you got something that will help me out. You know what I mean? ahhh! he's stealing my he's stealing my get him out of here! get him out of here! / He's stealing my guy! oh my God! / Smack. Yeah. Are you good now? / Ha! Nice try!
+- **sb**: Sydeon's 39 year old sister still gets V-BUCKS for Christmas
+  - said: the viewers at home my sister is 39 years old / I texted my sister and told her we played it and we loved it and she was like oh my gosh if you guys get into it I can give you some of my brainrots / this is not a younger sister I'm talking about / You should give her V-Bucks for Christmas I know I did I do like oh for every occasion I'm not even kidding I get her V-Bucks and it's probably one of the favorite parts of
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards

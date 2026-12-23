@@ -490,6 +490,10 @@ def render(k, src):
             if ev['k'] == 'cflash':
                 tr = (t - ev['t']) / SPD + 0.15
                 if 0 <= tr < 0.3: top = cflash_apply(top, tr)
+        for ev in EV if MID else []:   # split that fills the screen: colour flash covers the whole screen, not only the lower part
+            if ev['k'] == 'flash':
+                al = _cf.alpha((t - ev['t']) / SPD + _cf.KF, ev['d'])
+                if al > 0: top = np.clip(top.astype(np.float32) * (1 - al) + (CF_GREEN if ev['c'] == 'green' else CF_RED) * al + 0.5, 0, 255).astype(np.uint8)
         ST = spec.get('SPLIT_T', 0); can[ST:WT] = top
         ta = np.asarray(TITLE)
         if ST: blit_at(can, ta, 0, ST - 17 - (ta.shape[0] - 30))   # title on the black above the box
