@@ -14,10 +14,7 @@ T, SEGS = setup('c2', PIECES)
 KSRC = SRC = '/dev/shm/k/c2.mkv'; WORDS = D + 'c2.json'; WIN = (420, 1500); CAP_Y = 1300; SWOOSH = True; SEED = 8
 TITLE = ["%Clix offered the ref ^$1,000", "and still got *COOKED {1f62d}"]; TITLE_SIZE = 68
 WM = ('/tmp/claude-0/s/601448848441/scratchpad/clix/logo/white.png', 540, 1602, 340)
-GRADE = dict(c=1.05, s=1.08, warm=0.0); MUSIC = ('kai-cenat-suspense loop.wav', 0.65, -8)   # start 0.65: the swells land on the start of the story, the ball on his head and right after "4-1"
-_L = '/tmp/claude-0/s/873993270388/scratchpad/res/songs/'   # user 2026-12-23: Kai Cenat suspense. Loop version: cut at 18.12 s (file stops in the middle of a swell), quiet tails lifted so the gaps are not empty
-if not os.path.exists(_L + MUSIC[0]):
-    import subprocess; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', _L + 'kai-cenat-suspense.mp3', '-af', 'atrim=0:18.12,acompressor=threshold=-45dB:ratio=3.5:attack=30:release=400:makeup=12', '-ar', '48000', _L + MUSIC[0]], check=True)
+GRADE = dict(c=1.05, s=1.08, warm=0.0); MUSIC = ('Ts Pmo.mp3', 0.0, -9)
 HD = lambda n, i: [(T(i, a), x, y) for a, x, y in json.load(open(D + n)) if PIECES[i][1] - .03 <= a <= PIECES[i][2]]
 CAPCOL = {T(0, 110.76): (130, 255, 20)}
 def events(et):
