@@ -21,12 +21,12 @@
  },
  {
   "t": 18.267,
-  "sfx": "minecraft_hit_soundmp3converter.mp3",
-  "why": "hand hits the thief"
+  "sfx": "slap-sound-effect-funny-memes.mp3",
+  "why": "hand hits the thief, light cyan flash"
  },
  {
   "t": 21.295,
-  "sfx": "correct sfx.mp3",
+  "sfx": "kaching-sound-fx.mp3",
   "why": "NICE try, she won"
  }
 ]

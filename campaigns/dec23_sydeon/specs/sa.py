@@ -4,7 +4,7 @@ SRC = KSRC = '/dev/shm/k/sydA.mkv'; WORDS = '/home/user/proj4/campaigns/dec23_sy
 LAYOUT = 'split'; FT = 800; FACE = (0, 768, 419, 310)
 TITLE = ['Bro tried to *STEAL from', '%Sydeon and instantly ^REGRETTED it {1f62d}']
 TITLE_SIZE = 50
-CAP_Y = 1060; CAP_CANVAS = True
+CAP_Y = 1060; CAP_CANVAS = True; CAPCOL = {25.52: (7, 253, 253)}   # "smack" cyan like its flash
 SEED = 5; SPD, PITCH = 1.05, 1.05; SWOOSH = True
 GRADE = dict(c=1.04, s=1.06, warm=0.0)
 MUSIC = ('Ts Pmo.mp3', 0.0, -7)
@@ -25,6 +25,6 @@ def events(et):
         dict(k='flash', c='green', t=et(10.78, 2), sfx='money sfx.mp3', sdur=0.6, rel=-6),     # "unless you got SOMETHING": she wants a bribe
         dict(k='flash', c='red', t=et(13.50, 2), sfx='metal-gear-solid-alert-sound-effect.mp3', rel=-6, noduck=True),   # she SEES the thief, just before the scream. Never on the scream
         # cut at 21.00: same chase, voice runs over it -> silent
-        dict(k='sfx', f='minecraft_hit_soundmp3converter.mp3', t=et(25.54, 4) - 0.13, start=True, rel=-7, noduck=True),  # hand touches the thief, just before "smack"
-        dict(k='flash', c='green', t=et(30.72, 5), sfx='correct sfx.mp3', rel=-6),             # "NICE try": base locked, she won
+        dict(k='flash', c='cyan', t=et(25.54, 4), sfx='slap-sound-effect-funny-memes.mp3', rel=-4, noduck=True),   # hand hits the thief, just before "smack" (user: slap sfx + light cyan flash)
+        dict(k='flash', c='green', t=et(30.72, 5), sfx='kaching-sound-fx.mp3', rel=-4),             # "NICE try": base locked, she won
     ]

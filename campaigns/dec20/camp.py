@@ -14,6 +14,7 @@ YEL, LIM, CYA = (248, 253, 41), (78, 250, 30), (14, 252, 247)
 GREEN_FL = np.array([0, 247, 170], np.float32)   # BGR of green.png (#AAF700)
 RED_FL = np.array([58, 42, 255], np.float32)     # BGR #FF2A3A
 CF_GREEN = np.array([0, 247, 170], np.float32); CF_RED = np.array([0, 0, 255], np.float32)   # BGR of green.png / red.png
+CF_COL = {'green': CF_GREEN, 'red': CF_RED, 'cyan': np.array([255, 235, 110], np.float32)}   # light cyan = the title's cyan (user: emphasis hit, smack)
 
 CAPCUT = S + '/res/fonts/CapcutMontserrat.ttf'
 def cc(size): return ImageFont.truetype(CAPCUT, size)
@@ -63,11 +64,10 @@ def _first_loud(f):
     if f not in _FL: _FL[f] = _cf.first_loud(S + '/res/sfx/' + f)
     return _FL[f]
 def _sync(f):
-    """point of the file that lands on the flash: first loudest moment (CapCut rule). Files that start quiet and peak late
-    (money, tuco, wow, suspense...) use the first audible moment, otherwise they would start long before the flash (user video 2026-12-23)."""
-    fl = _first_loud(f); x = np.abs(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'quiet', '-i', S + '/res/sfx/' + f, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32))
-    n = len(x) // 480; e = np.sqrt((x[:n * 480].reshape(n, 480) ** 2).mean(1)); st = float(np.where(e > e.max() * 10 ** (-25 / 20))[0][0] * 0.01)
-    return fl if fl - st <= 0.06 else st   # 2 frames
+    """point of the file that lands on the 80% flash frame = its first loudest moment (user rule: loudest part of the sfx on the strongest flash frame).
+    Files that peak late (money, kaching, tuco, wow...) would start long before the flash: use their first strong hit, else the first audible moment."""
+    fl = _first_loud(f); p = S + '/res/sfx/' + f; hit = _cf.first_loud(p, 0.6); st = _cf.first_loud(p, 0.06)
+    return fl if fl - st <= 0.15 else hit if hit - st <= 0.15 else st
 for _e in list(EV):
     if _e['k'] == 'flash':   # CapCut colour flash (whop ai v2 > CapCut Animations Replicated > color_flash.py); t = the 80% frame
         _e.setdefault('d', 0.5 if _e['c'] == 'green' else 25 / 60)
@@ -143,6 +143,8 @@ for i, sg in enumerate(SEGS):
         choices = CB_COLS
         if len(last) >= 2 and last[-1] == last[-2]: choices = [c for c in choices if c != last[-1]]
         col = rng.choice(choices); last.append(col)
+        for _t, _c in spec.get('CAPCOL', {}).items():   # caption word in the colour of its flash: {word start: (r, g, b)}
+            if abs(a - _t) < 0.02: col = _c
         caps.append((t0, t1, txt, col))
 for ex in spec.get('EXTRA_CAPS', []):     # e.g. ("hahaha", t0, t1)
     col = rng.choice(CB_COLS); caps.append((ex[1], ex[2], ex[0], col))
@@ -425,7 +427,7 @@ def render(k, src):
         if ev['k'] == 'flash':
             a = _cf.alpha((t - ev['t']) / SPD + _cf.KF, ev['d'])
             if a > 0:
-                col = CF_GREEN if ev['c'] == 'green' else CF_RED
+                col = CF_COL[ev['c']]
                 win = np.clip(win.astype(np.float32) * (1 - a) + col * a + 0.5, 0, 255).astype(np.uint8)
     # CapCut aggressive image pop-up (anims/capcut_popup_punch): swoosh in 0.3 s + linear fade out 0.6 s, cover-fit on the window
     for ev in EV:
@@ -511,7 +513,7 @@ def render(k, src):
         for ev in EV if MID else []:   # split that fills the screen: colour flash covers the whole screen, not only the lower part
             if ev['k'] == 'flash':
                 al = _cf.alpha((t - ev['t']) / SPD + _cf.KF, ev['d'])
-                if al > 0: top = np.clip(top.astype(np.float32) * (1 - al) + (CF_GREEN if ev['c'] == 'green' else CF_RED) * al + 0.5, 0, 255).astype(np.uint8)
+                if al > 0: top = np.clip(top.astype(np.float32) * (1 - al) + CF_COL[ev['c']] * al + 0.5, 0, 255).astype(np.uint8)
         ST = spec.get('SPLIT_T', 0); can[ST:WT] = top
         ta = np.asarray(TITLE)
         if ST: blit_at(can, ta, 0, ST - 17 - (ta.shape[0] - 30))   # title on the black above the box

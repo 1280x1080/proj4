@@ -45,7 +45,7 @@ def find(mix, bg, lib, mn=.4):
     for h in sorted(H, key=lambda z: -z[2]):
         ok = h[2] >= .8 and h[3] >= 2 if h[5] == 'bass' else (h[2] >= mn and h[3] >= 2) or (h[3] >= 3 and h[4] >= .85) or h[2] >= .6
         if ok and not any(k[1] == h[1] and abs(k[0] - h[0]) < .08 for k in K): K.append(h)
-    return [dict(sfx=n, file_start=round(float(t), 3), sound_at=round(float(t + lib[2][n]['start']), 3), peak_at=round(float(t + lib[2][n]['peak']), 3), score=round(s, 2), windows=c, by=k) for t, n, s, c, _, k in sorted(K)]
+    return [dict(sfx=n, file_start=round(float(t), 3), sound_at=round(float(t + lib[2][n]['start']), 3), loud_at=round(float(t + lib[2][n]['hit']), 3), peak_at=round(float(t + lib[2][n]['peak']), 3), score=round(s, 2), windows=c, by=k) for t, n, s, c, _, k in sorted(K)]
 if __name__ == '__main__':
     p = argparse.ArgumentParser(); p.add_argument('video'); p.add_argument('sfx'); p.add_argument('--bg'); p.add_argument('--min', type=float, default=.4); p.add_argument('--json'); a = p.parse_args()
     R = find(load(a.video, SR).astype(float), load(a.bg, SR).astype(float) if a.bg else None, library(a.sfx), a.min)

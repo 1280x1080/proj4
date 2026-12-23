@@ -1,6 +1,6 @@
 # Our SFX library (measured)
 
-43 files from the Drive SFX folder plus 2 local ones (`vine-boom.mp3`, `camera flash cut.wav`). Times in seconds.
+45 files from the Drive SFX folder plus 2 local ones (`vine-boom.mp3`, `camera flash cut.wav`). Times in seconds.
 **Start** = silence before you hear it (trim it, or place the file that much earlier). **Peak** = loudest moment. Loudness = active part in dB.
 What a sound feels like and where it fits is inferred from the waveform, the words in it and the references. The user can correct it.
 
@@ -26,6 +26,7 @@ What a sound feels like and where it fits is inferred from the waveform, the wor
 | `Impostor Syndrome.mp3` | 294.28 | 1.75 | 199.99 | 287.95 | -12 | Song, 4:54, not an SFX | - | music only | as SFX |
 | `impostor-sus.mp3` | 4.54 | 0.39 | 1.12 | 3.44 | -18 | Low sting, 3 s, peak 1.12 | suspicious | lie, "that is not true" | short moments, too long |
 | `javex-breast-twitch.mp3` | 0.79 | 0.05 | 0.08 | 0.29 | -24 | Quiet high twitch | muscle, silly | small body or face movement | big hits |
+| `kaching-sound-fx.mp3` | 2.69 | 0.07 | 0.55 | 0.84 | -25 | Cash register "ka-ching", second click 0.4 s after the first | win, money | win, found it, prices, tips. Same file the references use | quiet file, fails |
 | `laser-shooting.mp3` | 0.86 | 0.01 | 0.08 | 0.84 | -14 | Falling laser | sci-fi, silly | quick throw, pointing | serious talk |
 | `loading-meme.mp3` | 2.69 | 0.09 | 1.62 | 2.66 | -28 | Ten soft beeps, quiet, 2.6 s | thinking | long pause before an answer | fast parts |
 | `metal-gear-solid-alert-sound-effect.mp3` | 1.93 | 0.01 | 0.09 | 0.68 | -17 | Alert "!" | caught, noticed | someone sees the danger, exclamation mark | calm talk |
@@ -41,6 +42,7 @@ What a sound feels like and where it fits is inferred from the waveform, the wor
 | `riser sfx.mp3` | 2.04 | 0.48 | 1.76 | 1.78 | -19 | Riser, sound stops at 1.78 | tension | hook into camera flash (camp.py riser) | without a hit after it |
 | `rizz sfx.mp3` | 1.93 | 0.20 | 0.28 | 1.13 | -9 | Deep sub-bass hit, 0.9 s | weight, close, smooth | hug, kind line, purple flash | under talk with bass, phones hide it |
 | `shock sfx.mp3` | 1.42 | 0.10 | 0.13 | 1.21 | -6 | Vine boom, 1.1 s | twist, shock | insult, twist, red flash | sad or kind moments |
+| `slap-sound-effect-funny-memes.mp3` | 1.59 | 0.24 | 0.27 | 0.60 | -5 | Loud wet slap, 0.24 s of silence first | funny pain | slap, smack, hand hits someone, with a light cyan flash | real violence, loud file |
 | `studio-audience-awwww-sound-fx.mp3` | 2.98 | 0.39 | 0.63 | 1.69 | -16 | Audience "aww", peak 0.63 | cute, pity | cute or pity moment | real sadness |
 | `sudden-suspense-sound-effect.mp3` | 1.37 | 0.25 | 0.45 | 0.86 | -9 | Suspense sting, 0.25 s of silence first | danger | reveal of a problem | jokes that are light |
 | `swoosh-sound-effects (1).mp3` | 0.36 | 0.06 | 0.09 | 0.17 | -12 | Exact copy of the file above | - | - | delete or ignore |

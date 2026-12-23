@@ -23,7 +23,7 @@ def events(et):
         dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1)),                       # hook -> main video, time jump (house rule)
         dict(k='sfx', f='akward sfx.mp3', t=et(11.17, 1) - 0.03, start=True, rel=-9, noduck=True),   # joke on a finished sentence: right after "my brainrots"
         # cut at 18.25: normal cut -> silent. cut at 24.85: voice runs over it -> silent
-        dict(k='flash', c='green', t=et(27.44, 3), sfx='money sfx.mp3', sdur=0.55, rel=-6, noduck=True),   # right after "V-Bucks for Christmas?", in the pause
+        dict(k='flash', c='green', t=et(27.44, 3), sfx='kaching-sound-fx.mp3', rel=-6, noduck=True),   # right after "V-Bucks for Christmas?", in the pause
         dict(k='flash', c='red', t=et(30.98, 3), sfx='shock sfx.mp3', rel=-5),                 # twist: "for EVERY occasion"
         dict(k='flash', c='green', t=et(36.92, 3), rel=-8),                                    # after her pause: "GIFT", warm ending
     ]

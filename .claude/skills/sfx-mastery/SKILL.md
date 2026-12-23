@@ -26,15 +26,15 @@ Read when needed: `references/trigger-map.md` (trigger -> sound -> timing -> lou
 7. **Line up the sound's PEAK with the action, not the start of the file.** Trim the silence at the start.
    - Short sounds (ding, awkward, pop, shock, rizz, camera flash): first audible moment on the frame of the flash or word. Their peak follows 15 to 80 ms later, like in the references.
    - Slow sounds (risers, suspense, long builds): the peak or the end lands on the frame.
-   - `camp.py`: `start=True` puts the FILE start at `t`, so write `t = hit - start` with `start` from `sfx-library.md`. Without `start=True` it lines up the loudest peak. `flash`, `cflash` and `riser` events sync themselves (a flash uses the first loudest moment, or the first audible one when the file peaks late, like money, tuco, wow).
+   - `camp.py`: `start=True` puts the FILE start at `t`, so write `t = hit - start` with `start` from `sfx-library.md`. Without `start=True` it lines up the loudest peak. `flash`, `cflash` and `riser` events sync themselves (loudest part of the sound on the strongest flash frame, the user's rule. Files that peak late, like money, kaching, tuco, wow, use their first strong hit or first audible moment).
    - Transcript times can be wrong by more than 0.5 s on screams and laughs. Check the real start in the waveform and the face before placing anything on them.
 8. **Set the loudness so every word stays clear.** Values in the trigger map.
-9. **Export, measure again, fix.** `python3 scripts/check_plan.py VIDEO plan.json SFX_DIR --bg voicefree.wav`. Fix every gap over 67 ms.
+9. **Export, measure again, fix.** `python3 scripts/check_plan.py VIDEO plan.json SFX_DIR --bg voicefree.wav`. The flash or word must sit between the start of the sound and its first strong hit (67 ms tolerance).
 
 ## The rules that matter most
 1. Normal cuts get no sound (127 plain cuts checked: as a group no louder than random moments).
 2. The sound starts on the same frame as the visual, within 2 frames. Early or late is wrong.
-3. Flash colour and sound mean the same thing: green = yes / win, red = hit / loss, yellow = that was the joke, purple = close or emotional.
+3. Flash colour and sound mean the same thing: green = yes / win, red = hit / loss, yellow = that was the joke, purple = close or emotional, light cyan = funny smack or hit that needs extra emphasis (user, 2026-12-23).
 4. A caption that shows an action in progress and is typed out gets quiet typing. A caption that shows a RESULT pops in at once with a flash and a hit, no typing.
 5. Time or place jump: one transition sound on the white, b/w or burn effect. About 4 in 10 b/w or white blinks stay silent.
 6. End card: cut the music to near silence for about 0.5 to 1 s, then bring it back on the beat drop on the first frame of the card.

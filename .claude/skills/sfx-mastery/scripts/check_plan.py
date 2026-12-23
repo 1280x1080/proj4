@@ -9,8 +9,8 @@ P = sorted(json.load(open(a.plan)), key=lambda x: x['t']); mix = load(a.video, S
 for q in P:
     c = [r for r in R if r['sfx'] == q['sfx'] and abs(r['sound_at'] - q['t']) < .4]
     if not c: print(f"{q['t']:6.2f} {q['sfx']:36s} NOT FOUND (missing, too quiet or covered: check the stems)"); bad += 1; continue
-    r = min(c, key=lambda z: abs(z['sound_at'] - q['t'])); g = (r['sound_at'] - q['t']) * 1000; late = abs(g) > 67; bad += late
-    print(f"{q['t']:6.2f} {q['sfx']:36s} gap {g:+.0f} ms score {r['score']} {'<-- FIX TIMING' if late else 'ok'}")
+    r = min(c, key=lambda z: abs(z['sound_at'] - q['t'])); g = (r['sound_at'] - q['t']) * 1000; k = (r['loud_at'] - q['t']) * 1000; late = g > 67 or k < -67; bad += late   # the visual must sit between the start and the first strong hit of the sound
+    print(f"{q['t']:6.2f} {q['sfx']:36s} starts {g:+.0f} ms, first strong hit {k:+.0f} ms, score {r['score']} {'<-- FIX TIMING' if late else 'ok'}")
 for x, y in zip(P, P[1:]):
     if y['t'] - x['t'] < .5 and not ('typing' in x['sfx'] + y['sfx'] or 'riser' in x['sfx'] + y['sfx']): print(f"close together: {x['t']} {x['sfx']} / {y['t']} {y['sfx']}")
     if x['sfx'] == y['sfx'] and 'typing' not in x['sfx']: print(f"same sound twice in a row: {x['t']} and {y['t']} {x['sfx']}")

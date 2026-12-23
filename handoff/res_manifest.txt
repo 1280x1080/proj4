@@ -134,3 +134,5 @@ songs/kai-cenat-suspense.mp3
 songs/sinking tung.mp3
 songs/wtf u tryna say (official video).mp3
 byb_src/TREVORS NBA GOAT .mp4
+sfx/kaching-sound-fx.mp3
+sfx/slap-sound-effect-funny-memes.mp3

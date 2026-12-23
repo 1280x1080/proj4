@@ -7,14 +7,15 @@ Timing, loudness and sound match are measured. The reason behind a sound is alwa
 | Trigger | Sound | Gap measured | Level measured | Use | Status | Examples |
 |---|---|---|---|---|---|---|
 | Green flash: a yes, a good answer, a clean result | `ding sfx` | -8 to +14 | -11 to -4 dB | -8 dB | RULE (6) | REF02 28.53 "YES!", REF03 8.67 "green light", REF07 34.80 "new phone", REF08 9.20, REF09 38.87, REF10 44.67 |
-| Green flash: a win or money | MISSING success-chime. Now: `correct sfx` (win), `money sfx` (money) | -30 to +70 | not separable from music | -6 dB | RULE (4) | REF04 21.02 PERFECT, REF07 28.72 "$5000", REF09 34.43 found it, REF12 40.77 TIPS $1,000 |
+| Green flash: a win or money | `kaching-sound-fx` (= the references' success chime, added by the user 2026-12-23) | -30 to +70 | not separable from music | -6 dB | RULE (4) | REF04 21.02 PERFECT, REF07 28.72 "$5000", REF09 34.43 found it, REF12 40.77 TIPS $1,000 |
 | Flash on a happy or hype payoff | MISSING sparkle-payoff. Now: `ding sfx` | -21 to +53 | not separable | -8 dB | RULE (5) | REF02 33.43 WOOO, REF07 37.87 W UNC, REF10 48.23, REF11 49.40, REF12 43.32 GETS HAPPY |
 | Yellow flash or glow: that was the joke, odd or surprising | `akward sfx` | -33 to +18 | -14 to -2 dB | -6 dB | RULE (4, 2 more tentative) | REF01 17.00 "SAME size", REF02 2.40 "UNC, BRO!", REF07 1.00, REF12 12.25 and 49.42 |
 | Purple flash: hug, handshake, kind line | `rizz sfx` (deep sub hit) | -49 to -12 | +3 to +4 dB | -3 dB | RULE (3) | REF02 20.12 hug, REF07 16.75 handshake, REF10 29.70 "I like it" |
 | Red flash: big hook, loss, knockout | MISSING deep-boom. Now: `shock sfx` | -10 to +23 | not separable | -4 dB | RULE (3) | REF01 1.27, REF07 25.37 "my phone fell", REF11 1.48 and 36.18 |
 | Red flash: insult or twist | `shock sfx` | +21 to +25 | -12 to -5 dB | -5 dB | TENTATIVE (2) | REF01 22.80, REF08 14.02 |
 | Red flash: FAILED | MISSING fail-buzzer. Now: `windows-error-sound` | +7 to +10 | not separable | -6 dB | TENTATIVE (1) | REF04 10.48, 15.95 |
-| Hit, kick, slam lands | MISSING impacts. Now: `minecraft_hit`, `hd-pew`, with `shock sfx` low | -10 to +40 | not separable | -4 dB | RULE (3) | REF03 10.73, REF09 1.07, REF11 18.43 |
+| Slap or smack with the hand, funny | `slap-sound-effect-funny-memes` + LIGHT CYAN flash, caption word in cyan | user choice | user choice | -2 dB, before the word, never on it | USER RULE | Sydeon 01 at 18.27 "smack" |
+| Hit, kick, slam lands | MISSING impacts. Now: `slap-sound-effect-funny-memes` (funny), `hd-pew` (dry), with `shock sfx` low | -10 to +40 | not separable | -4 dB | RULE (3) | REF03 10.73, REF09 1.07, REF11 18.43 |
 | Fast move right before a hit | MISSING fast-whoosh. Now: `swoosh-sound-effects` | +10 | not separable | -8 dB | TENTATIVE (1) | REF11 24.45, 36.18, 42.75 |
 | Caption typed letter by letter, action nobody says | `typing 2 sfx` from 3.6 s in the file, as long as letters appear | first key +35 to +52 | -18 to -5 dB | -13 dB | RULE (11) | REF02 9.47, REF04 8.55, REF09 32.03, REF12 26.80 |
 | Freeze or b/w + white cut, jump in time or place | `camera flash sfx` | -59 to -31 | -4 to +1 dB | user: +7 dB | RULE (5) | REF01 7.87, REF03 18.40, REF05 26.27, REF07 22.93, REF10 1.83 |
