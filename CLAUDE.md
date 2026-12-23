@@ -56,7 +56,8 @@ cut BEFORE rendering so the first render is the final one.
 
 ## SFX loudness (ALWAYS, user 2026-12-21)
 SFX (fah, ding, booms, pop-up sfx) must stay audible but QUIETER than the person speaking, never covering words.
-Over speech: extra low (camp.py ducks any sfx that starts on a spoken word). Use the SFX from EDITING RESOURCES V2 > SFX
+Over speech: extra low (camp.py ducks any sfx that starts on a spoken word). EXCEPTION (user 2026-12-23): the camera flash sfx is +7 dB,
+louder than the voice and never ducked, so it can be heard (built into camp.py and byb.py). Use the SFX from EDITING RESOURCES V2 > SFX
 (= scratchpad `res/sfx`), varied, per the color-flash-sfx skill.
 
 ## Captions (ALWAYS, every video sent)

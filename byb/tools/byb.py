@@ -61,7 +61,7 @@ for _e in list(EV):
         if _sf: EV.append(dict(k='sfx', f=_sf, t=_e['t'] - _first_loud(_sf), db=_e.get('db', -4), start=True))
 for _e in list(EV):
     if _e['k'] == 'cflash':
-        EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), db=_e.get('db', 0), start=True, ss=0.10, dur=0.30, nofade=True))
+        EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), rel=-2.0 + 7.0 + _e.get('rel', 0.0), noduck=True, start=True, ss=0.10, dur=0.30, nofade=True))   # user 2026-12-23: camera flash sfx +7 dB, never ducked
 
 def seg_at(t):
     for i in range(len(SEGS) - 1, -1, -1):
@@ -495,7 +495,7 @@ def build_audio(wav):
         p = S + '/res/sfx/' + ev['f']; po = peak_off(p); _, smax = vol(p)
         start = ev['t'] - po if not ev.get('start') else ev['t']
         # user 2026-12-21: sfx audible but QUIETER than the voice, extra low over speech
-        g = SPEECH_REF + ev.get('rel', -4.0) - (4.0 if speaking(start) else 0.0) - act_rms(p, ev.get('ss', 0), ev.get('dur'), 90)
+        g = SPEECH_REF + ev.get('rel', -4.0) - (4.0 if speaking(start) and not ev.get('noduck') else 0.0) - act_rms(p, ev.get('ss', 0), ev.get('dur'), 90)
         trim = f"atrim=start={ev.get('ss', 0) + max(0, -start):.3f}," if (start < 0 or ev.get('ss')) else ''
         dl = int(max(0, start) * 1000)
         dur = f",atrim=0:{ev['dur']}" if ev.get('dur') else ''

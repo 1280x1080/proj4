@@ -57,6 +57,7 @@ EV = spec['events'](et) if callable(spec.get('events')) else []
 # CapCut Camera Flash transition (whop ai v2 > CapCut Animations Replicated > camera_flash.py): ev t = the cut (edit time)
 # 0.3 s OUTPUT time centred on the cut + its sfx from the transition start (file in-point 0.10 s, 0.3 s long)
 sys.path.insert(0, '/home/user/proj4/anims/capcut_color_flash'); import color_flash as _cf
+CF_REL = -2.0 + 7.0   # user 2026-12-23: camera flash sfx could not be heard -> +7 dB, same level for every flash, never ducked under speech
 _FL = {}
 def _first_loud(f):
     if f not in _FL: _FL[f] = _cf.first_loud(S + '/res/sfx/' + f)
@@ -79,7 +80,7 @@ for _e in list(EV):
         EV.append(dict(k='sfx', f=_riser(_t1 - _t0), t=_t0, rel=_e.get('rel', 0.0), start=True))
 for _e in list(EV):
     if _e['k'] == 'cflash':
-        EV.append(dict(k='sfx', f='camera flash cut.wav', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), rel=_e.get('rel', -4.0), start=True))   # pre-cut 0.10-0.40 s (atrim in the graph stalled ffmpeg)
+        EV.append(dict(k='sfx', f='camera flash cut.wav', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), rel=CF_REL + _e.get('rel', 0.0), noduck=True, start=True))   # pre-cut 0.10-0.40 s (atrim in the graph stalled ffmpeg)
 
 sys.path.insert(0, '/home/user/proj4/anims/capcut_popup_punch'); import popup_punch as _pp
 for _e in list(EV):
@@ -584,7 +585,7 @@ def build_audio(wav):
         start = ev['t'] - po if not ev.get('start') else ev['t']
         # user 2026-12-21: sfx audible but QUIETER than the voice -> loudness-matched (not peak): loud part of the sfx
         # sits 4 dB under the speech level (raw), 8 dB under when it lands on a spoken word. 'rel' overrides per event.
-        rel = ev.get('rel', -4.0) - (4.0 if speaking(start) else 0.0)
+        rel = ev.get('rel', -4.0) - (4.0 if speaking(start) and not ev.get('noduck') else 0.0)
         g = SPEECH_REF + rel - act_rms(p, ev.get('ss', 0), ev.get('dur'), 90)
         trim = f"atrim=start={ev.get('ss', 0) + max(0, -start):.3f}," if (start < 0 or ev.get('ss')) else ''
         dl = int(max(0, start) * 1000)

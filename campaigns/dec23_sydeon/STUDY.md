@@ -25,5 +25,5 @@ Song: Ts Pmo for both videos (user 2026-12-23).
 
 ## Hook into main video (user 2026-12-23)
 Riser under the whole hook, its end = first frame of the camera flash, camera flash + its sfx covers the cut to the main video.
-camp.py does the sync: `dict(k='riser', t=et(<start>, 1)), dict(k='cflash', t=et(<start>, 1), rel=2)` with the same t. No colour flash inside the hook (too close to the camera flash).
+camp.py does the sync: `dict(k='riser', t=et(<start>, 1)), dict(k='cflash', t=et(<start>, 1))` with the same t. No colour flash inside the hook (too close to the camera flash).
 Swoosh IN at 0.0 always keeps its awkward / ding sfx (CLAUDE.md), also when a riser runs under the hook.

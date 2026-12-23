@@ -19,7 +19,7 @@ SEGS = [
 def events(et):
     return [
         dict(k='sfx', f='ding sfx.mp3', t=0.0, start=True),
-        dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1), rel=2),
+        dict(k='riser', t=et(4.10, 1)), dict(k='cflash', t=et(4.10, 1)),
         dict(k='flash', c='green', t=et(10.64, 1), sfx='anime-wow-sound-effect.mp3'),
         dict(k='sfx', f='pop_7e9Is8L.mp3', t=et(18.25, 2), start=True),
         dict(k='cflash', t=et(24.85, 3)),
