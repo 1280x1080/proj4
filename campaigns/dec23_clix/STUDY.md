@@ -30,3 +30,5 @@ Pay $1.25 / 1K views, from 5,000 views, max $500 per video. TikTok, Instagram, Y
 `specs/c1.py c2.py c3.py` list the cuts as pieces, `build.py` makes the keyed source with every piece at the same voice level, `head.py` tracks a head for the name tag (`k='track'` in camp.py). Render with `campaigns/dec20/camp.py`.
 `hq/*.mkv` = stream parts: A 0:47:00, B 0:51:30, C 0:55:30, D 2:22:50, E 1:44:10, F 0:41:50, I 2:20:45, J 2:21:28, K 2:22:30 (each starts there, 1080p60). Logo = campaign resources, white version.
 Missing sound: crowd laughing. Used `studio-audience-awwww` instead (c1 20.5 s, c2 12.9 s).
+
+Music: 01 Ts Pmo, 02 Kai Cenat suspense (user 2026-12-23, start 0.65 so the swells hit the story start, the ball on his head and right after "4-1"), 03 Subway Surfers.
