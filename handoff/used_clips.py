@@ -2,7 +2,7 @@
 import os, re, json, glob
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); H = R + '/handoff'
 o = ['# Clips already used (do NOT repeat these moments)', 'Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.', '']
-for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2', 'dec23_sydeon', 'dec23_clix', 'dec23_set2'):
+for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2', 'dec23_sydeon', 'dec23_clix', 'dec23_set2', 'dec23_set3'):
     o.append(f'## {d}')
     for p in sorted(glob.glob(f'{R}/campaigns/{d}/specs/*.py')):
         s = open(p).read(); n = os.path.basename(p)[:-3]
@@ -26,6 +26,6 @@ for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2',
 o.append('## BYB (byb/BYB90 and up)')
 import subprocess   # names from git, not from disk: a light clone has no old mp4 files
 _v = subprocess.run(['git', '-C', R, '-c', 'core.quotepath=off', 'ls-files', 'byb'], capture_output=True, text=True).stdout.split('\n')
-for d in sorted(glob.glob(f'{R}/byb/BYB9*')):
+for d in sorted(glob.glob(f'{R}/byb/BYB9*')) + sorted(glob.glob(f'{R}/byb/BYB1[0-9][0-9]')):
     b = os.path.basename(d); o.append(f'- {b}: ' + '; '.join(sorted(os.path.basename(f)[:-4] for f in _v if f.startswith(f'byb/{b}/') and f.endswith('.mp4') and f.count('/') == 2)))
 open(f'{H}/USED_CLIPS.md', 'w').write('\n'.join(o) + '\n')

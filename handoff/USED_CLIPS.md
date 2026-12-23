@@ -112,6 +112,18 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **half** (Streamer Half): Sydeon stole his brainrot and slammed the door in his face
   - said: I slammed the door in his face and PUNCHED him. This guy is trying to come back and get his thing but he can't have it. You can't have it. You can't have it. It's MINE! I think I stole his big money low key. Oh my God I'm RICH! I think I actually took this guy's big kahuna and I feel kind of bad because every time he tried to come back and get it, I slammed the door in his face and PUNCHED him. I'm starting to feel a
 
+## dec23_set3
+- **dk**: ["Clix looked up and got DUNKED", "on by the world's BEST dunker "]; TITLE_SIZE = 58
+  - said: I'm gonna show you a move. I'm gonna show you a move. Hey, show me a move where I can learn. YO! Why you running at me? Yo, what just happened to me? Yo, did I just get dunked bro? Yeah you did. Wait, I think I know you bro. Where do I know you from? World's BEST DUNKER. What's that, FIVE dunks on you? He's so strong bro. Five dunks! How many months would it take me to DUNK? I give you EIGHT months. Wait, actually? H
+- **md**: Bro's MOM texted him in the middle of a MEDITATION class
+  - said: Text from MOM. You left your dirty PANTIES on the counter, you f*cking IDIOT. So I'll start. I'm Joe Martin. I'm gonna be hosting tonight. If we could go to JJ next. Hey everyone. I'm JJ. I'm currently a CERTIFIED W at meditation actually. I'm one of the best out there. I meditate 14 to 15 hours a day. That's all. So um, I'll pull up the music and then we can get it started. Text from MOM. You left your dirty PANTIES
+- **po**: Bro asked to go POTTY in the middle of a SPEECH
+  - said: Is it okay if I go POTTY? Of COURSE. You're going to talk about pizza making, huh? HEY JJ! It's Frank. Hey Frank, I'm JJ. We're in the middle of doing a speech. Oh f*ck, sorry. F*cking sh*t bro. How do I f*ck up EVERYTHING? It's okay. I'm used to like messing stuff up. My life's pretty sh*t. Is it okay if I go POTTY? Of COURSE. Okay, what the freak, you're a GROWN man, buddy. You're pushing 30 and you just asked to g
+- **sp**: Tim got EMOTIONAL over a tiny Fortnite SPRITE
+  - said: You okay? No, I'm getting EMOTIONAL. After playing with it now, and now I'm trying to play with this one, it is like NIGHT and DAY. Dude, is this a random one? Oh my God, I found a random one. Nice. Come here, little guy. Come here. Thank GOD. Hey, see what I'm saying? You sprint and jump and you get a little BOOST and then you can pull. Yeah, this sprite changed the f*cking GAME for me bro. Straight up. You okay? No
+- **half** (Streamer Half): Sydeon was MAD at kids until one gave her the BEST EGG
+  - said: I hope your winter break is TERRIBLE by the way. Oh, he thinks I'm just gonna let him get away with it? Yeah, this OG Savage guy is NOT cool. Well, take solace in the fact that he's probably 12. Yeah, guess what? I hope you get COAL for Christmas. I hope you get a bunch of CHORES. I'm not gonna lie. Wait, he left the egg. He left the egg at the front. Maybe he doesn't need it anymore. Oh, he's DONATING? 18 minutes? O
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
@@ -122,3 +134,4 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB96: 1 NBA GOAT asking Trevor; 2 Redemption own cards
 - BYB98: 1 NBA GOAT over LeBron; 2 REDEMPTION lost 19500
 - BYB99: 1 ALL HAIL THE KING; 2 KNEELED then roasted Mills
+- BYB100: 1 KING picked Delly as GOAT; 2 3 TIMES Trevor was not ready
