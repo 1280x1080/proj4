@@ -124,6 +124,10 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **half** (Streamer Half): Sydeon was MAD at kids until one gave her the BEST EGG
   - said: I hope your winter break is TERRIBLE by the way. Oh, he thinks I'm just gonna let him get away with it? Yeah, this OG Savage guy is NOT cool. Well, take solace in the fact that he's probably 12. Yeah, guess what? I hope you get COAL for Christmas. I hope you get a bunch of CHORES. I'm not gonna lie. Wait, he left the egg. He left the egg at the front. Maybe he doesn't need it anymore. Oh, he's DONATING? 18 minutes? O
 
+## dec24_clix
+- **rg**: ["Clix rigged the game", "and still got COOKED "]; TITLE_SIZE = 69   # text word for word from the user, emojis too
+  - said: $1,000 in Buffalo Wild Wings credit if you fully rig the game. Referee, hey, clean game, no CHEATING. I don't think the REF can save me. Hey, show me a move where I can learn. Yo, what just happened to me? Yo, did I just get DUNKED bro? Yeah you did.
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
