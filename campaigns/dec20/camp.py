@@ -251,7 +251,9 @@ def make_title(lines):
             if not tk: continue
             if tk.startswith('{'): items.append(('E', tk[1:-1])); continue
             for j, w in enumerate(tk.split(' ')):
-                if w == '': items.append(('T', ' ', base)); continue
+                if w == '':   # exactly one space before / after an emoji (user 2026-12-24: two were too far away)
+                    if items and items[-1][:2] != ('T', ' '): items.append(('T', ' ', base))
+                    continue
                 core = w.strip('*^~%')
                 if w.startswith('^'): col = green
                 elif w.startswith('%'): col = CYAN_T if not dark else (0, 150, 190, 255)
