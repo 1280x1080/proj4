@@ -21,7 +21,9 @@ CAPCOL = {T(0, 112.6): (130, 255, 20)}   # credit = the colour of its flash
 KSRC = SRC = '/dev/shm/k/rg.mkv'; WORDS = D + 'rg.json'; WIN = (420, 1500); SWOOSH = True; SEED = 11
 TITLE = ["%Clix ^rigged the game", "and still got *COOKED {1f62d}{1f64f}"]; TITLE_SIZE = 69   # text word for word from the user, emojis too
 WM = ('/tmp/claude-0/s/601448848441/scratchpad/clix/logo/white.png', 540, 1602, 340)
-GRADE = dict(c=1.05, s=1.08, warm=0.0); MUSIC = ('Ts Pmo.mp3', 0.0, -9)
+FILTER = 'nightview'; GRADE = dict(c=1.0, s=1.0, warm=0.0, g=1.3)   # user 2026-12-24: CapCut Night-view Color + Sharpen Edges; g = light lift, the filter makes the dark restaurant too dark
+PRE = 'deblock=filter=strong:block=8:alpha=0.12:beta=0.07:gamma=0.06:delta=0.05,hqdn3d=3:2:4:4,'   # cleans the stream's compression squares before the sharpening
+MUSIC = ('Ts Pmo.mp3', 0.0, -9)
 G = (130, 255, 20)
 def events(et):
     t = lambda i, a: et(T(i, a), i)

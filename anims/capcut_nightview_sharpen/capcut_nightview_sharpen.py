@@ -10,7 +10,7 @@ usage
   python3 capcut_nightview_sharpen.py in.mp4 out.mp4                 # filter + encode (audio copied)
   python3 capcut_nightview_sharpen.py --vf in.mp4                    # print the -vf string for that video, to put into your own export
   options: --sharpen 25 (CapCut slider value, 0 = off)   --color 100 (Night-view intensity, 0 = off)
-python:  from capcut_nightview_sharpen import vf_for;  vf_for(1080, 1920)
+python:  from capcut_nightview_sharpen import vf_for, apply;  vf_for(1080, 1920);  apply(frame_bgr)
 Border line like CapCut: run it on the finished 1080x1920 canvas (picture + black bars). No border line: run it on the clip before you place it.
 Text and pop-ups go on top AFTER this filter, like in CapCut.
 """
@@ -44,6 +44,28 @@ def vf_for(w, h, sharpen=25, color=100, matrix='bt709', cube=CUBE):
         v += [f'scale=in_color_matrix={matrix}:in_range=tv:{F}', 'format=gbrp10le', lut if a == 1 else f"split[nvX][nvY];[nvY]{lut}[nvZ];[nvX][nvZ]mix=inputs=2:weights='{1 - a:g} {a:g}'"]
         v += [f'scale=out_color_matrix=bt709:out_range=tv:{F}']
     return ','.join(v + ['format=yuv420p', 'setparams=range=tv:colorspace=bt709:color_primaries=bt709:color_trc=bt709'])
+
+_T = None
+def _table():   # the LUT for every 8 bit colour, made once and shared by all render workers
+    global _T
+    if _T is None:
+        import numpy as np
+        d = '/dev/shm' if os.path.isdir('/dev/shm') else '/tmp'; f = os.path.join(d, f'nightview256_{int(os.path.getmtime(CUBE))}.npy')
+        if not os.path.exists(f):
+            c = np.loadtxt(CUBE, skiprows=2, dtype=np.float32).reshape(33, 33, 33, 3) * 255; g = np.linspace(0, 32, 256); i = np.minimum(g.astype(int), 31); w = (g - i).astype(np.float32)   # axes b, g, r
+            for ax in range(3): sh = [1] * 4; sh[ax] = 256; c = np.take(c, i, ax) * (1 - w.reshape(sh)) + np.take(c, i + 1, ax) * w.reshape(sh)
+            t = f + f'.{os.getpid()}.npy'; np.save(t, np.clip(c + .5, 0, 255).astype(np.uint8)[..., ::-1].reshape(-1, 3)); os.replace(t, f)
+        _T = np.load(f, mmap_mode='r')
+    return _T
+
+def apply(bgr, short=1080, sharpen=25, line=True):
+    """same filter for one frame in your own renderer (BGR uint8). short = short side of the whole canvas. line = CapCut's thin bright line on top and bottom, where the picture meets the black bars"""
+    import numpy as np, cv2
+    f = bgr.astype(np.float32); k = gain(short) * sharpen / 25; s = _side(max(1.0, short / REF)); n = max(s); K = np.zeros((2 * n + 1, 2 * n + 1), np.float32)
+    for d, w in s.items(): K[n, n + d] += w / 4; K[n, n - d] += w / 4; K[n + d, n] += w / 4; K[n - d, n] += w / 4
+    y = f @ np.array([.0722, .7152, .2126], np.float32); p = cv2.copyMakeBorder(y, n, n, 0, 0, cv2.BORDER_CONSTANT if line else cv2.BORDER_REPLICATE, value=0)
+    q = np.clip(f + (k * (y - cv2.filter2D(p, -1, K, borderType=cv2.BORDER_REPLICATE)[n:-n]))[..., None] + .5, 0, 255).astype(np.uint32)
+    return _table()[(q[..., 0] << 16) | (q[..., 1] << 8) | q[..., 2]]
 
 def probe(path):
     s = json.loads(subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height,color_space', '-of', 'json', path]))['streams'][0]

@@ -6,7 +6,8 @@ CapCut settings it copies: filter **Night-view Color** 100, effect **Sharpen Edg
 python3 capcut_nightview_sharpen.py in.mp4 out.mp4
 python3 capcut_nightview_sharpen.py --vf in.mp4        # prints the -vf string for your own export (no extra encode)
 ```
-Options: `--sharpen 25` (slider value, 0 = off), `--color 100` (0 = off). Python: `vf_for(width, height)`.
+Options: `--sharpen 25` (slider value, 0 = off), `--color 100` (0 = off). Python: `vf_for(width, height)` for ffmpeg, `apply(frame_bgr)` for one frame in an own renderer (camp.py: `FILTER = 'nightview'`).
+Dark footage: lift the light first (gamma 1.3). Compressed stream footage: deblock first, the sharpening shows the squares.
 
 ## What CapCut does (measured on the preview recording against the original)
 - Sharpen Edges runs first, on brightness only: pixel + 5 x (pixel - average of its 4 neighbours). One step = 1 px in the 496 px preview = 2.18 px at 1080.

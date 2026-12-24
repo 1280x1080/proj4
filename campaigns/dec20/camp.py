@@ -357,9 +357,13 @@ def blit_at(dst, a, x0, y0, alpha=1.0):
     dst[Y0:Y1, X0:X1] = (d * (1 - al) + rgb * al).astype(np.uint8)
 
 G = spec.get('GRADE', dict(c=1.10, s=1.16, warm=0.02))
-SHARP = 0.0 if spec.get('KSRC', '').endswith('_f.mp4') else 0.6
+NV = spec.get('FILTER') == 'nightview'   # CapCut Night-view Color + Sharpen Edges on the picture (anims/capcut_nightview_sharpen), under captions, title, logo and colour flashes. NV_LINE = True: CapCut's bright border line
+if NV: sys.path.insert(0, '/home/user/proj4/anims/capcut_nightview_sharpen'); import capcut_nightview_sharpen as _nv
+nv = lambda im: _nv.apply(im, W, line=spec.get('NV_LINE', True)) if NV else im
+SHARP = 0.0 if NV or spec.get('KSRC', '').endswith('_f.mp4') else 0.6
 def grade(img):
     f = img.astype(np.float32)
+    if 'g' in G: f = 255 * (f / 255) ** (1 / G['g'])   # g > 1 lifts the light (dark footage under the Night-view filter)
     f = (f - 128) * G['c'] + 128 + G.get('b', 0)
     gray = f.mean(axis=2, keepdims=True)
     f = gray + (f - gray) * G['s']
@@ -427,6 +431,7 @@ def render(k, src):
         if ev['k'] == 'cflash':
             tr = (t - ev['t']) / SPD + 0.15
             if 0 <= tr < 0.3: win = cflash_apply(win, tr)
+    win = nv(win)
     if 0.70 <= tout < 0.87 and not SWOOSH:   # OLD open: white overexposure hit
         e = 0.55 * (1 - (tout - 0.70) / 0.17)
         win = (255 - (255 - win.astype(np.float32)) * (1 - e)).astype(np.uint8)
@@ -533,6 +538,7 @@ def render(k, src):
             if ev['k'] == 'cflash':
                 tr = (t - ev['t']) / SPD + 0.15
                 if 0 <= tr < 0.3: top = cflash_apply(top, tr)
+        top = nv(top)
         for ev in EV if MID else []:   # split that fills the screen: colour flash covers the whole screen, not only the lower part
             if ev['k'] == 'flash':
                 al = _cf.alpha((t - ev['t']) / SPD + _cf.KF, ev['d'])

@@ -7,3 +7,4 @@ Lessons:
 - The last sound needs 0.4 s of video after it: hold the reaction and mute the next sentence.
 - `impostor-sus` gets loud 0.8 s after its start, too late for a fast cut. Use `shock sfx`.
 - Version 2 (user): green flash + kaching on "credit", green flash + ding when The Professor comes into view (clip starts 0.5 s earlier, Clix's back hides him, then he steps aside), green flash + kaching when his shot goes in (rim camera).
+- Version 3 (user): Night-view Color + Sharpen Edges on the picture (`FILTER = 'nightview'` in the spec), under text, logo and colour flashes. The filter darkens, so dark footage needs a light lift first (`GRADE g=1.3`), and compressed stream footage needs cleaning before the sharpening (`PRE` = deblock + hqdn3d in build.py), else the compression squares show.
