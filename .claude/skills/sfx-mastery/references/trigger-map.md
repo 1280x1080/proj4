@@ -8,6 +8,8 @@ Timing, loudness and sound match are measured. The reason behind a sound is alwa
 |---|---|---|---|---|---|---|
 | Green flash: a yes, a good answer, a clean result | `ding sfx` | -8 to +14 | -11 to -4 dB | -8 dB | RULE (6) | REF02 28.53 "YES!", REF03 8.67 "green light", REF07 34.80 "new phone", REF08 9.20, REF09 38.87, REF10 44.67 |
 | Green flash: a win or money | `kaching-sound-fx` (= the references' success chime, added by the user 2026-12-23) | -30 to +70 | not separable from music | -6 dB | RULE (4) | REF04 21.02 PERFECT, REF07 28.72 "$5000", REF09 34.43 found it, REF12 40.77 TIPS $1,000 |
+| Green flash: the other person comes into view for the first time (name tag) | `ding sfx` (user 2026-12-24, 1 video) | 0 | 5 dB under the voice |  |  |  |
+| Green flash: a shot goes in, or a money word ("credit") | `kaching-sound-fx` (user 2026-12-24, 1 video). Getting dunked on stays red + fah | 0 | 5 dB under the voice |  |  |  |
 | Flash on a happy or hype payoff | MISSING sparkle-payoff. Now: `ding sfx` | -21 to +53 | not separable | -8 dB | RULE (5) | REF02 33.43 WOOO, REF07 37.87 W UNC, REF10 48.23, REF11 49.40, REF12 43.32 GETS HAPPY |
 | Yellow flash or glow: that was the joke, odd or surprising | `akward sfx` | -33 to +18 | -14 to -2 dB | -6 dB | RULE (4, 2 more tentative) | REF01 17.00 "SAME size", REF02 2.40 "UNC, BRO!", REF07 1.00, REF12 12.25 and 49.42 |
 | Purple flash: hug, handshake, kind line | `rizz sfx` (deep sub hit) | -49 to -12 | +3 to +4 dB | -3 dB | RULE (3) | REF02 20.12 hug, REF07 16.75 handshake, REF10 29.70 "I like it" |
