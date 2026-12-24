@@ -55,3 +55,7 @@ Lessons from the last sets:
 - Bad Taste is dropped.
 - BYB: GOAT and redemption footage has no unused lines left. New BYB needs new footage or a new order. Ask the user.
 - The user can ask for a send order (last time reversed). Titles and descriptions always follow the same order as the videos.
+
+## New CapCut copies (2026-12-24, not used in any template yet)
+- `anims/capcut_nightview_sharpen/`: Night-view Color + Sharpen Edges as one ffmpeg filter (`--vf` prints it).
+- `anims/capcut_typewriter/`: typewriter text with fade out and `typing 2 sfx.mp3` (`--type` = typing seconds). It is not the same as the `typed` event in camp.py.
