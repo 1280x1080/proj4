@@ -73,6 +73,17 @@ for _e in list(EV):
 for _e in list(EV):
     if _e['k'] == 'hit':   # sfx without a flash: its first audible moment lands on t (same as camp.py)
         EV.append(dict(k='sfx', f=_e['f'], t=_e['t'] - _cf.first_loud(S + '/res/sfx/' + _e['f'], 0.06), rel=_e.get('rel', -4.0), noduck=_e.get('noduck', False), start=True, **({'dur': _e['dur']} if 'dur' in _e else {})))
+def _riser(sec):
+    """'riser sfx.mp3' cut at its peak (sound stops there) and stretched to exactly sec seconds of edit time (same as camp.py)"""
+    src = S + '/res/sfx/riser sfx.mp3'; out = f'_riser_{sec:.3f}.wav'
+    x = np.abs(np.frombuffer(subprocess.check_output(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', '48000', '-f', 's16le', '-']), np.int16).astype(np.float32)) / 32768
+    end = (np.where(x > 0.05)[0][-1] + 1) / 48000
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f'atrim=0:{end:.4f},asetpts=PTS-STARTPTS,aresample=48000,atempo={end / sec:.5f},apad,atrim=0:{sec:.4f},afade=t=out:st={sec - 0.01:.4f}:d=0.01', S + '/res/sfx/' + out], check=True)
+    return out
+for _e in list(EV):
+    if _e['k'] == 'riser':   # t = the hook cut (same t as the cflash), riser ends on the first frame of the camera flash. end='flash': t = a colour flash, it ends on that flash's first frame. t0 = start
+        _t1 = _e['t'] - (_cf.KF if _e.get('end') == 'flash' else 0.15) * spec.get('SPD', 1.0); _t0 = max(_e.get('t0', 0.0), _t1 - 3.5)
+        EV.append(dict(k='sfx', f=_riser(_t1 - _t0), t=_t0, rel=_e.get('rel', 0.0), start=True))
 for _e in list(EV):
     if _e['k'] == 'cflash':
         EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), rel=-2.0 + 7.0 + _e.get('rel', 0.0), noduck=True, start=True, ss=0.10, dur=0.30, nofade=True))   # user 2026-12-23: camera flash sfx +7 dB, never ducked
@@ -213,7 +224,7 @@ def make_title(lines):
     for i, ln in enumerate(lines):
         skull = ln.endswith('💀'); t = ln.replace('💀', '').rstrip()
         words = t.split(' '); plain = ' '.join(w.strip('*^~') for w in words)
-        tw = f.getlength(plain) + (60 if skull else 0)
+        gap = f.getlength(' ') + 4; tw = f.getlength(plain) + (50 + gap if skull else 0)
         x = (W - tw) / 2; y = i * pitch
         for j, w in enumerate(words):
             core = w.strip('*^~')
@@ -223,7 +234,7 @@ def make_title(lines):
             else: col = (255, 255, 255, 255)
             ww = core + (' ' if j < len(words) - 1 else '')
             d.text((x, y), ww, font=f, fill=col); x += f.getlength(ww)
-        if skull: im.alpha_composite(sk, (int(x + 10), y + 6))
+        if skull: im.alpha_composite(sk, (int(x + gap), y + 6))
     return im
 TITLE = make_title(spec['TITLE'])
 

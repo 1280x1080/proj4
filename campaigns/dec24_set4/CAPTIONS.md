@@ -63,3 +63,14 @@ A troll joined an online meeting where people talk about the UFOs they saw. They
 Right after the story the troll said "he knows too much, over", like a real agent on a radio. Everybody heard it, and somebody asked what is going on with the "over" and all that stuff. The troll only said sorry and asked "was I unmuted?". Would you stay in the call after that? Comment!
 #NicoIsCold
 ```
+
+## 07 - BYB signed Trevor jersey
+```
+They're gonna say this Trevor jersey was rigged 💀
+```
+```
+The guys from Backyard Breaks give away free jerseys, and this one came out of a sealed box called Fanatics Under Wraps. When the box was open, one of them started yelling "oh no, they're gonna say it's rigged". It was a Jacksonville Jaguars jersey signed by Trevor Lawrence. He also wrote "#1 Pick" on it, because he was the first pick of the 2021 NFL Draft, and "Duuuval", the battle cry of the Jaguars fans.
+
+Then they looked at the price tag, and it said $325 even without counting the autograph. They joked that the jerseys of Burrow, Allen and Lamar were only 99 bucks at the store. At the end they said congratulations and welcome to Duval, because somebody gets this jersey for free. Do you think it was luck or rigged? Comment!
+#TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
+```

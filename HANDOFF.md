@@ -53,7 +53,7 @@ Lessons from the last sets:
 ## 4. State
 - Last delivered: `campaigns/dec22_mix2/` (2 Nico, Tfue, Tim, 2 BYB). Nothing is half done.
 - Bad Taste is dropped.
-- BYB: GOAT and redemption footage has no unused lines left. New BYB needs new footage or a new order. Ask the user.
+- BYB: GOAT and redemption footage has no unused lines left. Next source: Drive > BYB_HOOKS (= `res/hooks`, 24 whole videos; the signed Trevor jersey one is used in BYB101).
 - The user can ask for a send order (last time reversed). Titles and descriptions always follow the same order as the videos.
 
 ## New CapCut copies (2026-12-24)

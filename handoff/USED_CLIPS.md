@@ -149,4 +149,4 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB98: 1 NBA GOAT over LeBron; 2 REDEMPTION lost 19500
 - BYB99: 1 ALL HAIL THE KING; 2 KNEELED then roasted Mills
 - BYB100: 1 KING picked Delly as GOAT; 2 3 TIMES Trevor was not ready
-- BYB101: 1 RAREST card on release day
+- BYB101: 1 RAREST card on release day; 2 SIGNED Trevor jersey looks rigged

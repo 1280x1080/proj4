@@ -35,6 +35,7 @@ Read `RENDER_NOTES_XS.md` before ANY XS build or render (build -> re-key -> crop
 - Colour flashes = CapCut colour flash replica (`anims/capcut_color_flash`): `dict(k='flash', c='green'|'red', t=<hit>)`,
   t = the 80% frame; byb.py adds the synced sfx itself (green -> ding, red -> fah, first loud point on the 80% frame).
   Also use Swoosh IN at the start and Camera Flash (`k='cflash'`) on key cuts.
+  byb.py also has the riser like camp.py: `dict(k='riser', t=<hook cut>)` or `dict(k='riser', end='flash', t=<flash>, t0=<start>)`.
 
 ## Flashes + SFX placement (ALWAYS, every edit, user 2026-12-20)
 Follow `.claude/skills/color-flash-sfx/SKILL.md` for WHERE / WHICH colour / WHEN: flash on the keyword's first syllable
