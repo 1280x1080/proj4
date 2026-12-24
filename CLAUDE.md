@@ -29,18 +29,30 @@ Read `RENDER_NOTES_XS.md` before ANY XS build or render (build -> re-key -> crop
   `/dev/shm` -> `/dev/shm/k/*.mp4` missing -> workers die and the audio ffmpeg hangs), `free -m`, `df -h /`.
   Rebuild `/dev/shm/k` and rerun; don't wait on a dead render.
 - Every BYB must be 15+ seconds long (user 2026-12-20). Check the length before delivering.
-- BYB look = CapCut "4K" + "Rich Color" filter, ALWAYS (user 2026-12-20): bake it into the keyframed sources
-  (`/dev/shm/k/<name>_f.mp4`, kenc5.sh: `-vf "$(python3 anims/capcut_4k_richcolor/capcut_4k_richcolor.py --vf <src>)"`),
-  so it costs no render time. Specs use `KSRC = '/dev/shm/k/<name>_f.mp4'`.
+- BYB look = Night View + Sharpen like all other videos (user 2026-12-24, see "Look"). It REPLACED the old "4K" + "Rich Color": sources are keyed
+  without any filter (`/dev/shm/k/<name>_k.mp4` or `.mkv`), byb.py refuses the old `_f.mp4` ones, because two filters on top of each other look burnt.
 - Colour flashes = CapCut colour flash replica (`anims/capcut_color_flash`): `dict(k='flash', c='green'|'red', t=<hit>)`,
   t = the 80% frame; byb.py adds the synced sfx itself (green -> ding, red -> fah, first loud point on the 80% frame).
   Also use Swoosh IN at the start and Camera Flash (`k='cflash'`) on key cuts.
   byb.py also has the riser like camp.py: `dict(k='riser', t=<hook cut>)` or `dict(k='riser', end='flash', t=<flash>, t0=<start>)`.
 
+## Cuts (ALWAYS, every cut in every video, user 2026-12-24: "this is the biggest problem yet")
+Follow `.claude/skills/clean-cuts/SKILL.md`: the last word is pronounced COMPLETELY, a stranger understands the context, then 0.25 s of break, then the cut.
+Conversation changes / scene changes / something major happens = Camera Flash on that cut (+7 dB). Same talk goes on = plain cut (`JUMPS`).
+camp.py, byb.py and the Streamer Half script measure every cut and refuse to render a bad one. Check first: `python3 bin/camp.py SPEC.py OUT.mp4 cuts`.
+
+## Look (ALWAYS, every video, user 2026-12-24)
+- **Night View + Sharpen filter** (`anims/capcut_nightview_sharpen/`) on ALL videos, all campaigns and BYB. Built in and ON by default. Dark footage: lift it a bit first with `GRADE = dict(..., g=1.1 to 1.3)`
+  (Streamer Half: `"light"`), blocky stream footage: a light deblock in the source (`PRE`). The filter is only on the footage: titles, captions, flashes, logos and pop-ups keep their colours.
+- **Color Bounce captions: only cyan, yellow and green, random per word** (never red, never white, also not to match a red flash). Built into all 3 renderers.
+- **Aggressive pop-ups: use them** (user 2026-12-24), 1 or 2 per video, on a reaction, a dumb or a crazy line, picked by the docx guide in IMAGE POP UPS. Works in camp.py, byb.py (`k='ipop'`) and Streamer Half (`"popup"`).
+  Never on the word that carries the story, never while something important is seen.
+- Informative pop-ups: NOT YET. The user will train the 1:1 animation first.
+
 ## Flashes + SFX placement (ALWAYS, every edit, user 2026-12-20)
 Follow `.claude/skills/color-flash-sfx/SKILL.md` for WHERE / WHICH colour / WHEN: flash on the keyword's first syllable
 (never before), ~1 per 5 s, none <1 s apart, first one at 1.3-5 s, something hitting in the last 5 s, SFX at 0.0 s,
-every flash gets an SFX, flash colour = caption highlight colour, vary the SFX.
+every flash gets an SFX, vary the SFX. (The caption colour does not follow the flash: captions are only cyan / yellow / green.)
 The EFFECT itself stays the user's CapCut replicas (green/red Colour Flash, Camera Flash = the white/scene-jump flash).
 Note: `scripts/check_flash_sfx.py` misses our CapCut flashes (80% opacity png, below its detection threshold); check by eye.
 
@@ -116,7 +128,7 @@ line 1 white, line 2 yellow, red / lime / cyan highlights. Render with the scrip
 - Riser under a big hit (dunk, shot): camp.py `dict(k='riser', end='flash', t=<flash>, t0=<start>)`, it ends exactly on the first frame of the colour flash (user 2026-12-24).
 - CapCut typewriter text in byb.py: `dict(k='tw', text='*Release Day*', t=, type=, hold=, fade=)`, adds `typing 2 sfx` and hides the word captions meanwhile.
 - Name tag that follows a head: camp.py `k='track'`, green CapCut Montserrat `*The Professor*`, keys from `campaigns/dec23_clix/specs/head.py`. Campaign logo: `WM = (png, cx, cy, width)`, below the square.
-- 4K + Rich Color filter is BYB only.
+- Night View + Sharpen filter on every campaign video and on BYB (see "Look"). The old 4K + Rich Color filter is not used any more.
 
 ## Talking to the user
 Reply caveman style. Never call the user "Gaylord master".

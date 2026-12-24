@@ -24,7 +24,8 @@ python3 handoff/setup.py /path/to/private_pack.zip
 | Campaign render (Nico, Tim, Tfue) | `bash qc.sh SPEC.py OUT.mp4` (prints time, length, LUFS) |
 | BYB render | `python3 bin/byb.py SPEC.py OUT.mp4` |
 | Stills before rendering | add `still 1,5,9` -> `OUT.mp4.parts/still_5.jpg` |
-| BYB sources (4K + Rich Color, keyed) | `bash kenc5.sh` -> `/dev/shm/k/goat_f.mp4`, `redeem_f.mp4` |
+| BYB sources (keyed, NO filter: byb.py puts Night View on) | `kenc3.sh` style: libx264 fast crf 12 -g 30 -> `/dev/shm/k/<name>_k.mkv` |
+| Pop-up images (10) | Drive: whop ai v2 > EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS -> `<scratchpad>/ipop/` (never commit them) |
 | Queue example | `queue_example.sh` (one linear queue, background) |
 | Drive file / folder listing | `bash bin/gdl.sh ID OUT` / `python3 bin/lsdrive.py FOLDERID 3` |
 | Transcribe with word times | `python3 bin/trw.py FILE OUT.json` |

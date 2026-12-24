@@ -1,0 +1,138 @@
+{
+ "out": "md.mp4",
+ "assets": [
+  "/tmp/claude-0/s/873993270388/scratchpad/res/fonts",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/sfx",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/songs",
+  "/tmp/claude-0/s/873993270388/scratchpad/camp10/emoji",
+  "/tmp/claude-0/s/873993270388/scratchpad/ipop",
+  "/home/user/proj4/anims/capcut_nightview_sharpen",
+  "/home/user/proj4/anims/capcut_popup_punch",
+  "/home/user/proj4/.claude/skills/clean-cuts/scripts",
+  "/tmp/claude-0/s/601448848441/scratchpad/dec25/md"
+ ],
+ "split": 800,
+ "top": {
+  "file": "md.mkv",
+  "crop": [
+   0,
+   768,
+   419,
+   310
+  ],
+  "light": 1.25
+ },
+ "bottom": {
+  "file": "md.mkv",
+  "crop": [
+   450,
+   60,
+   900,
+   933
+  ],
+  "light": 1.12
+ },
+ "segments": [
+  [
+   0.6,
+   3.53,
+   null
+  ],
+  [
+   4.7333,
+   7.6033,
+   null
+  ],
+  [
+   8.8333,
+   10.4373,
+   10.1533
+  ],
+  [
+   11.6667,
+   14.6057,
+   14.3217
+  ],
+  [
+   15.8333,
+   22.9733,
+   null
+  ],
+  [
+   24.2,
+   28.44,
+   null
+  ],
+  [
+   29.6667,
+   33.5217,
+   33.2367
+  ]
+ ],
+ "words": "words.json",
+ "title": [
+  "%Sydeon caught Masayoshi",
+  "with a *GUN in ^murder ^mystery {1f62d}"
+ ],
+ "caption_y": 1060,
+ "seed": 33,
+ "music": {
+  "file": "Ts Pmo.mp3",
+  "start": 0,
+  "level": -11
+ },
+ "opening_sfx": "akward sfx.mp3",
+ "camera_flash": [
+  4,
+  5,
+  6
+ ],
+ "jumps": [
+  2,
+  3
+ ],
+ "events": [
+  {
+   "at": 12.4467,
+   "seg": 3,
+   "flash": "green",
+   "sfx": "ding sfx.mp3",
+   "level": -5
+  },
+  {
+   "at": 16.9733,
+   "seg": 4,
+   "sfx": "metal-gear-solid-alert-sound-effect.mp3",
+   "level": -7
+  },
+  {
+   "at": 22.2333,
+   "seg": 4,
+   "flash": "red",
+   "sfx": "fahhh sfx.mp3",
+   "level": 0,
+   "length": 1.1
+  },
+  {
+   "at": 28.22,
+   "seg": 5,
+   "popup": "speed trying not to scream.jpeg",
+   "sfx": "vine-boom.mp3",
+   "level": -4
+  },
+  {
+   "at": 31.2067,
+   "seg": 6,
+   "flash": "green",
+   "sfx": "kaching-sound-fx.mp3",
+   "level": -4
+  },
+  {
+   "at": 32.6867,
+   "seg": 6,
+   "popup": "squid game celebration.jpeg",
+   "sfx": "correct sfx.mp3",
+   "level": -6
+  }
+ ]
+}

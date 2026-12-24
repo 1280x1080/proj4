@@ -39,6 +39,9 @@ line  | YELLOW  LINE  2  :'( |   title line 2 starts just below the cut line
 | `riser sfx.mp3`, `camera flash sfx.mp3`, `akward sfx.mp3`, `ding sfx.mp3` | sounds in every video | EDITING RESOURCES V2 > SFX, or the private pack |
 | `kaching-sound-fx.mp3`, `money sfx.mp3`, `shock sfx.mp3`, `metal-gear-solid-alert-sound-effect.mp3`, `slap-sound-effect-funny-memes.mp3` | sounds for special moments | EDITING RESOURCES V2 > SFX |
 | `Ts Pmo.mp3` | background music | songs folder |
+| `capcut_nightview_sharpen.py` + `capcut_nightview.cube` | Night View + Sharpen filter, on every video | repo `anims/capcut_nightview_sharpen/` |
+| `popup_punch.py` + the pop-up images | aggressive pop-ups | repo `anims/capcut_popup_punch/`, images: EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS |
+| `cuts.py` | measures every cut | repo `.claude/skills/clean-cuts/scripts/` |
 | `1f62d.png` | emoji in the title | Apple emoji as a square see-through PNG, named by its code (1f62d = 😭, 1f480 = 💀) |
 
 **Footage:** the full stream recording of each person, 1080p or better. Never use a finished Short as the source.
@@ -80,14 +83,15 @@ python3 streamer_half.py words A.mp4 words.json 120 170
 ```
 One entry is `[start, end, "word"]`, in seconds of recording A. A scream can be written as `[21.70, 22.36, "ahhh!"]`. Whisper is often wrong on screams and quiet words, so check those on the sound wave. If person B is quiet in recording A, run `words` on recording B and use: time in A = time in B minus `offset`.
 
-**Step 4. Choose the cuts** (`segments`, section 8). Cut in silence, 0.03 to 0.1 s before a word starts and after it ends. Never cut a word or change the meaning.
+**Step 4. Choose the cuts** (`segments`, section 8). Follow the clean-cuts skill (`.claude/skills/clean-cuts/SKILL.md`): the last word is heard completely, then 0.25 s of break, then the cut. Never change the meaning. If somebody goes on talking inside the break, write the segment as `[start, end, voice_off]`: the voice stops there, the picture stays.
 
 **Step 5. Find the crops** (section 5). **Step 6. Write the title** (section 6). **Step 7. Plan the sounds** (section 10).
 
 **Step 8. Write `spec.json`** (copy an example from section 13).
 
-**Step 9. Check stills first**, then render once:
+**Step 9. Check the cuts and stills first**, then render once:
 ```bash
+python3 streamer_half.py cuts   spec.json
 python3 streamer_half.py still  spec.json 0.5,3,8,15,20
 python3 streamer_half.py render spec.json
 ```
@@ -151,11 +155,10 @@ still gets ^V-Bucks for Christmas {1f62d}
 ## 7. Captions
 - CapCut Montserrat, size 64. **One word at a time**, exactly when it is said.
 - Black outline 5 px and two soft shadows.
-- Colours change at random: yellow `rgb(253,254,27)`, cyan `rgb(7,253,253)`, white. Never the same one 3 times in a row.
+- Colours change at random: yellow `rgb(253,254,27)`, cyan `rgb(7,253,253)`, green `rgb(130,255,20)`. Only these three, never red, never white (user 2026-12-24). Never the same one 3 times in a row.
 - **All lowercase, no punctuation at all** (user 2026-12-23): no apostrophe, comma, point or star. `I'm` = `im`, `y'all` = `yall`, `f*ck` = `fck`. Names too. The script does it by itself. The title keeps its capitals.
 - A word stays until the next word. In a pause it leaves 0.14 s after it ends.
 - Animation "Color Bounce", 0.18 s: the word starts blurred sideways at 87 % width, grows to 109 % and settles at 100 %.
-- On a purple flash the word must be white (`caption_colors`), or nobody can read it.
 
 ## 8. Structure
 **The whole video is 15 to 25 s** (user 2026-12-23), unless the campaign rules ask for another length. Keep only the most entertaining segments.
@@ -163,12 +166,12 @@ still gets ^V-Bucks for Christmas {1f62d}
 | Part | Length | What |
 |---|---|---|
 | Hook | 2 to 3 s | the strongest reaction or line, taken from later in the clip. Starts exactly on the scream or first word |
-| Camera flash | 0.3 s | lies over the cut from the hook to the story |
+| Camera flash | 0.3 s | lies over the cut from the hook to the story, and over every later cut where the talk, the scene or the time changes |
 | Story | 12 to 18 s | from the beginning, in the right order. Pauses are cut out |
 | Payoff | 2 to 4 s | the joke, win or answer. Stop right after it |
 
 - The first segment is always the hook. The second one starts the story.
-- 4 to 6 segments. Normal cuts get no effect and no sound.
+- 4 to 6 segments. Every cut is one of two kinds, and the script wants to know which: a change of topic, scene or time gets a camera flash (`camera_flash`), a pause taken out of the same talk is a plain cut without effect and sound (`jumps`).
 - The hook may show the moment again later, but it must not give away the ending.
 - Everything plays at **1.05x speed**, picture and sound. The voice gets 5 % higher, the music does not.
 
@@ -178,9 +181,10 @@ Only these. Every one covers both halves, but never the title or captions. Exact
 | Effect | When | How |
 |---|---|---|
 | **Swoosh IN** | first 0.5 s | each half slides down into place from 46 % of its height, with blur, and goes from 1.87x bright to normal |
-| **Camera flash** | hook to story, once | 0.3 s, flickers and peaks at 6.8x brightness. It starts 0.15 s before the cut, so the cut hides inside it |
+| **Camera flash** | hook to story, and every cut where the topic, scene or time changes | 0.3 s, flickers and peaks at 6.8x brightness. It starts 0.15 s before the cut, so the cut hides inside it |
 | **Colour flash** | special moments | whole screen turns to the colour at 80 %, then fades out evenly. Green and purple 0.5 s, red 0.42 s |
-| **Picture look** | always | contrast 1.04, colour 1.06, light sharpening |
+| **Night View + Sharpen** | always, on all footage (user 2026-12-24) | CapCut filter replica. Dark footage: `"light": 1.1` to `1.3` on that half lifts it first |
+| **Aggressive pop-up** | 1 or 2 per video, on a reaction or a crazy line | image with background fills one half, swoosh in 0.3 s, fade out 0.6 s, its sound on the first frame. The other half and the title stay free |
 
 Colour flashes:
 - **Green `rgb(170,247,0)`** = win, yes, money, sweet moment
@@ -227,10 +231,12 @@ MP4, H.264, 1080x1920, 30 fps, CRF 16 (at most 14 Mbit/s), light noise removal, 
 - [ ] Both people: lips match their voice
 - [ ] Hook starts right on the reaction. Riser ends where the camera flash starts
 - [ ] Every caption word is right and shows when it is said
-- [ ] No cut-off words, story makes sense without context
+- [ ] `cuts` says "cuts ok": no cut-off words, 0.25 s break, camera flash on every change
+- [ ] Story makes sense without context
 - [ ] Every flash has its sound on the same frame, none before the word
 - [ ] Music can be heard, every word is clear
-- [ ] 15 seconds or longer
+- [ ] 1 or 2 pop-ups, never over something important
+- [ ] Captions only yellow, cyan, green
 
 **Mistakes that already happened**
 
@@ -244,7 +250,8 @@ MP4, H.264, 1080x1920, 30 fps, CRF 16 (at most 14 Mbit/s), light noise removal, 
 | Purple word on purple flash | make that word white |
 | Awkward or ding missing at the start | it always stays, also with a riser |
 
-## 13. Two real examples
+## 13. Three real examples
+Example C is the newest one (with the clean-cuts rules, filter and pop-ups): copy that one. A and B are older, their cuts are shorter than the rule, so the script stops and tells you the right end.
 Times are seconds in the source file. `at` = moment in the source, `seg` = which segment it is in (the first one is 0).
 
 ### Example A: facecam + gameplay (22 s)
@@ -263,7 +270,6 @@ Story: Sydeon gets asked for a bribe while a thief sneaks into her base. She scr
  "words": "words.json",
  "title": ["Bro tried to *steal from", "%Sydeon and instantly ^regretted it {1f62d}"],
  "caption_y": 1060,
- "caption_colors": {"smack": [255, 255, 255]},
  "seed": 5,
  "music": {"file": "Ts Pmo.mp3", "start": 0, "level": -11},
  "opening_sfx": "akward sfx.mp3",
@@ -304,21 +310,48 @@ Story: Sydeon tells QuarterJade that her 39 year old sister gets V-Bucks for eve
 }
 ```
 
+### Example C: facecam + gameplay with pop-ups (24 s)
+Story: Sydeon catches John with a gun in murder mystery. The round starts, Sydeon asks again why John has it, everybody looks for the murderer, they win.
+```json
+{
+ "out": "md.mp4",
+ "assets": ["/path/to/fonts", "/path/to/sfx", "/path/to/songs", "/path/to/emoji", "/path/to/popups", "anims/capcut_nightview_sharpen", "anims/capcut_popup_punch", ".claude/skills/clean-cuts/scripts"],
+ "split": 800,
+ "top": {"file": "md.mkv", "crop": [0, 768, 419, 310], "light": 1.25},
+ "bottom": {"file": "md.mkv", "crop": [450, 60, 900, 933], "light": 1.12},
+ "segments": [[0.6, 3.53], [4.7333, 7.6033], [8.8333, 10.4373, 10.1533], [11.6667, 14.6057, 14.3217], [15.8333, 22.9733], [24.2, 28.44], [29.6667, 33.5217, 33.2367]],
+ "title": ["%Sydeon caught Masayoshi", "with a *GUN in ^murder ^mystery {1f62d}"],
+ "caption_y": 1060, "seed": 33, "words": "words.json",
+ "music": {"file": "Ts Pmo.mp3", "start": 0, "level": -11},
+ "opening_sfx": "akward sfx.mp3",
+ "camera_flash": [4, 5, 6], "jumps": [2, 3],
+ "events": [
+  {"at": 12.4467, "seg": 3, "flash": "green", "sfx": "ding sfx.mp3", "level": -5},
+  {"at": 16.9733, "seg": 4, "sfx": "metal-gear-solid-alert-sound-effect.mp3", "level": -7},
+  {"at": 22.2333, "seg": 4, "flash": "red", "sfx": "fahhh sfx.mp3", "level": 0, "length": 1.1},
+  {"at": 28.22, "seg": 5, "popup": "speed trying not to scream.jpeg", "sfx": "vine-boom.mp3", "level": -4},
+  {"at": 31.2067, "seg": 6, "flash": "green", "sfx": "kaching-sound-fx.mp3", "level": -4},
+  {"at": 32.6867, "seg": 6, "popup": "squid game celebration.jpeg", "sfx": "correct sfx.mp3", "level": -6}
+ ]
+}
+```
+
 ### All fields
 | Field | Meaning |
 |---|---|
 | `out` | name of the finished video |
 | `assets` | folders with fonts, sounds, songs, emoji and footage |
 | `split`, `caption_y` | cut line and caption position (section 3) |
-| `top`, `bottom` | `file`, `crop`, and for the second recording `offset` |
+| `top`, `bottom` | `file`, `crop`, `light` (1.1 to 1.3 for dark footage), and for the second recording `offset` |
 | `audio` | `"top"` (normal) or `"bottom"`: whose sound is used |
-| `segments` | `[start, end]` in the order they play. The first one is the hook |
+| `segments` | `[start, end]` or `[start, end, voice_off]` in the order they play. The first one is the hook |
+| `camera_flash`, `jumps` | numbers of the segments that start with a camera flash (a change) / with a plain cut (same talk). Segment 1 always gets the flash |
 | `zooms` | `half`, `from`, `to`, `crop` |
 | `words`, `caption_colors`, `seed` | word file, fixed colour for a word (write it in lowercase), another number = other random colours |
 | `title` | the two lines with `*` `^` `%` marks |
 | `music` | `file`, `start`, `level` |
 | `opening_sfx` | awkward or ding |
-| `events` | `at`, `seg`, `sfx`, `level`, and if wanted `flash` (green, red, purple) and `length` in seconds |
+| `events` | `at`, `seg`, `sfx`, `level`, and if wanted `flash` (green, red, purple), `popup` (image name, `half`: top or bottom) and `length` in seconds |
 
 ## 14. The script
 Save it as `streamer_half.py` (command in section 4). It writes helper files into `_tmp` next to the spec.
@@ -330,6 +363,7 @@ Save it as `streamer_half.py` (command in section 4). It writes helper files int
   python3 streamer_half.py words A.mp4 out.json 20 60  -> word times from second 20 to 60 (faster-whisper)
   python3 streamer_half.py render spec.json            -> the video
   python3 streamer_half.py still spec.json 1.5,9.9     -> single frames to check before rendering
+  python3 streamer_half.py cuts spec.json              -> only the clean-cuts check (full last word + 0.25 s, camera flash when the context changes)
 Needs: ffmpeg, python3, numpy, opencv-python, pillow (words also needs faster-whisper)."""
 import sys, os, json, re, random, subprocess
 from multiprocessing import Process
@@ -367,9 +401,11 @@ for root in [HERE] + SP.get('assets', []):
 def asset(n):
     if n not in FILES and not os.path.exists(n): sys.exit(f'missing file: {n} (put it next to the spec or add its folder to "assets")')
     return FILES.get(n, n)
-SEG = SP['segments']; E = list(np.cumsum([0] + [b - a for a, b in SEG])); LEN = E[-1] / SPEED; NF = int(LEN * FPS); SPLIT = SP['split']
+VEND = [s[2] if len(s) > 2 else None for s in SP['segments']]; SEG = [s[:2] for s in SP['segments']]      # [start, end] or [start, end, voice off]
+E = list(np.cumsum([0] + [b - a for a, b in SEG])); LEN = E[-1] / SPEED; NF = int(LEN * FPS); SPLIT = SP['split']
 def out(at, seg): return (E[seg] + at - SEG[seg][0]) / SPEED                    # source time -> time in the finished video
 HOOK_CUT = out(SEG[1][0], 1); FLASH0 = HOOK_CUT - 0.15                          # camera flash: 0.15 s before the cut to 0.15 s after it
+CF = [FLASH0] + [out(SEG[i][0], i) - .15 for i in SP.get('camera_flash', [])]     # more camera flashes: segment numbers where the scene or the topic changes
 EV = [dict(e, t=out(e['at'], e['seg'])) for e in SP['events']]
 A0 = max(0, min(a for a, _ in SEG) - 1); A1 = max(b for _, b in SEG) + 1
 
@@ -401,7 +437,7 @@ def title():
     print('title size', size); return np.asarray(im)
 
 # ---------------------------------------------------------------- captions: CapCut Montserrat, one word at a time, "Color Bounce"
-CAPC = [(253, 254, 27), (7, 253, 253), (255, 255, 255)]
+CAPC = [(253, 254, 27), (7, 253, 253), (130, 255, 20)]                          # ONLY yellow, cyan, green, random per word (user 2026-12-24)
 def clean(w):
     """caption text (user 2026-12-23): all lowercase, no apostrophes, commas or any other punctuation. $ % and the point inside a number stay, a dash becomes a space."""
     w = re.sub(r'(?<=\d)\.(?=\d)', '\x00', re.sub(r'[-\u2013\u2014/]', ' ', str(w)))
@@ -416,7 +452,7 @@ def captions():
             txt = clean(txt)
             if not txt: continue
             c = rng.choice([c for c in CAPC if not (len(last) > 1 and last[-1] == last[-2] == c)]); last.append(c)
-            o.append((t0, max(t1, t0 + .11), txt, tuple(SP.get('caption_colors', {}).get(txt.lower(), c))))
+            o.append((t0, max(t1, t0 + .11), txt, c))
     return o
 CACHE = {}
 def word(txt, col, ms):
@@ -449,6 +485,13 @@ FLASH = dict(green=((170, 247, 0), .5), red=((255, 0, 0), .417), purple=((161, 2
 def flash_alpha(t, dur):                                                        # t = 0 on the strongest frame
     t += 1 / 60; return 0 if t < 0 or t >= dur else .8 * t * 60 if t <= 1 / 60 else max(0, .8 * (dur - 1 / 60 - t) / (dur - 2 / 60))
 
+# ---------------------------------------------------------------- Night View filter + aggressive pop-up (files from the user's "CapCut Animations Replicated")
+NV = SP.get('filter', 'nightview') == 'nightview'                               # ON for every video (user 2026-12-24)
+if NV: sys.path.insert(0, os.path.dirname(asset('capcut_nightview_sharpen.py'))); from capcut_nightview_sharpen import apply as nightview     # needs capcut_nightview.cube next to it
+if any(e.get('popup') for e in SP['events']): sys.path.insert(0, os.path.dirname(asset('popup_punch.py'))); from popup_punch import prepare as popup_fit, frame_at as popup_frame
+POPS = {}
+def popup(f, h): return POPS.setdefault((f, h), popup_fit(cv2.imread(asset(f)), W, h)) if (f, h) not in POPS else POPS[f, h]                       # the whole image stays visible
+
 # ---------------------------------------------------------------- picture
 def box(n):                                                                     # only this part of the source is needed (crop + zooms + 8 px): makes everything much faster
     v = cv2.VideoCapture(asset(SP[n]['file'])); c = np.array([SP[n]['crop']] + [z['crop'] for z in SP.get('zooms', []) if z['half'] == n], float)
@@ -457,25 +500,33 @@ def prepare(n):                                                                 
     s = SP[n]; x, y, w, h = box(n); key = f"{s['file']}|{s.get('offset', 0)}|{A0}|{A1}|{x},{y},{w},{h}"; kf = f'{TMP}/{n}.txt'
     if not (os.path.exists(kf) and open(kf).read() == key): ff('-ss', A0 + s.get('offset', 0), '-i', asset(s['file']), '-t', A1 - A0, '-an', '-vf', f'fps=60,crop={w}:{h}:{x}:{y}', '-c:v', 'libx264', '-preset', 'fast', '-crf', 12, '-g', 30, '-keyint_min', 30, '-sc_threshold', 0, '-pix_fmt', 'yuv420p', f'{TMP}/{n}.mp4'); open(kf, 'w').write(key)
 LOOK = np.hstack([1.04 * (1.06 * np.eye(3) - .02), np.full((3, 1), 128 - 128 * 1.04)])                                         # contrast 1.04, colour 1.06
+LEAK = {}
 class Half:
     def __init__(s, name, h):
-        s.c = SP[name]; s.h = h; s.v = cv2.VideoCapture(f'{TMP}/{name}.mp4'); s.p = -1; s.f = None; s.o = box(name)[:2]; s.z = [z for z in SP.get('zooms', []) if z['half'] == name]
+        s.name = name; s.c = SP[name]; s.h = h; s.v = cv2.VideoCapture(f'{TMP}/{name}.mp4'); s.p = -1; s.f = None; s.o = box(name)[:2]; s.z = [z for z in SP.get('zooms', []) if z['half'] == name]
     def crop(s, st):
         r = np.array(s.c['crop'], float)
         for z in s.z:
             k = np.clip(min((st - z['from']) / .25, (z['to'] + .25 - st) / .25), 0, 1); k = k * k * (3 - 2 * k); r = r + (np.array(z['crop'], float) - r) * k
         return r
     def get(s, st, t):
+        for q in LEAK.get(s.name, []):                                            # the recording jumps to another scene right at a cut: hold the right picture
+            if q['s0'] <= st < q['s1'] + .05: st = cuts.held(q, st)
         i = max(0, int((st - A0) * 60 + 1e-6))
         if i < s.p or i > s.p + 40: s.v.set(cv2.CAP_PROP_POS_FRAMES, i); s.p = i - 1
         while s.p < i:
             ok, f = s.v.read(); s.p += 1
             if ok: s.f = f
         x, y, w, h = s.crop(st); x -= s.o[0]; y -= s.o[1]; k = max(W / w, s.h / h); M = np.float32([[k, 0, W / 2 - (x + w / 2) * k], [0, k, s.h / 2 - (y + h / 2) * k]])
-        o = cv2.transform(cv2.warpAffine(s.f, M, (W, s.h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE), LOOK); o = cv2.addWeighted(o, 1.6, cv2.GaussianBlur(o, (0, 0), 1.3), -.6, 0)   # contrast + colour, then sharpen
+        o = cv2.warpAffine(s.f, M, (W, s.h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        if not NV: o = cv2.transform(o, LOOK); o = cv2.addWeighted(o, 1.6, cv2.GaussianBlur(o, (0, 0), 1.3), -.6, 0)   # contrast + colour, then sharpen
+        elif s.c.get('light', 1) != 1: o = cv2.LUT(o, np.clip(255 * (np.arange(256) / 255) ** (1 / s.c['light']) + .5, 0, 255).astype(np.uint8))   # light > 1 lifts dark footage first
         if t < .5: o = swoosh(o, t)
-        if 0 <= t - FLASH0 < .3: g, l = CAMFLASH[int((t - FLASH0) * 60 + 1e-6)]; o = np.clip(o.astype(np.float32) * g + l, 0, 255).astype(np.uint8)
+        for f0 in CF:
+            if 0 <= t - f0 < .3: g, l = CAMFLASH[int((t - f0) * 60 + 1e-6)]; o = np.clip(o.astype(np.float32) * g + l, 0, 255).astype(np.uint8)
+        if NV: o = nightview(o, W, line=False)
         for e in EV:
+            if e.get('popup') and e.get('half', 'bottom') == s.name and 0 <= t - e['t'] < 1: o = popup_frame(o, popup(e['popup'], s.h), t - e['t'])
             if e.get('flash'):
                 c, d = FLASH[e['flash']]; a = flash_alpha(t - e['t'], d)
                 if a: o = (o * (1 - a) + np.array(c[::-1], np.float32) * a).astype(np.uint8)
@@ -499,8 +550,10 @@ def points(x):                                                                  
     e = np.abs(x[:len(x) // 240 * 240]).max(1).reshape(-1, 240).max(1); return [float(np.argmax(e >= k * e.max())) * .005 for k in (.06, .6, .9)]
 def sound(o):
     A = SP.get('audio', 'top'); src = pcm(asset(SP[A]['file']), A0 + SP[A].get('offset', 0), A1 - A0); parts = []
-    for a, b in SEG:
-        x = src[int((a - A0) * SR):int((b - A0) * SR)].copy(); n = len(x); x[:576] *= np.linspace(0, 1, 576)[:, None]; x[-720:] *= np.linspace(1, 0, 720)[:, None]; parts.append(x)
+    for (a, b), ve in zip(SEG, VEND):
+        x = src[int((a - A0) * SR):int((b - A0) * SR)].copy(); n = len(x)
+        if ve: k = int((ve - a) * SR); x[k:k + 1440] *= np.linspace(1, 0, len(x[k:k + 1440]))[:, None]; x[k + 1440:] = 0     # voice off, the picture stays for the break
+        x[:576] *= np.linspace(0, 1, 576)[:, None]; x[-720:] *= np.linspace(1, 0, 720)[:, None]; parts.append(x)
     np.concatenate(parts).tofile(TMP + '/v.f32')
     v = subprocess.run(['ffmpeg', '-v', 'error', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-i', TMP + '/v.f32', '-af', f'highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,asetrate={SR}*{SPEED},aresample={SR}', '-f', 'f32le', '-'], capture_output=True).stdout
     v = np.frombuffer(v, np.float32).reshape(-1, 2); V = level(v); N = int(LEN * SR); mix = np.zeros((N, 2), np.float32); mix[:min(N, len(v))] = v[:N]
@@ -509,7 +562,7 @@ def sound(o):
         x = x.copy(); x *= 10 ** ((V + lv - rms(x).max()) / 20); i = int(t * SR); x = x[max(0, -i):]; i = max(0, i); x = x[:max(0, N - i)]; mix[i:i + len(x)] += x
     x = pcm(asset(SP['opening_sfx'])); put(x, .03 - points(x)[0], 2)                                                          # awkward or ding on the Swoosh IN
     x = pcm(asset('riser sfx.mp3')); end = (np.where(np.abs(x).max(1) > .05)[0][-1] + 1) / SR; x = pcm(asset('riser sfx.mp3'), t=end, af=f'atempo={end / FLASH0:.5f}')[:int(FLASH0 * SR)]; put(x, FLASH0 - len(x) / SR, 0)   # stretched: its end = first frame of the camera flash
-    x = pcm(asset('camera flash sfx.mp3'), .10, .30); put(x, FLASH0, 8)
+    x = pcm(asset('camera flash sfx.mp3'), .10, .30); [put(x, f0, 8) for f0 in CF]
     for e in EV:
         if not e.get('sfx'): continue
         x = pcm(asset(e['sfx'])); s, h, l = points(x); p = s if not e.get('flash') else l if l - s <= .06 else h if h - s <= .15 else s
@@ -519,6 +572,13 @@ def sound(o):
 
 if __name__ == '__main__':
     if sys.argv[1] == 'render' and not 15 <= LEN <= 25 and not SP.get('len_ok'): sys.exit('STOP: %.1f s. Videos must be 15 to 25 s: keep only the most entertaining segments (or "len_ok": "why" when the campaign asks for another length)' % LEN)
+    sys.path.insert(0, os.path.dirname(asset('cuts.py'))); import cuts; A = SP[SP.get('audio', 'top')]   # clean-cuts skill: cuts.py
+    for n in ('top', 'bottom'):
+        o = SP[n].get('offset', 0); LEAK[n] = [dict(s0=a + o, s1=b + o) for a, b in SEG]; cuts.hold(asset(SP[n]['file']), LEAK[n]); LEAK[n] = [{k: v - o for k, v in q.items()} for q in LEAK[n] if len(q) > 2]
+    if sys.argv[1] in ('render', 'cuts'):
+        bad = cuts.check(asset(A['file']), [dict(s0=a + A.get('offset', 0), s1=b + A.get('offset', 0), vend=v and v + A.get('offset', 0)) for (a, b), v in zip(SEG, VEND)], [[w[0] + A.get('offset', 0), w[1] + A.get('offset', 0), w[2]] for w in json.load(open(asset(SP['words'])))], SPEED, flashes=[1] + SP.get('camera_flash', []), jumps=SP.get('jumps', []))
+        if bad: sys.exit('STOP, bad cuts:\n' + '\n'.join(bad))
+        if sys.argv[1] == 'cuts': sys.exit('cuts ok, %.1f s' % LEN)
     if min(A0 + SP[n].get('offset', 0) for n in ('top', 'bottom')) < 0: sys.exit('one source starts too late for this offset: choose a later moment')
     ps = [Process(target=prepare, args=(n,)) for n in ('top', 'bottom')]; [p.start() for p in ps]; [p.join() for p in ps]
     TITLE = title(); ys = np.where(TITLE[..., 3].any(1))[0]; TY = int(ys[0]); TITLE = TITLE[TY:ys[-1] + 1]; CAPS = captions(); print('length %.1f s, hook ends at %.2f s' % (LEN, HOOK_CUT))

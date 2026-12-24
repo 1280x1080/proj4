@@ -93,15 +93,15 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
   - said: the viewers at home my sister is 39 years old / I texted my sister and told her we played it and we loved it and she was like oh my gosh if you guys get into it I can give you some of my brainrots / this is not a younger sister I'm talking about / You should give her V-Bucks for Christmas I know I did I do like oh for every occasion I'm not even kidding I get her V-Bucks and it's probably one of the favorite parts of
 
 ## dec23_clix
-- **c1**: ["Clix had no idea his waiter", "was The Professor "]; TITLE_SIZE = 68
+- **c1**: Clix had no idea his waiter was The Professor
   - said: Bring us some wings. What do we got here? Got some wings for you, some nuggets. I'll be right back. I think he had a shooting sleeve on. Is that what they used to cook? Yo! the Professor! Yo that's bad. That was pretty bad. I thought you were a Buffalo Wild Wings worker when you first came in. I was working at first.
-- **c2**: ["Clix offered the ref $1,000", "and still got COOKED "]; TITLE_SIZE = 68
+- **c2**: Clix offered the ref $1,000 and still got COOKED
   - said: $1,000 in Buffalo Wild Wings credit if you fully rig the game. I was just telling my chat I could beat everybody in a 1v1. I don't think the ref can save me. Yo the sun bruh! Sun's in my eyes! I versed the Professor. He beat me 3-1. 4-1.
-- **c3**: ["Clix asked for hot sauce", "and a LEGEND walked in "]; TITLE_SIZE = 68
+- **c3**: Clix asked for hot sauce and a LEGEND walked in
   - said: Wait, I can literally scream it? HOT SAUCE! I'm not gonna lie my favorite thing, okay I lied to you. It's not just ranch. It's messed up. I love hot sauce. HOT SAUCE! What up man, I heard you looking for some hot sauce. Are you sure it's hot sauce? I heard you're a legend. All day, man. The world's greatest ankle breaker. Roll it, pop it up. Yo! Whoa. Whoa. What did you just do? Hit the top of the ball. No no. First 
 
 ## dec23_set2
-- **cl**: ["Clix ordered chicken tenders", "and chat was NOT having it "]; TITLE_SIZE = 62
+- **cl**: Clix ordered chicken tenders and chat was NOT having it
   - said: Chicken NUGGETS at your grown age? All right dude chat, don't do that. Wait, can we get some chicken tenders? You want to ask for chicken tenders? What, chicken tenders? Yeah, but you said it out loud. Can we get some chicken tenders? HEY, can we get some chicken TENDERS? Yeah, I think that worked. I think that worked. What are you? I get a classic honey barbecue, honey barbecue and um lemon pepper. I've never had th
 - **dv**: Bro waited for the host to LEAVE and then said THIS
   - said: Alright, now that he's gone, who the f*ck is actually here to learn about this sh*t? 'Cause I'm not. / Okay, waiting for a few more folk, and I think I'm gonna go get myself a beer. / No, I might do the same. Make it three actually. You know what? F*ck it. / Easy on the language. Oh f*ck sorry. That one's on me. / Alright, now that he's gone, who the f*ck is actually here to learn about this sh*t? 'Cause I'm not. / H
@@ -113,7 +113,7 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
   - said: I slammed the door in his face and PUNCHED him. This guy is trying to come back and get his thing but he can't have it. You can't have it. You can't have it. It's MINE! I think I stole his big money low key. Oh my God I'm RICH! I think I actually took this guy's big kahuna and I feel kind of bad because every time he tried to come back and get it, I slammed the door in his face and PUNCHED him. I'm starting to feel a
 
 ## dec23_set3
-- **dk**: ["Clix looked up and got DUNKED", "on by the world's BEST dunker "]; TITLE_SIZE = 58
+- **dk**: Clix looked up and got DUNKED on by the world's BEST dunker
   - said: YO I'm gonna show you a move. I'm gonna show you a move. Hey, show me a move where I can learn. YO! Why you running at me? Yo, what just happened to me? Yo, did I just get dunked bro? Yeah you did. Wait, I think I know you bro. Where do I know you from? World's BEST DUNKER. What's that, FIVE dunks on you? He's so strong bro. Five dunks! How many months would it take me to DUNK? I give you EIGHT months. Wait, actually
 - **md**: Bro's MOM texted him in the middle of a MEDITATION class
   - said: Text from MOM. You left your dirty PANTIES on the counter, you f*cking IDIOT. So I'll start. I'm Joe Martin. I'm gonna be hosting tonight. If we could go to JJ next. Hey everyone. I'm JJ. I'm currently a CERTIFIED W at meditation actually. I'm one of the best out there. I meditate 14 to 15 hours a day. That's all. So um, I'll pull up the music and then we can get it started. Text from MOM. You left your dirty PANTIES
@@ -125,7 +125,7 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
   - said: I hope your winter break is TERRIBLE by the way. Oh, he thinks I'm just gonna let him get away with it? Yeah, this OG Savage guy is NOT cool. Well, take solace in the fact that he's probably 12. Yeah, guess what? I hope you get COAL for Christmas. I hope you get a bunch of CHORES. I'm not gonna lie. Wait, he left the egg. He left the egg at the front. Maybe he doesn't need it anymore. Oh, he's DONATING? 18 minutes? O
 
 ## dec24_clix
-- **rg**: ["Clix rigged the game", "and still got COOKED "]; TITLE_SIZE = 69   # text word for word from the user, emojis too
+- **rg**: Clix rigged the game and still got COOKED
   - said: $1,000 in Buffalo Wild Wings credit if you fully rig the game. Referee, hey, clean game, no CHEATING. I don't think the REF can save me. me. Hey, show me a move where I can learn. Yo, what just happened to me? Yo, did I just get DUNKED bro? Yeah you did.
 
 ## dec24_set4
@@ -133,10 +133,25 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
   - said: Yep. He KNOWS too MUCH. Over. Yeah, we gotta be CAREFUL what we say, 'cause there's definitely some FBI AGENTS in this call undercover. You know? Oh REALLY? Okay. They're already ON me for a couple things. That's for another time. I was in a FIELD. A SILVER object came up overhead and I can FEEL the occupants and the object. Yep. He KNOWS too MUCH. Over. Alright, what's going on with the OVER and all that stuff? Oh S
 - **ob**: Bro said he voted for OBAMA in the 2020 election
   - said: I went for OBAMA. Okay, that was 2008. I don't believe in BREATHING the air. I think the air is actually formatted by the GOVERNMENT. I feel like we should just say who we all VOTED for in the 2020 presidential election as well. Okay. I went for OBAMA. Okay, that was 2008. Yeah, but I filled out a whole FORM, sent a couple EMAILS, I got my way. I voted OBAMA. Okay. Alright, just leave it at that. Okay. Yeah, that's i
-- **pc**: ["Clix had ONE SHOT to win", "a fan a FREE PC "]; TITLE_SIZE = 69
+- **pc**: Clix had ONE SHOT to win a fan a FREE PC
   - said: You just RUINED a KID'S CHRISTMAS. He was EIGHT years old. It's the CEILING, Shotz, bro. Ignore the noise. Your LIFE is ON the LINE. WHAT? NBA FINALS. TIE game. You got 29. You just need ONE. YEAH! You just WON yourself a FREE gaming computer. W Buffalo Wild Wings.
 - **half** (Streamer Half): QuarterJade robbed her friend after he was begging for $100
   - said: AHHHH! You ROBBED me? I'm BROKE, $100 please. John's BEGGING! John's BEGGING! John is on his base and he's BEGGING. That's what we've come to. John, I UPGRADED your guy, so he's MINE now, okay? AHHHH! You ROBBED me? So you ROBBED me. Uh, you GAVE it to me, ACTUALLY.
+
+## dec25_set5
+- **ed**: Bro said Tom Brady invented the LIGHT BULB 💀
+- **gn**: Bro joined a GAME NIGHT just for OBSERVATION
+  - said: Then WHY are you here? OBSERVATION. Hey! I'm JJ. Sorry I'm late. I just HIT a FAMILY of FIVE with my TRUCK, but I'm here now. Oh no, that's OKAY. Yeah, it's all GOOD. You won't be able to PLAY though, JJ, so... I don't play GAMES anyways. Then WHY are you here? OBSERVATION. Oh, well, you won't really be able to OBSERVE anything either, because you have to have the BOARD. Is that an INSULT? No, no. Sorry, no BRAGGING,
+- **gr**: Clix gave a GRANDMA $125 of FREE WINGS
+  - said: Are you going to PREVAIL? I gotta FEED their GRANDKIDS! Followed me THREE HOURS ago, Yeeting's GRANDMA. We got a GRANNY in the CHAT! A GRANDMA'S in your ARMS. Are you going to PREVAIL? I gotta FEED their GRANDKIDS! GO! 125! CONGRATULATIONS. $125 in BUFFALO WILD WINGS credit! I just saw YEETING GRANDMAS. He said THANK you, HAZARD. LET'S GO!
+- **hs**: Clix asked who wins, Professor or Hot Sauce
+  - said: 1v1, FIRST to 11, who's WINNING? People thought me and PROFESSOR was RIVALS. He NEVER was my rival. He was my LITTLE BROTHER. I gotta, I gotta ask a QUESTION, bro. If it was a 1V1, who's WINNING? Sauce BEAT you? Back in the day? How BAD? It was one game I CHALLENGED him, where I told him he could do ANYTHING, I just shoot THREES. I THINK so, yeah.
+- **mo**: Bro said Trevor's jersey smells like MOSES 💀
+  - said: Smells like MOSES. He SPLIT the SEA. The true GOAT. The CHOSEN one. NUMBER ONE pick! DUVAL! I LOVE you! 41 TOUCHDOWNS! 41! Oh my GOD. Smells like MOSES. He SPLIT the SEA. Oh, MOSES.
+- **nz**: Bro said he lives in VISA, NEW ZEALAND
+  - said: Oh, I'm actually out in VISA. It's off the MAP. Where are you? I'm in NEW ZEALAND. Oh wow. Yeah. Where at in NEW ZEALAND? Uh, VISA. So you said you're from WHERE in New Zealand again? Oh, I'm actually out in VISA. It's off the MAP. so you can't find it ONLINE. Yeah, cause I'm LOOKING here and not SEEING. That's WEIRD. I could actually pull it up on my PHONE. I'll show you. NOT QUITE.
+- **md** (Streamer Half): Sydeon caught Masayoshi with a GUN in murder mystery
+  - said: Wait, JOHN, you have a GUN. Why do you have a GUN, JOHN? Find the MURDERER and SURVIVE. How do I DEFEND myself? I have a BOOGIE BOMB. Boogie DOWN! Why do you have a GUN, JOHN? Cause I GRABBED one off the GROUND. I don't know who's BAD though. YOU are the MURDERER! How do I KNOW who the MURDERER is? Oh NO. Is it the dude with the SWORD? Oh! It's ME, it's ME! Let's DANCE it out! We LIVE, we LIVE!
 
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
@@ -150,3 +165,4 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB99: 1 ALL HAIL THE KING; 2 KNEELED then roasted Mills
 - BYB100: 1 KING picked Delly as GOAT; 2 3 TIMES Trevor was not ready
 - BYB101: 1 RAREST card on release day; 2 SIGNED Trevor jersey looks rigged
+- BYB102: 1 BYB jersey smells like Moses; 2 BYB Tom Brady light bulb

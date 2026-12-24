@@ -2,11 +2,11 @@
 import os, re, json, glob
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); H = R + '/handoff'
 o = ['# Clips already used (do NOT repeat these moments)', 'Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.', '']
-for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2', 'dec23_sydeon', 'dec23_clix', 'dec23_set2', 'dec23_set3', 'dec24_clix', 'dec24_set4'):
+for d in ('dec20', 'dec21_nico', 'dec21_mix', 'dec22_mix', 'tfue', 'dec22_mix2', 'dec23_sydeon', 'dec23_clix', 'dec23_set2', 'dec23_set3', 'dec24_clix', 'dec24_set4', 'dec25_set5'):
     o.append(f'## {d}')
     for p in sorted(glob.glob(f'{R}/campaigns/{d}/specs/*.py')):
         s = open(p).read(); n = os.path.basename(p)[:-3]
-        t = re.search(r'^TITLE = (.*)$', s, re.M)
+        t = re.search(r'^TITLE = (\[.*?\]|.*?)(?:;|$)', s, re.M)
         if not t or 'SEGS' not in s: continue
         try: ti = ' '.join(eval(t[1]))
         except Exception: ti = t[1]

@@ -88,6 +88,10 @@ for _e in list(EV):
     if _e['k'] == 'cflash':
         EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), rel=-2.0 + 7.0 + _e.get('rel', 0.0), noduck=True, start=True, ss=0.10, dur=0.30, nofade=True))   # user 2026-12-23: camera flash sfx +7 dB, never ducked
 
+sys.path.insert(0, '/home/user/proj4/anims/capcut_popup_punch'); import popup_punch as _pp
+for _e in list(EV):
+    if _e['k'] == 'ipop' and _e.get('sfx', 'shock sfx.mp3'):   # aggressive image pop-up: the sfx is heard on its first frame
+        EV.append(dict(k='sfx', f=_e.get('sfx', 'shock sfx.mp3'), t=_e['t'] - _cf.first_loud(S + '/res/sfx/' + _e.get('sfx', 'shock sfx.mp3'), 0.06), rel=_e.get('rel', -4.0), start=True, **({'dur': _e['sdur']} if 'sdur' in _e else {})))
 for _e in EV:   # k='tw' = CapCut typewriter copy (anims/capcut_typewriter): dict(k='tw', text='*Release Day*', t=<start>, type=1.066, hold=.173, fade=.272). Word captions stay away while it is on screen
     if _e['k'] == 'tw':
         sys.path.insert(0, '/home/user/proj4/anims/capcut_typewriter'); import typewriter as _tw
@@ -120,7 +124,7 @@ def cap_clean(w):
     return re.sub(r'\s+', ' ', re.sub(r'[^\w\s$%\x00]|_', '', w)).strip().replace('\x00', '.').lower()
 caps = []
 rng = random.Random(spec.get('SEED', 7)); last = []; caps_prev = []
-CB_COLS = [(253, 254, 27), (7, 253, 253), (255, 255, 255)]   # CapCut Color Bounce: yellow, cyan, white
+CB_COLS = [(253, 254, 27), (7, 253, 253), (130, 255, 20)]   # Color Bounce (user 2026-12-24): ONLY yellow, cyan, green, random per word. No white, never red
 words = []
 for (a, b, w) in WORDS:
     k = round(a, 2)
@@ -132,7 +136,7 @@ for (a, b, w) in WORDS:
     words.append([a, b, w])
 for i, sg in enumerate(SEGS):
     if 'hook' in sg: continue
-    ws = [w for w in words if w[0] >= sg['s0'] - 0.02 and w[1] <= sg['s1'] + 0.08 and w[0] < sg['s1'] - 0.05]
+    ws = [w for w in words if w[0] >= sg['s0'] - 0.02 and w[1] <= sg['s1'] + 0.08 and w[0] < (sg.get('vend') or sg['s1']) - 0.05]
     for j, (a, b, w) in enumerate(ws):
         t0 = E[i] + max(a, sg['s0']) - sg['s0']
         nxt = (E[i] + ws[j + 1][0] - sg['s0']) if j + 1 < len(ws) else E[i] + sg['s1'] - sg['s0']
@@ -310,9 +314,14 @@ def blit_at(dst, a, x0, y0, alpha=1.0):
     dst[Y0:Y1, X0:X1] = (d * (1 - al) + rgb * al).astype(np.uint8)
 
 G = spec.get('GRADE', dict(c=1.10, s=1.16, warm=0.02))
-SHARP = 0.0 if spec.get('KSRC', '').endswith(('_f.mp4', '_f.mkv')) else 0.6
+NV = spec.get('FILTER', 'nightview') == 'nightview'   # CapCut Night-view Color + Sharpen Edges, ON for every video (user 2026-12-24). It replaces 4K + Rich Color: use a source WITHOUT that filter
+if NV: sys.path.insert(0, '/home/user/proj4/anims/capcut_nightview_sharpen'); import capcut_nightview_sharpen as _nv
+nv = lambda im: _nv.apply(im, W, line=spec.get('NV_LINE', True)) if NV else im
+if NV and spec.get('KSRC', '').endswith(('_f.mp4', '_f.mkv')): sys.exit('KSRC already has the 4K + Rich Color filter baked in: use the plain keyed source for Night View')
+SHARP = 0.0 if NV or spec.get('KSRC', '').endswith(('_f.mp4', '_f.mkv')) else 0.6
 def grade(img):
     f = img.astype(np.float32)
+    if 'g' in G: f = 255 * (f / 255) ** (1 / G['g'])   # g > 1 lifts the light (dark footage under the Night-view filter)
     f = (f - 128) * G['c'] + 128 + G.get('b', 0)
     gray = f.mean(axis=2, keepdims=True)
     f = gray + (f - gray) * G['s']
@@ -349,10 +358,13 @@ HOOKSRC = {}
 SWOOSH = spec.get('SWOOSH', False)
 sys.path.insert(0, '/home/user/proj4/anims/capcut_swoosh_in'); from swoosh_in import apply as swoosh_apply
 sys.path.insert(0, '/home/user/proj4/anims/capcut_camera_flash'); from camera_flash import apply as cflash_apply
+sys.path.insert(0, '/home/user/proj4/.claude/skills/clean-cuts/scripts'); import cuts as _cu   # clean-cuts skill (user 2026-12-24): full last word + 0.25 s, camera flash when the context changes
 def render(k, src):
     tout = k / FPS; t = tout * SPD
     i = seg_at(t); sg = SEGS[i]; st = sg['s0'] + (t - E[i])
     cx, cy, ch = cam_at(i, st)
+    _ov = next((o for o in sg.get('over', ()) if o[0] <= st < o[1]), None)   # over = [(t0, t1, other time in the source, (cx, cy, h)), ...]: other footage while the voice goes on
+    if _ov: cx, cy, ch = _ov[3]
     # opening punch-in blur
     zo = 1.0; blur = 0.0
     if tout < 0.43 and not SWOOSH: f = tout / 0.43; zo = 1.10 - 0.10 * f; blur = 24 * (1 - f) ** 1.3
@@ -369,7 +381,7 @@ def render(k, src):
         M = np.float32([[hsc, 0, W / 2 - fw / 2 * hsc], [0, hsc, WH / 2 - fh * sg.get('fy', 0.5) * hsc]])
         sc = hsc; cx, cy = fw / 2, fh * sg.get('fy', 0.5)
     else:
-        fr = src.get(st)
+        fr = src.get(_ov[2] + st - _ov[0] if _ov else _cu.held(sg, st))
     win = cv2.warpAffine(fr, M, (W, WH), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
     win = grade(win)
     if blur > 0.3: win = cv2.GaussianBlur(win, (0, 0), blur)
@@ -380,6 +392,7 @@ def render(k, src):
         if ev['k'] == 'cflash':
             tr = (t - ev['t']) / SPD + 0.15
             if 0 <= tr < 0.3: win = cflash_apply(win, tr)
+    win = nv(win)
     if 0.70 <= tout < 0.87 and not SWOOSH:   # OLD open: white overexposure hit
         e = 0.55 * (1 - (tout - 0.70) / 0.17)
         win = (255 - (255 - win.astype(np.float32)) * (1 - e)).astype(np.uint8)
@@ -398,6 +411,13 @@ def render(k, src):
             if a > 0:
                 col = CF_GREEN if ev['c'] == 'green' else np.array([222, 20, 161], np.float32) if ev['c'] == 'purple' else CF_RED   # frames are BGR; purple rgb(161, 20, 222) = funny / close moment
                 win = np.clip(win.astype(np.float32) * (1 - a) + col * a + 0.5, 0, 255).astype(np.uint8)
+    # CapCut aggressive image pop-up (anims/capcut_popup_punch): swoosh in 0.3 s + linear fade out 0.6 s
+    for ev in EV:
+        if ev['k'] == 'ipop':
+            tr = (t - ev['t']) / SPD
+            if 0 <= tr < ev.get('dur', 1.0):
+                if '_pop' not in ev: ev['_pop'] = _pp.prepare(cv2.imread(S + '/ipop/' + ev['img']), W, WH, ev.get('ax', 0.5), ev.get('ay', 0.5), ev.get('fit', 'auto'))
+                win = _pp.frame_at(win, ev['_pop'], tr, ev.get('dur', 1.0))
     # pop-ups (V2)
     for ev in EV:
         if ev['k'] == 'pop' and ev['t0'] - 0.001 <= t < ev['t1']:
@@ -522,7 +542,7 @@ def build_audio(wav):
             ca, cb = sg['censor'][0] - sg['s0'], sg['censor'][1] - sg['s0']
             cz = f",volume=enable='between(t,{ca:.3f},{cb:.3f})':volume=0"
             BLEEPS.append((E[j] + ca, cb - ca))
-        fl.append(f"[{n}:a]atrim={min(1, sg['s0']):.3f}:{min(1, sg['s0']) + sg['s1'] - sg['s0']:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo{cz},afade=t=in:d=0.012,afade=t=out:st={sg['s1'] - sg['s0'] - 0.015:.3f}:d=0.015[d{j}]")
+        fl.append(f"[{n}:a]atrim={min(1, sg['s0']):.3f}:{min(1, sg['s0']) + sg['s1'] - sg['s0']:.3f},asetpts=PTS-STARTPTS,aformat=sample_rates=48000:channel_layouts=stereo{cz},afade=t=in:d=0.012,afade=t=out:st={(sg.get('vend') or sg['s1'] - 0.015) - sg['s0']:.3f}:d={0.03 if sg.get('vend') else 0.015}[d{j}]")   # vend = voice off after the last word, the picture stays for the 0.25 s break
         parts.append(f'[d{j}]'); n += 1
     fl.append(''.join(parts) + f'concat=n={len(SEGS)}:v=0:a=1,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2,asetrate=48000*{PITCH},aresample=48000,atempo={SPD / PITCH:.5f}[dlg]')
     dmean, dmax = vol(SRC)
@@ -559,12 +579,16 @@ def build_audio(wav):
 if __name__ == '__main__':
     T0 = time.time()
     tmp = OUT + '.parts'; os.makedirs(tmp, exist_ok=True)
+    _cu.hold(SRC, SEGS)   # wrong scene for a few frames at a cut -> hold the right one
     if len(sys.argv) > 3 and sys.argv[3] == 'still':
         src = Src(spec['KSRC'])
         for tt in sys.argv[4].split(','):
             cv2.imwrite(f'{tmp}/still_{tt}.jpg', render(int(float(tt) * FPS), src))
         print(f'length {NF / FPS:.1f} s'); sys.exit()
-    if not 15 <= NF / FPS <= 25 and not spec.get('LEN_OK'): sys.exit(f'STOP: {NF / FPS:.1f} s. Videos must be 15 to 25 s (user 2026-12-23): keep only the most entertaining segments. Campaign asks for another length? LEN_OK = "why" in the spec')
+    if not (len(sys.argv) > 3 and sys.argv[3] == 'cuts') and not 15 <= NF / FPS <= 25 and not spec.get('LEN_OK'): sys.exit(f'STOP: {NF / FPS:.1f} s. Videos must be 15 to 25 s (user 2026-12-23): keep only the most entertaining segments. Campaign asks for another length? LEN_OK = "why" in the spec')
+    _bad = _cu.check(SRC, [g for g in SEGS], WORDS, SPD, flashes={i for i in range(1, len(SEGS)) for e in EV if e['k'] == 'cflash' and abs(e['t'] - E[i]) < .06}, jumps=spec.get('JUMPS', ()), ok=spec.get('CUT_OK', {}))
+    if _bad: sys.exit('STOP, bad cuts:\n' + '\n'.join(_bad))
+    if len(sys.argv) > 3 and sys.argv[3] == 'cuts': print(f'cuts ok, length {NF / FPS:.1f} s'); sys.exit()
     from multiprocessing import Process
     wav = tmp + '/a.wav'
     pa = Process(target=build_audio, args=(wav,)); pa.start()

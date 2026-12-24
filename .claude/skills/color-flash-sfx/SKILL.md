@@ -52,6 +52,7 @@ Skip filler words, calm explanation, and the middle of sentences.
 
 ## Step 3: Choose the color
 
+0. **House rule (user 2026-12-24): word captions are only cyan / yellow / green, random. Never color a caption red to match a flash.** The flash color follows the meaning.
 1. **If the captions highlight the keyword in a color, the flash uses that same color.** This
    held in every reference: green "ISHOWSPEED" got a green flash, red "I DON'T RACE" a red one,
    red "BIG" a red one. It links the word and the flash together.
