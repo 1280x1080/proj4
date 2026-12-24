@@ -126,7 +126,17 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 
 ## dec24_clix
 - **rg**: ["Clix rigged the game", "and still got COOKED "]; TITLE_SIZE = 69   # text word for word from the user, emojis too
-  - said: $1,000 in Buffalo Wild Wings credit if you fully rig the game. Referee, hey, clean game, no CHEATING. I don't think the REF can save me. Hey, show me a move where I can learn. Yo, what just happened to me? Yo, did I just get DUNKED bro? Yeah you did.
+  - said: $1,000 in Buffalo Wild Wings credit if you fully rig the game. Referee, hey, clean game, no CHEATING. I don't think the REF can save me. me. Hey, show me a move where I can learn. Yo, what just happened to me? Yo, did I just get DUNKED bro? Yeah you did.
+
+## dec24_set4
+- **fb**: Bro told a UFO meeting the FBI was watching
+  - said: Yep. He KNOWS too MUCH. Over. Yeah, we gotta be CAREFUL what we say, 'cause there's definitely some FBI AGENTS in this call undercover. You know? Oh REALLY? Okay. They're already ON me for a couple things. That's for another time. I was in a FIELD. A SILVER object came up overhead and I can FEEL the occupants and the object. Yep. He KNOWS too MUCH. Over. Alright, what's going on with the OVER and all that stuff? Oh S
+- **ob**: Bro said he voted for OBAMA in the 2020 election
+  - said: I went for OBAMA. Okay, that was 2008. I don't believe in BREATHING the air. I think the air is actually formatted by the GOVERNMENT. I feel like we should just say who we all VOTED for in the 2020 presidential election as well. Okay. I went for OBAMA. Okay, that was 2008. Yeah, but I filled out a whole FORM, sent a couple EMAILS, I got my way. I voted OBAMA. Okay. Alright, just leave it at that. Okay. Yeah, that's i
+- **pc**: ["Clix had ONE SHOT to win", "a fan a FREE PC "]; TITLE_SIZE = 69
+  - said: You just RUINED a KID'S CHRISTMAS. He was EIGHT years old. It's the CEILING, Shotz, bro. Ignore the noise. Your LIFE is ON the LINE. WHAT? NBA FINALS. TIE game. You got 29. You just need ONE. YEAH! You just WON yourself a FREE gaming computer. W Buffalo Wild Wings.
+- **half** (Streamer Half): QuarterJade robbed her friend after he was begging for $100
+  - said: AHHHH! You ROBBED me? I'm BROKE, $100 please. John's BEGGING! John's BEGGING! John is on his base and he's BEGGING. That's what we've come to. John, I UPGRADED your guy, so he's MINE now, okay? AHHHH! You ROBBED me? So you ROBBED me. Uh, you GAVE it to me, ACTUALLY.
 
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
@@ -139,3 +149,4 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB98: 1 NBA GOAT over LeBron; 2 REDEMPTION lost 19500
 - BYB99: 1 ALL HAIL THE KING; 2 KNEELED then roasted Mills
 - BYB100: 1 KING picked Delly as GOAT; 2 3 TIMES Trevor was not ready
+- BYB101: 1 RAREST card on release day

@@ -112,6 +112,8 @@ line 1 white, line 2 yellow, red / lime / cyan highlights. Render with the scrip
   green/red Colour Flash, purple rgb(161, 20, 222) Colour Flash for a funny smack/hit (user 2026-12-23, `c='purple'`), Color Bounce captions in CapCut Montserrat). Never invent own animations.
 - Good FLOW (user 2026-12-23): do not just cut one moment. Combine moments of the stream into a story: hook = the strongest moment, then how it started, then the payoff,
   and a callback line at the end. Example: Clix gets faked out -> the waiter who served his wings is The Professor -> 1v1 -> "I thought you were a worker". See `campaigns/dec23_clix/`.
+- Riser under a big hit (dunk, shot): camp.py `dict(k='riser', end='flash', t=<flash>, t0=<start>)`, it ends exactly on the first frame of the colour flash (user 2026-12-24).
+- CapCut typewriter text in byb.py: `dict(k='tw', text='*Release Day*', t=, type=, hold=, fade=)`, adds `typing 2 sfx` and hides the word captions meanwhile.
 - Name tag that follows a head: camp.py `k='track'`, green CapCut Montserrat `*The Professor*`, keys from `campaigns/dec23_clix/specs/head.py`. Campaign logo: `WM = (png, cx, cy, width)`, below the square.
 - 4K + Rich Color filter is BYB only.
 

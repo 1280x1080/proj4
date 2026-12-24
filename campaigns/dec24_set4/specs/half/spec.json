@@ -1,0 +1,131 @@
+{
+ "out": "qr.mp4",
+ "assets": [
+  "/tmp/claude-0/s/873993270388/scratchpad/res/fonts",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/sfx",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/songs",
+  "/tmp/claude-0/s/873993270388/scratchpad/camp10/emoji",
+  "/tmp/claude-0/s/601448848441/scratchpad/dec24/half/qr"
+ ],
+ "split": 960,
+ "top": {
+  "file": "top.mkv",
+  "crop": [
+   22,
+   468,
+   378,
+   336
+  ]
+ },
+ "bottom": {
+  "file": "bottom.mkv",
+  "crop": [
+   75,
+   30,
+   270,
+   240
+  ]
+ },
+ "segments": [
+  [
+   0.6,
+   3.24
+  ],
+  [
+   4.4667,
+   12.5667
+  ],
+  [
+   13.7667,
+   19.9067
+  ],
+  [
+   21.1333,
+   26.1333
+  ]
+ ],
+ "zooms": [
+  {
+   "half": "bottom",
+   "from": 4.4667,
+   "to": 6.1067,
+   "crop": [
+    470,
+    240,
+    731,
+    650
+   ]
+  },
+  {
+   "half": "bottom",
+   "from": 17.3467,
+   "to": 19.9067,
+   "crop": [
+    98,
+    46,
+    216,
+    192
+   ]
+  },
+  {
+   "half": "top",
+   "from": 23.7333,
+   "to": 26.1333,
+   "crop": [
+    62,
+    480,
+    306,
+    272
+   ]
+  }
+ ],
+ "words": "words.json",
+ "title": [
+  "%QuarterJade *robbed her friend",
+  "after he was ^begging for $100 {1f62d}"
+ ],
+ "caption_y": 835,
+ "seed": 31,
+ "music": {
+  "file": "Ts Pmo.mp3",
+  "start": 0,
+  "level": -11
+ },
+ "opening_sfx": "akward sfx.mp3",
+ "events": [
+  {
+   "at": 6.6267,
+   "seg": 1,
+   "flash": "green",
+   "sfx": "correct sfx.mp3",
+   "level": -6
+  },
+  {
+   "at": 12.3267,
+   "seg": 1,
+   "sfx": "bell-miss.mp3",
+   "level": -6
+  },
+  {
+   "at": 15.6667,
+   "seg": 2,
+   "flash": "green",
+   "sfx": "kaching-sound-fx.mp3",
+   "level": -6
+  },
+  {
+   "at": 17.3867,
+   "seg": 2,
+   "flash": "red",
+   "sfx": "fahhh sfx.mp3",
+   "level": 3,
+   "length": 1.2
+  },
+  {
+   "at": 25.3333,
+   "seg": 3,
+   "sfx": "akward sfx.mp3",
+   "level": -4
+  }
+ ]
+}

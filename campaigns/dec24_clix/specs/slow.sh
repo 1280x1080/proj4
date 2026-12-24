@@ -2,3 +2,5 @@
 ffmpeg -v error -y -ss 204.63 -t 0.95 -i "$1/B.mkv" -ss 203.93 -t 3.0 -i "$1/B.mkv" -filter_complex "[0:v]setpts=(PTS-STARTPTS)/0.3,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none[v]" -map "[v]" -map 1:a -t 3.0 -c:v libx264 -preset veryfast -crf 10 -g 30 -pix_fmt yuv420p -c:a pcm_s16le "$1/S.mkv"
 # X.mkv = the ending: M from 48.0, next sentence ("Yo, Cody...") muted from 52.45 so the handshake plays without words. X time = M time - 48
 ffmpeg -v error -y -ss 48 -t 6 -i "$1/M.mkv" -af "afade=t=out:st=4.41:d=0.04" -c:v libx264 -preset veryfast -crf 10 -g 30 -pix_fmt yuv420p -c:a pcm_s16le "$1/X.mkv"
+# Y.mkv = his smile after "save me": B from 216.55 at 0.35x, no sound. Y time 0.6 = B 216.76
+ffmpeg -v error -y -ss 216.55 -t 0.80 -i "$1/B.mkv" -f lavfi -i anullsrc=r=48000:cl=stereo -filter_complex "[0:v]setpts=(PTS-STARTPTS)/0.35,minterpolate=fps=60:mi_mode=mci:mc_mode=aobmc:me_mode=bidir:vsbmc=1:scd=none[v]" -map "[v]" -map 1:a -t 2.25 -c:v libx264 -preset veryfast -crf 10 -g 30 -pix_fmt yuv420p -c:a pcm_s16le "$1/Y.mkv"

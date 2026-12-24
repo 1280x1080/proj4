@@ -71,9 +71,18 @@ for _e in list(EV):
         _sf = _e.get('sfx', 'ding sfx.mp3' if _e['c'] == 'green' else 'fahhh sfx.mp3')
         if _sf: EV.append(dict(k='sfx', f=_sf, t=_e['t'] - _sync(_sf), rel=_e.get('rel', -4.0), noduck=_e.get('noduck', False), start=True, **({'dur': _e['sdur']} if 'sdur' in _e else {})))
 for _e in list(EV):
+    if _e['k'] == 'hit':   # sfx without a flash: its first audible moment lands on t (same as camp.py)
+        EV.append(dict(k='sfx', f=_e['f'], t=_e['t'] - _cf.first_loud(S + '/res/sfx/' + _e['f'], 0.06), rel=_e.get('rel', -4.0), noduck=_e.get('noduck', False), start=True, **({'dur': _e['dur']} if 'dur' in _e else {})))
+for _e in list(EV):
     if _e['k'] == 'cflash':
         EV.append(dict(k='sfx', f='camera flash sfx.mp3', t=_e['t'] - 0.15 * spec.get('SPD', 1.0), rel=-2.0 + 7.0 + _e.get('rel', 0.0), noduck=True, start=True, ss=0.10, dur=0.30, nofade=True))   # user 2026-12-23: camera flash sfx +7 dB, never ducked
 
+for _e in EV:   # k='tw' = CapCut typewriter copy (anims/capcut_typewriter): dict(k='tw', text='*Release Day*', t=<start>, type=1.066, hold=.173, fade=.272). Word captions stay away while it is on screen
+    if _e['k'] == 'tw':
+        sys.path.insert(0, '/home/user/proj4/anims/capcut_typewriter'); import typewriter as _tw
+        _sp = spec.get('SPD', 1.0); _e['_tw'] = _tw.Typewriter(_e['text'], 1080, 1920, _e.get('type', _tw.TYPE), _e.get('hold', _tw.HOLD), _e.get('fade', _tw.FADE), y=_e.get('y', .5)); _e['t1'] = _e['t'] + _e['_tw'].total * _sp
+for _e in list(EV):
+    if _e['k'] == 'tw': EV.append(dict(k='sfx', f=_tw.SFX, t=_e['t'], rel=_e.get('rel', -6.0), noduck=True, start=True, ss=_tw.SFX_SKIP, dur=_e['_tw'].sfx_len))
 def seg_at(t):
     for i in range(len(SEGS) - 1, -1, -1):
         if t >= E[i] - 1e-9: return i
@@ -129,7 +138,7 @@ for i, sg in enumerate(SEGS):
         caps.append((t0, t1, txt, col))
 for ex in spec.get('EXTRA_CAPS', []):     # e.g. ("hahaha", t0, t1)
     col = rng.choice(CB_COLS); caps.append((ex[1], ex[2], cap_clean(ex[0]), col))
-caps.sort()
+caps = [c for c in caps if not any(e['k'] == 'tw' and c[0] < e['t1'] and c[1] > e['t'] for e in EV)]; caps.sort()
 for _e in EV:   # typed captions follow the same rule
     if _e['k'] == 'typed': _e['green'] = [cap_clean(g) for g in _e.get('green', [])]; _e['text'] = cap_clean(_e['text'])
 
@@ -204,7 +213,7 @@ def make_title(lines):
     for i, ln in enumerate(lines):
         skull = ln.endswith('💀'); t = ln.replace('💀', '').rstrip()
         words = t.split(' '); plain = ' '.join(w.strip('*^~') for w in words)
-        tw = f.getlength(plain) + (52 if skull else 0)
+        tw = f.getlength(plain) + (60 if skull else 0)
         x = (W - tw) / 2; y = i * pitch
         for j, w in enumerate(words):
             core = w.strip('*^~')
@@ -214,7 +223,7 @@ def make_title(lines):
             else: col = (255, 255, 255, 255)
             ww = core + (' ' if j < len(words) - 1 else '')
             d.text((x, y), ww, font=f, fill=col); x += f.getlength(ww)
-        if skull: im.alpha_composite(sk, (int(x + 2), y + 6))
+        if skull: im.alpha_composite(sk, (int(x + 10), y + 6))
     return im
 TITLE = make_title(spec['TITLE'])
 
@@ -441,6 +450,8 @@ def render(k, src):
     ta = np.asarray(TITLE)
     tb = top - 17 - (ta.shape[0] - 20)
     blit_at(can, ta, 0, tb - 0)
+    for ev in EV:
+        if ev['k'] == 'tw' and ev['t'] <= t < ev['t1']: can = ev['_tw'].draw(can, (t - ev['t']) / spec.get('SPD', 1.0))
     return can
 
 def worker(a, b, path):

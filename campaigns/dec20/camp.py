@@ -90,8 +90,8 @@ def _riser(sec):
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', f'atrim=0:{end:.4f},asetpts=PTS-STARTPTS,aresample=48000,atempo={end / sec:.5f},apad,atrim=0:{sec:.4f},afade=t=out:st={sec - 0.01:.4f}:d=0.01', S + '/res/sfx/' + out], check=True)
     return out
 for _e in list(EV):
-    if _e['k'] == 'riser':   # user 2026-12-23: riser under the whole hook, its end = first frame of the camera flash. t = the hook cut (same t as the cflash)
-        _t1 = _e['t'] - 0.15 * SPD; _t0 = max(_e.get('t0', 0.0), _t1 - 3.5)   # the file can only be stretched to 3.5 s: longer hook = riser starts later
+    if _e['k'] == 'riser':   # end='flash': t = a colour flash, the riser stops on its first frame (user 2026-12-24, dunk). Default: user 2026-12-23: riser under the whole hook, its end = first frame of the camera flash. t = the hook cut (same t as the cflash)
+        _t1 = _e['t'] - (_cf.KF if _e.get('end') == 'flash' else 0.15) * SPD; _t0 = max(_e.get('t0', 0.0), _t1 - 3.5)   # the file can only be stretched to 3.5 s: longer hook = riser starts later
         EV.append(dict(k='sfx', f=_riser(_t1 - _t0), t=_t0, rel=_e.get('rel', 0.0), start=True))
 for _e in list(EV):
     if _e['k'] == 'cflash':
