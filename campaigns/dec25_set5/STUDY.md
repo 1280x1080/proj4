@@ -5,10 +5,10 @@ New in this set: Night View on every video, captions only cyan / yellow / green,
 
 | # | Spec | Source | Story | Score (20) |
 |---|---|---|---|---|
-| 01 | gr | Clix stream 1:57:07, 1:59:49, 2:40:37 | "I gotta feed their grandkids" -> winner Yeeting Grandmas -> "a grandma's in your arms" -> the dunker hits the shots -> $125 -> "he said thank you" | 16 |
-| 02 | hs | Clix stream 2:41:53 to 2:42:30 | "1v1 first to 11, who's winning?" -> "he never was my rival, he was my little brother" -> "I just shoot threes" -> "I think so, yeah" | 15 |
-| 03 | mo | BYB_HOOKS "theyre gonna say its rigged!" | signed Trevor jersey "smells like Moses, he split the sea" -> Duval -> 41 touchdowns | 16 |
-| 04 | ed | BYB_HOOKS "holy scream" | Tom Brady 1 of 10 -> Thomas Edison Brady the third invented the light bulb | 17 |
+| 01 | mo | BYB_HOOKS "theyre gonna say its rigged!" | signed Trevor jersey "smells like Moses, he split the sea" -> Duval -> 41 touchdowns | 16 |
+| 02 | ed | BYB_HOOKS "holy scream" | Tom Brady 1 of 10 -> Thomas Edison Brady the third invented the light bulb | 17 |
+| 03 | gr | Clix stream 1:57:07, 1:59:49, 2:40:37 | "I gotta feed their grandkids" -> winner Yeeting Grandmas -> "a grandma's in your arms" -> the dunker hits the shots -> $125 -> "he said thank you" | 16 |
+| 04 | hs | Clix stream 2:41:53 to 2:42:30 | "1v1 first to 11, who's winning?" -> "he never was my rival, he was my little brother" -> "I just shoot threes" -> "I think so, yeah" | 15 |
 | 05 | md.json (Streamer Half) | Sydeon VOD 1:33:36 to 1:35:46 | "why do you have a gun, John?" -> murder mystery -> "it's me, it's me" -> victory | 15 |
 | 06 | nz | Nico compilation 45:06 to 45:29 | "in New Zealand" -> "uh, Visa" -> "it's off the map" -> Google "visa new zealand" | 17 |
 | 07 | gn | Nico compilation 22:11 to 22:46 | "I just hit a family of five with my truck, but I'm here now" "that's okay" -> observation | 17 |

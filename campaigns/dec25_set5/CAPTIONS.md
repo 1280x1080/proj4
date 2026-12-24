@@ -1,26 +1,4 @@
-## 01 - CLIX grandma won free wings
-```
-Clix's dunker had to win a grandma free wings 💀
-```
-```
-Clix gave away $125 in Buffalo Wild Wings credit on his stream, but a professional dunker had to make the shots for the winner. The winner's name was "Yeeting Grandmas", and the account followed Clix only three hours before. So Clix said that there is a granny in the chat and that the dunker has a grandma to carry now. The dunker only said "I gotta feed their grandkids".
-
-Then the shots went in and the prize went up to $125. Clix congratulated the winner and said it is Buffalo Wild Wings credit. Later he sat at the table and saw the winner again in the chat, saying thank you. Would you trust a stranger to shoot for your free wings? Comment!
-#bwwpartner
-```
-
-## 02 - CLIX who wins the 1v1
-```
-Hot Sauce called The Professor his little brother 💀
-```
-```
-Clix was sitting at a table in Buffalo Wild Wings with Hot Sauce and The Professor, two streetball legends. He asked them who wins if they play a 1v1 to 11. Hot Sauce said people always thought that the two were rivals. But he said The Professor was never his rival, he was his little brother.
-
-Then somebody asked The Professor if Hot Sauce beat him back in the day, and how bad it was. Hot Sauce told a story about one game where The Professor could do anything he wanted and Hot Sauce would only shoot threes. When it was The Professor's turn to answer, he only said "I think so, yeah", and Hot Sauce was smiling next to him. Who do you think wins, The Professor or Hot Sauce? Comment!
-#bwwpartner
-```
-
-## 03 - BYB jersey smells like Moses
+## 01 - BYB jersey smells like Moses
 ```
 Bro said Trevor's jersey smells like Moses 💀
 ```
@@ -31,7 +9,7 @@ Then the jersey with the number 16 came out and the guy yelled "Duval" and "I lo
 #TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
 ```
 
-## 04 - BYB Tom Brady light bulb
+## 02 - BYB Tom Brady light bulb
 ```
 Bro said Tom Brady invented the light bulb 💀
 ```
@@ -40,6 +18,28 @@ The guys from Backyard Breaks pulled a Tom Brady card, and there are only ten of
 
 The real Thomas Edison was an inventor who made the light bulb famous, but he was never a quarterback. They still said Brady is better than Edison, better than Benjamin and better than Georgie, and they ended with Abraham. Who is better than Tom Brady? Comment!
 #TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
+```
+
+## 03 - CLIX grandma won free wings
+```
+Clix's dunker had to win a grandma free wings 💀
+```
+```
+Clix gave away $125 in Buffalo Wild Wings credit on his stream, but a professional dunker had to make the shots for the winner. The winner's name was "Yeeting Grandmas", and the account followed Clix only three hours before. So Clix said that there is a granny in the chat and that the dunker has a grandma to carry now. The dunker only said "I gotta feed their grandkids".
+
+Then the shots went in and the prize went up to $125. Clix congratulated the winner and said it is Buffalo Wild Wings credit. Later he sat at the table and saw the winner again in the chat, saying thank you. Would you trust a stranger to shoot for your free wings? Comment!
+#bwwpartner
+```
+
+## 04 - CLIX who wins the 1v1
+```
+Hot Sauce called The Professor his little brother 💀
+```
+```
+Clix was sitting at a table in Buffalo Wild Wings with Hot Sauce and The Professor, two streetball legends. He asked them who wins if they play a 1v1 to 11. Hot Sauce said people always thought that the two were rivals. But he said The Professor was never his rival, he was his little brother.
+
+Then somebody asked The Professor if Hot Sauce beat him back in the day, and how bad it was. Hot Sauce told a story about one game where The Professor could do anything he wanted and Hot Sauce would only shoot threes. When it was The Professor's turn to answer, he only said "I think so, yeah", and Hot Sauce was smiling next to him. Who do you think wins, The Professor or Hot Sauce? Comment!
+#bwwpartner
 ```
 
 ## 05 - SYDEON murder mystery
