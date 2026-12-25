@@ -5,9 +5,9 @@
 One Steph Curry card and the table is gone 💀
 ```
 ```
-Two guys from Backyard Breaks opened a pack of basketball cards and a redemption card came out at the very last moment. A redemption card means that you send it in and get the real card later. This one was for a Stephen Curry autograph, one of the names every collector wants. One of them walked away from the table and yelled "that can't be real life".
+Two people from Backyard Breaks opened a pack of basketball cards and a redemption card came out at the very last moment. A redemption card means that you send it in and get the real card later. This one was for a Stephen Curry autograph, one of the names every collector wants. One of them walked away from the table and yelled "that can't be real life".
 
-Then he said he was going to fall with his hands behind his back because he wanted to break his nose. He dropped onto a folding table and went straight through it, and there were cards all over the floor. A second later he said "that wasn't a good idea" and that he felt like Ron Holland. What would you do if you pulled a Steph Curry autograph? Comment!
+Then came the plan to fall with both hands behind the back, because "I wanna break my nose". It ended with a fall straight through a folding table, and there were cards all over the floor. A second later came "that wasn't a good idea" and "I feel like Ron Holland". What would you do if you pulled a Steph Curry autograph? Comment!
 #TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
 ```
 
@@ -16,9 +16,9 @@ Then he said he was going to fall with his hands behind his back because he want
 They got a free box with a 1 of 1 inside 💀
 ```
 ```
-Two people watch the Backyard Breaks stream every day, but they never buy a thing. They are always positive and they help other people in the chat. So a viewer called Rise Up bought them a box of cards for free. Nobody knew what was inside.
+Two people watch the Backyard Breaks stream every day, but they never buy a thing. They are always positive and always helping others. So another viewer called Rise Up bought them a box of cards for free.
 
-The last card was a gold Superfractor of Dylan Harper, the rookie of the San Antonio Spurs. A Superfractor is a 1 of 1, so there is only one of this card in the whole world. The guys screamed, held their heads and yelled "rise up and bring the earth down". Would you give a box like that away for free? Comment!
+Then a gold Superfractor of Dylan Harper came out, a rookie of the San Antonio Spurs. A Superfractor is a 1 of 1, so there is only one of this card in the whole world. Everybody at the table screamed, and then they yelled "rise up and bring the earth down". Would you give a box like that away for free? Comment!
 #TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
 ```
 
@@ -38,7 +38,7 @@ Then he put his hands together and told the wheel "yo bud, we need a PC". The ne
 Clix asked everybody if he looks six foot 💀
 ```
 ```
-Clix was standing next to the best dunker in the world at Buffalo Wild Wings, who said he is six two. Clix looked at him and said "you're not even six foot, man". Then everybody wanted to know how tall Clix is. So he asked "do I look six foot?", and the answer was "don't lie, let me see".
+Clix was standing next to the best dunker in the world at Buffalo Wild Wings, who is six two. Clix looked at him and said "you're not even six foot, man". Then everybody wanted to know how tall Clix is. So he asked "do I look six foot?", and the answer was "don't lie, let me see".
 
 He said that his chat always calls him 5'5, and that this is crazy. Somebody next to him helped him out and said he is 5'10. Then he got a bit taller for the camera, so they looked at his feet, and he kept saying "no, they're not". How tall do you think Clix really is? Comment!
 #bwwpartner
@@ -49,9 +49,9 @@ He said that his chat always calls him 5'5, and that this is crazy. Somebody nex
 Sydeon played musical chairs over lava 💀
 ```
 ```
-Sydeon played musical chairs in Fortnite, but the floor turns into lava. You have to find a chair before the music stops, and everybody without a chair falls in. She first said it would be easy. Then she did not know how to sit down, and she could not even hear the music.
+Sydeon played musical chairs in Fortnite, but the floor turns into lava. You have to find a chair before the music stops, and everybody without a chair falls in. At first Sydeon said it would be easy. Then came "how do you sit down?" and "I can't hear the music".
 
-The timer went from five to zero and the whole room was full of lava. In the next round there were only two chairs left, so she told Jodi that they have to team up. They did not get one in time, and she said "we're dead, we can fall together". Would you share your last chair with a friend? Comment!
+The timer went from five to zero and the whole room was full of lava. In the next round there were only two chairs left, so Sydeon told Jodi that they have to team up. They did not get one in time, and the last words were "we're dead, we can fall together". Would you share your last chair with a friend? Comment!
 #fortnitecreative #uefn
 ```
 
@@ -62,7 +62,7 @@ Bro joined a writing class but only plays Fortnite 💀
 ```
 A troll joined an online class for people who write books. The teacher asked "have you written a book? do you have a manuscript?". The only answer was "no, I play Fortnite". The teacher looked at the camera for a moment and asked "why are you on the Zoom?".
 
-The troll said it was about getting into reading, so the teacher had to explain that this class is about writing. Then a friend in the same call acted angry and yelled that everybody who is not here to write should get out. The teacher had no words, and another guest could not stop smiling. What would you say if a teacher asked you this? Comment!
+The troll said it was about getting into reading, so the teacher had to explain that this class is about writing. Then a second troll in the same call acted angry and yelled that everybody who is not here to write should get out. The teacher had no words, and another guest could not stop smiling. What would you say if a teacher asked you this? Comment!
 #NicoIsCold
 ```
 
