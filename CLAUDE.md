@@ -82,6 +82,15 @@ louder than the voice and never ducked, so it can be heard (built into camp.py a
 (user 2026-12-23): +7 dB, never ducked, heard 0.03 s after the first frame. Both renderers do it by themselves for `dict(k='sfx', f='akward sfx.mp3'|'ding sfx.mp3', t=0.0, start=True)`. Use the SFX from EDITING RESOURCES V2 > SFX
 (= scratchpad `res/sfx`), varied, per the color-flash-sfx skill.
 
+## Background songs (ALWAYS, also NicoIsCold, user 2026-12-25: "add bgsongs for nico refer to MEME SONGS")
+Every video gets a bg song, Nico too (the old "no music, the source already has music" rule for Nico is gone). Songs + guide = Drive folder "MEME BGSONGS" (= scratchpad `res/songs`). Its guide:
+- **What people say must be clearly audible, the song must still be noticeable**: song 10 to 12 dB under the voice (`handoff/tools/aud.py SPEC OUT.wav` makes only the sound and prints the difference, tune `MUSIC = (file, start, rel)` before the render).
+- **Start time = in the file name** ("start from 0.75"), nothing written = 0:00. `joyful - chess` from 0:02. `Say Goodbye` has a voice: 10 to 12 dB under, never louder.
+- `wtf u tryna say`, `Ts Pmo`, `kai-cenat-suspense`: only 0:00 to 0:15 is instrumental. Video longer than that: take a song without vocals (`sus`, `Fairy Spring`, `joyful - chess`, Zelda title theme).
+- Song by mood (awkward = `sus`, big ego / "smart" = `joyful - chess`, tension = `kai-cenat-suspense`), another song for every video of a set.
+- Two songs never at once: `handoff/tools/sepv.py IN OUTPREFIX` shows how loud the source's own music is. Under about -30 dB it does not matter, louder: use the `_voc.wav`, or voice off (`vend`) where nobody talks.
+- Silent reaction at the end: `dict(k='mup', t=, end=, db=8)` lifts the song while nobody talks.
+
 ## Video length (ALWAYS, every edit, user 2026-12-23)
 - **Every finished video is 15 to 25 seconds long.** Only exception: the campaign's own rules ask for another length. Check the brief first and write the reason in the spec.
 - Too much good material: keep only the MOST ENTERTAINING segments (hook, the one setup line it needs, the best beats, payoff) and drop the rest. Never speed it up or cut inside a sentence to fit. The story must still make sense.

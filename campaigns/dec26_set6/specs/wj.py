@@ -13,7 +13,7 @@ for p in PIECES: p[5][:] = [(a, {'L.': 'L', 'W.': 'W', 'for': 'for'}.get(w, w)) 
 T, SEGS = setup('wj', PIECES); SEGS[0]['hold1'] = T(0, 18.55); SEGS[1]['hold1'] = T(1, 21.767); SEGS[1]['hold0'] = T(1, 14.117)   # the recording fades over 3 frames from the gallery with names
 KSRC = SRC = '/dev/shm/k/wj.mkv'; WORDS = D + 'wj.json'; LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; TITLE_SIZE = 66
 TITLE = ['%Bro told every ^ZOOM ^CALL', 'his job is being a *W {1f62d}{1f64f}']
-WM = (S + '/nico/wm.png', 540, 1580, 330); SEED = 37; SPD, PITCH = 1.05, 1.07; SWOOSH = True; GRADE = dict(c=1.0, s=1.0, warm=0.0, g=1.12); MUSIC = None   # the source already has music
+WM = (S + '/nico/wm.png', 540, 1580, 330); SEED = 37; SPD, PITCH = 1.05, 1.07; SWOOSH = True; GRADE = dict(c=1.0, s=1.0, warm=0.0, g=1.12); MUSIC = ('joyful - chess (slowed).mp3', 2.0, -9)   # MEME BGSONGS, start 0:02 (user 2026-12-25: Nico gets a bg song)
 PRE = 'deblock=filter=strong:block=8:alpha=0.12:beta=0.07:gamma=0.06:delta=0.05,hqdn3d=3:2:4:4,'
 JUMPS = ()
 def events(et):

@@ -23,6 +23,8 @@ First set where `campaign-clip-editor` picked the moments (analyze.py on all foo
 - Zoom galleries show full names: only single tiles, or two tiles without a name.
 - Queues that wait for each other with pgrep can match their own command line and wait forever: one script, one after the other.
 
+- **Nico videos have bg songs since 2026-12-25** (wr = "sus" from 0:00, wj = "joyful - chess" from 0:02, 10 to 11 dB under the voice). The "source already has music" note was a guess: measured, the rest of the sound is 15 to 20 dB under the voices. The compilation bleeps its swear words by itself.
+
 ## Rejected
 - Clix "the Shirley Temple changed my voice": the voice does not change in the recording. Clix lowered rim / 8 months to dunk: used in set 3. Nico senior citizens and vegan / navy: used before.
 
