@@ -62,7 +62,7 @@ Bro got kicked out of a French class 💀
 ```
 Two trolls joined an online French class for beginners. The host asked if they understand basic French, and one of them said "I'm a giant beginner". Then came the first question of the lesson, how do you say "Stefan, kiss me" in French. The host only said "uh no, I don't think you want to say that".
 
-Another person in the call asked if they are just here to make trouble. The second troll said he is actually here for rehab, but he is down for some French too. The host said this is not acceptable, and one second later the screen said "You have been removed". What would you ask in a French class? Comment!
+Another person in the call asked if they are just here to make trouble. The second troll said "I'm actually here for rehab", but was down for the French too. The host said this is not acceptable, and one second later the screen said "You have been removed". What would you ask in a French class? Comment!
 #NicoIsCold
 ```
 
@@ -71,8 +71,8 @@ Another person in the call asked if they are just here to make trouble. The seco
 This Zoom host roasted the troll back 💀
 ```
 ```
-A troll joined an online meeting to make fun of it, but the host was ready for that. She told him to at least make sense when he makes fun of this, and said "come on, you can do it". His answer was about the hyper probability of the retro perspective, which does not mean anything at all. So she told him that he has to sound better than that.
+A troll joined an online meeting to make fun of it, but the host was ready for that. The host said "try to make sense when you make fun of this, come on, you can do it". The answer was about the hyper probability of the retro perspective, which does not mean anything at all. So the host said "you gotta sound better than that".
 
-He said that was actually rude, and she said she would not be rude if he sounded good. Then she asked if they had some trouble at school, and he said he dropped out three years ago. She only said "I believe it", and his friend had to hide his face. Who won this one? Comment!
+The troll said that was actually rude, and got back "I wouldn't be rude if you sounded good". Then came the question if they had some trouble at school, and the troll dropped out three years ago. The host only said "I believe it", and the friend in the call had to hide from laughing. Who won this one? Comment!
 #NicoIsCold
 ```
