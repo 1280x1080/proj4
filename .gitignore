@@ -2,3 +2,4 @@ __pycache__/
 deliver/
 .claude/skills/sfx-mastery/references/missing-sfx/*.mp4
 .claude/skills/sfx-mastery/references/missing-sfx/*.mp3
+.claude/skills/campaign-clip-editor/assets/*.ttf

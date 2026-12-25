@@ -25,6 +25,7 @@ python3 handoff/setup.py /path/to/private_pack.zip
 | BYB render | `python3 bin/byb.py SPEC.py OUT.mp4` |
 | Stills before rendering | add `still 1,5,9` -> `OUT.mp4.parts/still_5.jpg` |
 | BYB sources (keyed, NO filter: byb.py puts Night View on) | `kenc3.sh` style: libx264 fast crf 12 -g 30 -> `/dev/shm/k/<name>_k.mkv` |
+| Clip editor skill (find moments, clean cut points) | `bash .claude/skills/campaign-clip-editor/scripts/setup.sh` (speech models in `/opt/clip-editor`, about 1 minute; the Default cloud environment does it by itself) |
 | Pop-up images (10) | Drive: whop ai v2 > EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS -> `<scratchpad>/ipop/` (never commit them) |
 | Queue example | `queue_example.sh` (one linear queue, background) |
 | Drive file / folder listing | `bash bin/gdl.sh ID OUT` / `python3 bin/lsdrive.py FOLDERID 3` |
