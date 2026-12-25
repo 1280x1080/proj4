@@ -1,0 +1,29 @@
+{
+ "name": "wjob",
+ "work": "../../wsrc",
+ "src": "wc",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "src": "wc",
+   "say": "w35-w66"
+  },
+  {
+   "id": "job",
+   "role": "build",
+   "src": "wa",
+   "say": "w27-w55"
+  },
+  {
+   "id": "full",
+   "role": "payoff",
+   "src": "wb",
+   "say": "w94-w116"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

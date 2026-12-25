@@ -1,0 +1,52 @@
+{
+ "name": "wheel",
+ "work": "../../wsrc",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "src": "w",
+   "say": "w104-w114"
+  },
+  {
+   "id": "miss",
+   "role": "build",
+   "src": "w",
+   "say": "w117-w125"
+  },
+  {
+   "id": "prize",
+   "role": "build",
+   "src": "w",
+   "say": "w150-w156"
+  },
+  {
+   "id": "keep",
+   "role": "turn",
+   "src": "w",
+   "say": "w185-w192"
+  },
+  {
+   "id": "need",
+   "role": "build",
+   "src": "a",
+   "say": "w306-w311"
+  },
+  {
+   "id": "land",
+   "role": "payoff",
+   "src": "a",
+   "say": "w317-w333"
+  },
+  {
+   "id": "button",
+   "role": "button",
+   "src": "a",
+   "say": "w338-w346"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

@@ -46,7 +46,7 @@ Lessons from the last sets:
 - Specs of every finished campaign video: `campaigns/*/specs/`, BYB: `byb/BYB9x/specs/`
 - Redemption source video could NOT be downloaded from Drive any more on 2026-12-23. The user has the file: ask them to upload it, save as
   `$S/res/byb_src/TREVOR LEARNS ABOUT REDEMPTIONS .mp4` before `kenc5.sh`.
-- Clips already used: `handoff/USED_CLIPS.md`. Check it before picking moments, run `python3 handoff/used_clips.py` after every batch.
+- Clips already used: `handoff/USED_CLIPS.md` (ask `python3 handoff/tools/is_used.py "words"`). Check it before picking moments, run `python3 handoff/used_clips.py` after every batch.
 - Tfue rules and formats: `campaigns/tfue/STUDY.md` (campaign bans AI edits: practice only, don't submit)
 - Old transcripts for BYB: `handoff/tr/`
 - Speed Edit / deagzzz (Remotion, other repo `ref-texts`): `handoff/ref-texts/`. Base commit in `BASE_COMMIT`;

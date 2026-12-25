@@ -153,6 +153,22 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **md** (Streamer Half): Sydeon caught Masayoshi with a GUN in murder mystery
   - said: Wait, JOHN, you have a GUN. Why do you have a GUN, JOHN? Find the MURDERER and SURVIVE. How do I DEFEND myself? I have a BOOGIE BOMB. Boogie DOWN! Why do you have a GUN, JOHN? Cause I GRABBED one off the GROUND. I don't know who's BAD though. YOU are the MURDERER! How do I KNOW who the MURDERER is? Oh NO. Is it the dude with the SWORD? Oh! It's ME, it's ME! Let's DANCE it out! We LIVE, we LIVE!
 
+## dec26_set6
+- **rt**: What ONE Steph Curry card does to a GROWN MAN 💀
+  - said: at the BUZZER! that's not Possible! That can't be real life! I think I'm gonna go hands behind the back. I wanna break my nose. That wasn't a good idea. I feel like Ron Holland.
+- **ru**: They NEVER buy a thing so a viewer did THIS 💀
+  - said: SUPER! FOR FREE! Oh my god. two people on our stream every day, they never buy a thing, but they're always positive. They're always helping others. So Rise UP bought them a free box. HARPER SUPER! FOR FREE! Oh my god. No way. Rise up. Rise up and bring the EARTH down!
+- **sf**: Clix asked if he's really SIX FOOT
+  - said: You're not even SIX FOOT, man. What? So I could be the best dunker. Technically, yeah. Are you six one? Six two. Six two. Do I look six foot? Don't lie. Let me see. Let me see. The chat always says I'm 5'5. They always MEME that. 5'5 is crazy. He's 5'10. Yeah, there you go. Be honest, Yo, YOUR FEET NO, no, they're not. No, they're not.
+- **wh**: Clix's wheel REFUSED to give a FREE PC
+  - said: Oh my gosh, it's gonna land ON PC. It's gonna land Whoa, no, no, no, no, no, no, no, no. you got BUFFALO Wild Wings Hank plushie. Can I keep it? I'm keeping this one. Yo, bud, we need a PC. Oh my god, PC winner! Yes! Matt! You just won a brand new computer Wait, okay, how did I just land on that?
+- **wj**: Bro told every ZOOM CALL his job is being a W
+  - said: I'm JJ. I'm a walking W Hey JJ. What does that mean? Um so for reference like you're an L I'm a W What does an L mean? Like the letter L I was just asking what you do for work. Oh, I'm just a living W right as of right now, but in the future, I just plan to live Yeah, I'm also a living W I recently just became a full-time W actually. I used to do part-time, but now I'm full-time.
+- **wr**: Bro joined a WRITING CLASS but he plays FORTNITE
+  - said: Have you written a book? Do you have a manuscript? No, I play FORTNITE. Right, okay. Why are you on the Zoom? Oh, I'm just trying to get into like reading and SHIT Oh, right, okay. This isn't really a Zoom reading, it's about writing. That's not the issue. It's about writing. So if you're not here to write, then get the FCK out.
+- **chairs** (Streamer Half): Sydeon played MUSICAL CHAIRS but the floor is LAVA
+  - said: Find a chair before the music stops. Easy How do you sit down? I can't hear the music. I don't either Get to a chair. It's okay. FIVE, FOUR, THREE. Oh, NO! Jodi, there's only TWO. We have to TEAM UP. Get a chair. Get a chair. I can't. Oh, God. NO, NO, we're DEAD. We can fall together.
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards

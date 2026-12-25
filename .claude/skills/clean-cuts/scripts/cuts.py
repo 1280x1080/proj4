@@ -66,6 +66,18 @@ def check(f, segs, words, spd=1.05, flashes=(), jumps=(), brk=BREAK, quiet=False
     if not quiet: print('CUTS (read it like somebody who has never seen this stream: who, where, what, why?)\n' + '\n'.join(out))
     return P
 
+def exact(f, t):
+    """the jump on the very frame, counted like the renderers do (cv2 frame number / fps). The coarse time can be one frame late, then one wrong frame stays in the video"""
+    import cv2
+    v = cv2.VideoCapture(str(f)); fps = v.get(cv2.CAP_PROP_FPS) or 30; n = max(0, int((t - .1) * fps)); v.set(cv2.CAP_PROP_POS_FRAMES, n); p = None; best = (14, t)
+    while n / fps < t + .08:
+        ok, m = v.read()
+        if not ok: break
+        m = cv2.resize(m, (64, 36)).astype(int)
+        if p is not None: best = max(best, (np.abs(m - p).mean(), n / fps))
+        p = m; n += 1
+    return best[1]
+
 def leaks(f, segs, first=.4, last=.45, fps=30):
     """the RECORDING itself jumps to another scene inside the break or right after the start, so a few frames of the wrong picture would flash up. -> [(segment, 'start' | 'end', time of the jump), ...]
     Not a leak when the camera of the segment (cams) or `over` changes there on purpose, or with leak_ok=True in the segment"""
@@ -73,15 +85,16 @@ def leaks(f, segs, first=.4, last=.45, fps=30):
     for i, s in enumerate(segs):
         if 'hook' in s or s.get('leak_ok') or s['s1'] - s['s0'] < 1: continue
         for a, b, side in ((s['s0'], s['s0'] + first, 'start'), (s['s1'] - last, s['s1'], 'end')):
-            a0 = max(0, a - .2); q = subprocess.run(['ffmpeg', '-v', 'quiet', '-ss', f'{a0:.3f}', '-i', str(f), '-t', f'{b - a0 + .04:.3f}', '-an', '-vf', f'fps={fps},scale=96:54,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
+            a0 = max(0, a - .2)
+            q = subprocess.run(['ffmpeg', '-v', 'quiet', '-ss', f'{a0:.3f}', '-i', str(f), '-t', f'{b - a0 + .04:.3f}', '-an', '-vf', f'fps={fps},scale=96:54,format=gray', '-f', 'rawvideo', '-'], capture_output=True).stdout
             x = np.frombuffer(q, np.uint8).reshape(-1, 54 * 96).astype(float)
             if len(x) < 4: continue
             d = np.abs(np.diff(x, axis=0)).mean(1); base = np.median(d)
             for k in range(len(d)):
                 t = a0 + (k + 1) / fps; nb = max(d[k - 1] if k else 0, d[k + 1] if k + 1 < len(d) else 0)
-                if d[k] < 14 or d[k] < 5 * base + 4 or nb > .4 * d[k] or not a + .01 < t < b - .01: continue   # one single big step = a cut, several = a fast camera
+                if d[k] < 14 or d[k] < 5 * base + 4 or nb > .4 * d[k] or not a + .001 < t < b - .001: continue   # one single big step = a cut, several = a fast camera
                 if any(abs(c[0] - t) < .1 for c in s.get('cams', ()) if c[0] > s['s0'] + .001) or any(o[0] - .07 <= t <= o[1] + .07 for o in s.get('over', ())): continue
-                L.append((i, side, round(t, 3)))
+                L.append((i, side, round(exact(f, t), 4)))
     return L
 
 def hold(f, segs):

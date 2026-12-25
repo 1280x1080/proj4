@@ -1,0 +1,47 @@
+{
+ "name": "chairs",
+ "work": "../../wsrc",
+ "src": "s",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "src": "s",
+   "say": "w152-w159"
+  },
+  {
+   "id": "rule",
+   "role": "setup",
+   "src": "s",
+   "say": "w9-w16"
+  },
+  {
+   "id": "sit",
+   "role": "build",
+   "src": "s",
+   "say": "w31-w43"
+  },
+  {
+   "id": "five",
+   "role": "build",
+   "src": "s",
+   "say": "w80-w90"
+  },
+  {
+   "id": "two",
+   "role": "build",
+   "src": "s",
+   "say": "w130-w138"
+  },
+  {
+   "id": "dead",
+   "role": "payoff",
+   "src": "s",
+   "say": "w152-w169"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

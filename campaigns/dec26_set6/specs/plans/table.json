@@ -1,0 +1,55 @@
+{
+ "name": "table",
+ "work": "../../wbyb",
+ "src": "rip_table",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "teaser",
+   "role": "hook",
+   "time": [
+    33.0,
+    34.7
+   ],
+   "exact": true
+  },
+  {
+   "id": "pull",
+   "role": "setup",
+   "say": "w5-w7",
+   "hold": 1.75
+  },
+  {
+   "id": "shock",
+   "role": "build",
+   "say": "w18-w25"
+  },
+  {
+   "id": "idea",
+   "role": "build",
+   "say": "w47-w60"
+  },
+  {
+   "id": "fall",
+   "role": "payoff",
+   "time": [
+    32.95,
+    37.3
+   ]
+  },
+  {
+   "id": "regret",
+   "role": "reaction",
+   "say": "w61-w65"
+  },
+  {
+   "id": "button",
+   "role": "button",
+   "say": "w66-w70",
+   "until": 43.3
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

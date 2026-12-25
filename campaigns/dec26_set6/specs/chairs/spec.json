@@ -1,0 +1,131 @@
+{
+ "out": "ch.mp4",
+ "assets": [
+  "/tmp/claude-0/s/873993270388/scratchpad/res/fonts",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/sfx",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/songs",
+  "/tmp/claude-0/s/873993270388/scratchpad/camp10/emoji",
+  "/tmp/claude-0/s/873993270388/scratchpad/ipop",
+  "/home/user/proj4/anims/capcut_nightview_sharpen",
+  "/home/user/proj4/anims/capcut_popup_punch",
+  "/home/user/proj4/.claude/skills/clean-cuts/scripts",
+  "/tmp/claude-0/s/601448848441/scratchpad/dec26/chairs"
+ ],
+ "split": 800,
+ "top": {
+  "file": "S.mkv",
+  "crop": [
+   0,
+   768,
+   419,
+   310
+  ],
+  "light": 1.25
+ },
+ "bottom": {
+  "file": "S.mkv",
+  "crop": [
+   506,
+   110,
+   887,
+   920
+  ],
+  "light": 1.05
+ },
+ "segments": [
+  [
+   96.16,
+   98.105,
+   97.82
+  ],
+  [
+   12.03,
+   15.58,
+   null
+  ],
+  [
+   24.89,
+   29.015,
+   28.73
+  ],
+  [
+   50.74,
+   58.4,
+   null
+  ],
+  [
+   91.3,
+   93.154,
+   92.87
+  ],
+  [
+   96.16,
+   101.745,
+   null
+  ]
+ ],
+ "words": "words.json",
+ "title": [
+  "%Sydeon played ^MUSICAL ^CHAIRS",
+  "but the floor is *LAVA {1f62d}"
+ ],
+ "caption_y": 1060,
+ "seed": 35,
+ "music": {
+  "file": "Subway Surfers.mp3",
+  "start": 0,
+  "level": -11
+ },
+ "opening_sfx": "akward sfx.mp3",
+ "camera_flash": [
+  1,
+  3,
+  4
+ ],
+ "jumps": [
+  2,
+  5
+ ],
+ "events": [
+  {
+   "at": 26.8,
+   "seg": 2,
+   "sfx": "ceeday-huh-sound-effect (1).mp3",
+   "level": -3
+  },
+  {
+   "at": 28.3,
+   "seg": 2,
+   "popup": "patrick star water jug head.jpeg",
+   "sfx": "pop_7e9Is8L.mp3",
+   "level": -3
+  },
+  {
+   "at": 52.55,
+   "seg": 3,
+   "sfx": "metal-gear-solid-alert-sound-effect.mp3",
+   "level": -4
+  },
+  {
+   "at": 57.68,
+   "seg": 3,
+   "sfx": "vine-boom.mp3",
+   "level": -2
+  },
+  {
+   "at": 92.38,
+   "seg": 4,
+   "flash": "green",
+   "sfx": "ding sfx.mp3",
+   "level": -3
+  },
+  {
+   "at": 99.21,
+   "seg": 5,
+   "flash": "red",
+   "sfx": "fahhh sfx.mp3",
+   "level": 1,
+   "length": 1.1
+  }
+ ]
+}

@@ -37,5 +37,7 @@ Two camera flashes are at least 1.5 s apart. If there would be more, the story h
    The renderers run the same check by themselves and **refuse to render** a bad cut. `CUT_OK = {segment: 'why'}` only for a cut that breaks the rule on purpose (for example a scream that is cut on a hit).
 6. After rendering: `python3 scripts/cuts.py final OUT.mp4.parts/a.wav.dlg.wav last_words.json` listens to the finished voice track and says which last words cannot be understood. Fix, render again.
 
+7. Look at every cut frame by frame: `python3 handoff/tools/edges.py camp|byb|half SPEC VIDEO OUT.jpg` (one wrong frame at a cut = `hold0` / `hold1` in the segment), and compare the captions with the voice: `handoff/tools/capcheck.py`.
+
 ## Too long because of the breaks?
 15 to 25 s stays the rule. Never take the break back and never speed up. Take out a whole piece: the one the story needs least.

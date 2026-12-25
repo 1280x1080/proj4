@@ -1,0 +1,40 @@
+{
+ "name": "rise",
+ "work": "../../wbyb",
+ "src": "rise_up_and_bring_the_earth_down",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "w99-w103"
+  },
+  {
+   "id": "people",
+   "role": "setup",
+   "say": "w35-w62"
+  },
+  {
+   "id": "flip",
+   "role": "turn",
+   "time": [
+    37.1,
+    39.5
+   ],
+   "exact": true
+  },
+  {
+   "id": "scream",
+   "role": "payoff",
+   "say": "w97-w107"
+  },
+  {
+   "id": "rise",
+   "role": "payoff",
+   "say": "w108-w114"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

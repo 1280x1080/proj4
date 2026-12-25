@@ -56,9 +56,13 @@ every flash gets an SFX, vary the SFX. (The caption colour does not follow the f
 The EFFECT itself stays the user's CapCut replicas (green/red Colour Flash, Camera Flash = the white/scene-jump flash).
 Note: `scripts/check_flash_sfx.py` misses our CapCut flashes (80% opacity png, below its detection threshold); check by eye.
 
-## Clip selection (ALWAYS, every Short / BYB / clipping campaign)
-Follow `.claude/skills/funny-shorts-clip-selection/SKILL.md` (user 2026-12-20): scan the whole source, log 5+ candidates,
-score each on the 20-point rubric, show the ranked table, then edit. The campaign's own workflow/template still decides HOW to edit.
+## Clip selection, story and cut points (ALWAYS, every Short / BYB / clipping campaign, user 2026-12-25: "use new skill")
+Follow `.claude/skills/campaign-clip-editor/SKILL.md` steps 1 to 6 (it replaced funny-shorts-clip-selection): `scripts/analyze.py` on all footage, read every `story.md` and sheet,
+payoff first, candidate cards + 3 gates + head-to-head, contract / 3 openings / beats / context ledger, `plan.json` with WORD numbers, `cut.py`, stranger test. `bash scripts/setup.sh` once per machine.
+Its steps 7 and 8 (own look, render.py) are NOT used: hand the cuts over with `export_style.py --style plain` (or `streamer_half`) to camp.py / byb.py / the Streamer Half script, so the look, flashes, captions,
+pop-ups, 0.25 s break + camera flash (clean-cuts), 1.05x and 15 to 25 s of this file stay. If the two disagree, this file wins. After the render: `check.py VIDEO --cuts cuts.json`.
+Keep `campaigns/clip-log.csv` (one row per delivered clip) up to date.
+**Never the same moment twice:** `python3 handoff/tools/is_used.py "words that are said"` for every candidate before the plan (set 5 video 06 was a repeat, NicoIsCold forbids it).
 
 ## Rate BEFORE editing (ALWAYS, user 2026-12-21) - one linear workflow, no takebacks / reruns
 Before editing ANY clip: imagine the finished edit beat by beat (hook, story, payoff, what the viewer sees and hears) and

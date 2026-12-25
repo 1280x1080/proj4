@@ -1,0 +1,31 @@
+{
+ "name": "six",
+ "work": "../../wsrc",
+ "src": "m",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "say": "w116-w122"
+  },
+  {
+   "id": "duo",
+   "role": "setup",
+   "say": "w77-w93"
+  },
+  {
+   "id": "look",
+   "role": "build",
+   "say": "w136-w148"
+  },
+  {
+   "id": "chat",
+   "role": "payoff",
+   "say": "w158-w197"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

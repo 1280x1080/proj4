@@ -445,7 +445,7 @@ def clean(w):
 def captions():
     o = []; last = []; rng = random.Random(SP.get('seed', 7)); wd = json.load(open(asset(SP['words'])))
     for i, (a, b) in enumerate(SEG):
-        ws = [w for w in wd if w[0] >= a - .02 and w[0] < b - .05]
+        ws = [w for w in wd if w[0] >= a - .02 and w[0] < (VEND[i] or b) - .05]
         for j, (s, e, txt) in enumerate(ws):
             t0 = out(max(s, a), i); nx = out(ws[j + 1][0], i) if j + 1 < len(ws) else out(b, i); t1 = min(out(min(e, b), i) + .14, nx)
             if nx - t0 > .85: t1 = min(t1, t0 + .67)

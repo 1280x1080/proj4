@@ -1,0 +1,29 @@
+{
+ "name": "writing",
+ "work": "../../wsrc",
+ "src": "fn",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "src": "fn",
+   "say": "w68-w81"
+  },
+  {
+   "id": "why",
+   "role": "build",
+   "src": "fn",
+   "say": "w82-w112"
+  },
+  {
+   "id": "out",
+   "role": "payoff",
+   "src": "fn",
+   "say": "w118-w136"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}
