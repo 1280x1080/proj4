@@ -23,5 +23,5 @@ def events(et):
         dict(k='sfx', f='ding sfx.mp3', t=0.0, start=True),
         dict(k='flash', c='green', t=t(0, 20.95), sfx='ceeday-huh-sound-effect (1).mp3', rel=-5.0),
         dict(k='ipop', img='an iq too high.jpeg', t=t(1, 27.0), sfx='shock sfx.mp3', rel=-1.0),
-        dict(k='riser', end='flash', t=t(2, 39.03), t0=t(2, 37.0)), dict(k='flash', c='red', t=t(2, 39.03), sfx='fahhh sfx.mp3', rel=-3.0, sdur=1.0),
-        dict(k='mup', t=t(2, 39.72), end=99, db=8), dict(k='hit', f='vine-boom.mp3', t=t(3, 44.05), rel=-3.0)]
+        dict(k='flash', c='red', t=t(2, 39.76), sfx='fahhh sfx.mp3', rel=-2.0, sdur=0.8),
+        dict(k='mup', t=t(3, 44.05), end=99, db=8), dict(k='hit', f='vine-boom.mp3', t=t(3, 44.05), rel=-3.0)]

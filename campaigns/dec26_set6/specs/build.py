@@ -11,7 +11,7 @@ def one(i):
 with ThreadPoolExecutor(2) as e: print('\n'.join(e.map(one, [int(x) for x in sys.argv[2].split(',')] if len(sys.argv) > 2 else range(len(P)))))   # python3 build.py rg.py 1,4 = only pieces 1 and 4 again
 open(f'/dev/shm/k/tmp/{n}.txt', 'w').write(''.join(f"file '{n}_{i}.mkv'\n" for i in range(len(P))))
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', f'/dev/shm/k/tmp/{n}.txt', '-c', 'copy', f'/dev/shm/k/{n}.mkv'], check=True)
-W = []
+W = []   # the last caption of a piece goes away with the voice (guide in MEME BGSONGS: no caption while nobody talks)
 for i, p in enumerate(P):
-    for j, w in enumerate(p[5]): e = p[5][j + 1][0] if j + 1 < len(p[5]) else p[2]; W.append([T(i, w[0]), T(i, min(e, w[0] + .6)), w[1]])
+    for j, w in enumerate(p[5]): e = p[5][j + 1][0] if j + 1 < len(p[5]) else max(w[0] + .15, (p[6] if len(p) > 6 and p[6] else p[2] - .3) - .08); W.append([T(i, w[0]), T(i, min(e, w[0] + .6)), w[1]])
 json.dump(dict(words=W), open(f'{d}/{n}.json', 'w')); print('dur', subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f'/dev/shm/k/{n}.mkv'], text=True).strip(), 'edit', round(sum(p[2] - p[1] for p in P) / ns.get('SPD', 1.05), 2))
