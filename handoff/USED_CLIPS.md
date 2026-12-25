@@ -194,6 +194,15 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **tq**: Bro asked a VEGAN class about BEEF TAQUITOS
   - said: Uh, as a VEGAN to a VEGAN, I just had a quick QUESTION. Of course, I just want to know how we feel about BEEF and CHEESE TAQUITOS. that's not the TOPIC that is part of this CLASS. And I think you KNOW that. Anyways, I was saying I was a VEGAN, but you know, everyone eats STEAK here and there. Let's be HONEST, like we ALL like STEAK. Okay, so I'm gonna, I'm gonna ask Chris, REMOVE that young MAN. No one likes STEAK he
 
+## dec29_set9
+- **hl**: Clix games 12 HOURS a day then tried a PRO MOVE
+  - said: Be HONEST. You haven't seen me play, but how do I LOOK in your EYES? As a BASKETBALL player. I've played VIDEO GAMES for 12 HOURS a DAY for 8 YEARS. Whoa, whoa, WHAT did you just DO? Wait, wait, do that AGAIN, man. It looks like you have a STRING on there. Roll it. Yeah. No, no, no. DANG it. Hey, FIRST TRY, DONE.
+- **ij**: Clix got DUNKED ON by an INJURED player
+- **kn**: Bro acted like the HOST of a KNITTING group
+  - said: I'm the HOST. Who the FCK are you TWO? EMILY, you're also FREE to LEAVE as well. And RACHEL, you're free to LEAVE. Is JO the HOST around here? Uh, NO, I'm the HOST. Who the FCK are you TWO? Uh, EXCUSE me? I was HIRED on to RUN the meeting tonight, so you can POLITELY fck OFF. I have PARENTAL CONTROLS, if you could be family FRIENDLY, Amy.
+- **yu**: Bro started BEEF in a SOFTWARE meeting
+  - said: William, let me tell you, I used to EAT GUYS like you for LUNCH, all right? Everyone, I'm JJ, just popping in now. Am I LATE? Are you a YUBIKEYS guy or a 2FA guy? Oh, I'm gonna have to go YUBIKEYS for SURE. Is this a FAMILY FRIENDLY group? Cause I don't want no SWEARING. Did I hear that correctly? Used to EAT guys like HIM for LUNCH? What does that ENTAIL? BACK OFF. How about MURRAY backs off? So Murray, can't HEAR y
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
