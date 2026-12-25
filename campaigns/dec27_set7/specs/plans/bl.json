@@ -1,0 +1,35 @@
+{
+ "name": "bl",
+ "work": "../../wsrc",
+ "src": "ba",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "src": "ba",
+   "say": "w126-w142"
+  },
+  {
+   "id": "nerv",
+   "role": "build",
+   "src": "bb",
+   "say": "w88-w94"
+  },
+  {
+   "id": "pc",
+   "role": "build",
+   "src": "bb",
+   "say": "w107-w113"
+  },
+  {
+   "id": "win",
+   "role": "payoff",
+   "src": "bb",
+   "say": "w124-w139"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

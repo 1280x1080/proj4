@@ -1,0 +1,47 @@
+{
+ "name": "ga",
+ "work": "../../wsrc",
+ "src": "thats_the_goat",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "goat",
+   "role": "hook",
+   "src": "thats_the_goat",
+   "say": "w135-w144"
+  },
+  {
+   "id": "debut",
+   "role": "setup",
+   "src": "thats_the_goat",
+   "say": "w15-w32"
+  },
+  {
+   "id": "million",
+   "role": "build",
+   "src": "thats_the_goat",
+   "say": "w48-w55"
+  },
+  {
+   "id": "blue",
+   "role": "build",
+   "src": "thats_the_goat",
+   "say": "w103-w121"
+  },
+  {
+   "id": "who",
+   "role": "payoff",
+   "src": "thats_the_goat",
+   "say": "w130-w134"
+  },
+  {
+   "id": "fans",
+   "role": "button",
+   "src": "thats_the_goat",
+   "say": "w176-w182"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

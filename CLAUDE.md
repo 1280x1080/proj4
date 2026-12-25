@@ -76,6 +76,7 @@ Follow `.claude/skills/sfx-mastery/SKILL.md` for WHICH sound, WHY, on which fram
 `references/missing-sfx/` (media comes from `sfx_private.zip` via `handoff/setup.py`, never commit it) and the timestamp where it would go.
 
 ## SFX loudness (ALWAYS, user 2026-12-21)
+Measure before the render: `python3 handoff/tools/sfxlev.py camp|byb SPEC` prints how far every sfx is from voice + song. Aim 5 to 8 dB under, only camera flash and the opening sound louder. The same `rel` can be 1 dB or 11 dB under, so never guess.
 SFX (fah, ding, booms, pop-up sfx) must stay audible but QUIETER than the person speaking, never covering words.
 Over speech: extra low (camp.py ducks any sfx that starts on a spoken word). EXCEPTION (user 2026-12-23): the camera flash sfx is +7 dB,
 louder than the voice and never ducked, so it can be heard (built into camp.py and byb.py). SAME for the awkward / ding on the opening Swoosh IN

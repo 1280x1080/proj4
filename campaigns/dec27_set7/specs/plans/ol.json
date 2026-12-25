@@ -1,0 +1,41 @@
+{
+ "name": "ol",
+ "work": "../../wsrc",
+ "src": "oa",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "chat",
+   "role": "hook",
+   "src": "oa",
+   "say": "w27-w36"
+  },
+  {
+   "id": "age",
+   "role": "setup",
+   "src": "oa",
+   "say": "w112-w117"
+  },
+  {
+   "id": "thank",
+   "role": "build",
+   "src": "oa",
+   "say": "w118-w131"
+  },
+  {
+   "id": "bron",
+   "role": "build",
+   "src": "oa",
+   "say": "w132-w141"
+  },
+  {
+   "id": "pep",
+   "role": "payoff",
+   "src": "ob",
+   "say": "w49-w60"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "name": "fr",
+ "work": "../../wsrc",
+ "src": "fr",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "why",
+   "role": "hook",
+   "src": "fr",
+   "say": "w34-w54"
+  },
+  {
+   "id": "kiss",
+   "role": "build",
+   "src": "fr",
+   "say": "w55-w73"
+  },
+  {
+   "id": "trouble",
+   "role": "build",
+   "src": "fr",
+   "say": "w74-w80"
+  },
+  {
+   "id": "rehab",
+   "role": "payoff",
+   "src": "fr",
+   "say": "w166-w194"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

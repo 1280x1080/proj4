@@ -1,0 +1,41 @@
+{
+ "name": "mx",
+ "work": "../../wsrc",
+ "src": "no_way_he_did_it",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "noway",
+   "role": "hook",
+   "src": "no_way_he_did_it",
+   "say": "w91-w100"
+  },
+  {
+   "id": "guy",
+   "role": "setup",
+   "src": "no_way_he_did_it",
+   "say": "w107-w133"
+  },
+  {
+   "id": "may",
+   "role": "build",
+   "src": "no_way_he_did_it",
+   "say": "w61-w73"
+  },
+  {
+   "id": "mora",
+   "role": "payoff",
+   "src": "no_way_he_did_it",
+   "say": "w90-w90"
+  },
+  {
+   "id": "did",
+   "role": "button",
+   "src": "no_way_he_did_it",
+   "say": "w138-w141"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

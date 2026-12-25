@@ -1,0 +1,29 @@
+{
+ "name": "ro",
+ "work": "../../wsrc",
+ "src": "ro",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "sense",
+   "role": "hook",
+   "src": "ro",
+   "say": "w51-w80"
+  },
+  {
+   "id": "better",
+   "role": "build",
+   "src": "ro",
+   "say": "w109-w143"
+  },
+  {
+   "id": "school",
+   "role": "payoff",
+   "src": "ro",
+   "say": "w224-w244"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}

@@ -165,9 +165,25 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **wj**: Bro told every ZOOM CALL his job is being a W
   - said: I'm JJ. I'm a walking W Hey JJ. What does that mean? Um so for reference like you're an L I'm a W What does an L mean? Like the letter L I was just asking what you do for work. Oh, I'm just a living W right as of right now, but in the future, I just plan to live Yeah, I'm also a living W I recently just became a full-time W actually. I used to do part-time, but now I'm full-time.
 - **wr**: Bro joined a WRITING CLASS but he plays FORTNITE
-  - said: Have you written a book? Do you have a manuscript? No, I play FORTNITE. Right, okay. Why are you on the Zoom? Oh, I'm just trying to get into like reading and SHIT Oh, right, okay. This isn't really a Zoom reading, it's about writing. That's not the issue. It's about writing. So if you're not here to write, then get the FCK out.
+  - said: Have you written a book? Do you have a manuscript? No, I play FORTNITE. Right, okay. Why are you on the Zoom? Oh, I'm just trying to get into like reading and SH*T Oh, right, okay. This isn't really a Zoom reading, it's about writing. That's not the issue. It's about writing. So if you're not here to write, then get the FCK out.
 - **chairs** (Streamer Half): Sydeon played MUSICAL CHAIRS but the floor is LAVA
-  - said: Find a chair before the music stops. Easy How do you sit down? I can't hear the music. I don't either Get to a chair. It's okay. FIVE, FOUR, THREE. Oh, NO! Jodi, there's only TWO. We have to TEAM UP. Get a chair. Get a chair. I can't. Oh, God. NO, NO, we're DEAD. We can fall together.
+  - said: Find a chair before the music stops. Easy enough. How do you sit down? I can't hear the music. I don't either Get to a chair. It's okay. FIVE, FOUR, THREE. Oh, NO! Jodi, there's only TWO. We have to TEAM UP. Get a chair. Get a chair. I can't. Oh, God. NO, NO, we're DEAD. We can fall together.
+
+## dec27_set7
+- **bl**: Clix gets ONE GOLD BALL if it goes in = FREE PC
+  - said: And if I make this BALL, this is a PC. So this is a $3,000 DOLLAR BALL. Coaching me right now. I'm getting NERVOUS. PC, PC baby. $3,000 COMPUTER! FREE COMPUTER for the homie, STRAWBERRY! The one shot I made was the one that MATTERED.
+- **fr**: Bro joined a FRENCH CLASS for the WRONG reason
+  - said: Are you just here to make TROUBLE? Are you able to UNDERSTAND me, the basic FRENCH? I'm a GIANT BEGINNER. How do I say Stefan KISS ME In FRENCH? Uh No, I don't think you want to say that. Are you here to learn French? I'm actually here for REHAB, but FCK yeah, I'm down for the French, you know? Uh no, that's not ACCEPTABLE. I'm sorry.
+- **ga**: Bro said it's a $1,000,000 CARD then saw WHO is on it 💀
+  - said: That's the GOAT! That's the GREATEST PLAYER of all time. Yo, I think we did it, guys. No joke, look, bro, that's gotta be DEBUT. Yeah, that's DEBUT! This could be a MILLION DOLLAR sports card. I never thought a blue piece of paper could do this to a grown man, but it's DOING it. And there's Mr. ANDERSON GARCIA. Top two Anderson fans in the world.
+- **mx**: Bro ONLY wanted MEXICO then THIS CARD came out 💀
+  - said: No way you did it, No way he DID IT! Yo, our guy came in here for the first time. He said VIVA LA MEXICO. He said I'm a football fan. I'm ONLY BUYING MEXICO for Gilberto MORA. He may go for our guy! He may go for our man! ROOKIE! MORA! And he did. Unbelievable.
+- **ol**: He's OLDER than LEBRON and still cooked Clix
+  - said: Everyone is CLIX is going to get COOKED so hard. Let me guess. Yes... 38? Oh, you're OLDER? Wait, are you older than LEBRON? OLDER. OLDER than LEBRON. If I get COOKED, that means LEBRON can keep going. Moving like that at 42? I don't know what PEPTIDES he's on.
+- **ro**: Bro tried to TROLL a Zoom and got ROASTED back
+  - said: Try to make sense when you make FUN of this. Come on, you can do it. Looking at the HYPER PROBABILITY of the RETRO PERSPECTIVE, I guess you could say. You gotta, you gotta sound BETTER than that. You don't sound GOOD. No, because that was actually RUDE. Well, I wouldn't be RUDE if you sounded GOOD. you guys have probably had some TROUBLE at SCHOOL, I'd imagine. I DROPPED OUT three years ago. I BELIEVE IT.
+- **build_game** (Streamer Half): Sydeon played BUILD once and got STUCK
+  - said: I'm STUCK underneath my own STAIRS. Oh my gosh, EVERYBODY'S BUILDING. I've NEVER PLAYED BUILD. I don't know how to build. I don't want to build. Um how do you BUILD? How do I get OUT? How do I get out of my BUILDING? Oh, I SHOT my OWN building. Okay, okay, no problem. I'm in the STORM. How do I get out of the STORM? Oh, in the STORM. Wait, this is FUN.
 
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
@@ -182,3 +198,5 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB100: 1 KING picked Delly as GOAT; 2 3 TIMES Trevor was not ready
 - BYB101: 1 RAREST card on release day; 2 SIGNED Trevor jersey looks rigged
 - BYB102: 1 BYB jersey smells like Moses; 2 BYB Tom Brady light bulb
+- BYB103: 1 BYB broken table; 2 BYB free box 1 of 1
+- BYB104: 1 BYB blue piece of paper; 2 BYB only Mexico

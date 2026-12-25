@@ -1,0 +1,47 @@
+{
+ "name": "bu",
+ "work": "../../wsrc",
+ "src": "pl",
+ "pace": "keep",
+ "beats": [
+  {
+   "id": "hook",
+   "role": "hook",
+   "src": "pl",
+   "say": "w146-w150"
+  },
+  {
+   "id": "never",
+   "role": "setup",
+   "src": "pl",
+   "say": "w59-w73"
+  },
+  {
+   "id": "out",
+   "role": "build",
+   "src": "pl",
+   "say": "w151-w169"
+  },
+  {
+   "id": "shot",
+   "role": "build",
+   "src": "pl",
+   "say": "w180-w189"
+  },
+  {
+   "id": "storm",
+   "role": "build",
+   "src": "pl",
+   "say": "w193-w204"
+  },
+  {
+   "id": "fun",
+   "role": "button",
+   "src": "pl",
+   "say": "w169-w176"
+  }
+ ],
+ "title": {
+  "text": "x"
+ }
+}
