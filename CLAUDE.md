@@ -49,6 +49,11 @@ camp.py, byb.py and the Streamer Half script measure every cut and refuse to ren
   Never on the word that carries the story, never while something important is seen.
 - Informative pop-ups: NOT YET. The user will train the 1:1 animation first.
 
+## Anti duplicate (ALWAYS, user 2026-12-25, guide = whop ai v2 > AVOID DUPE VIEWJAIL)
+- Every video: Night View filter, dynamic zooms that follow the speaker, 1 or 2 fitting pop-ups, a song not used in the same set, no repeated editing pattern.
+- **Mirror SELECTED cuts, never the whole video**, only from cut to cut and never where text, signs, logos, directions or demonstrations are seen: `setup(name, PIECES, mirror=(2,))` in flow.py, `"mirror": [2]` inside `top` / `bottom` in Streamer Half.
+- A known moment is only used again when the user asks for it: new story, new order, new crops. Fixed label at the top: `dict(k='track', seg=, text='*pay the ref*', at=(540, 95), keys=[(t0,0,0),(t1,0,0)])`.
+
 ## Flashes + SFX placement (ALWAYS, every edit, user 2026-12-20)
 Follow `.claude/skills/color-flash-sfx/SKILL.md` for WHERE / WHICH colour / WHEN: flash on the keyword's first syllable
 (never before), ~1 per 5 s, none <1 s apart, first one at 1.3-5 s, something hitting in the last 5 s, SFX at 0.0 s,

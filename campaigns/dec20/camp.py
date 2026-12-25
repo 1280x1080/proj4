@@ -499,7 +499,10 @@ def render(k, src):
             K = ev['keys']; ks = [q[0] for q in K]; hx = float(np.interp(st, ks, [q[1] for q in K])); hy = float(np.interp(st, ks, [q[2] for q in K]))
             tim = cap_frame(ev['text'], ev.get('c', (130, 255, 20)), int((st - ks[0]) / SPD * FPS + 1e-6) * 1000.0 / FPS)
             hw = cap_img(ev['text'], ev.get('c', (130, 255, 20))).width / 2 - 30
-            blit(win, tim, min(max((hx - cx) * sc + W / 2, hw), W - hw), max((hy - cy) * sc + WH / 2 - ev.get('up', 50), 50))
+            tx, ty = (hx - cx) * sc + W / 2, (hy - cy) * sc + WH / 2 - ev.get('up', 50)
+            if sg.get('mirror'): tx = W - tx
+            if 'at' in ev: tx, ty = ev['at']   # a label that stays in one place of the window: dict(k='track', seg=1, text='*pay the ref*', at=(540, 90), keys=[(t0, 0, 0), (t1, 0, 0)])
+            blit(win, tim, min(max(tx, hw), W - hw), max(ty, 50))
     # typed action / quote captions (V5)
     for ev in EV:
         if ev['k'] == 'typed' and ev['t0'] <= t < ev['t1']:

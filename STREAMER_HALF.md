@@ -342,7 +342,7 @@ Story: Sydeon catches John with a gun in murder mystery. The round starts, Sydeo
 | `out` | name of the finished video |
 | `assets` | folders with fonts, sounds, songs, emoji and footage |
 | `split`, `caption_y` | cut line and caption position (section 3) |
-| `top`, `bottom` | `file`, `crop`, `light` (1.1 to 1.3 for dark footage), and for the second recording `offset` |
+| `top`, `bottom` | `file`, `crop`, `light` (1.1 to 1.3 for dark footage), for the second recording `offset`, and `mirror`: numbers of the segments in which this half is flipped left-right (against duplicate detection, never with text or logos in the picture) |
 | `audio` | `"top"` (normal) or `"bottom"`: whose sound is used |
 | `segments` | `[start, end]` or `[start, end, voice_off]` in the order they play. The first one is the hook |
 | `camera_flash`, `jumps` | numbers of the segments that start with a camera flash (a change) / with a plain cut (same talk). Segment 1 always gets the flash |
@@ -509,7 +509,7 @@ class Half:
         for z in s.z:
             k = np.clip(min((st - z['from']) / .25, (z['to'] + .25 - st) / .25), 0, 1); k = k * k * (3 - 2 * k); r = r + (np.array(z['crop'], float) - r) * k
         return r
-    def get(s, st, t):
+    def get(s, st, t, seg=-1):
         for q in LEAK.get(s.name, []):                                            # the recording jumps to another scene right at a cut: hold the right picture
             if q['s0'] <= st < q['s1'] + .05: st = cuts.held(q, st)
         i = max(0, int((st - A0) * 60 + 1e-6))
@@ -519,6 +519,7 @@ class Half:
             if ok: s.f = f
         x, y, w, h = s.crop(st); x -= s.o[0]; y -= s.o[1]; k = max(W / w, s.h / h); M = np.float32([[k, 0, W / 2 - (x + w / 2) * k], [0, k, s.h / 2 - (y + h / 2) * k]])
         o = cv2.warpAffine(s.f, M, (W, s.h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        if seg in s.c.get('mirror', ()): o = np.ascontiguousarray(o[:, ::-1])       # flipped left-right in these segments (against duplicate detection), starts and ends on a cut
         if not NV: o = cv2.transform(o, LOOK); o = cv2.addWeighted(o, 1.6, cv2.GaussianBlur(o, (0, 0), 1.3), -.6, 0)   # contrast + colour, then sharpen
         elif s.c.get('light', 1) != 1: o = cv2.LUT(o, np.clip(255 * (np.arange(256) / 255) ** (1 / s.c['light']) + .5, 0, 255).astype(np.uint8))   # light > 1 lifts dark footage first
         if t < .5: o = swoosh(o, t)
@@ -533,7 +534,7 @@ class Half:
         return o
 def frame(k, top, bot):
     t = k / FPS; te = t * SPEED; i = min(int(np.searchsorted(E, te + 1e-9, 'right')) - 1, len(SEG) - 1); st = SEG[i][0] + te - E[i]
-    can = np.vstack([top.get(st, t), bot.get(st, t)]); paste(can, TITLE, 0, TY)
+    can = np.vstack([top.get(st, t, i), bot.get(st, t, i)]); paste(can, TITLE, 0, TY)
     for a, b, txt, col in CAPS:
         if a <= t < b: w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS); paste(can, w, round(W / 2 - w.shape[1] / 2), round(SP['caption_y'] - w.shape[0] / 2)); break
     return can

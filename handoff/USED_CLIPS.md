@@ -185,6 +185,15 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **build_game** (Streamer Half): Sydeon played BUILD once and got STUCK
   - said: I'm STUCK underneath my own STAIRS. Oh my gosh, EVERYBODY'S BUILDING. I've NEVER PLAYED BUILD. I don't know how to build. I don't want to build. Um how do you BUILD? How do I get OUT? How do I get out of my BUILDING? Oh, I SHOT my OWN building. Okay, okay, no problem. I'm in the STORM. How do I get out of the STORM? Oh, in the STORM. Wait, this is FUN.
 
+## dec28_set8
+- **cr**: Bro joined a CRYPTID MEETING and has NO IDEA what that is
+  - said: So anyone have any favorite CRYPTIDS? Oh ME, absolutely. I'm gonna have to go with NUMBER SEVEN. Number SEVEN? I'm not sure I'm AWARE of that one. Is there a LIST that you're looking at that we DON'T SEE? Number SEVEN? What is CRYPTIDS? All right, we're getting to the ROOT of this. Isn't this a CRYPTID meeting? Like, shouldn't you KNOW what a cryptid IS? No, I DO. Number SEVEN is gonna have to be my FAVORITE for sure
+- **ex**: Clix tried EVERYTHING to not get COOKED
+- **te**: His WAITER cooked Clix then became his TEACHER
+  - said: You're actually... I'm not gonna lie, I just got COOKED. Got some WINGS for you, some NUGGETS. Yeah, I WORK HERE, man. Go IN, and then BRING it BACK. I HIT you EARLIER, like you OPENED UP, then I went BETWEEN your LEGS. IN and OUT. CROSS. BOOM. BOOM. I LIKE that, bro.
+- **tq**: Bro asked a VEGAN class about BEEF TAQUITOS
+  - said: Uh, as a VEGAN to a VEGAN, I just had a quick QUESTION. Of course, I just want to know how we feel about BEEF and CHEESE TAQUITOS. that's not the TOPIC that is part of this CLASS. And I think you KNOW that. Anyways, I was saying I was a VEGAN, but you know, everyone eats STEAK here and there. Let's be HONEST, like we ALL like STEAK. Okay, so I'm gonna, I'm gonna ask Chris, REMOVE that young MAN. No one likes STEAK he
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
