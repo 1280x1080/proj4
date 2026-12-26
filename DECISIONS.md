@@ -1,0 +1,10 @@
+# Decisions (made without asking, because the mission says "no questions")
+
+| # | What was unclear | What was decided | Why |
+|---|---|---|---|
+| 1 | The message has the mission document plus the line "Then make a set (3 different vid / story each)" | Mission first (phases 0 to 3 + report), then 12 videos: 3 BYB, 3 Clix, 3 QuarterJade, 3 Nico | "Then" = after it |
+| 2 | `Clip_selection_masteryMAX` is not in the account or the repo (searched both) | `campaign-clip-editor` is used as that skill: it is the only other clip-picking skill there | Closest match. What works in it is kept |
+| 3 | The repo is public | Drive links, fonts, songs, sounds, images and source footage are never committed. The resource catalog has names and descriptions, no links | Standing rule of the repo |
+| 4 | "Every reference video in my Drive" | The videos in `whop ai v2` (deagzzzshorts 8, Emma 17, Kreek GTA 3, YoungLA link 1) plus the reference folders sent earlier in chat (SFX references 12, Clix viral formats 5, Sydeon viral formats 2). Without doubles: 45 | They are all the user's own reference sets |
+| 5 | YouTube asks "confirm you're not a bot" for about half of the videos | No way around it is used (no cookies, no other clients). The video is skipped and the next one of the same kind is tried. Drive references that were blocked are read from the user's own Drive copy | Mission rule: don't get around bot checks |
+| 6 | "Hit" and "flop" | Views divided by the median of the channel's last 48 Shorts. Hit = far above, flop = far below. Very new uploads are left out | A channel's usual views are the only fair yardstick |
