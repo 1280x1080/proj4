@@ -1,0 +1,72 @@
+"""Check the finished video against the story plan. Works for every renderer.
+
+  python3 verify.py final.mp4 --story story.json [--voice voice_only.wav] [--size 1080x1920]
+
+- listens to the video again and compares every planned word, above all the last word of each beat (chopped words)
+- finds the flashes that are really in the picture and compares them with the planned effects (2 frames)
+- length, size, loudness, peak, black or frozen picture, payoff and ending
+- writes <video>.half.jpg (a picture every half second, green frame = planned effect): LOOK at it
+FIX lines must be solved. LOOK lines need your eyes."""
+import argparse, os, re, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+os.environ.setdefault('OPENCV_LOG_LEVEL', 'ERROR')
+import numpy as np
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import cce, measure
+from check import compare, loudness, norm, same
+
+
+def spoken(beats):
+    W = []
+    for i, b in enumerate(beats):
+        t = re.sub(r'\([^)]*\)|\[[^\]]*\]', ' ', str(b.get('words', ''))); q = [w for w in re.findall(r"[A-Za-z0-9$%']+", t.replace('’', "'")) if norm(w)]
+        W += [dict(w=w, beat=i, last=k == len(q) - 1, first=k == 0, t0=b['t'][0], t1=b['t'][1]) for k, w in enumerate(q)]
+    return W
+
+
+def words(video, voice, beats):
+    want = spoken(beats)
+    if not want: return [], [], [], '(no words planned)'
+    src = voice or video; x = cce.pcm(src); heard = cce.transcribe(x); miss = dict(compare(want, heard))
+    if miss:      # songs and sounds hide words: listen again without the music, and to the place itself
+        y = x if voice else cce.vocals(src, 0, len(x) / cce.SR); h2 = cce.transcribe(y); miss = {i: v for i, v in miss.items() if i in dict(compare(want, h2))}
+        for i in list(miss):
+            w = want[i]; a, b = max(0, w['t0'] - .3), w['t1'] + .5; z = y[int(a * cce.SR):int(b * cce.SR)]; t = [norm(q['w']) for q in cce._decode(z, 'en')] + [norm(q) for q in cce.second_opinion(z).split()]
+            if any(same(norm(w['w']), q) for q in t): miss.pop(i)
+    FIX, LOOK, OK = [], [], []
+    for i in sorted(miss):
+        w = want[i]; line = f'"{w["w"]}" (beat {w["beat"]}, {w["t0"]:.1f} to {w["t1"]:.1f} s)'
+        if w['last']: FIX.append(f'the last word of the beat is not heard: {line}. Chopped? Look at the sound there')
+        elif w['first']: FIX.append(f'the first word of the beat is not heard: {line}')
+        else: LOOK.append(f'word not understood: {line}')
+    if len(miss) > .25 * len(want): FIX.append(f'{len(miss)} of {len(want)} planned words are not heard: is the song too loud?')
+    OK.append(f'{len(want) - len(miss)} of {len(want)} planned words are heard'); return FIX, LOOK, OK, ' '.join(q['w'] for q in heard)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('video'); ap.add_argument('--story', required=True); ap.add_argument('--voice'); ap.add_argument('--size', default='1080x1920'); a = ap.parse_args()
+    d = cce.jload(a.story); m = cce.probe(a.video); dur = m['duration']; F, K, O = [], [], []; B = d['beats']; pt = float(d['payoff']['t'])
+    with ThreadPoolExecutor(3) as ex: w, P, L = ex.submit(words, a.video, a.voice, B), ex.submit(measure.picture, a.video, m['w'], m['h']), ex.submit(loudness, a.video)
+    f, k, o, heard = w.result(); P = P.result(); I, TP = L.result(); F += f; K += k; O += o
+    if f'{m["w"]}x{m["h"]}' != a.size: F.append(f'size {m["w"]}x{m["h"]}, should be {a.size}')
+    lim = d.get('limits') or [15, 25]; plan = float(B[-1]['t'][1]); (O if lim[0] - .05 <= dur <= lim[1] + .05 or d.get('len_ok') else F).append(f'{dur:.1f} s long, {m["w"]}x{m["h"]}, {m["fps"]:g} fps')
+    if abs(dur - plan) > .6: K.append(f'the plan says {plan:.1f} s, the video is {dur:.1f} s: update the plan or check what is missing')
+    (O if -16 <= I <= -11.5 else F).append(f'loudness {I:.1f} LUFS'); (O if TP <= -.8 else F).append(f'peak {TP:.1f} dB' + ('' if TP <= -.8 else ', must stay under -1 dB'))
+    ev = [(t, e) for t, e in P['events'] if 'flash' in e]; pl = [e for e in d.get('effects', []) if 'flash' in str(e.get('what', '')).lower()]
+    for e in pl:
+        g = min((abs(t - e['t']) for t, _ in ev), default=9); n = f'{e["what"]} planned at {e["t"]} s ({e.get("on")})'
+        if g > .35: K.append(f'{n}: no flash found there, look at the picture')
+        elif g > .1: K.append(f'{n}: found {g * 1000:.0f} ms away, should be on the same frame')
+        else: O.append(f'{n}: on time')
+    for t, e in ev:
+        if min((abs(t - q['t']) for q in d.get('effects', [])), default=9) > .4: K.append(f'{e} at {t} s is not in the plan (part of the footage, or an effect without a reason?)')
+    r = subprocess.run(['ffmpeg', '-nostdin', '-hide_banner', '-i', a.video, '-vf', 'blackdetect=d=0.08:pix_th=0.06,freezedetect=n=0.0005:d=1.2', '-an', '-f', 'null', '-'], capture_output=True).stderr.decode(errors='ignore')
+    for q in re.findall(r'black_start:([\d.]+) black_end:([\d.]+)', r): F.append(f'black picture {q[0]} to {q[1]} s')
+    fz = re.findall(r'freeze_start: ([\d.]+)', r); [K.append(f'the picture stands still from {float(q):.1f} s: wanted?') for q in fz]
+    if dur - pt > 6: F.append(f'{dur - pt:.1f} s after the payoff, that is too long')
+    else: O.append(f'payoff at {pt:.1f} s ({pt / dur:.0%}), out {dur - pt:.1f} s later')
+    out = os.path.splitext(a.video)[0] + '.half.jpg'; n = measure.sheet(a.video, out, dur, m['w'], m['h'], marks=[e['t'] for e in d.get('effects', [])])
+    print(f'{"NOT READY" if F else "PASSED"}: {a.video}\n'); [print('FIX  ', x) for x in F]; [print('LOOK ', x) for x in K]; [print('ok   ', x) for x in O]; print(f'\nheard: {heard}\n\nNow look at {out} ({n} pictures): framing, captions off the face, effects on the right frame, last picture.'); sys.exit(1 if F else 0)
+
+
+if __name__ == '__main__': main()

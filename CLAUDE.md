@@ -51,7 +51,7 @@ camp.py, byb.py and the Streamer Half script measure every cut and refuse to ren
 
 ## Anti duplicate (ALWAYS, user 2026-12-25, guide = whop ai v2 > AVOID DUPE VIEWJAIL)
 - Every video: Night View filter, dynamic zooms that follow the speaker, 1 or 2 fitting pop-ups, a song not used in the same set, no repeated editing pattern.
-- **Mirror SELECTED cuts, never the whole video**, only from cut to cut and never where text, signs, logos, directions or demonstrations are seen: `setup(name, PIECES, mirror=(2,))` in flow.py, `"mirror": [2]` inside `top` / `bottom` in Streamer Half.
+- PAUSED since 2026-12-27 until the user decides: YouTube's spam policy now names "mirrored horizontally to avoid detection" (answer/2801973), so new videos are not mirrored. Old rule: **Mirror SELECTED cuts, never the whole video**, only from cut to cut and never where text, signs, logos, directions or demonstrations are seen: `setup(name, PIECES, mirror=(2,))` in flow.py, `"mirror": [2]` inside `top` / `bottom` in Streamer Half.
 - A known moment is only used again when the user asks for it: new story, new order, new crops. Fixed label at the top: `dict(k='track', seg=, text='*pay the ref*', at=(540, 95), keys=[(t0,0,0),(t1,0,0)])`.
 
 ## Flashes + SFX placement (ALWAYS, every edit, user 2026-12-20)
@@ -61,12 +61,12 @@ every flash gets an SFX, vary the SFX. (The caption colour does not follow the f
 The EFFECT itself stays the user's CapCut replicas (green/red Colour Flash, Camera Flash = the white/scene-jump flash).
 Note: `scripts/check_flash_sfx.py` misses our CapCut flashes (80% opacity png, below its detection threshold); check by eye.
 
-## Clip selection, story and cut points (ALWAYS, every Short / BYB / clipping campaign, user 2026-12-25: "use new skill")
-Follow `.claude/skills/campaign-clip-editor/SKILL.md` steps 1 to 6 (it replaced funny-shorts-clip-selection): `scripts/analyze.py` on all footage, read every `story.md` and sheet,
-payoff first, candidate cards + 3 gates + head-to-head, contract / 3 openings / beats / context ledger, `plan.json` with WORD numbers, `cut.py`, stranger test. `bash scripts/setup.sh` once per machine.
-Its steps 7 and 8 (own look, render.py) are NOT used: hand the cuts over with `export_style.py --style plain` (or `streamer_half`) to camp.py / byb.py / the Streamer Half script, so the look, flashes, captions,
-pop-ups, 0.25 s break + camera flash (clean-cuts), 1.05x and 15 to 25 s of this file stay. If the two disagree, this file wins. After the render: `check.py VIDEO --cuts cuts.json`.
-Keep `campaigns/clip-log.csv` (one row per delivered clip) up to date.
+## Clip selection, story, plan and effects (ALWAYS, every Short / BYB / clipping campaign, since 2026-12-27)
+Follow `.claude/skills/human-clip-mastery/SKILL.md` (built from the user's MISSION.md, 120 studied Shorts, `research/findings.md`). It replaced campaign-clip-editor and funny-shorts-clip-selection for choosing and planning:
+read everything (`analyze.py`, `scan.py`) -> context cards (`card.py`) -> 10+ candidates, points, pair duels "which one would I send to a friend" (`pick.py`) -> story plan with premise X BUT Y SO Z, 3 angles, questions, 3 swipe spots, what we add (`story.py check`)
+-> **post the idea in chat first (`story.py post story.json PLAN.md`), then edit right away without waiting** -> effects only from the trigger table with a reason -> `verify.py` + blind viewer test (`blind.py`) -> results log.
+Cutting and look stay with this repo: camp.py / byb.py / the Streamer Half script, `clean-cuts` (0.25 s break, camera flash), 1.05x and 15 to 25 s. If the two disagree, this file wins.
+Keep `campaigns/clip-log.csv` (one row per delivered clip) and `campaigns/results.csv` (`results.py`) up to date.
 **Never the same moment twice:** `python3 handoff/tools/is_used.py "words that are said"` for every candidate before the plan (set 5 video 06 was a repeat, NicoIsCold forbids it).
 
 ## Rate BEFORE editing (ALWAYS, user 2026-12-21) - one linear workflow, no takebacks / reruns
