@@ -63,31 +63,31 @@
   {
    "t": [
     6.77,
-    10.26
+    9.42
    ],
    "role": "setup",
    "join": "so",
-   "what": "The lucky name: Obi-Wan Kenobi.",
+   "what": "The lucky name: Obi-Wan Kenobi. Label: username of the winner.",
    "question": "What is inside the box?",
    "new": "the winner",
-   "words": "two... and that's going to OBI-WAN KENOBI!"
+   "words": "and that's going to OBI-WAN KENOBI!"
   },
   {
    "t": [
-    10.26,
-    13.48
+    9.42,
+    12.65
    ],
    "role": "build",
    "join": "but",
-   "what": "He holds a card back: \"we have a papa for free for actually no reason\". Label: papa = only 1 in the world.",
+   "what": "He holds a card back: \"we have a papa for free for actually no reason\". Labels: opening Obi-Wan's box, papa = only 1 in the world.",
    "question": "Which card can it be?",
    "new": "it is a one of one",
    "words": "we have a PAPA for FREE for actually NO REASON!"
   },
   {
    "t": [
-    13.48,
-    16.1
+    12.65,
+    15.26
    ],
    "role": "build",
    "join": "so",
@@ -98,8 +98,8 @@
   },
   {
    "t": [
-    16.1,
-    18.81
+    15.26,
+    17.97
    ],
    "role": "payoff",
    "join": "so",
@@ -110,20 +110,20 @@
   },
   {
    "t": [
-    18.81,
-    21.49
+    17.97,
+    20.65
    ],
    "role": "reaction",
    "join": "so",
-   "what": "\"Feel the burn! I got eczema!\"",
+   "what": "\"Feel the burn! I got eczema!\" Label: Obi-Wan gets it for free.",
    "question": "",
-   "new": "a stupid joke with the name",
+   "new": "the stranger owns it now",
    "words": "FEEL the BURN! i got ECZEMA!"
   }
  ],
  "first_words": "\"whoever lands on this is getting a FREE $1,850\"",
  "payoff": {
-  "t": 16.12,
+  "t": 15.28,
   "what": "the free box had a card that exists only once",
   "words": "(shown) Chase Burns, 1 of 1"
  },
@@ -134,19 +134,19 @@
    "fix": "the title and the price keep the question open, his \"who cares\" ends it"
   },
   {
-   "t": 10.4,
+   "t": 9.56,
    "why": "nobody knows what a papa is",
    "fix": "label on the word: only 1 in the world"
   },
   {
-   "t": 14.24,
+   "t": 13.4,
    "why": "only two cards in the picture",
    "fix": "the break of the song and a slow push-in, 2.6 s long"
   }
  ],
  "alone": [
   {
-   "t": 14.71,
+   "t": 13.87,
    "what": "the slow reveal",
    "why": "no effect before the drop makes the card bigger"
   }
@@ -177,7 +177,7 @@
    "reason": "shows that time has passed"
   },
   {
-   "t": 10.26,
+   "t": 9.42,
    "what": "camera flash",
    "sound": "shutter",
    "trigger": "cut",
@@ -186,7 +186,7 @@
    "same_result": "owner rule: every change of scene gets the camera flash"
   },
   {
-   "t": 16.12,
+   "t": 15.28,
    "what": "green flash",
    "sound": "ding sfx",
    "trigger": "object",

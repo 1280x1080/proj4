@@ -8,7 +8,7 @@ PIECES = [
     piece('dn', [(24.05, 'ride it,'), (24.38, 'COWBOY!')], [(0, Q(560), 0), (22.5, Q(480), .5), (24.4, Q(640), .5)], s0=21.95, s1=25.8)]
 T, SEGS = setup('dn', PIECES)
 KSRC = SRC = '/dev/shm/k/dn.mkv'; WORDS = D + 'dn.json'; SPD, PITCH = 1.05, 1.05; SWOOSH = True; SEED = 71
-TITLE = ['This is what ^20 ^CASES of', '*NOTHING do to a man {1f480}']; GRADE = dict(c=1.0, s=1.0, warm=0.0, g=1.05); EXTRA_CAPS = []
+TITLE = ['He got *NOTHING in ^20 ^CASES', 'then he pulled ^THIS {1f480}']; GRADE = dict(c=1.0, s=1.0, warm=0.0, g=1.05); EXTRA_CAPS = []
 MUSIC = ('joyful - chess (slowed).mp3', 2.0, -9)   # the dancing rat beat, start 0:02 (owner)
 JUMPS = (2,); CUT_OK = {0: 'the yell ends at 21.6, measured. After it only shoes and room', 2: 'his scream after NO belongs to the moment, no words', 3: 'dance noises, no words'}
 YEL = (251, 255, 0)
@@ -17,7 +17,7 @@ def events(et):
     lab = lambda seg, text, y, a, b, **k: dict(k='track', seg=seg, text=text, at=(540, y), keys=[(a, 0, 0), (b, 0, 0)], **k)
     return [
         dict(k='sfx', f='akward sfx.mp3', t=0.0, start=True), dict(k='riser', t=c(1)), dict(k='cflash', t=c(1)),
-        dict(k='ipop', img='curry 1 percent shot.jpeg', t=t(1, 11.85), sfx='bell-miss.mp3', rel=-6.0),
+        lab(1, '*moments earlier*', 95, SEGS[1]['s0'], T(1, 8.75)),
         dict(k='flash', c='green', t=t(2, 15.10), sfx='ding sfx.mp3', rel=-2.0),
         lab(2, '*signed Victor Wembanyama*', 905, T(2, 15.95), SEGS[2]['s1']), lab(2, '*only 5 in the world*', 985, T(2, 16.25), SEGS[2]['s1'], c=YEL),
-        dict(k='cflash', t=c(3))]
+        dict(k='cflash', t=c(3)), dict(k='ipop', img='squid game celebration.jpeg', t=t(3, 24.80), sfx='anime-wow-sound-effect.mp3', rel=-1.0, sdur=0.9)]

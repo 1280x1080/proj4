@@ -58,6 +58,9 @@ line  | YELLOW  LINE  2  :'( |   title line 2 starts just below the cut line
 
 - Top is always the person the title is about.
 - In layout A, both halves can come from one recording (facecam corner + game).
+- **Who talks must be clear without sound** (blind viewers 2026-12-27: "who is saying which line?"): the word stands in the half of the speaker (`caption_y` top, `caption_y_low` bottom), and each person gets a name label (`labels`, top y 88, bottom y 1540) for the first 1.5 s.
+- **Show the game when they talk about it.** The bottom half does not have to stay on one facecam: while the top person talks about something in the game, the bottom shows the game, then it goes back to the friend for the answer. Build it once with ffmpeg as one bottom file with the same clock (`campaigns/dec30_set10/specs/half/make.py`).
+- Three people in the call: the one with the punchline is seen, from that person's own recording. Check who really talks: voice pitch (a man about 110 to 150 Hz, a woman about 180 to 280 Hz), loudness of the line in every recording, lips.
 - If the caption would cover a mouth or important game text, move `caption_y`. Keep the caption at least 25 px away from the title.
 
 ## 4. Make the video, step by step
@@ -348,6 +351,7 @@ Story: Sydeon catches John with a gun in murder mystery. The round starts, Sydeo
 | `audio` | `"top"` (normal) or `"bottom"`: whose sound is used |
 | `segments` | `[start, end]` or `[start, end, voice_off]` in the order they play. The first one is the hook |
 | `camera_flash`, `jumps` | numbers of the segments that start with a camera flash (a change) / with a plain cut (same talk). Segment 1 gets riser + flash by itself |
+| `caption_y_low` | caption position for the person in the BOTTOM half (1118 with split 960). In the words file such a word gets a 4th value: `[5.25, 5.31, "I", "low"]`. So every word stands in the half of the person who says it |
 | `hook_flash` | `false` = the video starts with the story itself and the first cut is the same talk: no riser and no flash on segment 1 (put 1 into `jumps`) |
 | `labels` | `[{"seg": 2, "from": 11.0, "to": 13.3, "text": "*ALT + F4 closes the game*", "y": 88}]` short fixed text for one missing fact or a time jump ("*19 minutes later*"), at most about 28 letters. At the top (`y` 88): the bottom is covered by the Shorts title and buttons |
 | `zooms` | `half`, `from`, `to`, `crop` |
@@ -451,13 +455,13 @@ def captions():
     o = []; last = []; rng = random.Random(SP.get('seed', 7)); wd = json.load(open(asset(SP['words'])))
     for i, (a, b) in enumerate(SEG):
         ws = [w for w in wd if w[0] >= a - .02 and w[0] < (VEND[i] or b) - .05]
-        for j, (s, e, txt) in enumerate(ws):
+        for j, (s, e, txt, *low) in enumerate(ws):                                 # 4th value "low" = the person in the bottom half says it: the word stands there (caption_y_low)
             t0 = out(max(s, a), i); nx = out(ws[j + 1][0], i) if j + 1 < len(ws) else out(b, i); t1 = min(out(min(e, b), i) + .14, nx)
             if nx - t0 > .85: t1 = min(t1, t0 + .67)
             txt = clean(txt)
             if not txt: continue
             c = rng.choice([c for c in CAPC if not (len(last) > 1 and last[-1] == last[-2] == c)]); last.append(c)
-            o.append((t0, max(t1, t0 + .11), txt, c))
+            o.append((t0, max(t1, t0 + .11), txt, c, SP.get('caption_y_low', 1118) if low and low[0] else SP['caption_y']))
     return o
 def labels():
     """spec "labels": [{"seg": 1, "from": 20.0, "to": 21.4, "text": "*19 minutes later*", "y": 1700}]  short fixed text (a time jump, one missing fact), max about 28 letters"""
@@ -543,10 +547,13 @@ class Half:
 def frame(k, top, bot):
     t = k / FPS; te = t * SPEED; i = min(int(np.searchsorted(E, te + 1e-9, 'right')) - 1, len(SEG) - 1); st = SEG[i][0] + te - E[i]
     can = np.vstack([top.get(st, t, i), bot.get(st, t, i)]); paste(can, TITLE, 0, TY)
-    for a, b, txt, col in CAPS:
-        if a <= t < b: w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS); paste(can, w, round(W / 2 - w.shape[1] / 2), round(SP['caption_y'] - w.shape[0] / 2)); break
+    for a, b, txt, col, cy in CAPS:
+        if a <= t < b: w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS); paste(can, w, round(W / 2 - w.shape[1] / 2), round(cy - w.shape[0] / 2)); break
     for a, b, txt, col, y in LABS:
-        if a <= t < b: w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS); paste(can, w, round(W / 2 - w.shape[1] / 2), round(y - w.shape[0] / 2))
+        if a <= t < b:
+            w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS)
+            if w.shape[1] > W - 20: w = cv2.resize(w, (W - 20, round(w.shape[0] * (W - 20) / w.shape[1])), interpolation=cv2.INTER_AREA)   # never wider than the screen
+            paste(can, w, round(W / 2 - w.shape[1] / 2), round(y - w.shape[0] / 2))
     return can
 def work(a, b, p):
     top, bot = Half('top', SPLIT), Half('bottom', H - SPLIT)

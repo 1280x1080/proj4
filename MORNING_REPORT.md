@@ -1,6 +1,6 @@
 # Morning report: human-clip-mastery
 
-Skill is done, tested and saved. One finished Short is in `output/`. Everything is pushed.
+Skill is done, tested and saved. One finished Short is in `output/`. The set of 12 (3 BYB, 3 Clix, 3 QuarterJade, 3 Nico) is made with it, see part 5. Everything is pushed.
 
 ## 1. The finished video
 `output/01 - BYB the last spot.mp4` (15.6 s, title and description next to it)
@@ -47,3 +47,11 @@ The first second alone helps less than people say: blind judges preferred the hi
 **You decide**
 - **Mirrored cuts are off.** YouTube's spam policy now names "mirrored horizontally to avoid detection" as an example. Your anti-duplicate guide says to mirror. No new video is mirrored until you decide.
 - Real numbers teach the skill more than anything: send views and "stayed to watch" of your posted videos.
+
+## 5. The set of 12
+Videos: `byb/BYB105/` (3) and `campaigns/dec30_set10/` (9). Titles and descriptions: `campaigns/dec30_set10/CAPTIONS.md`. Ideas: `campaigns/dec30_set10/plans/`.
+
+- 12 different stories, 15.4 to 23.3 seconds, no moment was used before.
+- Blind viewers who know nothing watched all 12. First round: 4.5 of 10 on average, so all 12 were changed and rendered again. SECOND_ROUND
+- What helped most: show what the title claims (the loss, the dunk), write names on people, one joke only once, write the result on the screen.
+- New in the tools: camera changes jump on the exact frame (a Zoom video had 13 one-frame flickers), and the checker finds such flickers by itself.

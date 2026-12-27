@@ -1,0 +1,186 @@
+{
+ "out": "f4.mp4",
+ "assets": [
+  "/tmp/claude-0/s/873993270388/scratchpad/res/fonts",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/sfx",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/songs",
+  "/tmp/claude-0/s/873993270388/scratchpad/camp10/emoji",
+  "/tmp/claude-0/s/873993270388/scratchpad/ipop",
+  "/home/user/proj4/anims/capcut_nightview_sharpen",
+  "/home/user/proj4/anims/capcut_popup_punch",
+  "/home/user/proj4/.claude/skills/clean-cuts/scripts",
+  "/tmp/claude-0/s/601448848441/scratchpad/dec30/half/f4"
+ ],
+ "split": 960,
+ "caption_y": 835,
+ "top": {
+  "file": "f4_s.mkv",
+  "crop": [
+   8,
+   7,
+   350,
+   311
+  ],
+  "light": 1.25
+ },
+ "bottom": {
+  "file": "f4_b.mkv",
+  "crop": [
+   0,
+   0,
+   1080,
+   960
+  ],
+  "light": 1.0
+ },
+ "segments": [
+  [
+   1.35,
+   3.09,
+   null
+  ],
+  [
+   5.19,
+   8.459,
+   null
+  ],
+  [
+   10.91,
+   13.105,
+   12.82
+  ],
+  [
+   15.81,
+   17.745,
+   17.46
+  ],
+  [
+   23.46,
+   31.72,
+   null
+  ],
+  [
+   35.04,
+   37.35,
+   null
+  ]
+ ],
+ "words": "words.json",
+ "title": [
+  "%Sydeon asked for help",
+  "QuarterJade said ^ALT ^+ ^F4 {1f480}"
+ ],
+ "seed": 71,
+ "music": {
+  "file": "james doakes dexter meme [kIte0CuJZ5E] start from 0.00.mp3",
+  "start": 0,
+  "level": -11
+ },
+ "opening_sfx": "akward sfx.mp3",
+ "hook_flash": false,
+ "camera_flash": [
+  4
+ ],
+ "jumps": [
+  1,
+  2,
+  3,
+  5
+ ],
+ "labels": [
+  {
+   "seg": 0,
+   "text": "*Sydeon*",
+   "y": 88,
+   "from": 1.4,
+   "to": 3.0
+  },
+  {
+   "seg": 1,
+   "text": "*QuarterJade*",
+   "y": 1540,
+   "from": 5.25,
+   "to": 7.0
+  },
+  {
+   "seg": 2,
+   "text": "*ALT + F4 closes the game*",
+   "y": 88,
+   "from": 10.9,
+   "to": 12.6
+  },
+  {
+   "seg": 4,
+   "text": "*19 minutes later*",
+   "y": 88,
+   "from": 23.0,
+   "to": 24.9
+  },
+  {
+   "seg": 5,
+   "text": "*new victim unlocked*",
+   "y": 1540,
+   "from": 35.0,
+   "to": 37.3
+  }
+ ],
+ "zooms": [
+  {
+   "half": "bottom",
+   "to": 12.2,
+   "crop": [
+    54,
+    6,
+    886,
+    788
+   ],
+   "from": 10.95
+  },
+  {
+   "half": "top",
+   "to": 17.1,
+   "crop": [
+    6,
+    28,
+    287,
+    255
+   ],
+   "from": 15.9
+  },
+  {
+   "half": "top",
+   "to": 37.2,
+   "crop": [
+    8,
+    14,
+    287,
+    255
+   ],
+   "from": 35.5
+  }
+ ],
+ "events": [
+  {
+   "at": 11.02,
+   "seg": 2,
+   "flash": "red",
+   "sfx": "metal-gear-solid-alert-sound-effect.mp3",
+   "level": -3
+  },
+  {
+   "at": 16.45,
+   "seg": 3,
+   "flash": "purple",
+   "sfx": "bell-miss.mp3",
+   "level": -5
+  },
+  {
+   "at": 30.45,
+   "seg": 4,
+   "popup": "speed try not to laugh.jpeg",
+   "half": "bottom",
+   "sfx": "kaching-sound-fx.mp3",
+   "level": -5
+  }
+ ]
+}

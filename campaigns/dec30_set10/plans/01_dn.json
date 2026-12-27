@@ -8,8 +8,8 @@
  ],
  "len_ok": "",
  "title": [
-  "This is what 20 CASES of",
-  "NOTHING do to a man"
+  "He got NOTHING in 20 CASES",
+  "then he pulled THIS"
  ],
  "broll": [],
  "premise": "A breaker opened 20 cases and found nothing big, BUT the 21st gives him a signed Victor Wembanyama that only 5 people can own, SO a grown man turns into a dinosaur.",
@@ -35,7 +35,7 @@
  "picked": 0,
  "picked_why": "Every card channel starts with a scream. A grown man who says he is a dinosaur makes everybody ask why, also people who know nothing about cards.",
  "first_frame": "man in a hat with wide arms, close",
- "on_mute": "a man goes crazy, and the title says 20 cases of nothing did this",
+ "on_mute": "a man goes crazy, the title says he got nothing in 20 cases and then pulled something",
  "why_stop": "A grown man says that he feels like a dinosaur.",
  "why_stay": "The card is only shown from the back until second 10. First we hear that 20 cases were empty, so the next card matters.",
  "adds": "The original starts with the talk and shows the dance at the end. We start with the strange behaviour, give the reason second (20 empty cases) and say what the card is and how rare, so somebody without card knowledge gets it.",
@@ -67,7 +67,7 @@
    ],
    "role": "setup",
    "join": "so",
-   "what": "Camera flash back in time. He tells chat that 20 cases brought nothing big. Pop-up: the 1 percent shot.",
+   "what": "Camera flash back in time (label: moments earlier). He tells chat that 20 cases brought nothing big.",
    "question": "Does the next one bring something?",
    "new": "20 cases without one big card",
    "words": "boys and girls, we have NOT had a sweat of a card like this caliber. not ONE. in 20 CASES."
@@ -119,7 +119,7 @@
   {
    "t": 3.39,
    "why": "the dance stops and he only talks",
-   "fix": "his words give the stake at once: 20 cases and nothing, pop-up on \"20\""
+   "fix": "his words give the stake at once: 20 cases and nothing"
   },
   {
    "t": 9.21,
@@ -157,14 +157,6 @@
    "reason": "shows that we go back to how it started"
   },
   {
-   "t": 7.63,
-   "what": "pop-up curry 1 percent shot",
-   "sound": "bell-miss",
-   "trigger": "words",
-   "on": "the word \"20\" cases",
-   "reason": "the 1 percent shot = the chance is tiny"
-  },
-  {
    "t": 10.26,
    "what": "green flash",
    "sound": "ding sfx",
@@ -179,6 +171,14 @@
    "trigger": "cut",
    "on": "from the table to the dancing man",
    "reason": "new scene: the hook is explained now"
+  },
+  {
+   "t": 14.97,
+   "what": "pop-up squid game celebration",
+   "sound": "anime-wow-sound-effect",
+   "trigger": "words",
+   "on": "\"COWBOY\"",
+   "reason": "everybody celebrates like crazy"
   }
  ]
 }

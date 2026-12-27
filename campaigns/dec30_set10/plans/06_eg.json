@@ -1,7 +1,7 @@
 {
  "name": "06 Clix: no ego",
  "campaign": "Clix x Buffalo Wild Wings",
- "source": "Clix stream 0:59:27 to 1:00:09",
+ "source": "Clix stream 0:55:36 and 0:59:27 to 1:00:09",
  "limits": [
   15,
   25
@@ -9,7 +9,7 @@
  "len_ok": "",
  "title": [
   "Clix lost to a 42 YEAR OLD",
-  "then said he has NO EGO"
+  "so he told him WHO HE IS"
  ],
  "broll": [],
  "premise": "Clix just lost to a 42 year old and says he has no ego, BUT in the next sentence he is the best player in the world, SO he calls it statistics.",
@@ -18,8 +18,8 @@
  "angles": [
   {
    "angle": "loss",
-   "hook": "\"I'm not gonna lie, I just got COOKED\"",
-   "pattern": "admits a loss"
+   "hook": "the ball goes through the legs of Clix, then \"I just got COOKED\"",
+   "pattern": "loss first, then he admits it"
   },
   {
    "angle": "claim",
@@ -33,12 +33,12 @@
   }
  ],
  "picked": 0,
- "picked_why": "First he is humble, so the ego afterwards is a turn. The claim alone would only be bragging.",
- "first_frame": "The Professor and Clix on the floor of the court",
- "on_mute": "the title says he lost to a 42 year old",
- "why_stop": "A famous player says that he got cooked.",
+ "picked_why": "The loss must be seen, a blind viewer waited for it. First he is humble, so the ego afterwards is a turn. The claim alone would only be bragging.",
+ "first_frame": "the Professor and Clix face to face, name labels",
+ "on_mute": "a man plays the ball through the legs of another one, label: 42 years old",
+ "why_stop": "A streamer gets fooled by a 42 year old.",
  "why_stay": "We wait how he saves his pride, and it gets worse with every sentence.",
- "adds": "The loss and the speech are 20 seconds apart in the stream. Next to each other they are one joke: cooked, then no ego, then best in the world. The label says who beat him and how old he is.",
+ "adds": "The loss and the speech are 20 seconds apart in the stream. Next to each other they are one joke: cooked, then no ego, then best in the world. We show the loss itself first (it is 4 minutes before the talk).",
  "quote": "No ego. I am the best player in the world",
  "send_to": "I would send this to the friend who is never bragging, only facts",
  "music": {
@@ -51,43 +51,55 @@
   {
    "t": [
     0.0,
-    2.43
+    1.9
    ],
    "role": "hook",
    "join": "start",
-   "what": "He admits that he got cooked.",
-   "question": "By whom?",
-   "new": "he lost",
+   "what": "The loss: the Professor plays the ball through the legs of Clix and walks around him. Labels: Clix, 42 years old, through the legs.",
+   "question": "Does he admit it?",
+   "new": "he loses against an older man",
+   "words": ""
+  },
+  {
+   "t": [
+    1.9,
+    4.34
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Camera flash: he admits that he got cooked.",
+   "question": "And his ego?",
+   "new": "he admits it",
    "words": "I'm not gonna LIE, I just got COOKED."
   },
   {
    "t": [
-    2.43,
-    6.62
+    4.34,
+    8.53
    ],
-   "role": "setup",
-   "join": "so",
-   "what": "He introduces himself to the 42 year old Professor: professional Fortnite player.",
+   "role": "build",
+   "join": "but",
+   "what": "He introduces himself to the Professor: professional Fortnite player.",
    "question": "Is he any good at that?",
-   "new": "who beat him, and what his real job is",
+   "new": "what his real job is",
    "words": "well hey, I'm gonna INTRODUCE myself. I'm a PROFESSIONAL FORTNITE player."
   },
   {
    "t": [
-    6.62,
-    11.81
+    8.53,
+    11.52
    ],
    "role": "build",
-   "join": "but",
+   "join": "so",
    "what": "Every championship since he was 13. \"Really?\"",
    "question": "Is he bragging now?",
    "new": "he won everything since he was 13",
-   "words": "I've been doing this since I was like 13. every SINGLE CHAMPIONSHIP I've won ever since I was 13. REALLY? yeah."
+   "words": "every SINGLE CHAMPIONSHIP I've won ever since I was 13. REALLY? yeah."
   },
   {
    "t": [
-    11.81,
-    13.53
+    11.52,
+    13.25
    ],
    "role": "build",
    "join": "so",
@@ -98,8 +110,8 @@
   },
   {
    "t": [
-    13.53,
-    14.39
+    13.25,
+    14.1
    ],
    "role": "payoff",
    "join": "but",
@@ -110,8 +122,8 @@
   },
   {
    "t": [
-    14.39,
-    18.73
+    14.1,
+    18.44
    ],
    "role": "reaction",
    "join": "so",
@@ -121,32 +133,32 @@
    "words": "not even on some EGO sh*t. just on some like STATISTICS. FACTS. like, FACTS."
   }
  ],
- "first_words": "\"I'm not gonna LIE, I just got COOKED.\"",
+ "first_words": "\"I'm not gonna\"",
  "payoff": {
-  "t": 14.26,
+  "t": 13.97,
   "what": "\"no ego\" is followed by \"I am the best player in the world\"",
   "words": "\"I am the BEST PLAYER in the WORLD\""
  },
  "swipe": [
   {
-   "t": 2.93,
+   "t": 4.83,
    "why": "he only introduces himself",
-   "fix": "label: the man who beat him is 42"
+   "fix": "label: this is the man who beat him"
   },
   {
-   "t": 7.36,
+   "t": 7.07,
    "why": "he counts what he won",
    "fix": "green flash on \"championship\", then \"really?\""
   },
   {
-   "t": 14.96,
+   "t": 14.68,
    "why": "the claim is out",
    "fix": "he defends it with statistics, pop-up on the last \"facts\""
   }
  ],
  "alone": [
   {
-   "t": 13.26,
+   "t": 12.97,
    "what": "the Professor says \"wow\"",
    "why": "his dry wow is the reaction"
   }
@@ -158,10 +170,18 @@
    "sound": "ding sfx",
    "trigger": "story",
    "on": "video starts",
-   "reason": "house opening, ding on the confession"
+   "reason": "house opening, ding on the ball"
   },
   {
-   "t": 1.08,
+   "t": 1.9,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "from the game to the talk after it",
+   "reason": "shows that this is after the game"
+  },
+  {
+   "t": 2.98,
    "what": "red flash",
    "sound": "fahhh sfx",
    "trigger": "words",
@@ -169,7 +189,7 @@
    "reason": "he admits the loss"
   },
   {
-   "t": 9.45,
+   "t": 9.17,
    "what": "green flash",
    "sound": "kaching-sound-fx",
    "trigger": "words",
@@ -177,7 +197,7 @@
    "reason": "these wins are real"
   },
   {
-   "t": 12.68,
+   "t": 12.39,
    "what": "sound only: impostor-sus",
    "sound": "impostor-sus",
    "trigger": "words",
@@ -185,7 +205,7 @@
    "reason": "nobody believes this sentence"
   },
   {
-   "t": 14.26,
+   "t": 13.97,
    "what": "green flash",
    "sound": "anime-wow-sound-effect",
    "trigger": "words",
@@ -193,7 +213,7 @@
    "reason": "the biggest claim there is"
   },
   {
-   "t": 17.68,
+   "t": 17.39,
    "what": "pop-up an iq too high",
    "sound": "vine-boom",
    "trigger": "words",

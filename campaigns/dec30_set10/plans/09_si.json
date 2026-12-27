@@ -9,10 +9,10 @@
  "len_ok": "",
  "title": [
   "Sydeon's 39 YEAR OLD sister",
-  "woke up at 6 A.M. for BRAINROT"
+  "got RICH in BRAINROT"
  ],
  "broll": [],
- "premise": "QuarterJade asks how much money Sydeon's sister makes in the game, BUT the sister is 39, got up at 6 a.m. for it and logs in only to answer, SO the number is so big that nobody can read it.",
+ "premise": "Masayoshi asks how much money Sydeon's sister makes in the game, BUT the sister is 39, got up at 6 a.m. for it and logs in only to answer, SO the number is so big that nobody can read it.",
  "why_fun": "A grown-up takes a kids' game more seriously than any kid.",
  "shape": "bigger and bigger",
  "angles": [
@@ -35,10 +35,10 @@
  "picked": 0,
  "picked_why": "A simple question that opens the whole video, and the answer is the last word.",
  "first_frame": "both facecams",
- "on_mute": "the title says a 39 year old got up at 6 a.m. for brainrot",
+ "on_mute": "the title says a 39 year old got rich in brainrot",
  "why_stop": "A question everybody understands with a funny word in it.",
  "why_stay": "The answer comes in steps: 126 G, past billion, quintillions.",
- "adds": "Two talks that are 4 minutes apart become question and answer. The title tells the age, which this talk itself never says (she said it 11 minutes earlier).",
+ "adds": "Two talks that are 4 minutes apart become question and answer. The title tells the age, which this talk itself never says. The one who asks is seen in his own recording.",
  "quote": "They would wake up at 6 A.M. to hop on",
  "send_to": "I would send this to the sister who plays more than her kids",
  "music": {
@@ -55,7 +55,7 @@
    ],
    "role": "hook",
    "join": "start",
-   "what": "How much does your sister make in brainrot?",
+   "what": "Masayoshi: how much does your sister make in brainrot?",
    "question": "How much is it?",
    "new": "the question",
    "words": "wait, how much does your SISTER make in BRAINROT?"
@@ -67,7 +67,7 @@
    ],
    "role": "setup",
    "join": "so",
-   "what": "They got up at 6 a.m. to play. The title says how old the sister is: 39.",
+   "what": "They got up at 6 a.m. to play. The game is shown on the word brainrot.",
    "question": "How rich do you get like that?",
    "new": "a 39 year old who gets up at 6 for this game",
    "words": "they would WAKE UP at 6 A.M. to IMMEDIATELY hop ON. like you had to be on BRAINROT at 6 A.M."
@@ -87,7 +87,7 @@
   {
    "t": [
     11.46,
-    15.81
+    15.84
    ],
    "role": "build",
    "join": "but",
@@ -98,32 +98,32 @@
   },
   {
    "t": [
-    15.81,
-    19.56
+    15.84,
+    18.46
    ],
    "role": "build",
    "join": "so",
    "what": "\"I think that was past BILLION.\"",
    "question": "More than a billion?",
    "new": "past billion",
-   "words": "I don't even KNOW what that MEANS. I think that was past BILLION."
+   "words": "I think that was past BILLION."
   },
   {
    "t": [
-    19.56,
-    22.24
+    18.46,
+    21.14
    ],
    "role": "payoff",
    "join": "so",
-   "what": "\"Oh, it might be QUINTILLIONS.\" Pop-up: legendary.",
+   "what": "\"Oh, it might be QUINTILLIONS.\" The label shows the number with all 18 zeros, pop-up: feels the aura.",
    "question": "",
-   "new": "quintillions",
+   "new": "how big that number is",
    "words": "OH, it might be QUINTILLIONS."
   }
  ],
  "first_words": "\"wait, how much does your SISTER make in BRAINROT?\"",
  "payoff": {
-  "t": 20.73,
+  "t": 19.63,
   "what": "the number might be quintillions",
   "words": "\"it might be QUINTILLIONS\""
  },
@@ -139,9 +139,9 @@
    "fix": "loading sound, QuarterJade laughs"
   },
   {
-   "t": 17.08,
+   "t": 15.98,
    "why": "still no answer",
-   "fix": "green flash on \"billion\", then the last step"
+   "fix": "only one sentence, green flash on \"billion\", then the last step"
   }
  ],
  "alone": [
@@ -193,7 +193,7 @@
    "reason": "her head is loading"
   },
   {
-   "t": 18.57,
+   "t": 17.47,
    "what": "green flash",
    "sound": "kaching-sound-fx",
    "trigger": "words",
@@ -201,12 +201,12 @@
    "reason": "the first big number"
   },
   {
-   "t": 21.27,
-   "what": "pop-up legendary golden scar",
+   "t": 20.17,
+   "what": "pop-up feels the aura",
    "sound": "anime-wow-sound-effect",
    "trigger": "words",
    "on": "\"QUINTILLIONS\"",
-   "reason": "legendary loot, bigger than everything before"
+   "reason": "everybody holds their head"
   }
  ]
 }

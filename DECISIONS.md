@@ -17,3 +17,9 @@
 - **Which video is "the one finished Short":** the BYB test video. It counts extra, the 12 videos of the set are 12 other moments.
 - **Face finder (320 KB, MIT licence)** is no longer in the new skill folder or in the zip, because the mission says "never commit models". `setup.sh` copies or downloads it. The older skill `campaign-clip-editor` still has it, that is the user's own upload.
 - **Price in the test video ("worth $10,000+")** = the company's own title in the footage says "5-figure card". No other price was found.
+- **The set of 12:** order byb, clix, quarterjade, nico, 3 each, 12 different stories. The ideas were posted in chat first, plans are in `campaigns/dec30_set10/plans/`.
+- **Dinosaur video:** the footage exists only in 360p, also in the user's Drive. Used anyway because the moment is the best one, cleaned and scaled up.
+- **Songs with singing after 0:15:** looped the part without a voice (Ts Pmo, wtf u tryna say, Kai Cenat suspense), because the guide says only that part may be used.
+- **Second dunk in "the charge":** 2.8 s of it were b-roll in set 3. The story (the trick and the test) is new, so it is used.
+- **Three QuarterJade videos show QuarterJade in the bottom half**, also where Masayoshi's reaction was bigger: the campaign is about QuarterJade, and QuarterJade says the best line. Masayoshi is only seen when Masayoshi is the punchline.
+- **First blind round was weak (average 4.5 of 10), so all 12 were changed and rendered again** instead of sending them. That cost about 30 minutes and was worth it.

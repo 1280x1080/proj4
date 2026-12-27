@@ -8,11 +8,11 @@
  ],
  "len_ok": "",
  "title": [
-  "There's a writing group called",
-  "SHUT UP & WRITE"
+  "He thought they told him",
+  "to SHUT UP"
  ],
  "broll": [],
- "premise": "Nico hears about a program that is really called Shut Up & Write and acts insulted, BUT it is only a name and he says sorry, SO one minute later his friend tells Dorothy to shut up as if that belongs to the program.",
+ "premise": "Nico thinks somebody told them to shut up, BUT it is only the name of a writing program and he says sorry, SO one minute later his friend tells Dorothy to shut up as if that belongs to the program.",
  "why_fun": "The name gives the two trolls a permit to be rude to a nice old lady.",
  "shape": "misunderstanding, then they use it",
  "angles": [
@@ -35,7 +35,7 @@
  "picked": 0,
  "picked_why": "The misunderstanding explains the name of the group while it is already funny. Dorothy must stay a surprise.",
  "first_frame": "friend with a hood in the dark",
- "on_mute": "the title says there is a group called Shut Up & Write",
+ "on_mute": "the title says he thought they told him to shut up",
  "why_stop": "Somebody is insulted by the name of the group he joined.",
  "why_stay": "The apology is too good, so everybody waits for the next step.",
  "adds": "The name joke and the Dorothy line are a minute apart in a 48 minute video. We put them together as setup and payoff.",
@@ -87,23 +87,23 @@
   {
    "t": [
     11.62,
-    15.2
+    13.86
    ],
    "role": "build",
    "join": "but",
-   "what": "Camera flash, 1 minute later. Dorothy explains the difference.",
+   "what": "Camera flash, 1 minute later. Dorothy says that this meeting is nothing like it. Label: this is Dorothy.",
    "question": "What are they up to?",
    "new": "Dorothy, a nice lady",
-   "words": "this is NOTHING like SHUT UP and WRITE. I've done that before. kind of the OPPOSITE."
+   "words": "this is NOTHING like SHUT UP and WRITE."
   },
   {
    "t": [
-    15.2,
-    18.19
+    13.86,
+    16.85
    ],
    "role": "payoff",
    "join": "so",
-   "what": "The friend: \"DOROTHY, SHUT UP. So basically...\" Dorothy only looks, Nico hides his laugh in his hand.",
+   "what": "The friend: \"DOROTHY, SHUT UP. So basically...\" Label: now he uses it. Dorothy only looks, Nico hides his laugh in his hand.",
    "question": "",
    "new": "somebody really says it to her",
    "words": "DOROTHY, SHUT UP. so BASICALLY"
@@ -111,7 +111,7 @@
  ],
  "first_words": "\"I've done like SHUT UP and WRITE meetings before. DON'T\"",
  "payoff": {
-  "t": 15.81,
+  "t": 14.47,
   "what": "the friend tells Dorothy to shut up, and it is almost allowed",
   "words": "\"DOROTHY, SHUT UP. so BASICALLY\""
  },
@@ -124,10 +124,10 @@
   {
    "t": 12.05,
    "why": "an old lady explains something",
-   "fix": "label \"1 minute later\", music goes on, the line comes 3 seconds later"
+   "fix": "two labels, only one sentence, then the line"
   },
   {
-   "t": 16.91,
+   "t": 15.57,
    "why": "the joke is out",
    "fix": "the friend goes on with \"so basically\", pop-up while Nico holds his laugh, then out"
   }
@@ -173,7 +173,7 @@
    "reason": "shows that time has passed"
   },
   {
-   "t": 16.3,
+   "t": 14.96,
    "what": "sound only: vine-boom",
    "sound": "vine-boom",
    "trigger": "words",
@@ -181,7 +181,7 @@
    "reason": "the shock of the room"
   },
   {
-   "t": 17.34,
+   "t": 16.0,
    "what": "pop-up speed try not to laugh",
    "sound": "pop_7e9Is8L",
    "trigger": "face",

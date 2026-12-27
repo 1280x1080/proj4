@@ -55,7 +55,7 @@
    ],
    "role": "hook",
    "join": "start",
-   "what": "He asks for a double and says that people would call it rigged.",
+   "what": "He asks for a double and says that people would call it juiced. Label: juiced = rigged.",
    "question": "A double of what?",
    "new": "a prediction",
    "words": "can we get a DOUBLE? if it's a double, they gon' say it's JUICED though."
@@ -87,19 +87,19 @@
   {
    "t": [
     8.78,
-    10.37
+    10.78
    ],
    "role": "build",
    "join": "so",
-   "what": "Green flash: the same player again, this time signed.",
+   "what": "Green flash: Kon Knueppel again, this time signed. Two labels, the card stays for 1.7 s.",
    "question": "How does he take it?",
    "new": "the same player AGAIN, signed",
    "words": ""
   },
   {
    "t": [
-    10.37,
-    14.42
+    10.78,
+    13.97
    ],
    "role": "payoff",
    "join": "so",
@@ -110,8 +110,8 @@
   },
   {
    "t": [
-    14.42,
-    17.21
+    13.97,
+    16.76
    ],
    "role": "reaction",
    "join": "so",
@@ -123,7 +123,7 @@
  ],
  "first_words": "\"can we get a DOUBLE? if it's a double,\"",
  "payoff": {
-  "t": 12.35,
+  "t": 11.9,
   "what": "he falls backwards into the box with the wrappers",
   "words": "(shown) the fall"
  },
@@ -139,14 +139,14 @@
    "fix": "the song carries it, the reveal comes after 1.3 s"
   },
   {
-   "t": 14.42,
+   "t": 13.97,
    "why": "the joke is over",
    "fix": "only one sentence from him, then out"
   }
  ],
  "alone": [
   {
-   "t": 15.89,
+   "t": 15.45,
    "what": "\"that is mind-boggling\"",
    "why": "he is really speechless, no sound on top"
   }
@@ -186,7 +186,7 @@
    "reason": "the prediction comes true on this frame"
   },
   {
-   "t": 12.35,
+   "t": 11.9,
    "what": "purple flash",
    "sound": "shock sfx",
    "trigger": "sound",

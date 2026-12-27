@@ -35,6 +35,19 @@ Rules change only inside the same channel, with at least 10 videos with numbers,
 | 2026-12-27 | somebody talked under the product shot and nobody had planned it | `verify.py` now lists talking that is not in the plan |
 | 2026-12-27 | song 22 dB under the voice, silent for 10 s, only seen in the measurement | measure voice and song per second before the render, level a song with quiet parts first |
 | 2026-12-27 | "works on mute" was 93 % when the judge knew the views and 48 to 76 % when he did not | judge blind: pairs in both orders, fresh helpers, no names in the pack |
+| 2026-12-27 | set of 12, first blind round (average 4.5): "the title sells a loss I never see", "best dunker and no dunk" | what the title claims is SEEN once, 1 to 2 s, in the hook or on the word |
+| 2026-12-27 | "nothing shows that this woman is Susie", "who is Dorothy" | a name that matters gets a label on the person, the first time the face is seen |
+| 2026-12-27 | viewer believed that the trick worked, although he was dunked on again | write the result on the screen in 3 words ("dunked on AGAIN") |
+| 2026-12-27 | the same joke four times in a row, viewer left at the second one | keep the best line and at most one more |
+| 2026-12-27 | the title told the misunderstanding before it happened | the title shows the wrong idea of the person, the video solves it |
+| 2026-12-27 | "what is juiced, brainrot, G?" | one label of 2 to 5 words for a word only fans know, and a huge number is written out with all zeros |
+| 2026-12-27 | the last line came from somebody who was not in the picture | the person of the punchline must be seen: look for their own recording |
+| 2026-12-27 | one frame with the wrong crop at 13 camera changes of a Zoom video | camera changes snap to the measured jump (`cuts.snap`), `verify.py` finds one-frame flicker |
+| 2026-12-27 | the bottom camera was wrong for the best line, and later the facecam had moved | who talks: compare the loudness of the line in every recording and look at the lips. Look at every segment, not only the first |
+| 2026-12-27 | two facecams, "who is saying which line?" | words stand on the side of the speaker, names on the persons, the game is shown while they talk about it |
+| 2026-12-27 | a line was given to the wrong person in the text, it was a man's voice | before writing "X asked": voice pitch, loudness in X's own recording, lips |
+| 2026-12-27 | b-roll "dunk" was really a missed dunk, nobody had listened to the seconds after it | listen to 5 s after every b-roll shot: how did it end? |
+| 2026-12-27 | a weak story (3 of 10 twice) was polished instead of replaced, a much better one stood 60 s next to the b-roll | two weak blind rounds = take another moment. Read the 5 minutes around every good spot |
 
 ## Rules that are being watched
 

@@ -55,7 +55,7 @@
    ],
    "role": "hook",
    "join": "start",
-   "what": "She stole somebody's only brainrot, he makes $0 a second now.",
+   "what": "She stole somebody's only brainrot, he makes $0 a second now. Below: the game with the brainrots, label: brainrots make you money.",
    "question": "How does the other player take it?",
    "new": "what she did",
    "words": "I STOLE someone's ONLY BRAINROT. now he's $0 a SECOND. I feel BAD."
@@ -63,19 +63,19 @@
   {
    "t": [
     4.75,
-    10.78
+    9.86
    ],
    "role": "setup",
    "join": "so",
    "what": "Camera flash, 3 minutes later: she looks for him. \"Oh, he LEFT the server.\"",
    "question": "Did he quit because of her?",
    "new": "he is gone",
-   "words": "WAIT, wait, I STOLE from this DUDE. how... OH, he LEFT the SERVER. NO."
+   "words": "wait, I STOLE from this DUDE. how... OH, he LEFT the SERVER. NO."
   },
   {
    "t": [
-    10.78,
-    14.81
+    9.86,
+    13.78
    ],
    "role": "build",
    "join": "but",
@@ -86,20 +86,20 @@
   },
   {
    "t": [
-    14.81,
-    19.83
+    13.78,
+    16.97
    ],
    "role": "build",
    "join": "so",
-   "what": "She defends herself: he only had one, why would he go all in on one? \"I'm sorry.\"",
+   "what": "She defends herself: why would he go all in on one? Then \"I'm sorry.\"",
    "question": "Does she forgive herself?",
    "new": "excuses, then sorry",
-   "words": "NO, he only had ONE. WHY would he ALL IN on ONE? I'm SORRY."
+   "words": "WHY would he ALL IN on ONE? I'm SORRY."
   },
   {
    "t": [
-    19.83,
-    21.94
+    16.97,
+    19.08
    ],
    "role": "build",
    "join": "but",
@@ -110,8 +110,8 @@
   },
   {
    "t": [
-    21.94,
-    24.5
+    19.08,
+    21.64
    ],
    "role": "payoff",
    "join": "so",
@@ -123,7 +123,7 @@
  ],
  "first_words": "\"I STOLE someone's ONLY BRAINROT. now he's $0\"",
  "payoff": {
-  "t": 22.13,
+  "t": 19.27,
   "what": "she understands that she ruined a kid's Christmas break",
   "words": "\"I RUINED his CHRISTMAS BREAK\""
  },
@@ -131,22 +131,22 @@
   {
    "t": 1.96,
    "why": "nobody knows what $0 a second means",
-   "fix": "red flash on \"second\" and her \"I feel bad\""
+   "fix": "label says what a brainrot does, red flash on \"second\""
   },
   {
-   "t": 15.76,
+   "t": 13.78,
    "why": "she explains herself",
-   "fix": "QuarterJade laughs in the other half"
+   "fix": "only one sentence, QuarterJade laughs in the other half"
   },
   {
-   "t": 19.83,
+   "t": 16.97,
    "why": "the same feeling again",
    "fix": "pop-up, then the Christmas line right after it"
   }
  ],
  "alone": [
   {
-   "t": 18.63,
+   "t": 15.77,
    "what": "\"I'm SORRY\"",
    "why": "she means it, no sound on top"
   }
@@ -177,7 +177,7 @@
    "reason": "shows that time has passed"
   },
   {
-   "t": 8.36,
+   "t": 7.44,
    "what": "red flash",
    "sound": "windows-error-sound_9PcNR0C",
    "trigger": "words",
@@ -185,7 +185,7 @@
    "reason": "the error sound: player gone"
   },
   {
-   "t": 12.38,
+   "t": 11.46,
    "what": "purple flash",
    "sound": "slap-sound-effect-funny-memes",
    "trigger": "words",
@@ -193,7 +193,7 @@
    "reason": "a verbal slap"
   },
   {
-   "t": 20.29,
+   "t": 17.44,
    "what": "pop-up speed trying not to scream",
    "sound": "pop_7e9Is8L",
    "trigger": "face",
@@ -201,7 +201,7 @@
    "reason": "the feeling of a silent scream"
   },
   {
-   "t": 23.4,
+   "t": 20.54,
    "what": "sound only: studio-audience-awwww-sound-fx",
    "sound": "studio-audience-awwww-sound-fx",
    "trigger": "words",

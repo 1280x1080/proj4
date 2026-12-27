@@ -3,7 +3,7 @@ import sys, os; D = os.path.dirname(os.path.abspath(sys.argv[1] if sys.argv[1].e
 S = '/tmp/claude-0/s/873993270388/scratchpad'; YEL = (251, 255, 0)
 NC = (950, 480, 940); NT = (952, 370, 336); HT = (300, 362, 308); LT = (1550, 370, 336)   # mi = c22 from 2:34. NC = close-up, NT / HT / LT = tiles of Nico, the host, a lady. Burned-in *random words* at y 980: crops end above it
 PIECES = [
-    piece('mi', [(34.76, 'I'), (34.89, 'think'), (35.05, 'the'), (35.30, 'BOOK'), (35.50, 'was'), (35.62, 'LOW-KEY'), (36.23, 'MID.'), (36.56, "I'm"), (36.72, 'not'), (36.91, 'even'), (37.03, 'gonna'), (37.26, 'CAP'), (37.45, 'right'), (37.67, 'now.')], [(0, NC, 0), (36.40, LT, 0)], limit=37.99),
+    piece('mi', [(34.76, 'I'), (34.89, 'think'), (35.05, 'the'), (35.30, 'BOOK'), (35.50, 'was'), (35.62, 'LOW-KEY'), (36.23, 'MID.'), (36.56, "I'm"), (36.72, 'not'), (36.91, 'even'), (37.03, 'gonna'), (37.26, 'CAP'), (37.45, 'right'), (37.67, 'now.')], [(0, NC, 0), (36.40, (952, 368, 312), 0), (37.40, LT, 0)], limit=37.99),
     piece('mi', [(16.36, 'the'), (16.48, 'BOOK'), (16.66, 'was'), (16.80, 'SEVEN'), (17.11, 'HUSBANDS'), (17.30, 'of'), (17.55, 'EVELYN'), (17.91, 'HUGO.')], [(0, (860, 480, 940), 0)], limit=18.30),
     piece('mi', [(22.98, 'JJ,'), (23.43, 'you'), (23.51, 'want to'), (23.73, 'GO'), (23.97, 'NEXT?')], [(0, (700, 480, 940), 0), (24.117, NT, 0)], limit=24.38),
     piece('mi', [(25.50, 'well'), (25.84, 'now'), (26.14, 'looking'), (26.36, 'at the'), (26.61, 'book'), (26.92, 'from a'), (27.18, 'DIFFERENT'), (27.49, 'PERSPECTIVE'), (27.95, 'of'), (28.01, 'course'), (28.70, 'as a'), (28.89, 'RETRO'), (29.35, 'PERSPECTIVE')], [(0, NT, 0), (25.733, NC, 0), (28.117, HT, 0)], limit=29.72, s1=30.42),

@@ -38,7 +38,7 @@
  "on_mute": "the title says QuarterJade answered ALT + F4",
  "why_stop": "A normal question and a title that says the answer is a trap.",
  "why_stay": "First: does she press it? Then: F4 was real. Then the trap comes back.",
- "adds": "Two moments that are 19 minutes apart become one story: the prank, the proof, the prank again. The label explains the trap for people who don't know it.",
+ "adds": "Two moments that are 19 minutes apart become one story: the prank, the proof, the prank again. Three recordings are put together, so the next victim is seen, and labels explain the trap.",
  "quote": "Press ALT F4 and you get a BONUS",
  "send_to": "I would send this to the friend who fell for ALT F4 once",
  "music": {
@@ -55,7 +55,7 @@
    ],
    "role": "hook",
    "join": "start",
-   "what": "Sydeon asks how to pick up her pets.",
+   "what": "Sydeon asks how to pick up her pets, the game is shown below.",
    "question": "What does QuarterJade say?",
    "new": "she needs help",
    "words": "how do I pick up my PETS?"
@@ -63,31 +63,31 @@
   {
    "t": [
     1.66,
-    9.52
+    6.86
    ],
    "role": "setup",
    "join": "so",
-   "what": "QuarterJade: maybe F4? ... yeah, ALT F4. Just kidding. Label: ALT + F4 closes the game.",
+   "what": "QuarterJade: maybe F4? ... yeah, ALT F4. Just kidding. Red alarm, label: ALT + F4 closes the game.",
    "question": "Does she press it?",
    "new": "the trap",
-   "words": "I don't know. maybe you have to click the F4? F4? yeah, ALT F4. just KIDDING. literally, no, but LITERALLY F4."
+   "words": "I don't know. maybe you have to click the F4? yeah, ALT F4. just KIDDING."
   },
   {
    "t": [
-    9.52,
-    13.91
+    6.86,
+    8.7
    ],
    "role": "build",
    "join": "but",
-   "what": "\"I DON'T TRUST you.\" QuarterJade points at the button: F4 is right there.",
+   "what": "\"I DON'T TRUST you.\"",
    "question": "Is it a prank or not?",
    "new": "she does not believe anything any more",
-   "words": "I DON'T TRUST you. oh, I'm TELLING you, F4 is right there on the right. F4."
+   "words": "I DON'T TRUST you."
   },
   {
    "t": [
-    13.91,
-    18.28
+    8.7,
+    13.08
    ],
    "role": "build",
    "join": "so",
@@ -98,8 +98,8 @@
   },
   {
    "t": [
-    18.28,
-    21.78
+    13.08,
+    16.57
    ],
    "role": "payoff",
    "join": "but",
@@ -110,12 +110,12 @@
   },
   {
    "t": [
-    21.78,
-    23.98
+    16.57,
+    18.77
    ],
    "role": "reaction",
    "join": "so",
-   "what": "The next friend: \"wait, we get a bonus?\" Sydeon hides her face.",
+   "what": "Masayoshi appears: \"wait, we get a bonus?\" Label: new victim unlocked. Sydeon hides behind both hands.",
    "question": "",
    "new": "somebody bites",
    "words": "wait, we get a BONUS?"
@@ -123,7 +123,7 @@
  ],
  "first_words": "\"how do I pick up my PETS? I don't know.\"",
  "payoff": {
-  "t": 20.41,
+  "t": 15.2,
   "what": "she sells the same prank again with a bonus",
   "words": "\"...and you get a BONUS\""
  },
@@ -134,21 +134,21 @@
    "fix": "label on ALT F4 and the red alarm say that it is a trap"
   },
   {
-   "t": 12.08,
-   "why": "she explains the button",
-   "fix": "zoom on Sydeon who does not believe it"
+   "t": 7.61,
+   "why": "the prank is over",
+   "fix": "1.4 seconds, zoom on Sydeon, then the time jump"
   },
   {
-   "t": 15.0,
+   "t": 9.79,
    "why": "time jump",
    "fix": "label \"19 minutes later\" and her \"wow, that's crazy\""
   }
  ],
  "alone": [
   {
-   "t": 22.31,
-   "what": "Sydeon hides her face with both hands",
-   "why": "the real reaction, no effect on her half"
+   "t": 17.1,
+   "what": "Masayoshi falls for it, Sydeon hides behind both hands",
+   "why": "two real faces, no effect on them"
   }
  ],
  "effects": [
@@ -161,7 +161,7 @@
    "reason": "house opening, moves the eye to the first face"
   },
   {
-   "t": 6.26,
+   "t": 4.88,
    "what": "red flash",
    "sound": "metal-gear-solid-alert-sound-effect",
    "trigger": "words",
@@ -169,7 +169,7 @@
    "reason": "alarm: this closes the game"
   },
   {
-   "t": 10.13,
+   "t": 7.47,
    "what": "purple flash",
    "sound": "bell-miss",
    "trigger": "words",
@@ -177,7 +177,7 @@
    "reason": "the first try has failed"
   },
   {
-   "t": 13.91,
+   "t": 8.7,
    "what": "camera flash",
    "sound": "shutter",
    "trigger": "cut",
@@ -185,20 +185,12 @@
    "reason": "shows that time has passed"
   },
   {
-   "t": 20.41,
-   "what": "green flash",
+   "t": 15.36,
+   "what": "pop-up speed try not to laugh",
    "sound": "kaching-sound-fx",
    "trigger": "words",
-   "on": "\"BONUS\"",
-   "reason": "sounds like a prize, is a trap"
-  },
-  {
-   "t": 23.07,
-   "what": "pop-up speed try not to laugh",
-   "sound": "pop_7e9Is8L",
-   "trigger": "face",
-   "on": "QuarterJade must not laugh",
-   "reason": "she tries to keep a straight face"
+   "on": "after \"BONUS\"",
+   "reason": "sounds like a prize, and the liar must not laugh"
   }
  ]
 }

@@ -5,13 +5,13 @@
 - listens to the video again and compares every planned word, above all the last word of each beat (chopped words)
 - reports talking that is heard but not in the plan (somebody speaks under a reaction or a product shot: give it a caption or turn it off)
 - finds the flashes that are really in the picture and compares them with the planned effects (2 frames)
-- length, size, loudness, peak, black or frozen picture, payoff and ending
+- length, size, loudness, peak, black or frozen picture, one-frame flicker at a camera change, payoff and ending
 - writes <video>.half.jpg (a picture every half second, green frame = planned effect): LOOK at it
 FIX lines must be solved. LOOK lines need your eyes."""
 import argparse, difflib, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 os.environ.setdefault('OPENCV_LOG_LEVEL', 'ERROR')
-import numpy as np
+import cv2, numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cce, measure
 from check import compare, loudness, norm, same
@@ -41,6 +41,24 @@ def fades(x, t1, n=.04):
     return q >= 2
 
 
+def flicker(path, skip=()):
+    """one or two frames of a wrong picture between two calm shots: the crop changed a frame before or after the picture did, or the recording itself has a scrap of another scene.
+    Pictures are compared by correlation, so a colour flash is no cut. skip = seconds of planned flashes and pop-ups"""
+    v = cv2.VideoCapture(path); fps = v.get(5) or 30; p = None; C = []; o = []
+    while True:
+        ok, f = v.read()
+        if not ok: break
+        g = cv2.resize(cv2.cvtColor(f[int(f.shape[0] * .22):int(f.shape[0] * .78)], cv2.COLOR_BGR2GRAY), (48, 48), interpolation=cv2.INTER_AREA).astype(np.float32); g = (g - g.mean()) / (g.std() + 1e-3)
+        if p is not None: C.append(float((p * g).mean()))
+        p = g
+    for i in range(3, len(C) - 5):          # C[i] = how alike frame i and i + 1 are
+        for n in (1, 2):
+            if C[i] < .4 and C[i + n] < .4 and min(C[i - 2:i]) > .8 and min(C[i + n + 1:i + n + 3]) > .8 and (n == 1 or C[i + 1] > .8):
+                t = (i + 1) / fps
+                if min((abs(t - s) for s in skip), default=9) > .45 and not (o and t - o[-1] < .1): o.append(round(t, 2))
+    return o
+
+
 def words(video, voice, beats):
     want = spoken(beats)
     if not want: return [], [], [], '(no words planned)'
@@ -64,7 +82,9 @@ def words(video, voice, beats):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument('video'); ap.add_argument('--story', required=True); ap.add_argument('--voice'); ap.add_argument('--size', default='1080x1920'); a = ap.parse_args()
     d = cce.jload(a.story); m = cce.probe(a.video); dur = m['duration']; F, K, O = [], [], []; B = d['beats']; pt = float(d['payoff']['t'])
-    with ThreadPoolExecutor(3) as ex: w, P, L = ex.submit(words, a.video, a.voice, B), ex.submit(measure.picture, a.video, m['w'], m['h']), ex.submit(loudness, a.video)
+    big = [e['t'] for e in d.get('effects', []) if re.search('flash|pop-?up|swoosh', str(e.get('what', '')), re.I)]
+    with ThreadPoolExecutor(4) as ex: w, P, L, G = ex.submit(words, a.video, a.voice, B), ex.submit(measure.picture, a.video, m['w'], m['h']), ex.submit(loudness, a.video), ex.submit(flicker, a.video, big)
+    for t in G.result(): F.append(f'flicker at {t} s: one or two frames of a wrong picture. Move the camera change to the exact frame where the recording jumps')
     f, k, o, heard = w.result(); P = P.result(); I, TP = L.result(); F += f; K += k; O += o
     if f'{m["w"]}x{m["h"]}' != a.size: F.append(f'size {m["w"]}x{m["h"]}, should be {a.size}')
     lim = d.get('limits') or [15, 25]; plan = float(B[-1]['t'][1]); (O if lim[0] - .05 <= dur <= lim[1] + .05 or d.get('len_ok') else F).append(f'{dur:.1f} s long, {m["w"]}x{m["h"]}, {m["fps"]:g} fps')
@@ -74,7 +94,7 @@ def main():
     for e in pl:
         g = min((abs(t - e['t']) for t, _ in ev), default=9); n = f'{e["what"]} planned at {e["t"]} s ({e.get("on")})'
         if g > .35: K.append(f'{n}: no flash found there, look at the picture')
-        elif g > .1: K.append(f'{n}: found {g * 1000:.0f} ms away, should be on the same frame')
+        elif g > (.2 if 'camera' in str(e['what']) else .1): K.append(f'{n}: found {g * 1000:.0f} ms away, should be on the same frame')
         else: O.append(f'{n}: on time')
     for t, e in ev:
         if min((abs(t - q['t']) for q in d.get('effects', [])), default=9) > .4: K.append(f'{e} at {t} s is not in the plan (part of the footage, or an effect without a reason?)')

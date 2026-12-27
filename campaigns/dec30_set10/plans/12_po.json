@@ -55,7 +55,7 @@
    ],
    "role": "hook",
    "join": "start",
-   "what": "\"Did you RSVP?\" \"I was SUSIE'S plus one.\"",
+   "what": "\"Did you RSVP?\" \"I was SUSIE'S plus one.\" Label: this is JJ.",
    "question": "Does Susie know him?",
    "new": "the lie",
    "words": "JJ, Joe, did you RSVP for the MEETING here? because... I was SUSIE'S PLUS ONE."
@@ -67,7 +67,7 @@
    ],
    "role": "setup",
    "join": "but",
-   "what": "Susie: \"I don't know JJ.\"",
+   "what": "Susie: \"I don't know JJ.\" Label: this is Susie.",
    "question": "What does he say now?",
    "new": "she is there",
    "words": "I DON'T KNOW, JJ."
@@ -99,19 +99,19 @@
   {
    "t": [
     12.0,
-    15.25
+    13.08
    ],
    "role": "build",
    "join": "but",
    "what": "The host: not on the list.",
    "question": "Is he out?",
    "new": "the list",
-   "words": "if I don't see RSVP in the meeting, I don't see in the LIST..."
+   "words": "I don't see in the LIST..."
   },
   {
    "t": [
-    15.25,
-    18.49
+    13.08,
+    16.33
    ],
    "role": "build",
    "join": "so",
@@ -122,8 +122,8 @@
   },
   {
    "t": [
-    18.49,
-    22.81
+    16.33,
+    20.43
    ],
    "role": "payoff",
    "join": "but",
@@ -135,7 +135,7 @@
  ],
  "first_words": "\"JJ, Joe, did you RSVP for the\"",
  "payoff": {
-  "t": 20.05,
+  "t": 17.89,
   "what": "Susie says that she never saw him before",
   "words": "\"NEVER SAW him before or HEARD of him\""
  },
@@ -151,9 +151,9 @@
    "fix": "only 1.6 seconds, the silence is the joke"
   },
   {
-   "t": 12.58,
+   "t": 12.13,
    "why": "the host talks about a list",
-   "fix": "3 seconds, then the begging starts"
+   "fix": "1 second, then the begging starts"
   }
  ],
  "alone": [
@@ -181,7 +181,7 @@
    "reason": "the lie breaks on this word"
   },
   {
-   "t": 17.43,
+   "t": 15.27,
    "what": "pop-up crying reading golden paper",
    "sound": "studio-audience-awwww-sound-fx",
    "trigger": "words",
@@ -189,7 +189,7 @@
    "reason": "he makes a tragedy out of a meeting"
   },
   {
-   "t": 20.08,
+   "t": 17.92,
    "what": "red flash",
    "sound": "fahhh sfx",
    "trigger": "words",
@@ -197,7 +197,7 @@
    "reason": "the witness has spoken"
   },
   {
-   "t": 21.79,
+   "t": 19.63,
    "what": "sound only: vine-boom",
    "sound": "vine-boom",
    "trigger": "words",

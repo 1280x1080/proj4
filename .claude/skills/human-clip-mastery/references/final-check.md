@@ -48,7 +48,11 @@ Not passed: fix the **context** first (a line, a label, a title word), then the 
 - say who gets the prize and what it is worth. The number early, the name late
 - something is hidden: say that it is hidden, or the thing in front is taken for the prize
 - more than 1.2 s of screaming without a new fact is a swipe spot: tension first, one short scream, new fact on screen
-- a pop-up without a clear link to the word is random: out Test again with a new helper. No helper possible: put the notes away for a while and answer from the frames and the words alone.
+- what the title claims is seen once (the loss, the dunk), 1 to 2 s of same-day footage is enough
+- people who matter get their name written on them, words only fans know get a 2 to 5 word label, a result is written in 3 words
+- a pop-up without a clear link to the word is random: out
+
+ Test again with a new helper. No helper possible: put the notes away for a while and answer from the frames and the words alone.
 
 ## 4. Last question
 
