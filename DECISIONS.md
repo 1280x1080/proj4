@@ -8,3 +8,7 @@
 | 4 | "Every reference video in my Drive" | The videos in `whop ai v2` (deagzzzshorts 8, Emma 17, Kreek GTA 3, YoungLA link 1) plus the reference folders sent earlier in chat (SFX references 12, Clix viral formats 5, Sydeon viral formats 2). Without doubles: 45 | They are all the user's own reference sets |
 | 5 | YouTube asks "confirm you're not a bot" for about half of the videos | No way around it is used (no cookies, no other clients). The video is skipped and the next one of the same kind is tried. Drive references that were blocked are read from the user's own Drive copy | Mission rule: don't get around bot checks |
 | 6 | "Hit" and "flop" | Views divided by the median of the channel's last 48 Shorts. Hit = far above, flop = far below. Very new uploads are left out | A channel's usual views are the only fair yardstick |
+
+## 2026-12-27
+- **The usage limit stopped all helpers at 18:57 UTC on Dec 26.** Reason: 11 helpers at the same time on the big model. From now on: at most 3 or 4 helpers, a smaller model for the video breakdowns, a short form (GUIDE2) and a program that fills in links, views, lengths and cut times.
+- **Mirrored cuts:** YouTube's spam policy (support.google.com/youtube/answer/2801973) now names "speeding up audio, heavy filters, cropping" made to bypass detection, with the example "mirrored horizontally to avoid detection". The mission says campaign rules and platform rules come first, so the new skill does not mirror pictures to hide a copy. The user is told in the report and can decide otherwise.
