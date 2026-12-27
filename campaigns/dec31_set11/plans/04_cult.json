@@ -1,0 +1,216 @@
+{
+ "name": "04 Nico: is this a cult?",
+ "campaign": "NicoIsCold",
+ "source": "c23 34:32",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "He asked ONE QUESTION",
+  "in a SELF HELP group"
+ ],
+ "broll": [],
+ "premise": "A guy asks if an online group is a cult, BUT every answer of the host makes it sound more like one, SO in the end the host says it and wants half of his trust fund.",
+ "why_fun": "The host gives up the defence step by step and makes the best cult joke of the whole call.",
+ "shape": "slow confession",
+ "angles": [
+  {
+   "angle": "question",
+   "hook": "\"So this is a CULT, essentially?\"",
+   "pattern": "trap question"
+  },
+  {
+   "angle": "confession",
+   "hook": "\"Let's say it's a cult\"",
+   "pattern": "reaction first, cause hidden"
+  },
+  {
+   "angle": "price",
+   "hook": "\"Half of your trust fund\"",
+   "pattern": "stakes first"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The question opens everything at once and every later line answers it a little more.",
+ "first_frame": "a guy with a hood close to the camera",
+ "on_mute": "the title says one question in a self help group, the word CULT is on the screen",
+ "why_stop": "Somebody asks a stranger if this is a cult.",
+ "why_stay": "The answers get worse and worse.",
+ "adds": "One of many calls in a long video becomes one line: from no to yes to the price. The kick message stays long enough to read.",
+ "quote": "Let's just say it's a cult",
+ "send_to": "I would send this to a friend with a strange new hobby group",
+ "music": {
+  "file": "sus",
+  "why": "awkward piano for awkward answers",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    1.79
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "He asks if this is a cult.",
+   "question": "Is it?",
+   "new": "the forbidden question",
+   "words": "so this is a CULT, essentially?"
+  },
+  {
+   "t": [
+    1.79,
+    5.34
+   ],
+   "role": "setup",
+   "join": "but",
+   "what": "The host: no, we only started today, how can it be a cult?",
+   "question": "Is that a good answer?",
+   "new": "the group is one day old",
+   "words": "NO, we just STARTED the program like literally TODAY. how can it be a CULT?"
+  },
+  {
+   "t": [
+    5.34,
+    9.48
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"It seems like a cult to me.\" \"I'm trying to join.\"",
+   "question": "Why would he join?",
+   "new": "they want in",
+   "words": "it SEEMS like a CULT to me. I'm trying to JOIN. that's actually kind of what I was LOOKING for."
+  },
+  {
+   "t": [
+    9.48,
+    12.41
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"Here's one of the TEN COMMANDMENTS.\"",
+   "question": "Will the host admit it?",
+   "new": "the group has commandments",
+   "words": "so here's one of the TEN COMMANDMENTS."
+  },
+  {
+   "t": [
+    12.41,
+    21.29
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "\"Let's just say it's a cult.\" The host laughs: \"let's say it's a cult.\"",
+   "question": "What does it cost?",
+   "new": "the host says it",
+   "words": "all right, let's just say it's a CULT. like, COME ON. LET'S SAY it's a CULT. do we sign a CONTRACT or no? of COURSE. and we have to TAKE your..."
+  },
+  {
+   "t": [
+    21.29,
+    23.26
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "\"HALF of your TRUST FUND.\"",
+   "question": "And the guys?",
+   "new": "the price",
+   "words": "HALF of your TRUST FUND."
+  },
+  {
+   "t": [
+    23.26,
+    24.69
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "You have been removed.",
+   "question": "",
+   "new": "they are thrown out",
+   "words": ""
+  }
+ ],
+ "first_words": "\"so this is a CULT, essentially? NO, we\"",
+ "payoff": {
+  "t": 21.86,
+  "what": "the host names the price like a real cult",
+  "words": "HALF of your TRUST FUND"
+ },
+ "swipe": [
+  {
+   "t": 5.73,
+   "why": "the question is answered",
+   "fix": "he does not believe it"
+  },
+  {
+   "t": 9.66,
+   "why": "the host explains",
+   "fix": "she says commandments"
+  },
+  {
+   "t": 16.7,
+   "why": "she already said it",
+   "fix": "now it is about a contract and money"
+  }
+ ],
+ "alone": [
+  {
+   "t": 14.76,
+   "what": "the host laughs",
+   "why": "a real laugh"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "akward sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 11.39,
+   "what": "red flash",
+   "sound": "metal-gear-solid-alert-sound-effect",
+   "trigger": "words",
+   "on": "\"COMMANDMENTS\"",
+   "reason": "worst possible word for the defence"
+  },
+  {
+   "t": 12.41,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "later in the call",
+   "reason": "time has passed"
+  },
+  {
+   "t": 15.8,
+   "what": "green flash",
+   "sound": "ding sfx",
+   "trigger": "words",
+   "on": "\"CULT\" from the host",
+   "reason": "marks the second in which the host gives up"
+  },
+  {
+   "t": 21.86,
+   "what": "purple flash",
+   "sound": "kaching-sound-fx",
+   "trigger": "words",
+   "on": "\"TRUST FUND\"",
+   "reason": "the money joke lands on this word"
+  },
+  {
+   "t": 23.31,
+   "what": "sound only: windows-error-sound_9PcNR0C",
+   "sound": "windows-error-sound_9PcNR0C",
+   "trigger": "object",
+   "on": "the message \"removed\"",
+   "reason": "computer sound for a computer message"
+  }
+ ]
+}

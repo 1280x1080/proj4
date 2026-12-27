@@ -1,0 +1,196 @@
+{
+ "name": "03 QuarterJade: we are friends",
+ "campaign": "QuarterJade / Sydeon / Masayoshi Fortnite UEFN",
+ "source": "Sydeon VOD 1:36:28",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "Sydeon said DON'T SHOOT ME",
+  "because we're FRIENDS"
+ ],
+ "broll": [],
+ "premise": "Sydeon explains a game with a glass floor and only asks not to be shot, BUT the floor breaks one second later, SO QuarterJade blames the guy above.",
+ "why_fun": "Everybody has this friend, and the excuse is worse than the shot.",
+ "shape": "wish, then the opposite one second later",
+ "angles": [
+  {
+   "angle": "question",
+   "hook": "\"Should I shoot them or just the high ground?\"",
+   "pattern": "trap question"
+  },
+  {
+   "angle": "accusation",
+   "hook": "\"You literally shot me!\"",
+   "pattern": "direct accusation at the viewer"
+  },
+  {
+   "angle": "promise",
+   "hook": "\"Don't shoot me because we're friends, okay?\"",
+   "pattern": "prediction"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The question gives the rule of the game in three seconds, so the betrayal is understood without a word from us.",
+ "first_frame": "Sydeon smiles, QuarterJade asks",
+ "on_mute": "title: do not shoot me, we are friends. Everybody knows what comes next",
+ "why_stop": "Two faces and a question about shooting.",
+ "why_stay": "The title makes everybody wait for the betrayal.",
+ "adds": "In the stream it is 20 seconds inside a two hour video with one view. We show both friends and the breaking floor at the same time.",
+ "quote": "No, I shooted the guy above you",
+ "send_to": "I would send this to my gaming friend: you did exactly this to me",
+ "music": {
+  "file": "wtf u tryna say (loop)",
+  "why": "lazy beat under a friendly fight",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    1.66
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "QuarterJade asks who to shoot.",
+   "question": "Whom does she hit?",
+   "new": "a sniper and a question",
+   "words": "should I SHOOT them or just shoot the HIGH GROUND?"
+  },
+  {
+   "t": [
+    1.66,
+    6.15
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Sydeon: shoot the floor, the glass has to break. The game is seen.",
+   "question": "What happens to Sydeon?",
+   "new": "the rule of the game",
+   "words": "shoot the FLOOR, shoot the FLOOR. because you want the GLASS underneath them to BREAK."
+  },
+  {
+   "t": [
+    6.15,
+    10.5
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"But don't shoot me because we're friends, okay?\"",
+   "question": "Does it hold?",
+   "new": "the only wish",
+   "words": "but DON'T SHOOT me because we're FRIENDS, okay? you SHOT! she LITERALLY"
+  },
+  {
+   "t": [
+    10.5,
+    13.85
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "The floor breaks, red flash: \"she literally shot me!\" \"No, I didn't!\"",
+   "question": "Who was it?",
+   "new": "friendship lasted one second",
+   "words": "SHOT ME! no, I DIDN'T! you SHOT my FLOOR!"
+  },
+  {
+   "t": [
+    13.85,
+    15.82
+   ],
+   "role": "payoff",
+   "join": "but",
+   "what": "\"Me? No, I shooted the guy above you.\"",
+   "question": "Does anybody believe that?",
+   "new": "the excuse",
+   "words": "me? no, I SHOOTED the GUY ABOVE you."
+  },
+  {
+   "t": [
+    15.82,
+    17.68
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "\"And I did not shoot you.\"",
+   "question": "",
+   "new": "one more denial",
+   "words": "and I did NOT shoot you."
+  }
+ ],
+ "first_words": "\"should I SHOOT them or just shoot the HIGH GROUND? shoot the FLOOR, shoot\"",
+ "payoff": {
+  "t": 15.05,
+  "what": "the excuse is worse than the shot",
+  "words": "I SHOOTED the GUY ABOVE you."
+ },
+ "swipe": [
+  {
+   "t": 3.46,
+   "why": "an explanation",
+   "fix": "the game is seen while she explains"
+  },
+  {
+   "t": 8.12,
+   "why": "a pause",
+   "fix": "the floor breaks in that pause, label \"1 second later\""
+  },
+  {
+   "t": 13.96,
+   "why": "the argument goes on",
+   "fix": "only the two best excuses stay"
+  }
+ ],
+ "alone": [
+  {
+   "t": 8.6,
+   "what": "the floor breaks",
+   "why": "the game sound is enough"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "shutter",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 6.3,
+   "what": "green flash",
+   "sound": "ding sfx",
+   "trigger": "words",
+   "on": "\"DON'T\"",
+   "reason": "the wish that everything hangs on"
+  },
+  {
+   "t": 10.5,
+   "what": "red flash",
+   "sound": "fahhh sfx",
+   "trigger": "words",
+   "on": "\"SHOT\"",
+   "reason": "the accusation, the friendship is over"
+  },
+  {
+   "t": 15.05,
+   "what": "purple flash",
+   "sound": "bell-miss",
+   "trigger": "words",
+   "on": "\"ABOVE\"",
+   "reason": "the excuse lands"
+  },
+  {
+   "t": 17.01,
+   "what": "pop-up an iq too high",
+   "sound": "vine-boom",
+   "trigger": "words",
+   "on": "\"I did NOT shoot you\"",
+   "reason": "makes fun of how smart the excuse is"
+  }
+ ]
+}

@@ -1,0 +1,196 @@
+{
+ "name": "05 Nico: wrong meeting",
+ "campaign": "NicoIsCold",
+ "source": "c22 13:27",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "Gabby joined the WRONG ZOOM",
+  "now there is NO EXIT"
+ ],
+ "broll": [],
+ "premise": "Gabby opens the wrong Zoom link and wants to leave politely, BUT the strangers insist that this is the right place, SO they ask about the Industrial Revolution and Gabby is gone.",
+ "why_fun": "The only normal person in the room is treated like the guest of honour of a meeting that makes no sense.",
+ "shape": "wrong place, nobody lets you go",
+ "angles": [
+  {
+   "angle": "welcome",
+   "hook": "\"Hey GABBY, welcome to our meeting\"",
+   "pattern": "misunderstanding"
+  },
+  {
+   "angle": "mistake",
+   "hook": "\"I think I'm in the wrong meeting\"",
+   "pattern": "reaction first, cause hidden"
+  },
+  {
+   "angle": "question",
+   "hook": "\"What do you think about the Industrial Revolution?\"",
+   "pattern": "trap question"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The nonsense words come first, so everybody understands at once why she thinks she is wrong here.",
+ "first_frame": "a serious young man with a headset",
+ "on_mute": "the title says wrong Zoom and cannot leave, her confused face is seen",
+ "why_stop": "A serious man says something that makes no sense.",
+ "why_stay": "We want to know how she gets out.",
+ "adds": "In the original it is a small part of a long nonsense talk with bad jokes. We tell it from her side, and the label shows that she really left.",
+ "quote": "You're in the right space",
+ "send_to": "I would send this to a coworker: me in every meeting",
+ "music": {
+  "file": "joyful - chess (slowed)",
+  "why": "smart chess music for people who only sound smart",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    4.11
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "They greet her: \"we're hovering over the analysis of the hyper probabilities\".",
+   "question": "What is this meeting?",
+   "new": "nonsense with a serious face",
+   "words": "hey GABBY, welcome to our MEETING. we're just kind of HOVERING over the ANALYSIS of the HYPER PROBABILITIES."
+  },
+  {
+   "t": [
+    4.11,
+    6.58
+   ],
+   "role": "setup",
+   "join": "but",
+   "what": "\"I think I'm in the wrong meeting. Sorry about that.\"",
+   "question": "Do they let her go?",
+   "new": "she wants out",
+   "words": "yes, I think I'm in the WRONG MEETING. SORRY about that."
+  },
+  {
+   "t": [
+    6.58,
+    11.29
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"No no no, you're in the right space. This is a safe place.\"",
+   "question": "What do they want?",
+   "new": "they keep her",
+   "words": "no, NO, no. no, NO, no. you're in the RIGHT space. you're in the RIGHT space. this is a SAFE place."
+  },
+  {
+   "t": [
+    11.29,
+    16.26
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "The question about foreign policy and the Industrial Revolution.",
+   "question": "What does she answer?",
+   "new": "the exam",
+   "words": "what do you THINK about our CURRENT issues on FOREIGN POLICY and the INDUSTRIAL REVOLUTION?"
+  },
+  {
+   "t": [
+    16.26,
+    17.59
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "She only stares.",
+   "question": "Will she say something?",
+   "new": "silence",
+   "words": ""
+  },
+  {
+   "t": [
+    17.59,
+    18.59
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "Her picture is gone, the troll smiles. Label: she left the call.",
+   "question": "",
+   "new": "her answer",
+   "words": ""
+  }
+ ],
+ "first_words": "\"hey GABBY, welcome to our MEETING. we're just kind of HOVERING over the\"",
+ "payoff": {
+  "t": 17.59,
+  "what": "her answer is to disappear",
+  "words": "(shown) her picture is gone"
+ },
+ "swipe": [
+  {
+   "t": 2.21,
+   "why": "long sentence",
+   "fix": "her confused face, then his hands"
+  },
+  {
+   "t": 8.06,
+   "why": "they repeat themselves",
+   "fix": "the second time her face is seen"
+  },
+  {
+   "t": 13.02,
+   "why": "a long question",
+   "fix": "every word makes it more absurd"
+  }
+ ],
+ "alone": [
+  {
+   "t": 16.45,
+   "what": "she stares",
+   "why": "silence is her answer"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "ding sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 5.19,
+   "what": "red flash",
+   "sound": "windows-error-sound_9PcNR0C",
+   "trigger": "words",
+   "on": "\"WRONG\"",
+   "reason": "her mistake becomes clear"
+  },
+  {
+   "t": 10.01,
+   "what": "green flash",
+   "sound": "ding sfx",
+   "trigger": "words",
+   "on": "\"SAFE\"",
+   "reason": "the creepiest calming word"
+  },
+  {
+   "t": 15.53,
+   "what": "purple flash",
+   "sound": "bell-miss",
+   "trigger": "words",
+   "on": "\"REVOLUTION\"",
+   "reason": "end of the most absurd question"
+  },
+  {
+   "t": 17.59,
+   "what": "sound only: windows-error-sound_9PcNR0C",
+   "sound": "windows-error-sound_9PcNR0C",
+   "trigger": "object",
+   "on": "her picture disappears",
+   "reason": "computer sound for a person who logs off"
+  }
+ ]
+}

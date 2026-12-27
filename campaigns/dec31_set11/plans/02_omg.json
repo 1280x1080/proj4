@@ -1,0 +1,212 @@
+{
+ "name": "02 BYB: yum yum sauce",
+ "campaign": "BYB / Backyard Breaks",
+ "source": "BYB_HOOKS \"omg we cant be hotter\"",
+ "limits": [
+  15.5,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "He pulled a 1 OF 1",
+  "then he did it AGAIN"
+ ],
+ "broll": [],
+ "premise": "A breaker pulls a card that exists only once, BUT a few boxes later the back of a card shows the same mark again, SO he can only describe it with fried rice.",
+ "why_fun": "He has one of the best moments of his job and the only words he finds are fried rice with extra yum yum sauce.",
+ "shape": "lightning strikes twice",
+ "angles": [
+  {
+   "angle": "first card",
+   "hook": "\"ICE! It's cold when you feel the heat\"",
+   "pattern": "stakes first"
+  },
+  {
+   "angle": "food",
+   "hook": "\"It's like fried rice with extra yum yum sauce!\"",
+   "pattern": "strange behaviour without a cause"
+  },
+  {
+   "angle": "two",
+   "hook": "\"Two papas in one case\"",
+   "pattern": "reaction first, cause hidden"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The first card shows how rare it is, so the second one counts. The rice line is the best line, it belongs behind the second card.",
+ "first_frame": "a pink card is turned to the front",
+ "on_mute": "the title says he did it twice, both cards are seen with \"only 1 exists\"",
+ "why_stop": "A pink card with the words \"only 1 exists\".",
+ "why_stay": "The title promises a second one, it is only turned at second 11.",
+ "adds": "The original says \"2 papas in one case\" in the first second. We show the first one, explain the word papa and keep the second one and the rice line for the end.",
+ "quote": "It's like fried rice with extra yum yum sauce",
+ "send_to": "I would send this to the friend who compares everything with food",
+ "music": {
+  "file": "Ts Pmo (loop)",
+  "why": "a baby song under a grown man who yells about fried rice",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    5.07
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "Trae Young, only 1 exists. He plays it cool: \"it's cold when you feel the heat\".",
+   "question": "What can beat this?",
+   "new": "the first big card",
+   "words": "ICE! it's COLD when you FEEL the HEAT."
+  },
+  {
+   "t": [
+    5.07,
+    7.9
+   ],
+   "role": "setup",
+   "join": "but",
+   "what": "Camera flash, a few boxes later: \"two papas in one case\". Label: papa = only 1 exists.",
+   "question": "Is it really a second one?",
+   "new": "the same mark on the back",
+   "words": "TWO papas in one CASE is so DISGUSTING."
+  },
+  {
+   "t": [
+    7.9,
+    12.23
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "He sees it first: \"there is a tectonic shift\".",
+   "question": "Who is on it?",
+   "new": "he already knows",
+   "words": "there's a TECTONIC SHIFT. the shift is SHIFTING in the AIR. CEDRIC"
+  },
+  {
+   "t": [
+    12.23,
+    14.18
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "The card is turned on the green flash: Cedric Coward, only 1 exists.",
+   "question": "What does he say now?",
+   "new": "the second one",
+   "words": "DISGUSTING!"
+  },
+  {
+   "t": [
+    14.18,
+    18.97
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "\"It's like FRIED RICE with extra YUM YUM SAUCE!\"",
+   "question": "What does the buyer say?",
+   "new": "the strangest comparison",
+   "words": "we can't be HOTTER! it's like FRIED RICE with extra YUM YUM SAUCE!"
+  },
+  {
+   "t": [
+    18.97,
+    20.29
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "\"How's your yum yum?\"",
+   "question": "",
+   "new": "he asks the buyer",
+   "words": "how's your YUM YUM?"
+  }
+ ],
+ "first_words": "\"ICE!\"",
+ "payoff": {
+  "t": 16.22,
+  "what": "the best moment of his job sounds like a menu",
+  "words": "it's like FRIED RICE with extra YUM YUM SAUCE!"
+ },
+ "swipe": [
+  {
+   "t": 3.76,
+   "why": "the first card is over",
+   "fix": "camera flash and the label \"a few boxes later\""
+  },
+  {
+   "t": 8.94,
+   "why": "he only talks",
+   "fix": "he gets louder and sees something we do not see"
+  },
+  {
+   "t": 15.56,
+   "why": "he walks around",
+   "fix": "the rice line starts there"
+  }
+ ],
+ "alone": [
+  {
+   "t": 10.99,
+   "what": "the card is only seen from the back",
+   "why": "quiet before the big moment"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "akward sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 2.64,
+   "what": "green flash",
+   "sound": "ding sfx",
+   "trigger": "words",
+   "on": "\"COLD\"",
+   "reason": "he sums up the first win"
+  },
+  {
+   "t": 5.07,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "a few boxes later",
+   "reason": "time has passed"
+  },
+  {
+   "t": 12.23,
+   "what": "green flash",
+   "sound": "kaching-sound-fx",
+   "trigger": "object",
+   "on": "the card is turned",
+   "reason": "the prize is seen"
+  },
+  {
+   "t": 14.18,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "from the table to the room",
+   "reason": "new place, the reaction starts"
+  },
+  {
+   "t": 17.62,
+   "what": "purple flash",
+   "sound": "bell-miss",
+   "trigger": "words",
+   "on": "\"YUM YUM\"",
+   "reason": "the strangest word of the video"
+  },
+  {
+   "t": 19.88,
+   "what": "pop-up feels the aura",
+   "sound": "pop_7e9Is8L",
+   "trigger": "words",
+   "on": "\"how's your YUM YUM?\"",
+   "reason": "nobody can answer that question"
+  }
+ ]
+}

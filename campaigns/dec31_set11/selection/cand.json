@@ -1,0 +1,414 @@
+{
+ "source": "",
+ "short_footage": "",
+ "candidates": [
+  {
+   "id": "NCULT",
+   "src": "c23 34:12",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a guy says \"so this is a cult?\" and then the host says no way, we started today, and two minutes later the host says \"let's say it's a cult\" and wants half of his trust fund",
+   "reject": "",
+   "ending": 10,
+   "score": {
+    "turn": 2,
+    "person": 2,
+    "judge": 2,
+    "stranger": 2,
+    "payoff": 2,
+    "stake": 1,
+    "line": 2,
+    "face": 2,
+    "start": 2,
+    "secret": 1,
+    "fresh": 2
+   }
+  },
+  {
+   "id": "NGAB",
+   "src": "c22 13:19",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a woman joins a Zoom by accident and then says \"I think I am in the wrong meeting\", and three fake professors do not let her go and ask about foreign policy",
+   "reject": "",
+   "ending": 9,
+   "score": {
+    "turn": 2,
+    "person": 2,
+    "judge": 1,
+    "stranger": 2,
+    "payoff": 2,
+    "stake": 1,
+    "line": 2,
+    "face": 2,
+    "start": 1,
+    "secret": 2,
+    "fresh": 2
+   }
+  },
+  {
+   "id": "NSKI",
+   "src": "c23 28:21",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a woman tells about her ski club and a kid asks \"how do you make money off that?\" and \"why am I receiving this information?\" and then everybody reacts",
+   "reject": "",
+   "ending": 6,
+   "score": {
+    "turn": 1,
+    "person": 2,
+    "judge": 1,
+    "stranger": 2,
+    "payoff": 1,
+    "stake": 0,
+    "line": 2,
+    "face": 2,
+    "start": 1,
+    "secret": 0,
+    "fresh": 1
+   }
+  },
+  {
+   "id": "NMUTE",
+   "src": "c22 8:19",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a stranger mutes everybody in a meeting: \"Donna and then mute your screen.\" \"I don't want to mute, I'm talking.\"",
+   "reject": "",
+   "ending": 6,
+   "score": {
+    "turn": 1,
+    "person": 2,
+    "judge": 2,
+    "stranger": 2,
+    "payoff": 1,
+    "stake": 0,
+    "line": 2,
+    "face": 1,
+    "start": 1,
+    "secret": 1,
+    "fresh": 1
+   }
+  },
+  {
+   "id": "NSHIRT",
+   "src": "c22 20:29",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a man in a business Zoom has no shirt on and a guy tells him not to be a show off and then everybody reacts",
+   "reject": "",
+   "ending": 5,
+   "score": {
+    "turn": 1,
+    "person": 1,
+    "judge": 1,
+    "stranger": 2,
+    "payoff": 1,
+    "stake": 0,
+    "line": 1,
+    "face": 2,
+    "start": 1,
+    "secret": 0,
+    "fresh": 1
+   }
+  },
+  {
+   "id": "NRACE",
+   "src": "c22 10:10",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "trolls join a self help group about racism and then everybody reacts",
+   "reject": "cruel to a real person",
+   "ending": 5,
+   "score": {
+    "turn": 1,
+    "person": 1,
+    "judge": 1,
+    "stranger": 1,
+    "payoff": 1,
+    "stake": 0,
+    "line": 1,
+    "face": 1,
+    "start": 1,
+    "secret": 0,
+    "fresh": 1
+   }
+  },
+  {
+   "id": "BFRI",
+   "src": "byb friendship",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a guy says \"if it is him and then hug me, brother\", turns the card around, it IS him, and he really gets the hug",
+   "reject": "",
+   "ending": 10,
+   "score": {
+    "turn": 2,
+    "person": 2,
+    "judge": 1,
+    "stranger": 2,
+    "payoff": 2,
+    "stake": 2,
+    "line": 2,
+    "face": 2,
+    "start": 2,
+    "secret": 2,
+    "fresh": 2
+   }
+  },
+  {
+   "id": "BOMG",
+   "src": "byb omg",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a guy pulls two one of one cards in one case and compares it to fried rice with extra yum yum sauce and then everybody reacts",
+   "reject": "",
+   "ending": 7,
+   "score": {
+    "turn": 1,
+    "person": 1,
+    "judge": 1,
+    "stranger": 1,
+    "payoff": 2,
+    "stake": 1,
+    "line": 2,
+    "face": 2,
+    "start": 2,
+    "secret": 1,
+    "fresh": 2
+   }
+  },
+  {
+   "id": "BANI",
+   "src": "byb anime",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a guy pulls an anime Ohtani card and screams and then everybody reacts",
+   "reject": "only fun for fans",
+   "ending": 6,
+   "score": {
+    "turn": 1,
+    "person": 1,
+    "judge": 0,
+    "stranger": 0,
+    "payoff": 2,
+    "stake": 1,
+    "line": 1,
+    "face": 2,
+    "start": 2,
+    "secret": 1,
+    "fresh": 1
+   }
+  },
+  {
+   "id": "BWEB",
+   "src": "byb greatest player",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a guy pulls a Wembanyama auto on a Friday and then everybody reacts",
+   "reject": "already posted everywhere",
+   "ending": 6,
+   "score": {
+    "turn": 1,
+    "person": 1,
+    "judge": 0,
+    "stranger": 1,
+    "payoff": 2,
+    "stake": 1,
+    "line": 1,
+    "face": 2,
+    "start": 2,
+    "secret": 1,
+    "fresh": 0
+   }
+  },
+  {
+   "id": "BRAV",
+   "src": "byb unbelievable",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a guy guesses which quarterback is behind the paper and then everybody reacts",
+   "reject": "loud but empty",
+   "ending": 5,
+   "score": {
+    "turn": 1,
+    "person": 0,
+    "judge": 1,
+    "stranger": 1,
+    "payoff": 1,
+    "stake": 0,
+    "line": 1,
+    "face": 1,
+    "start": 1,
+    "secret": 2,
+    "fresh": 1
+   }
+  },
+  {
+   "id": "QFR",
+   "src": "sydeon 1:36:29",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a streamer says \"don't shoot me and then we are friends, okay?\" and one second later the friend shoots the floor away under her",
+   "reject": "",
+   "ending": 8,
+   "score": {
+    "turn": 2,
+    "person": 2,
+    "judge": 2,
+    "stranger": 2,
+    "payoff": 2,
+    "stake": 1,
+    "line": 2,
+    "face": 1,
+    "start": 2,
+    "secret": 0,
+    "fresh": 2
+   }
+  },
+  {
+   "id": "QVEN",
+   "src": "sydeon 1:08:27",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "three grown streamers plan to rob one kid the second his gate opens and then everybody reacts",
+   "reject": "",
+   "ending": 6,
+   "score": {
+    "turn": 1,
+    "person": 2,
+    "judge": 2,
+    "stranger": 1,
+    "payoff": 1,
+    "stake": 1,
+    "line": 2,
+    "face": 1,
+    "start": 2,
+    "secret": 1,
+    "fresh": 2
+   }
+  },
+  {
+   "id": "QFLOP",
+   "src": "sydeon 2:28:52",
+   "t": [
+    0,
+    0
+   ],
+   "retell": "a streamer needs a healing fish and the friend eats it and then everybody reacts",
+   "reject": "breaks a campaign rule",
+   "ending": 7,
+   "score": {
+    "turn": 1,
+    "person": 2,
+    "judge": 1,
+    "stranger": 1,
+    "payoff": 2,
+    "stake": 1,
+    "line": 1,
+    "face": 1,
+    "start": 1,
+    "secret": 0,
+    "fresh": 2
+   }
+  }
+ ],
+ "duels": [
+  {
+   "a": "NCULT",
+   "b": "BFRI",
+   "first_read_a": "BFRI",
+   "first_read_b": "NCULT",
+   "why": "tie: the hug warms, the cult is quoted"
+  },
+  {
+   "a": "NCULT",
+   "b": "NGAB",
+   "first_read_a": "NCULT",
+   "first_read_b": "NCULT",
+   "why": "to a friend with a strange new hobby group: \"let's just say it's a cult\""
+  },
+  {
+   "a": "NCULT",
+   "b": "QFR",
+   "first_read_a": "NCULT",
+   "first_read_b": "NCULT",
+   "why": "to a friend with a strange new hobby group: \"let's just say it's a cult\""
+  },
+  {
+   "a": "NCULT",
+   "b": "QVEN",
+   "first_read_a": "NCULT",
+   "first_read_b": "NCULT",
+   "why": "to a friend with a strange new hobby group: \"let's just say it's a cult\""
+  },
+  {
+   "a": "BFRI",
+   "b": "NGAB",
+   "first_read_a": "BFRI",
+   "first_read_b": "BFRI",
+   "why": "to my best friend: \"this is us when it finally works\""
+  },
+  {
+   "a": "BFRI",
+   "b": "QFR",
+   "first_read_a": "BFRI",
+   "first_read_b": "BFRI",
+   "why": "to my best friend: \"this is us when it finally works\""
+  },
+  {
+   "a": "BFRI",
+   "b": "QVEN",
+   "first_read_a": "BFRI",
+   "first_read_b": "BFRI",
+   "why": "to my best friend: \"this is us when it finally works\""
+  },
+  {
+   "a": "NGAB",
+   "b": "QFR",
+   "first_read_a": "NGAB",
+   "first_read_b": "NGAB",
+   "why": "to a coworker: \"me in every meeting I did not need to join\""
+  },
+  {
+   "a": "NGAB",
+   "b": "QVEN",
+   "first_read_a": "NGAB",
+   "first_read_b": "NGAB",
+   "why": "to a coworker: \"me in every meeting I did not need to join\""
+  },
+  {
+   "a": "QFR",
+   "b": "QVEN",
+   "first_read_a": "QFR",
+   "first_read_b": "QFR",
+   "why": "to a gaming friend: \"you did exactly this to me\""
+  }
+ ]
+}

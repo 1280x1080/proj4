@@ -228,6 +228,15 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **xm** (Streamer Half): Sydeon stole a brainrot it was his ONLY ONE
   - said: I STOLE someone's ONLY BRAINROT. now he's $0 a SECOND. I feel BAD. wait, I STOLE from this DUDE. how... OH, he LEFT the SERVER. NO. oh my GOD. DUDE, you BULLIED a KID out of BRAINROT! WHY would he ALL IN on ONE? I'm SORRY. oh NO. no no no. I RUINED his CHRISTMAS BREAK.
 
+## dec31_set11
+- **cult**: He asked ONE QUESTION in a SELF HELP group
+  - said: so this is a CULT, essentially? NO, we just STARTED the program like literally TODAY. how can it be a CULT? it SEEMS like a CULT to me. I'm trying to JOIN. that's actually kind of what I was LOOKING for. so here's one of the TEN COMMANDMENTS. all right, let's just say it's a CULT. like, COME ON. LET'S SAY it's a CULT. do we sign a CONTRACT or no? of COURSE. and we have to TAKE your... HALF of your TRUST FUND.
+- **fri**: They hit a 1 OF 1 card but the NAME is COVERED
+- **gab**: Gabby joined the WRONG ZOOM now there is NO EXIT
+  - said: hey GABBY, welcome to our MEETING. we're just kind of HOVERING over the ANALYSIS of the HYPER PROBABILITIES. yes, I think I'm in the WRONG MEETING. SORRY about that. no, NO, no. no, NO, no. you're in the RIGHT space. you're in the RIGHT space. this is a SAFE place. what do you THINK about our CURRENT issues on FOREIGN POLICY and the INDUSTRIAL REVOLUTION?
+- **omg**: He pulled a 1 OF 1 then he did it AGAIN
+  - said: ICE! it's COLD when you FEEL the HEAT. TWO papas in one CASE is so DISGUSTING. there's a TECTONIC SHIFT. the shift is SHIFTING in the AIR. CEDRIC DISGUSTING! we can't be HOTTER! it's like FRIED RICE with extra YUM YUM SAUCE! how's your YUM YUM?
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
@@ -243,4 +252,5 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB102: 1 BYB jersey smells like Moses; 2 BYB Tom Brady light bulb
 - BYB103: 1 BYB broken table; 2 BYB free box 1 of 1
 - BYB104: 1 BYB blue piece of paper; 2 BYB only Mexico
-- BYB105: 
+- BYB105: 1 BYB dinosaur; 2 BYB twice; 3 BYB free box
+- BYB106: 

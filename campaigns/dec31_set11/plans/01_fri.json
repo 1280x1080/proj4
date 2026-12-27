@@ -1,0 +1,208 @@
+{
+ "name": "01 BYB: hug me, brother",
+ "campaign": "BYB / Backyard Breaks",
+ "source": "BYB_HOOKS \"friendship\"",
+ "limits": [
+  15.5,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "They hit a 1 OF 1 card",
+  "but the NAME is COVERED"
+ ],
+ "broll": [],
+ "premise": "A breaker hits a card that only exists once but the name on it is covered, BUT he promises his friend a hug if it is the right name, SO when it is, two grown men really hug.",
+ "why_fun": "Everybody has a friend with whom a small silly promise becomes a big moment.",
+ "shape": "promise, then it comes true",
+ "angles": [
+  {
+   "angle": "mystery",
+   "hook": "\"This is a SUPERFRACTOR\" and the name is covered",
+   "pattern": "reaction first, cause hidden"
+  },
+  {
+   "angle": "promise",
+   "hook": "\"If it's him, hug me, brother\"",
+   "pattern": "prediction"
+  },
+  {
+   "angle": "scream",
+   "hook": "a man screams into the camera",
+   "pattern": "strange behaviour without a cause"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The covered name is a question everybody can read from the picture. The promise comes right before the answer, there it is worth the most.",
+ "first_frame": "a hand covers a signed card",
+ "on_mute": "the title says the name is covered, and it is seen",
+ "why_stop": "A card that exists once and a hidden name.",
+ "why_stay": "The name stays covered until second 11 and the hug hangs on it.",
+ "adds": "The original starts with the hug and tells the card in the title. We hide the name first, add what \"only 1 exists\" means and put the promise directly before the answer.",
+ "quote": "If it's him, hug me, brother",
+ "send_to": "I would send this to my best friend: this is us when it finally works",
+ "music": {
+  "file": "One Piece - Mother Sea",
+  "why": "the emotional anime song makes a card and a hug as big as a goodbye at sea",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    4.97
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "He holds the card. Labels: look behind this card, only 1 exists, name covered. LeBron and Curry could be on it.",
+   "question": "Whose name is it?",
+   "new": "one card, hidden name",
+   "words": "this is a SUPERFRACTOR. this has LEBRON. this has CURRY."
+  },
+  {
+   "t": [
+    4.97,
+    7.42
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Camera flash: both walk around, \"we sweat a quarter million, this is why we woke up\".",
+   "question": "Is it really worth that much?",
+   "new": "the size of the moment",
+   "words": "we SWEAT in a QUARTER MILLION. this is why we WOKE UP."
+  },
+  {
+   "t": [
+    7.42,
+    9.86
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "He promises: if it is him, hug me, brother.",
+   "question": "Will they hug?",
+   "new": "the promise",
+   "words": "if it's HIM, I'm saying BUGSY, HUG ME, BROTHER."
+  },
+  {
+   "t": [
+    9.86,
+    11.36
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "Silence, the card is pushed up slowly, riser.",
+   "question": "Is it him?",
+   "new": "the name comes closer",
+   "words": ""
+  },
+  {
+   "t": [
+    11.36,
+    12.48
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "Green flash: Dylan Harper.",
+   "question": "And the hug?",
+   "new": "the name",
+   "words": ""
+  },
+  {
+   "t": [
+    12.48,
+    15.24
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "They jump and hug.",
+   "question": "How do they feel?",
+   "new": "promise kept",
+   "words": ""
+  },
+  {
+   "t": [
+    15.24,
+    16.76
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "The friend screams into the camera.",
+   "question": "",
+   "new": "too much joy",
+   "words": ""
+  }
+ ],
+ "first_words": "\"this is a SUPERFRACTOR.\"",
+ "payoff": {
+  "t": 14.1,
+  "what": "it is the right name and he really gets the hug",
+  "words": "(shown) the hug"
+ },
+ "swipe": [
+  {
+   "t": 4.25,
+   "why": "only a card in a hand",
+   "fix": "two famous names in two seconds, then new picture"
+  },
+  {
+   "t": 7.64,
+   "why": "another talk part",
+   "fix": "it is the promise and only two seconds long"
+  },
+  {
+   "t": 15.1,
+   "why": "the hug is over",
+   "fix": "hard cut to the scream"
+  }
+ ],
+ "alone": [
+  {
+   "t": 13.86,
+   "what": "the hug",
+   "why": "a real hug needs no sound and no flash"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "ding sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 4.97,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "from the table to the room",
+   "reason": "covers the jump to another place"
+  },
+  {
+   "t": 11.36,
+   "what": "green flash",
+   "sound": "anime-wow-sound-effect",
+   "trigger": "object",
+   "on": "the name can be read",
+   "reason": "the answer the whole video waits for"
+  },
+  {
+   "t": 12.48,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "from the card to the room",
+   "reason": "the promise is kept now"
+  },
+  {
+   "t": 16.0,
+   "what": "pop-up speed trying not to scream",
+   "sound": "vine-boom",
+   "trigger": "face",
+   "on": "the friend screams into the lens",
+   "reason": "his face fills the picture"
+  }
+ ]
+}
