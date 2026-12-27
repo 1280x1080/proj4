@@ -22,6 +22,7 @@ def events(et):
     return [
         dict(k='sfx', f='ding sfx.mp3', t=0.0, start=True),
         dict(k='flash', c='red', t=t(0, 10.74), sfx='fahhh sfx.mp3', rel=-1.5, sdur=0.9),
+        lab(0, '*red pants = Clix*', 95, T(0, 8.95), T(0, 10.65)), lab(3, '*he wants the foul*', 95, T(3, 36.15), SEGS[3]['s1']),
         lab(2, '*charge = foul on the dunker*', 95, T(2, 18.20), T(2, 20.10)),
         dict(k='hit', f='correct sfx.mp3', t=t(2, 20.63), rel=-9.5), dict(k='cflash', t=c(3)),
         dict(k='riser', end='flash', t=t(3, 34.97), t0=c(3) + .25), lab(3, '*dunked on AGAIN*', 95, T(3, 35.05), T(3, 36.10), c=(251, 255, 0)), dict(k='flash', c='red', t=t(3, 34.97), sfx='shock sfx.mp3', rel=-19.0),

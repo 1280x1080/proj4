@@ -63,7 +63,7 @@
   {
    "t": [
     1.9,
-    4.34
+    3.83
    ],
    "role": "setup",
    "join": "so",
@@ -74,8 +74,8 @@
   },
   {
    "t": [
-    4.34,
-    8.53
+    3.83,
+    8.02
    ],
    "role": "build",
    "join": "but",
@@ -86,8 +86,8 @@
   },
   {
    "t": [
-    8.53,
-    11.52
+    8.02,
+    11.01
    ],
    "role": "build",
    "join": "so",
@@ -98,8 +98,8 @@
   },
   {
    "t": [
-    11.52,
-    13.25
+    11.01,
+    12.74
    ],
    "role": "build",
    "join": "so",
@@ -110,8 +110,8 @@
   },
   {
    "t": [
-    13.25,
-    14.1
+    12.74,
+    13.59
    ],
    "role": "payoff",
    "join": "but",
@@ -122,8 +122,8 @@
   },
   {
    "t": [
-    14.1,
-    18.44
+    13.59,
+    17.93
    ],
    "role": "reaction",
    "join": "so",
@@ -135,30 +135,30 @@
  ],
  "first_words": "\"I'm not gonna\"",
  "payoff": {
-  "t": 13.97,
+  "t": 13.46,
   "what": "\"no ego\" is followed by \"I am the best player in the world\"",
   "words": "\"I am the BEST PLAYER in the WORLD\""
  },
  "swipe": [
   {
-   "t": 4.83,
+   "t": 4.32,
    "why": "he only introduces himself",
    "fix": "label: this is the man who beat him"
   },
   {
-   "t": 7.07,
+   "t": 6.56,
    "why": "he counts what he won",
    "fix": "green flash on \"championship\", then \"really?\""
   },
   {
-   "t": 14.68,
+   "t": 14.17,
    "why": "the claim is out",
    "fix": "he defends it with statistics, pop-up on the last \"facts\""
   }
  ],
  "alone": [
   {
-   "t": 12.97,
+   "t": 12.46,
    "what": "the Professor says \"wow\"",
    "why": "his dry wow is the reaction"
   }
@@ -189,7 +189,7 @@
    "reason": "he admits the loss"
   },
   {
-   "t": 9.17,
+   "t": 8.66,
    "what": "green flash",
    "sound": "kaching-sound-fx",
    "trigger": "words",
@@ -197,7 +197,7 @@
    "reason": "these wins are real"
   },
   {
-   "t": 12.39,
+   "t": 11.88,
    "what": "sound only: impostor-sus",
    "sound": "impostor-sus",
    "trigger": "words",
@@ -205,7 +205,7 @@
    "reason": "nobody believes this sentence"
   },
   {
-   "t": 13.97,
+   "t": 13.46,
    "what": "green flash",
    "sound": "anime-wow-sound-effect",
    "trigger": "words",
@@ -213,7 +213,7 @@
    "reason": "the biggest claim there is"
   },
   {
-   "t": 17.39,
+   "t": 16.88,
    "what": "pop-up an iq too high",
    "sound": "vine-boom",
    "trigger": "words",

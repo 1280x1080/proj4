@@ -9,7 +9,7 @@ PIECES = [
     piece('po', [(28.11, 'I'), (28.18, "don't"), (28.23, 'know,'), (28.37, 'maybe'), (28.59, "SUSIE'S"), (29.14, 'like'), (29.25, 'pulling a'), (29.64, 'LEG'), (29.89, 'or'), (30.05, 'like a'), (30.23, 'JOKE.')], [(0, A(980), 0), (30.267, A(1050), 0)], limit=30.60, s1=31.9),   # somebody swears in the background after it: voice off, he only laughs
     piece('po', [(34.22, 'I'), (34.37, "don't"), (34.45, 'see'), (34.61, 'in the'), (34.77, 'LIST...')], [(0, A(880), 0), (34.9, (512, 290, 470), 0)], limit=35.01),
     piece('po', [(44.37, 'I'), (44.53, 'was'), (44.62, 'really'), (44.85, 'LOOKING'), (45.05, 'FORWARD'), (45.33, 'to this.'), (45.59, "I'd"), (45.89, 'really'), (46.17, 'like to'), (46.46, 'STAY.')], [(0, A(1060), 0)], limit=46.87, tail=.55),
-    piece('po', [(51.11, 'I'), (51.19, "don't"), (51.35, 'KNOW'), (51.59, 'JJ.'), (52.47, 'NEVER'), (52.71, 'SAW'), (53.05, 'him'), (53.27, 'before'), (53.51, 'or'), (53.70, 'HEARD'), (53.94, 'of him.')], [(0, (540, 285, 460), 0), (52.24, A(940), 0)], limit=54.72, tail=.12)]
+    piece('po', [(51.11, 'I'), (51.19, "don't"), (51.35, 'KNOW'), (51.59, 'JJ.'), (52.47, 'NEVER'), (52.71, 'SAW'), (53.05, 'him'), (53.27, 'before'), (53.51, 'or'), (53.70, 'HEARD'), (53.94, 'of him.')], [(0, (540, 285, 460), 0), (52.24, A(940), 0)], limit=54.66, s1=55.13)]
 T, SEGS = setup('po', PIECES)
 SEGS[5]['over'] = [(T(5, 46.72), SEGS[5]['s1'] + 1, T(5, 45.6), A(1060))]; SEGS[6]['over'] = [(T(6, 54.08), SEGS[6]['s1'] + 1, T(2, 27.16), A(940))]   # the recording jumps to the next call there
 KSRC = SRC = '/dev/shm/k/po.mkv'; WORDS = D + 'po.json'; LAYOUT = 'win'; WIN = (420, 1500); TITLE_STYLE = 'plain'; SWOOSH = True; SEED = 76; SPD, PITCH = 1.05, 1.07

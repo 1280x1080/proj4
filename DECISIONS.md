@@ -21,5 +21,7 @@
 - **Dinosaur video:** the footage exists only in 360p, also in the user's Drive. Used anyway because the moment is the best one, cleaned and scaled up.
 - **Songs with singing after 0:15:** looped the part without a voice (Ts Pmo, wtf u tryna say, Kai Cenat suspense), because the guide says only that part may be used.
 - **Second dunk in "the charge":** 2.8 s of it were b-roll in set 3. The story (the trick and the test) is new, so it is used.
-- **Three QuarterJade videos show QuarterJade in the bottom half**, also where Masayoshi's reaction was bigger: the campaign is about QuarterJade, and QuarterJade says the best line. Masayoshi is only seen when Masayoshi is the punchline.
-- **First blind round was weak (average 4.5 of 10), so all 12 were changed and rendered again** instead of sending them. That cost about 30 minutes and was worth it.
+- **Bottom half of the three QuarterJade videos** = whoever or whatever the line is about: the game while they talk about it, QuarterJade for QuarterJade's lines, Masayoshi only where Masayoshi asks or is the punchline. First version had only QuarterJade there, and blind viewers asked "who is talking, what game is this?".
+- **First blind round was weak (average 4.5 of 10), so all 12 were changed and rendered again** instead of sending them, and once more after the second round (4.4). Points hardly moved, what the viewers criticized did.
+- **One Clix story was thrown away after two weak rounds** ("same age" with the dunker, 3 of 10 twice) and replaced by "game point" from the same stream. The old one stays as a spec in `specs/unused/`, it was not delivered.
+- **No fourth round:** strangers who do not know the people give 3 to 6 points to most clips of this kind. The rest has to be measured with real views (`campaigns/results.csv`).

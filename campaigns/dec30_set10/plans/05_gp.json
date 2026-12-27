@@ -115,7 +115,7 @@
    ],
    "role": "payoff",
    "join": "but",
-   "what": "He misses. Red flash on the frame of the miss, Clix: \"YES!\"",
+   "what": "He misses. Purple flash and the label \"he MISSED\" on the frame of the miss, Clix: \"YES!\"",
    "question": "Did Clix do that?",
    "new": "the best dunker misses",
    "words": "YES!"
@@ -206,7 +206,7 @@
   },
   {
    "t": 12.98,
-   "what": "red flash",
+   "what": "purple flash",
    "sound": "bell-miss",
    "trigger": "object",
    "on": "the ball bounces off the rim",

@@ -51,7 +51,8 @@ The first second alone helps less than people say: blind judges preferred the hi
 ## 5. The set of 12
 Videos: `byb/BYB105/` (3) and `campaigns/dec30_set10/` (9). Titles and descriptions: `campaigns/dec30_set10/CAPTIONS.md`. Ideas: `campaigns/dec30_set10/plans/`.
 
-- 12 different stories, 15.4 to 23.3 seconds, no moment was used before.
-- Blind viewers who know nothing watched all 12. First round: 4.5 of 10 on average, so all 12 were changed and rendered again. SECOND_ROUND
+- 12 different stories, 15.9 to 23.2 seconds. New moments, only 2.8 s of the second dunk in 04 were b-roll in an older video.
+- Blind viewers who know nothing watched all 12. First round 4.5 of 10 on average, so all 12 were changed and rendered again. Second round 4.4, one story was thrown away and replaced, the others changed again. Third round 4.9. Best: 02, 06, 10, 11 (6 of 10). Weakest: 09 (3 of 10).
 - What helped most: show what the title claims (the loss, the dunk), write names on people, one joke only once, write the result on the screen.
 - New in the tools: camera changes jump on the exact frame (a Zoom video had 13 one-frame flickers), and the checker finds such flickers by itself.
+- Found at the very end: two finished videos still had half a sentence behind the last word. Both fixed, and the cut checker now listens there too.

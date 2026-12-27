@@ -45,6 +45,19 @@ def fit(f, first, last, limit=None, spd=1.05, head=HEAD, brk=BREAK, prev_end=Non
     if prev_end is not None: s0 = max(s0, min(prev_end, first - .02))
     s1 = v + brk * spd; return dict(s0=round(s0, 3), s1=round(s1, 3), vend=round(v + .02, 3) if limit is not None and limit < s1 + .05 else None, sure=sure)
 
+def talk_after(f, w, end):
+    """the last word (starts at w) is over, it gets quiet, then a voice comes back before `end` (the cut, or the moment the voice is muted): half of a sentence nobody planned would be heard. -> (quiet from, voice again from) or None"""
+    a = round(max(0, w - 3), 2); e = _env(str(f), a, round(end + .3, 2)); i0 = int((w - a) * 100); i1 = min(len(e), int((end - a) * 100))
+    if i1 - i0 < 20: return None
+    peak = e[i0:min(i1, i0 + 60)].max(); i = i0 + int(np.argmax(e[i0:min(i1, i0 + 60)]))   # from the loudest part of the word on
+    while i < i1:
+        if e[i] >= peak - 12: i += 1; continue
+        j = i
+        while j < i1 and e[j] < peak - 12: j += 1
+        if j < i1 and (j - i >= 20 or (j - i >= 7 and i - i0 >= 70 and e[i:j].min() < peak - 28)) and (e[j:i1] > peak - 14).sum() >= 5: return round(a + i / 100, 2), round(a + j / 100, 2)   # shorter or flatter dips are inside a word (k, p, t)
+        i = j
+    return None
+
 def check(f, segs, words, spd=1.05, flashes=(), jumps=(), brk=BREAK, quiet=False, ok=()):
     """segs: dicts s0, s1 (, vend); words: [[start, end, text], ...] in the same time base; flashes: numbers of the segments that start with a camera flash;
     jumps: numbers of the segments that go on in the SAME conversation (plain jump cut allowed); ok: {segment: why} for a cut that breaks the rule on purpose"""
@@ -60,10 +73,15 @@ def check(f, segs, words, spd=1.05, flashes=(), jumps=(), brk=BREAK, quiet=False
             if sure and not s.get('vend'):   # somebody starts talking inside the break: half a word would be heard
                 t0 = round(max(0, v - 1.5), 2); e = _env(str(f), t0, round(s['s1'] + .3, 2)); k = int((v + .06 - t0) * 100); z = e[k:int((s['s1'] - t0) * 100)]; pk = e[:int((v - t0) * 100)].max()
                 if len(z) > 4 and np.sort(z)[-4] > pk - 14: P.append(f'segment {i}: somebody talks in the break after "{ws[-1][2]}": put vend={v + .02:.2f} into the segment (voice off, picture stays)')
+            q = talk_after(f, ws[-1][0], min(s.get('vend') or 9e9, s['s1']))   # also with vend: a limit that sits too late lets the start of the next sentence through (found 2026-12-27)
+            if q and not any('somebody talks in the break' in x and x.startswith(f'segment {i}:') for x in P): P.append(f'segment {i}: after "{ws[-1][2]}" it is quiet from {q[0]:.2f}, then a voice is heard again from {q[1]:.2f}: put limit={q[1] - .03:.2f} (voice off, s1= keeps the picture), caption it, or write into CUT_OK what it is')
             a = voice_start(f, ws[0][0])
             if s['s0'] > a + .03: P.append(f'segment {i}: starts {s["s0"] - a:.2f} s too late, "{ws[0][2]}" is cut off')
             out.append(f'{i:2d} [{tag:20s}] {rest:5.2f} s break{"" if sure else " (not sure, look at it)"} | {line}')
-        else: out.append(f'{i:2d} [{tag:20s}]    no words | {line}')
+        else:
+            out.append(f'{i:2d} [{tag:20s}]    no words | {line}' if not ws else f'{i:2d} [{tag:20s}] exception: {ok[i] if isinstance(ok, dict) else "yes"} | {line}')
+            q = talk_after(f, ws[-1][0], min(s.get('vend') or 9e9, s['s1'])) if ws else None
+            if q: out.append(f'   LOOK: after "{ws[-1][2]}" it is quiet from {q[0]:.2f}, then a voice is heard again from {q[1]:.2f}. Is that the start of the next sentence? Then limit={q[1] - .03:.2f}')
     if not quiet: print('CUTS (read it like somebody who has never seen this stream: who, where, what, why?)\n' + '\n'.join(out))
     return P
 

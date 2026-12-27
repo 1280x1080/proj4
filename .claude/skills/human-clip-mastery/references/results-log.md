@@ -47,6 +47,7 @@ Rules change only inside the same channel, with at least 10 videos with numbers,
 | 2026-12-27 | two facecams, "who is saying which line?" | words stand on the side of the speaker, names on the persons, the game is shown while they talk about it |
 | 2026-12-27 | a line was given to the wrong person in the text, it was a man's voice | before writing "X asked": voice pitch, loudness in X's own recording, lips |
 | 2026-12-27 | b-roll "dunk" was really a missed dunk, nobody had listened to the seconds after it | listen to 5 s after every b-roll shot: how did it end? |
+| 2026-12-27 | a finished edit still had 0.5 s of the next sentence behind the last word, and the cut check had said "ok" | "last word not heard" in `verify.py` is never waved through: listen to that spot. `cuts.py` now listens to the time after the last word too, also in exceptions |
 | 2026-12-27 | a weak story (3 of 10 twice) was polished instead of replaced, a much better one stood 60 s next to the b-roll | two weak blind rounds = take another moment. Read the 5 minutes around every good spot |
 
 ## Rules that are being watched

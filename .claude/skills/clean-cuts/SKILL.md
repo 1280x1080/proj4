@@ -35,6 +35,8 @@ Two camera flashes are at least 1.5 s apart. If there would be more, the story h
 4. In the spec: a `cflash` event at every change, and the numbers of the plain cuts in `JUMPS = [2, 3, ...]` (Streamer Half: `"camera_flash": [..]`, `"jumps": [..]`). A segment whose voice must stop before the picture: `vend`.
 5. Check before rendering: `python3 bin/camp.py SPEC.py OUT.mp4 cuts` (also byb.py; `streamer_half.py cuts spec.json`). It prints every clip with its break and its words. Read it like a stranger.
    The renderers run the same check by themselves and **refuse to render** a bad cut. `CUT_OK = {segment: 'why'}` only for a cut that breaks the rule on purpose (for example a scream that is cut on a hit).
+   It also listens to the time AFTER the last word: quiet, then a voice again before the cut = the start of a sentence nobody planned. Found 2026-12-27 in 2 of 12 finished edits, both had slipped through: one had a `limit` that sat 0.2 s too late
+   (a second person said something in between, so the word seemed to go on), the other one was a `CUT_OK` exception, and exceptions were not listened to. Now the first kind stops the render and an exception prints `LOOK`: listen to that spot, a laugh or a scream may stay, half a sentence never.
 6. After rendering: `python3 scripts/cuts.py final OUT.mp4.parts/a.wav.dlg.wav last_words.json` listens to the finished voice track and says which last words cannot be understood. Fix, render again.
 
 7. Look at every cut frame by frame: `python3 handoff/tools/edges.py camp|byb|half SPEC VIDEO OUT.jpg` (one wrong frame at a cut = `hold0` / `hold1` in the segment), and compare the captions with the voice: `handoff/tools/capcheck.py`.

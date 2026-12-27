@@ -203,6 +203,31 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **yu**: Bro started BEEF in a SOFTWARE meeting
   - said: William, let me tell you, I used to EAT GUYS like you for LUNCH, all right? Everyone, I'm JJ, just popping in now. Am I LATE? Are you a YUBIKEYS guy or a 2FA guy? Oh, I'm gonna have to go YUBIKEYS for SURE. Is this a FAMILY FRIENDLY group? Cause I don't want no SWEARING. Did I hear that correctly? Used to EAT guys like HIM for LUNCH? What does that ENTAIL? BACK OFF. How about MURRAY backs off? So Murray, can't HEAR y
 
+## dec30_set10
+- **ch**: Clix tried ONE TRICK to stop the world's BEST DUNKER
+  - said: yeah, SHOOT it! you're SHOOTING it! I don't NEED to shoot it. how do you GUARD that?! take the CHARGE. you gotta STAND like this. put your HANDS UP. it works EVERY TIME. YO! CHARGE! RED'S BALL! yo yo YO!
+- **dn**: He got NOTHING in 20 CASES then he pulled THIS
+  - said: ride it, COWBOY! /  / 
+- **eg**: Clix lost to a 42 YEAR OLD so he told him WHO HE IS
+  - said: I'm not gonna LIE, I just got COOKED. well hey, I'm gonna INTRODUCE myself. I'm a PROFESSIONAL FORTNITE player. every SINGLE CHAMPIONSHIP I've won ever since I was 13. REALLY? yeah. I'm like, NO EGO. WOW. I am the BEST PLAYER in the WORLD. not even on some EGO sh*t. just on some like STATISTICS. FACTS. like, FACTS.
+- **fs**: POV: you skipped the LAST SPOT in a card break
+  - said:  /  / DOING?!
+- **gp**: GAME POINT against the world's BEST DUNKER
+- **ib**: He gave a random viewer a $1,850 BOX for FREE
+- **mi**: When you join a BOOK CLUB but never READ the book
+  - said: I think the BOOK was LOW-KEY MID. I'm not even gonna CAP right now. the BOOK was SEVEN HUSBANDS of EVELYN HUGO. JJ, you want to GO NEXT? well now looking at the book from a DIFFERENT PERSPECTIVE of course as a RETRO PERSPECTIVE because like well MOST of the CHARACTERS were a W but towards the END it just became a WALKING L. like let's be TBH here, you know what I mean? and... SORRY, my GAME FROZE. my BAD. no, no WORR
+- **po**: He said he's SUSIE'S PLUS ONE Susie is in the call
+  - said: NEVER SAW him before or HEARD
+- **su**: He thought they told him to SHUT UP
+  - said: I've done like SHUT UP and WRITE meetings before. DON'T tell us to SHUT UP! NO, no, that's the that's the NAME of the... of the PROGRAM. it's called SHUT UP and WRITE. OH... oh my GOSH. SORRY! this is NOTHING like SHUT UP and WRITE. DOROTHY, SHUT UP. so BASICALLY
+- **tm**: He said they'll call it RIGGED if he pulls it TWICE
+- **f4** (Streamer Half): Sydeon asked for help QuarterJade said ALT + F4
+  - said: how do I pick up my PETS? I don't know. maybe you have to click the F4? yeah, ALT F4. just KIDDING. I DON'T TRUST you. WOW, that's CRAZY. you weren't KIDDING when you said F4. I thought that was a... oh, I KNOW. but press ALT F4 and you get a BONUS. uh huh. wait, we get a BONUS?
+- **si** (Streamer Half): Sydeon's 39 YEAR OLD sister got RICH in BRAINROT
+  - said: wait, how much does your SISTER make in BRAINROT? they would WAKE UP at 6 A.M. to IMMEDIATELY hop ON. like you had to be on BRAINROT at 6 A.M. my SISTER just LOGGED IN to tell me how much MONEY she has. I have a hundred and twenty-six point seven G? I think that was past BILLION. OH, it might be QUINTILLIONS.
+- **xm** (Streamer Half): Sydeon stole a brainrot it was his ONLY ONE
+  - said: I STOLE someone's ONLY BRAINROT. now he's $0 a SECOND. I feel BAD. wait, I STOLE from this DUDE. how... OH, he LEFT the SERVER. NO. oh my GOD. DUDE, you BULLIED a KID out of BRAINROT! WHY would he ALL IN on ONE? I'm SORRY. oh NO. no no no. I RUINED his CHRISTMAS BREAK.
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
@@ -218,3 +243,4 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB102: 1 BYB jersey smells like Moses; 2 BYB Tom Brady light bulb
 - BYB103: 1 BYB broken table; 2 BYB free box 1 of 1
 - BYB104: 1 BYB blue piece of paper; 2 BYB only Mexico
+- BYB105: 

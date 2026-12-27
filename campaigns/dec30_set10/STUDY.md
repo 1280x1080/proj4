@@ -19,7 +19,11 @@ Plans: `plans/make_plans.py` (stories by hand, times and words read from the edi
 
 ## Blind viewer test (fresh helpers who know nothing)
 Round 1 (old versions): 5, 5, 4, 4, 3, 4, 3, 5, 4, 5, 6, 6 of 10. The reasons were better than the numbers, so all 12 were changed: see "Mistakes that became rules" in the skill.
-Round 2: see the end of this file.
+Round 2 (new versions): 5, 5, 5, 5, 3, 4, 3, 4, 3, 5, 6, 5. "Same age" (then number 05) was weak twice, so it was replaced by "game point". Names on people, words on the speaker's half, the game is shown, shorter endings.
+Round 3 (third versions): 5, 6, 5, 5, 4, 6, 4, 4, 3, 6, (6 from round 2), 5. Averages: 4.5 -> 4.4 -> 4.9. After it: "red pants = Clix" and "he wants the foul" in 04, "he MISSED" on the frame of the miss in 05 (the viewer had thought it was a dunk). These two changes were not shown to a blind viewer any more.
+Best for strangers: 02, 06, 10, 11. Weakest: 09 (a number nobody can see). It stays because "my sister is 39" is one of the campaign's own viral examples and the rest of the stream has no better unused story.
+"NOT READY" of the checker in 02 ("mind-boggling") and 07 ("uh huh"), 10 ("Dorothy" = "Northie"): listened to and measured, the words are complete, the machine mishears them (music, very quiet, name).
+Half sentences found behind the last word and removed: 06 (0.5 s of "I just g..."), 03 (0.3 s after "Burns!"), tiny ones in 05, 10, 12. `cuts.py` finds them by itself now.
 
 ## Notes
 - No mirrored cuts (paused, see DECISIONS.md).

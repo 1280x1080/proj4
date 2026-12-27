@@ -1,6 +1,6 @@
 # Set 10 captions (send order)
 
-## 01 - BYB dinosaur (LEN_dn s)
+## 01 - BYB dinosaur (15.9 s)
 ```
 One card turned him into a DINOSAUR 💀
 ```
@@ -11,7 +11,7 @@ It was signed by Victor Wembanyama, and only 5 copies of this card exist. Rare c
 #TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
 ```
 
-## 02 - BYB twice (LEN_tm s)
+## 02 - BYB twice (16.7 s)
 ```
 He said they'd call it rigged and then it happened 💀
 ```
@@ -22,7 +22,7 @@ In the next pack he found Kon Knueppel again, and this time the card was signed 
 #TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
 ```
 
-## 03 - BYB free box (LEN_ib s)
+## 03 - BYB free box (20.5 s)
 ```
 He gave a stranger a $1,850 box for no reason 😭
 ```
@@ -33,7 +33,7 @@ Inside was a padparadscha, the breakers just call it a papa. There is only one c
 #TrevorLawrence #bbpulls26 #backyardbreaks #BBPulls #Whatnot
 ```
 
-## 04 - Clix the charge (LEN_ch s)
+## 04 - Clix the charge (16.7 s)
 ```
 This defense works EVERY time 💀
 ```
@@ -44,7 +44,7 @@ Then Clix tried it in the game. The dunker went up anyway, and Clix was sitting 
 #bwwpartner
 ```
 
-## 05 - Clix game point (LEN s)
+## 05 - Clix game point (16.9 s)
 ```
 Clix really thinks he defended that 💀
 ```
@@ -55,7 +55,7 @@ Then it was game point. The dunker went up for the dunk and simply missed it. Cl
 #bwwpartner
 ```
 
-## 06 - Clix no ego (LEN_eg s)
+## 06 - Clix no ego (17.9 s)
 ```
 Clix has NO ego at all 💀
 ```
@@ -66,7 +66,7 @@ He is a professional Fortnite player and has done this since he was 13. He said 
 #bwwpartner
 ```
 
-## 07 - QuarterJade ALT F4 (LEN_f4 s)
+## 07 - QuarterJade ALT F4 (18.8 s)
 ```
 NEVER ask QuarterJade for help 💀
 ```
@@ -77,7 +77,7 @@ Sydeon played a Fortnite map where you collect pets and asked how to pick them u
 #fortnitecreative #uefn
 ```
 
-## 08 - QuarterJade his only one (LEN_xm s)
+## 08 - QuarterJade his only one (21.6 s)
 ```
 Sydeon stole his ONLY brainrot 😭
 ```
@@ -88,7 +88,7 @@ QuarterJade said "dude, you bullied a kid out of brainrot". Sydeon asked why any
 #fortnitecreative #uefn
 ```
 
-## 09 - QuarterJade rich sister (LEN_si s)
+## 09 - QuarterJade rich sister (21.1 s)
 ```
 Sydeon's sister woke up at 6 am for brainrot 😭
 ```
@@ -99,7 +99,7 @@ A few minutes later the sister logged in only to tell how much money she has. It
 #fortnitecreative #uefn
 ```
 
-## 10 - Nico shut up and write (LEN_su s)
+## 10 - Nico shut up and write (16.8 s)
 ```
 They told Dorothy to SHUT up 💀
 ```
@@ -110,7 +110,7 @@ The troll said sorry with both hands on his face. One minute later Dorothy said 
 #NicoIsCold
 ```
 
-## 11 - Nico book club (LEN_mi s)
+## 11 - Nico book club (23.2 s)
 ```
 His book club excuse was terrible 💀
 ```
@@ -121,7 +121,7 @@ For him most of the characters were a W, so a win, but the end was a walking L. 
 #NicoIsCold
 ```
 
-## 12 - Nico Susies plus one (LEN_po s)
+## 12 - Nico Susies plus one (20.4 s)
 ```
 He used Susie's name and Susie was THERE 💀
 ```
