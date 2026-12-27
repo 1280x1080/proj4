@@ -106,8 +106,8 @@ python3 S/scripts/story.py post story.json PLAN.md
 ## Step 6. Check (`references/final-check.md`)
 
 ```bash
-python3 S/scripts/verify.py final.mp4 --story story.json
-python3 S/scripts/blind.py viewer final.mp4 blind
+python3 S/scripts/verify.py final.mp4 --story story.json --voice voice.wav
+python3 S/scripts/blind.py viewer final.mp4 blind --story story.json
 ```
 1. FIX lines solved, LOOK lines looked at.
 2. The half-second sheet from left to right.

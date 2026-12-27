@@ -57,6 +57,13 @@ fonts() { # the two caption fonts (free, OFL) are not in the public repo: fetch 
     curl -fsSL --retry 3 -o "$A/.$w.part" "https://raw.githubusercontent.com/JulietaUla/Montserrat/master/fonts/ttf/Montserrat-$w.ttf" && mv "$A/.$w.part" "$A/Montserrat-$w.ttf" || fail "could not download Montserrat-$w.ttf"
   done
 }
+faces() { # the small face finder (MIT licence) is not in the public repo either
+  local A B; A="$(cd "$(dirname "$0")/../assets" 2>/dev/null && pwd)" || return 0; B="$A/../../campaign-clip-editor/assets/yunet.onnx"
+  [ -s "$A/yunet.onnx" ] && return 0
+  [ -s "$B" ] && cp "$B" "$A/yunet.onnx" && return 0
+  curl -fsSL --retry 3 -o "$A/.yunet.part" https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx && [ "$(wc -c < "$A/.yunet.part")" -gt 200000 ] && mv "$A/.yunet.part" "$A/yunet.onnx" || { rm -f "$A/.yunet.part"; fail "could not download the face finder. Allow media.githubusercontent.com, or put face_detection_yunet_2023mar.onnx as assets/yunet.onnx"; }
+}
+faces &
 fonts &
 tools & packages &
 get gtcrn_simple.onnx speech-enhancement-models/gtcrn_simple.onnx &

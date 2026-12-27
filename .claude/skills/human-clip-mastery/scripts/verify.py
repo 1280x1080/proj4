@@ -3,11 +3,12 @@
   python3 verify.py final.mp4 --story story.json [--voice voice_only.wav] [--size 1080x1920]
 
 - listens to the video again and compares every planned word, above all the last word of each beat (chopped words)
+- reports talking that is heard but not in the plan (somebody speaks under a reaction or a product shot: give it a caption or turn it off)
 - finds the flashes that are really in the picture and compares them with the planned effects (2 frames)
 - length, size, loudness, peak, black or frozen picture, payoff and ending
 - writes <video>.half.jpg (a picture every half second, green frame = planned effect): LOOK at it
 FIX lines must be solved. LOOK lines need your eyes."""
-import argparse, os, re, subprocess, sys
+import argparse, difflib, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 os.environ.setdefault('OPENCV_LOG_LEVEL', 'ERROR')
 import numpy as np
@@ -24,6 +25,22 @@ def spoken(beats):
     return W
 
 
+def unplanned(want, heard):
+    A, B = [norm(w['w']) for w in want], [norm(q['w']) for q in heard]; o = []
+    for op, i, j, k, l in difflib.SequenceMatcher(None, A, B, autojunk=False).get_opcodes():
+        if op in ('insert', 'replace') and (l - k) - (j - i) >= 3: o.append(f'talking that is not in the plan at {heard[k]["s"]:.1f} s: "{" ".join(q["w"] for q in heard[k:l])}". Caption it, turn it off, or cut elsewhere')
+    return o
+
+
+def fades(x, t1, n=.04):
+    """does the voice get quiet by itself before t1? A chopped word stops from loud to nothing in one step"""
+    a = max(0, int((t1 - 1.3) * cce.SR)); z = x[a:int((t1 + .3) * cce.SR)]; k = int(n * cce.SR); L = [20 * np.log10(np.sqrt((z[i:i + k] ** 2).mean()) + 1e-7) for i in range(0, len(z) - k, k)]
+    if not L: return False
+    L = np.array(L); c = int(round((t1 - a / cce.SR) / n)); j = max((i for i in range(min(c + 1, len(L))) if L[i] > L.max() - 10), default=0); q = 0
+    while j + 1 + q < len(L) and L[j + 1 + q] > L.max() - 42: q += 1
+    return q >= 2
+
+
 def words(video, voice, beats):
     want = spoken(beats)
     if not want: return [], [], [], '(no words planned)'
@@ -33,10 +50,11 @@ def words(video, voice, beats):
         for i in list(miss):
             w = want[i]; a, b = max(0, w['t0'] - .3), w['t1'] + .5; z = y[int(a * cce.SR):int(b * cce.SR)]; t = [norm(q['w']) for q in cce._decode(z, 'en')] + [norm(q) for q in cce.second_opinion(z).split()]
             if any(same(norm(w['w']), q) for q in t): miss.pop(i)
-    FIX, LOOK, OK = [], [], []
+    FIX, LOOK, OK = [], unplanned(want, heard), []
     for i in sorted(miss):
         w = want[i]; line = f'"{w["w"]}" (beat {w["beat"]}, {w["t0"]:.1f} to {w["t1"]:.1f} s)'
-        if w['last']: FIX.append(f'the last word of the beat is not heard: {line}. Chopped? Look at the sound there')
+        if w['last'] and voice and fades(x, w['t1']): LOOK.append(f'the last word of the beat is not understood: {line}, but its sound fades out by itself, so it is not chopped')
+        elif w['last']: FIX.append(f'the last word of the beat is not heard: {line}. Chopped? Look at the sound there')
         elif w['first']: FIX.append(f'the first word of the beat is not heard: {line}')
         else: LOOK.append(f'word not understood: {line}')
     if len(miss) > .25 * len(want): FIX.append(f'{len(miss)} of {len(want)} planned words are not heard: is the song too loud?')

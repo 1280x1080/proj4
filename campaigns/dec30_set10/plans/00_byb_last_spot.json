@@ -1,0 +1,185 @@
+{
+ "name": "BYB: the last spot (test video of the new skill, version 4)",
+ "campaign": "BYB / Backyard Breaks",
+ "source": "BYB_HOOKS funny scream.mp4",
+ "limits": [
+  15.5,
+  25
+ ],
+ "len_ok": "",
+ "premise": "The breakers tell chat to take the last open spot in the break, BUT hardly anybody listens, SO a signed Shohei Ohtani falls into exactly that spot and they yell at everybody who skipped it.",
+ "why_fun": "The host does not celebrate the card, he is angry at YOU because you did not buy the last spot.",
+ "shape": "told you so: warning ignored, then the prize",
+ "angles": [
+  {
+   "angle": "accusation",
+   "hook": "\"That could have been any one of YOU! It was the last spot!\" with the finger at the camera",
+   "pattern": "direct accusation at the viewer"
+  },
+  {
+   "angle": "mystery",
+   "hook": "\"What is that?\" and a red edge inside the pack",
+   "pattern": "mystery object"
+  },
+  {
+   "angle": "explosion",
+   "hook": "three men scream, card blurred",
+   "pattern": "reaction first, cause hidden"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "A screaming hook is what every card channel does. The accusation talks to the viewer, opens the question what did I miss, and does not show the card.",
+ "first_frame": "man in a red shirt stands up and points at the camera, mouth open",
+ "first_words": "\"That could have been any one of you!\"",
+ "on_mute": "somebody is really angry at me, and the title says I skipped something",
+ "title": [
+  "POV: you skipped the",
+  "LAST SPOT in a card break 💀"
+ ],
+ "beats": [
+  {
+   "t": [
+    0,
+    2.84
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "He stands up, points at the viewer and yells.",
+   "words": "That could have been any one of you! It was the last spot!",
+   "question": "What did I miss?",
+   "new": "I am the guilty one"
+  },
+  {
+   "t": [
+    2.84,
+    4.77
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Back to the pack: a card edge that looks different. Label: signed card hiding in here.",
+   "words": "What is that? It's an auto!",
+   "question": "Whose signature is it?",
+   "new": "there is a signed card in this pack"
+  },
+  {
+   "t": [
+    4.77,
+    7.74
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "Three men stare at the pack, the front card is pushed away (the one behind is blurred), faces explode for one second. Label: the last spot wins this card.",
+   "words": "Oh my God",
+   "question": "What did they see?",
+   "new": "who gets it: the last spot, the one that was still open"
+  },
+  {
+   "t": [
+    7.74,
+    11.5
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "He can't believe it. Label: worth $10,000+.",
+   "words": "Are you kidding me? Last spot!",
+   "question": "Whose signature can be worth that much?",
+   "new": "the price: worth $10,000+"
+  },
+  {
+   "t": [
+    11.5,
+    13.16
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "The card full size on the swell of the song, green flash. Label: signed by Shohei Ohtani.",
+   "words": "What are we doing?",
+   "question": "And I could have had that?",
+   "new": "the name and the signature"
+  },
+  {
+   "t": [
+    13.16,
+    15.61
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "The card stays for a moment, then he points at the viewer again: the end runs into the first frame.",
+   "words": "We tried telling you!",
+   "question": "",
+   "new": "back to me: I did not listen"
+  }
+ ],
+ "payoff": {
+  "t": 11.53,
+  "what": "the hidden card is a signed Shohei Ohtani worth more than $10,000, and it goes to the last spot",
+  "words": "(shown) signed by Shohei Ohtani, $10,000+ card"
+ },
+ "why_stop": "A man points at the viewer and is angry, and the title says that I did something wrong.",
+ "why_stay": "The card is hidden until second 11.5. Every beat answers one question and opens the next one: what did I miss, whose signature, who gets it, how much.",
+ "adds": "The posted clip tells the result in its first title ('just hit a 5-figure card'). We tell it from the side of the viewer who skipped the spot, hide the card until the end and say who gets it and what it is worth.",
+ "quote": "That could have been any one of you",
+ "send_to": "I would send this to the friend who always says he will buy the next one",
+ "swipe": [
+  {
+   "t": 2.9,
+   "why": "the yelling stops and we see only hands with cards",
+   "fix": "start directly on 'what is that?' and cut the talk between it and 'it's an auto!'"
+  },
+  {
+   "t": 7.5,
+   "why": "long scream, 7 seconds in the source (blind viewer 2 wanted to leave here)",
+   "fix": "tension first (three men stare), scream only 1.2 s, and the stake is on screen from the moment the front card moves"
+  },
+  {
+   "t": 9.0,
+   "why": "blind viewer 3 only waited for the reveal from 8 to 11 s",
+   "fix": "new information there: the price on the word KIDDING, the name stays hidden"
+  }
+ ],
+ "broll": [],
+ "effects": [
+  {
+   "t": 0,
+   "what": "swoosh in",
+   "sound": "awkward",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the pointing man"
+  },
+  {
+   "t": 2.84,
+   "what": "camera flash",
+   "sound": "riser under the hook, shutter",
+   "trigger": "cut",
+   "on": "jump back in time to the pack",
+   "reason": "shows that we go back to how it started"
+  },
+  {
+   "t": 11.53,
+   "what": "green flash",
+   "sound": "ka-ching",
+   "trigger": "object",
+   "on": "card becomes visible",
+   "reason": "the prize is seen for the first time, exactly on the swell of the song"
+  }
+ ],
+ "alone": [
+  {
+   "t": 6.8,
+   "what": "three men scream",
+   "why": "their own voices are louder and better than any sound"
+  },
+  {
+   "t": 13.8,
+   "what": "We tried telling you",
+   "why": "best line, it ends the video"
+  }
+ ],
+ "music": {
+  "file": "One Piece OST - Mother Sea (levelled copy)",
+  "why": "fake tragedy: the saddest piano for somebody who skipped a card. It swells at 12.7 s in the file, start 1.2 = second 11.5 of the video",
+  "drop_on": "the card",
+  "level": "11 dB under the voice"
+ }
+}

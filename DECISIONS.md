@@ -12,3 +12,8 @@
 ## 2026-12-27
 - **The usage limit stopped all helpers at 18:57 UTC on Dec 26.** Reason: 11 helpers at the same time on the big model. From now on: at most 3 or 4 helpers, a smaller model for the video breakdowns, a short form (GUIDE2) and a program that fills in links, views, lengths and cut times.
 - **Mirrored cuts:** YouTube's spam policy (support.google.com/youtube/answer/2801973) now names "speeding up audio, heavy filters, cropping" made to bypass detection, with the example "mirrored horizontally to avoid detection". The mission says campaign rules and platform rules come first, so the new skill does not mirror pictures to hide a copy. The user is told in the report and can decide otherwise.
+- **Contest, first round:** both skills chose the same clip (rise_up), and that one was already used in set 6. Taken out, next best of both skills compared: 2:0 for the new skill.
+- **Test video, 4 viewer rounds instead of 3:** round 3 told the story right but wanted to leave before the payoff. The fix was one label, so one more round was worth it. Result 5 of 10 (before 4, 4, 4).
+- **Which video is "the one finished Short":** the BYB test video. It counts extra, the 12 videos of the set are 12 other moments.
+- **Face finder (320 KB, MIT licence)** is no longer in the new skill folder or in the zip, because the mission says "never commit models". `setup.sh` copies or downloads it. The older skill `campaign-clip-editor` still has it, that is the user's own upload.
+- **Price in the test video ("worth $10,000+")** = the company's own title in the footage says "5-figure card". No other price was found.

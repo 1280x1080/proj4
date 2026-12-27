@@ -8,6 +8,7 @@
 5. Choose clips for the story
 6. Start and end points
 7. B-roll
+8. Footage that is already an edited Short
 
 ## 1. What hits have that flops do not
 
@@ -48,7 +49,8 @@ Points are a filter. Everything tends to look like 8 of 10. That is why pairs de
 
 1. Read A, then B: **which one would I send to one certain friend, and with which words?**
 2. Read B, then A: same question. Another answer = tie.
-3. Unsure? The better **ending** wins. An edit can build a hook for a great payoff, but no edit can invent a payoff.
+3. One reader who has seen both orders mostly repeats the first answer. For a choice that matters: `blind.py contest OUT work/a 12 31 work/b 40 58` and **two fresh helpers, one order each**. In our own test they agreed 2:0 where the points were a tie. Read their answer 4 (biggest weakness of the winner) and fix exactly that in the plan: in our test the later viewers got stuck on the same two things.
+4. Unsure? The better **ending** wins. An edit can build a hook for a great payoff, but no edit can invent a payoff.
 
 `pick.py result` gives the winner. The pair winner beats the points. Several videos wanted: take different payoff types, never three times the same laugh.
 
@@ -85,3 +87,14 @@ Most hits have none (30 of 46). Use it when a stranger can not picture a name or
 **Rules:** lands on the exact word, 0.5 to 2 s, never over the reaction or the payoff, never for plain words ("money", "car", "happy"). Nothing fits = none.
 
 **Order of sources:** same footage, the user's Drive (`catalog.py`), free libraries, then short public clips. Write link and creator into the story file (`broll: link, credit`). BYB: no streamer clips, only the project's own resources.
+
+## 8. Footage that is already an edited Short
+
+Company hooks, campaign example clips and old uploads are often cut already. Then:
+
+- **Find the real order first.** Reactions are moved to the front, lines are repeated, the same shout comes three times. Write down what really happened when, so the story stays true.
+- **Their title is a fact source, not our title.** "Just hit a 5-figure card" gives the price. Our title takes another side (the viewer who skipped the spot).
+- **Burned-in text:** crop it away, or use the seconds without it. Never put our caption over their caption.
+- **Their hook is used up.** The same first second as the posted clip looks like a re-upload. Take another line or another face as the opening.
+- **Their hidden frames are gold:** a blur, a black bar or a censored card shows exactly what they think the payoff is.
+- Nothing new to add (another order, a missing fact, another point of view)? Out.

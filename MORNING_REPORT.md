@@ -1,0 +1,49 @@
+# Morning report: human-clip-mastery
+
+Skill is done, tested and saved. One finished Short is in `output/`. Everything is pushed.
+
+## 1. The finished video
+`output/01 - BYB the last spot.mp4` (15.6 s, title and description next to it)
+
+**Idea:** the breakers told chat to take the last open spot. Hardly anybody listened. Then a signed Shohei Ohtani falls into exactly that spot, and he yells at YOU for skipping it. The card stays hidden until second 11.5.
+
+**Tests**
+- New skill against old skill: two fresh judges, 2:0 for the new pick.
+- Blind viewer (knows nothing, sees only pictures and words): understood story and payoff. 4 rounds, points 4, 4, 4, then 5 of 10.
+- Weak spot that is left: it is mostly yelling. A story with two people who want different things is stronger for a wide audience.
+
+## 2. How to use the skill
+It works by itself in every new session of this repo. For claude.ai: upload `output/human-clip-mastery.zip`.
+
+Example message:
+> Make a Short from the newest footage in my CAMPAIGNS folder with human-clip-mastery. Post the idea, then the finished video.
+
+## 3. The 10 most useful things about picking clips
+Counted on 80 Shorts (46 hits, 34 flops, same channels):
+1. **Something must go different than expected.** 76 % of hits, 50 % of flops.
+2. **Two people beat one.** Somebody answers or fights back: 65 % against 38 %.
+3. **Let the viewer judge or take a side.** 41 % against 18 %.
+4. **A stranger must get it.** Flops need insider knowledge more often (62 % against 39 %).
+5. **A famous name alone does nothing.** 22 % against 21 %.
+6. **No lists.** Montage or list without a climb: 4 % of hits, 21 % of flops.
+7. **One line people repeat.** 80 % against 47 %. The top comment is often just that line.
+8. **Get to it at once.** Setup 2.6 s in hits, 4.4 s in flops.
+9. **Leave right after the payoff.** 2.4 s after it in hits, 4.1 s in flops.
+10. **Leave the best moment alone.** No effect on the strongest second: 91 % against 71 %.
+
+The first second alone helps less than people say: blind judges preferred the hit opening in only about 6 of 10 pairs.
+
+## 4. Guessed, blocked, next
+**Guessed**
+- What "hit" means: at least 2 times the usual views of the channel.
+- `Clip_selection_masteryMAX` was not found, `campaign-clip-editor` was used for it.
+- The card price comes from the company's own title ("5-figure card").
+
+**Blocked**
+- 11 of 120 Shorts could not be opened (YouTube bot check), only title, views and comments were read.
+- Two reference links and two Drive folders are empty.
+- Sound was measured and read, never really heard. Please listen once before posting.
+
+**You decide**
+- **Mirrored cuts are off.** YouTube's spam policy now names "mirrored horizontally to avoid detection" as an example. Your anti-duplicate guide says to mirror. No new video is mirrored until you decide.
+- Real numbers teach the skill more than anything: send views and "stayed to watch" of your posted videos.

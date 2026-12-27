@@ -28,6 +28,12 @@ Rules change only inside the same channel, with at least 10 videos with numbers,
 | 2026-12-24 | 4 to 10 frames of a wrong scene before a cut | check the frame on both sides of every cut |
 | 2026-12-25 | same moment used twice | search the used list before planning |
 | 2026-12-26 | a finished video peaked at +0.7 dB | check peak before sending, `verify.py` refuses over -0.8 dB |
+| 2026-12-27 | the list of free clips was written from memory, one of them was already used in an older video | run the used-check on the WORDS of every source file before choosing, never trust a list |
+| 2026-12-27 | test video round 1: "what did that spot sell for?" stayed in, never answered, both viewers got stuck on it | a question in the video needs its answer in the video |
+| 2026-12-27 | test video round 2: three seconds of screaming, viewer wanted to leave | one new fact every 2 to 3 s (label, number, face), also under a reaction |
+| 2026-12-27 | test video round 3: the prize was only teased, viewer just waited | give the size of the prize as a number before the reveal, keep the name for the reveal |
+| 2026-12-27 | somebody talked under the product shot and nobody had planned it | `verify.py` now lists talking that is not in the plan |
+| 2026-12-27 | song 22 dB under the voice, silent for 10 s, only seen in the measurement | measure voice and song per second before the render, level a song with quiet parts first |
 | 2026-12-27 | "works on mute" was 93 % when the judge knew the views and 48 to 76 % when he did not | judge blind: pairs in both orders, fresh helpers, no names in the pack |
 
 ## Rules that are being watched

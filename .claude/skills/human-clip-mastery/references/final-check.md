@@ -3,9 +3,11 @@
 ## 1. Machine checks
 
 ```bash
-python3 S/scripts/verify.py final.mp4 --story story.json      # words against the plan, flashes on time, loudness, peak, black or frozen picture
+python3 S/scripts/verify.py final.mp4 --story story.json --voice voice.wav   # words against the plan, flashes on time, loudness, peak, black or frozen picture
 python3 S/scripts/check.py final.mp4                          # only for videos made with render.py: every join
 ```
+`--voice` = the voice track without the song (camp.py: `NAME.mp4.parts/a.wav.dlg.wav`, render.py: `final.voice.wav`). It makes the listening better and shows if a word fades out by itself or is chopped.
+"Talking that is not in the plan" = somebody speaks under a reaction or a product shot. Real words get a caption or are turned off, a scream that every listener writes down differently gets nothing.
 FIX lines are solved, LOOK lines are looked at. Then open `final.half.jpg` and go through every half second: framing, captions off the face, effect on the right frame, last picture.
 
 ## 2. AI giveaways
@@ -31,7 +33,7 @@ One "yes" = fix it.
 
 ## 3. The stranger
 
-`python3 S/scripts/blind.py viewer final.mp4 OUT` makes a pack for a fresh helper that knows nothing: frames, what is heard, 7 questions. Give it only `OUT/pack`.
+`python3 S/scripts/blind.py viewer final.mp4 OUT --story story.json` makes a pack for a fresh helper that knows nothing: frames, what is heard, the captions, 7 questions. Give it only `OUT/pack`.
 
 Passed when it
 - tells the story right (who wants what, what goes wrong),
@@ -39,7 +41,14 @@ Passed when it
 - had its question answered,
 - would not swipe before the payoff.
 
-Not passed: fix the **context** first (a line, a label, a title word), then the order, then the length. Test again with a new helper. No helper possible: put the notes away for a while and answer from the frames and the words alone.
+Most viewers give 4 of 10, that is the average Short. Look at the reasons, not at the number.
+
+Not passed: fix the **context** first (a line, a label, a title word), then the order, then the length. What helped in our own test (4, 4, 4, then 5 points, `example.md`):
+- a question somebody asks in the video and nobody answers: cut the line
+- say who gets the prize and what it is worth. The number early, the name late
+- something is hidden: say that it is hidden, or the thing in front is taken for the prize
+- more than 1.2 s of screaming without a new fact is a swipe spot: tension first, one short scream, new fact on screen
+- a pop-up without a clear link to the word is random: out Test again with a new helper. No helper possible: put the notes away for a while and answer from the frames and the words alone.
 
 ## 4. Last question
 
