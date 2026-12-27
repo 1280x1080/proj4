@@ -1,0 +1,220 @@
+{
+ "name": "05 Clix: same age",
+ "campaign": "Clix x Buffalo Wild Wings",
+ "source": "Clix stream 1:16:49 to 1:18:16 and 1:40:55 to 1:41:09",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "The world's BEST DUNKER",
+  "grew up watching Clix"
+ ],
+ "broll": [],
+ "premise": "The world's best dunker says he watched Clix as a kid, BUT they are both 21, SO he tries to save it and everybody makes it worse.",
+ "why_fun": "Somebody wants to be nice and makes a 21 year old feel like a grandfather.",
+ "shape": "compliment that becomes a problem",
+ "angles": [
+  {
+   "angle": "intro",
+   "hook": "\"World's best dunker in the house!\"",
+   "pattern": "big claim"
+  },
+  {
+   "angle": "awkward line",
+   "hook": "\"I've watched you as a kid\"",
+   "pattern": "awkward sentence"
+  },
+  {
+   "angle": "question",
+   "hook": "\"How old are you?\"",
+   "pattern": "simple question"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The big intro makes him a star, so it is a bigger surprise that he is the fan and just as old.",
+ "first_frame": "Clix yells into the camera",
+ "on_mute": "the title says the dunker grew up watching Clix",
+ "why_stop": "A loud intro with a big claim.",
+ "why_stay": "The number 21 is planted early, so the viewer sees the mistake before he does.",
+ "adds": "The age was asked 24 minutes later in the stream. We put it before the compliment, so everybody gets the joke in time.",
+ "quote": "When we were the same age... back in the day",
+ "send_to": "I would send this to the friend who already feels old",
+ "music": {
+  "file": "Ts Pmo (only the part without a voice)",
+  "why": "tired and annoyed, that is how Clix takes it",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    2.56
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "Clix presents him: world's best dunker in the house.",
+   "question": "Who is this guy?",
+   "new": "the best dunker of the world",
+   "words": "WORLD'S BEST DUNKER in the HOUSE!"
+  },
+  {
+   "t": [
+    2.56,
+    5.83
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "How old? 21, the same age as Clix.",
+   "question": "Why does the age matter?",
+   "new": "both are 21",
+   "words": "how OLD are you? 21. your AGE. WHAT?!"
+  },
+  {
+   "t": [
+    5.83,
+    11.79
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"I've watched you as a kid.\" Clix is proud: hell yeah!",
+   "question": "Wait, as a kid?",
+   "new": "he grew up with Clix",
+   "words": "so you've been watching FORTNITE like CRAZY? yeah, I mean I've WATCHED you like as a KID. HELL yeah! I mean, well, as a KID, like we were"
+  },
+  {
+   "t": [
+    11.79,
+    13.41
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "He notices it himself: \"we were the same age\".",
+   "question": "How does he get out of this?",
+   "new": "it makes no sense",
+   "words": "the SAME AGE. but WHEN"
+  },
+  {
+   "t": [
+    13.41,
+    17.17
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "The friends pile on: \"when we were the same age...\" again and again.",
+   "question": "Can he still save it?",
+   "new": "everybody makes it worse",
+   "words": "we were the SAME age... yeah, EXACTLY. WHEN we were the SAME AGE. when we were the same age... FOUR"
+  },
+  {
+   "t": [
+    17.17,
+    19.12
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "\"Four years ago. Back in the day.\" Clix: \"noted\".",
+   "question": "",
+   "new": "the worst possible way out",
+   "words": "YEARS AGO. back in the day. yeah yeah yeah. NOTED."
+  }
+ ],
+ "first_words": "\"WORLD'S BEST DUNKER in the HOUSE!\"",
+ "payoff": {
+  "t": 17.17,
+  "what": "he saves himself with \"four years ago, back in the day\"",
+  "words": "\"FOUR YEARS AGO. back in the day\""
+ },
+ "swipe": [
+  {
+   "t": 2.46,
+   "why": "the intro is over",
+   "fix": "one question, one number, 3 seconds"
+  },
+  {
+   "t": 7.41,
+   "why": "normal fan talk",
+   "fix": "the word \"kid\" comes 4 seconds later with a green flash"
+  },
+  {
+   "t": 13.88,
+   "why": "the joke is out",
+   "fix": "every friend adds one line, pop-up on \"same age\", he ends it with \"noted\""
+  }
+ ],
+ "alone": [
+  {
+   "t": 18.93,
+   "what": "\"noted\"",
+   "why": "dry ending, the word is the joke"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "akward sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 2.56,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "other moment of the stream",
+   "reason": "shows that this is another moment"
+  },
+  {
+   "t": 3.94,
+   "what": "sound only: metal-gear-solid-alert-sound-effect",
+   "sound": "metal-gear-solid-alert-sound-effect",
+   "trigger": "words",
+   "on": "\"your AGE\"",
+   "reason": "alarm: remember this number"
+  },
+  {
+   "t": 5.83,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "back to the talk",
+   "reason": "shows that this is another moment"
+  },
+  {
+   "t": 9.76,
+   "what": "green flash",
+   "sound": "correct sfx",
+   "trigger": "words",
+   "on": "\"KID\", he is flattered",
+   "reason": "this is still a win for Clix"
+  },
+  {
+   "t": 12.04,
+   "what": "red flash",
+   "sound": "windows-error-sound_9PcNR0C",
+   "trigger": "words",
+   "on": "\"AGE\", the mistake",
+   "reason": "the sentence breaks here"
+  },
+  {
+   "t": 13.9,
+   "what": "pop-up patrick star water jug head",
+   "sound": "pop_7e9Is8L",
+   "trigger": "words",
+   "on": "\"the SAME age\" once more",
+   "reason": "no thoughts, empty head"
+  },
+  {
+   "t": 17.33,
+   "what": "purple flash",
+   "sound": "rizz sfx",
+   "trigger": "words",
+   "on": "\"FOUR YEARS AGO\"",
+   "reason": "the smoothest way out of it"
+  }
+ ]
+}

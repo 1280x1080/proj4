@@ -1,0 +1,212 @@
+{
+ "name": "09 QuarterJade: rich sister",
+ "campaign": "QuarterJade / Sydeon / Masayoshi Fortnite UEFN",
+ "source": "Sydeon VOD 1:26:04 and 1:30:52, QuarterJade VOD",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "Sydeon's 39 YEAR OLD sister",
+  "woke up at 6 A.M. for BRAINROT"
+ ],
+ "broll": [],
+ "premise": "QuarterJade asks how much money Sydeon's sister makes in the game, BUT the sister is 39, got up at 6 a.m. for it and logs in only to answer, SO the number is so big that nobody can read it.",
+ "why_fun": "A grown-up takes a kids' game more seriously than any kid.",
+ "shape": "bigger and bigger",
+ "angles": [
+  {
+   "angle": "question",
+   "hook": "\"How much does your SISTER make in brainrot?\"",
+   "pattern": "simple question"
+  },
+  {
+   "angle": "6 a.m.",
+   "hook": "\"they would wake up at 6 A.M. to hop on\"",
+   "pattern": "odd detail"
+  },
+  {
+   "angle": "number",
+   "hook": "\"It might be QUINTILLIONS\"",
+   "pattern": "result first"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "A simple question that opens the whole video, and the answer is the last word.",
+ "first_frame": "both facecams",
+ "on_mute": "the title says a 39 year old got up at 6 a.m. for brainrot",
+ "why_stop": "A question everybody understands with a funny word in it.",
+ "why_stay": "The answer comes in steps: 126 G, past billion, quintillions.",
+ "adds": "Two talks that are 4 minutes apart become question and answer. The title tells the age, which this talk itself never says (she said it 11 minutes earlier).",
+ "quote": "They would wake up at 6 A.M. to hop on",
+ "send_to": "I would send this to the sister who plays more than her kids",
+ "music": {
+  "file": "kai-cenat-suspense (only the part without a voice)",
+  "why": "tension for a number in a kids' game",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    2.41
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "How much does your sister make in brainrot?",
+   "question": "How much is it?",
+   "new": "the question",
+   "words": "wait, how much does your SISTER make in BRAINROT?"
+  },
+  {
+   "t": [
+    2.41,
+    7.66
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "They got up at 6 a.m. to play. The title says how old the sister is: 39.",
+   "question": "How rich do you get like that?",
+   "new": "a 39 year old who gets up at 6 for this game",
+   "words": "they would WAKE UP at 6 A.M. to IMMEDIATELY hop ON. like you had to be on BRAINROT at 6 A.M."
+  },
+  {
+   "t": [
+    7.66,
+    11.46
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "Camera flash, 4 minutes later: the sister logged in only to tell how much she has. QuarterJade screams with laughter.",
+   "question": "So how much?",
+   "new": "she logged in just for that",
+   "words": "my SISTER just LOGGED IN to tell me how much MONEY she has."
+  },
+  {
+   "t": [
+    11.46,
+    15.81
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"I have 126.7 G?\" Nobody knows what G is.",
+   "question": "What is a G?",
+   "new": "a number nobody can read",
+   "words": "I have a hundred and twenty-six point seven G?"
+  },
+  {
+   "t": [
+    15.81,
+    19.56
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "\"I think that was past BILLION.\"",
+   "question": "More than a billion?",
+   "new": "past billion",
+   "words": "I don't even KNOW what that MEANS. I think that was past BILLION."
+  },
+  {
+   "t": [
+    19.56,
+    22.24
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "\"Oh, it might be QUINTILLIONS.\" Pop-up: legendary.",
+   "question": "",
+   "new": "quintillions",
+   "words": "OH, it might be QUINTILLIONS."
+  }
+ ],
+ "first_words": "\"wait, how much does your SISTER make in BRAINROT?\"",
+ "payoff": {
+  "t": 20.73,
+  "what": "the number might be quintillions",
+  "words": "\"it might be QUINTILLIONS\""
+ },
+ "swipe": [
+  {
+   "t": 3.91,
+   "why": "a story about somebody we don't see",
+   "fix": "the title gives the age, alarm on \"6 A.M.\""
+  },
+  {
+   "t": 12.33,
+   "why": "she reads a number slowly",
+   "fix": "loading sound, QuarterJade laughs"
+  },
+  {
+   "t": 17.08,
+   "why": "still no answer",
+   "fix": "green flash on \"billion\", then the last step"
+  }
+ ],
+ "alone": [
+  {
+   "t": 10.51,
+   "what": "QuarterJade laughs with open mouth",
+   "why": "a real laugh needs nothing"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "shutter",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 3.2,
+   "what": "red flash",
+   "sound": "metal-gear-solid-alert-sound-effect",
+   "trigger": "words",
+   "on": "\"6 A.M.\"",
+   "reason": "an alarm clock moment"
+  },
+  {
+   "t": 7.66,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "later in the stream",
+   "reason": "shows that time has passed"
+  },
+  {
+   "t": 8.98,
+   "what": "green flash",
+   "sound": "ding sfx",
+   "trigger": "words",
+   "on": "\"LOGGED IN\"",
+   "reason": "the sister is really there"
+  },
+  {
+   "t": 13.9,
+   "what": "sound only: loading-meme",
+   "sound": "loading-meme",
+   "trigger": "words",
+   "on": "she tries to read \"G\"",
+   "reason": "her head is loading"
+  },
+  {
+   "t": 18.57,
+   "what": "green flash",
+   "sound": "kaching-sound-fx",
+   "trigger": "words",
+   "on": "\"BILLION\"",
+   "reason": "the first big number"
+  },
+  {
+   "t": 21.27,
+   "what": "pop-up legendary golden scar",
+   "sound": "anime-wow-sound-effect",
+   "trigger": "words",
+   "on": "\"QUINTILLIONS\"",
+   "reason": "legendary loot, bigger than everything before"
+  }
+ ]
+}

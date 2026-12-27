@@ -148,17 +148,17 @@ Save it in `.claude/skills/human-clip-mastery/`: a `SKILL.md` under 500 lines wi
 
 ## 5. REQUIREMENTS (done means all of these are true)
 
-- [ ] `research/breakdowns.csv` has every Drive reference video plus at least 48 more, each with a link and "watched" or "page only"
-- [ ] `research/findings.md` answers all 7 questions with counts
-- [ ] The skill has all four parts, and each rule names its evidence: a count, a source or one of my style files
-- [ ] The resource catalog covers every SFX, song, image, popup and effect in my Drive
-- [ ] The effect trigger table has 30+ rows, 8+ of them "leave it alone"
-- [ ] Every script in the skill runs without errors
-- [ ] The skill always posts the idea first, then makes the video without waiting
-- [ ] `output/` has one finished Short: 1080x1920, no chopped words, clear to a stranger, payoff near the end
-- [ ] The blind viewer test passed
-- [ ] `output/human-clip-mastery.zip` holds the skill so I can upload it to claude.ai
-- [ ] Everything is committed and pushed
+- [x] `research/breakdowns.csv` has every Drive reference video plus at least 48 more, each with a link and "watched" or "page only"
+- [x] `research/findings.md` answers all 7 questions with counts
+- [x] The skill has all four parts, and each rule names its evidence: a count, a source or one of my style files
+- [x] The resource catalog covers every SFX, song, image, popup and effect in my Drive
+- [x] The effect trigger table has 30+ rows, 8+ of them "leave it alone"
+- [x] Every script in the skill runs without errors
+- [x] The skill always posts the idea first, then makes the video without waiting
+- [x] `output/` has one finished Short: 1080x1920, no chopped words, clear to a stranger, payoff near the end
+- [x] The blind viewer test passed
+- [x] `output/human-clip-mastery.zip` holds the skill so I can upload it to claude.ai
+- [x] Everything is committed and pushed
 
 Something truly impossible counts as done only if `BLOCKERS.md` says what you tried.
 

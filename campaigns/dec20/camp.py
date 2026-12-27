@@ -665,6 +665,7 @@ if __name__ == '__main__':
     T0 = time.time()
     tmp = OUT + '.parts'; os.makedirs(tmp, exist_ok=True)
     _cu.hold(SRC, SEGS)   # wrong scene for a few frames at a cut -> hold the right one
+    _cu.snap(SRC, SEGS)   # crop changes on the exact frame where the recording jumps
     if len(sys.argv) > 3 and sys.argv[3] == 'still':
         src = Src(spec['KSRC'])
         for tt in sys.argv[4].split(','):

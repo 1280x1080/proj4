@@ -1,0 +1,197 @@
+{
+ "name": "02 BYB: twice",
+ "campaign": "BYB / Backyard Breaks",
+ "source": "BYB_HOOKS \"trip + mind boggling\"",
+ "limits": [
+  15.5,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "He said they'll call it RIGGED",
+  "if he pulls it TWICE"
+ ],
+ "broll": [],
+ "premise": "A breaker jokes that people would call it rigged if he pulled the same card twice, BUT the very next pack has the same player again and signed, SO he falls backwards into the trash.",
+ "why_fun": "He makes a joke about something impossible and one minute later it happens to him.",
+ "shape": "said as a joke, then it really happens",
+ "angles": [
+  {
+   "angle": "prophecy",
+   "hook": "\"Can we get a double? If it's a double, they gon' say it's juiced though\"",
+   "pattern": "prediction"
+  },
+  {
+   "angle": "fall",
+   "hook": "a man falls backwards into a box full of wrappers",
+   "pattern": "strange behaviour without a cause"
+  },
+  {
+   "angle": "question",
+   "hook": "\"I can't even process it that fast\"",
+   "pattern": "reaction first, cause hidden"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The prediction makes the viewer a witness: everybody waits if it comes true. The fall would give away that something big happens.",
+ "first_frame": "man with a red cap looks into the camera",
+ "on_mute": "the title says he fears that people call it rigged",
+ "why_stop": "He says out loud what people would accuse him of.",
+ "why_stay": "Will the prediction come true? The card slides away slowly at second 8.8, then he falls, then he explains.",
+ "adds": "In the original the first card comes first and the joke is one sentence in the middle. We put the prediction first, so the viewer knows what must happen, and the labels say how rare it is.",
+ "quote": "They gon' say it's juiced though",
+ "send_to": "I would send this to the friend who says every card break is rigged",
+ "music": {
+  "file": "QKThr",
+  "why": "the song the owner lists for foreshadowing: he predicts it, then it happens",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    4.07
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "He asks for a double and says that people would call it rigged.",
+   "question": "A double of what?",
+   "new": "a prediction",
+   "words": "can we get a DOUBLE? if it's a double, they gon' say it's JUICED though."
+  },
+  {
+   "t": [
+    4.07,
+    7.51
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Camera flash back: the first card, Kon Knueppel of the Hornets, only 10 exist.",
+   "question": "Is a second one possible at all?",
+   "new": "only 10 of these cards exist",
+   "words": "YES! out of TEN!"
+  },
+  {
+   "t": [
+    7.51,
+    8.78
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "Next pack, voice off, only the song. The top card slides away.",
+   "question": "What is behind it?",
+   "new": "a new pack",
+   "words": ""
+  },
+  {
+   "t": [
+    8.78,
+    10.37
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "Green flash: the same player again, this time signed.",
+   "question": "How does he take it?",
+   "new": "the same player AGAIN, signed",
+   "words": ""
+  },
+  {
+   "t": [
+    10.37,
+    14.42
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "Hand on his mouth, he falls backwards into the box with the wrappers.",
+   "question": "Is he okay?",
+   "new": "he falls into the trash",
+   "words": ""
+  },
+  {
+   "t": [
+    14.42,
+    17.21
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "Still in shock: he cannot process it that fast.",
+   "question": "",
+   "new": "he is still in shock",
+   "words": "i can't even PROCESS it that FAST. that is MIND-BOGGLING."
+  }
+ ],
+ "first_words": "\"can we get a DOUBLE? if it's a double,\"",
+ "payoff": {
+  "t": 12.35,
+  "what": "he falls backwards into the box with the wrappers",
+  "words": "(shown) the fall"
+ },
+ "swipe": [
+  {
+   "t": 4.5,
+   "why": "a card nobody knows",
+   "fix": "label: only 10 of these exist, and only 3.4 seconds long"
+  },
+  {
+   "t": 7.73,
+   "why": "hands and cards, nobody talks",
+   "fix": "the song carries it, the reveal comes after 1.3 s"
+  },
+  {
+   "t": 14.42,
+   "why": "the joke is over",
+   "fix": "only one sentence from him, then out"
+  }
+ ],
+ "alone": [
+  {
+   "t": 15.89,
+   "what": "\"that is mind-boggling\"",
+   "why": "he is really speechless, no sound on top"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "ding sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, ding on his question"
+  },
+  {
+   "t": 4.07,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "jump back to the first card",
+   "reason": "shows that we go back to how it started"
+  },
+  {
+   "t": 7.51,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "the next pack",
+   "reason": "new pack = new chance",
+   "same_result": "owner rule: every change of scene gets the camera flash"
+  },
+  {
+   "t": 8.78,
+   "what": "green flash",
+   "sound": "kaching-sound-fx",
+   "trigger": "object",
+   "on": "the same player becomes visible",
+   "reason": "the prediction comes true on this frame"
+  },
+  {
+   "t": 12.35,
+   "what": "purple flash",
+   "sound": "shock sfx",
+   "trigger": "sound",
+   "on": "he hits the box",
+   "reason": "a funny hit, purple for a fall that does not hurt"
+  }
+ ]
+}

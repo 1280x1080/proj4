@@ -7,6 +7,7 @@ python (used by flow.py, camp.py, byb.py, the Streamer Half script):
   fit(file, first_word, last_word, limit, spd)     -> dict(s0, s1, vend, sure)                       ready to use as a segment
   check(file, segs, words, spd, flashes, jumps)    -> list of problems (empty = the edit may be rendered)
   leaks(file, segs) / hold(file, segs)             -> frames of a wrong scene at the start / end of a segment, and their repair
+  snap(file, segs)                                 -> hard camera changes sit on the exact frame where the recording jumps (no one-frame flicker)
 command line:
   cuts.py FILE WORD_START [LIMIT]                  one word: where does it end
   cuts.py final DIALOG.wav SPEC_WORDS.json ...     see final_check()
@@ -102,6 +103,35 @@ def hold(f, segs):
     for i, side, t in leaks(f, segs):
         segs[i]['hold0' if side == 'start' else 'hold1'] = t
         print(f'  segment {i}: the recording jumps to another scene {t - segs[i]["s0"]:.2f} s after the start' if side == 'start' else f'  segment {i}: the recording jumps to another scene {segs[i]["s1"] - t:.2f} s before the end', '-> right picture held')
+
+def snap(f, segs, win=.16):
+    """a hard camera change (ease 0) belongs on the exact frame where the recording itself jumps (Zoom layout, stream scene). The keyed copy can be a frame late, and ONE frame with
+    the wrong crop is a visible flicker (found 2026-12-27: 13 of them in one Zoom video). Moves cams and `over` borders to the measured jump, leaves crop changes without a jump alone"""
+    import cv2
+    v = cv2.VideoCapture(str(f)); fps = v.get(5) or 30; n = 0
+    def jump(t):
+        a = max(0, int((t - win) * fps)); v.set(1, a); p = None; D = []
+        for q in range(int(2 * win * fps) + 2):
+            ok, fr = v.read()
+            if not ok: break
+            g = cv2.resize(fr, (96, 54), interpolation=cv2.INTER_AREA).astype(np.float32)
+            if p is not None: D.append((float(np.abs(g - p).mean()), a + q))
+            p = g
+        if len(D) < 4: return None
+        (m, i), (m2, i2), (m3, _) = sorted(D, reverse=True)[:3]
+        if m > 10 and m > 3 * m2 + 2: return i / fps - 1e-6, None
+        if m2 > 10 and m2 > 3 * m3 + 2 and abs(i - i2) <= 4: return min(i, i2) / fps - 1e-6, max(i, i2) / fps - 1e-6   # two jumps right after each other = a one-frame scrap of another picture inside the recording
+    for s in segs:
+        if 'hook' in s or s.get('voff'): continue
+        X = []
+        for k in range(1, len(s['cams'])):
+            c = s['cams'][k]
+            if c[2] == 0 and (t := jump(c[0])):
+                n += abs(t[0] - c[0]) > .002; s['cams'][k] = (t[0], *c[1:])
+                if t[1]: X.append((t[0], t[1], t[1] + 1e-4, c[1]))   # show the next picture instead of the scrap
+        if s.get('over'): s['over'] = [tuple((jump(o[j]) or o[j:])[0] if j < 2 and s['s0'] + .05 < o[j] < s['s1'] - .05 else o[j] for j in range(len(o))) for o in s['over']]
+        if X: s['over'] = X + list(s.get('over', ())); print(f'  {len(X)} one-frame scrap of another picture in the recording covered')
+    if n: print(f'  {n} camera changes moved to the exact frame where the recording jumps')
 
 def held(s, t, fr=1 / 30):   # picture time for the sound time t
     if s.get('hold1') and t >= s['hold1'] - .4 * fr: return max(s['s0'], 2 * s['hold1'] - t - 2 * fr)

@@ -1,0 +1,212 @@
+{
+ "name": "08 QuarterJade: his only one",
+ "campaign": "QuarterJade / Sydeon / Masayoshi Fortnite UEFN",
+ "source": "Sydeon VOD 0:48:29 and 0:51:24, QuarterJade VOD",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "Sydeon stole a brainrot",
+  "it was his ONLY ONE"
+ ],
+ "broll": [],
+ "premise": "Sydeon steals a brainrot in the game and it feels like a win, BUT it was the only one the kid had and he leaves the server, SO her friends make her feel like a villain.",
+ "why_fun": "A silly game steal turns into real guilt, and QuarterJade does not help at all.",
+ "shape": "small win becomes guilt",
+ "angles": [
+  {
+   "angle": "confession",
+   "hook": "\"I STOLE someone's ONLY brainrot\"",
+   "pattern": "confession"
+  },
+  {
+   "angle": "accusation",
+   "hook": "\"Dude, you BULLIED a KID\"",
+   "pattern": "accusation"
+  },
+  {
+   "angle": "ending",
+   "hook": "\"I RUINED his CHRISTMAS break\"",
+   "pattern": "result first"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The confession explains the game in one sentence. The accusation is stronger when we know what she did.",
+ "first_frame": "both facecams, Sydeon mouth open",
+ "on_mute": "the title says she stole and it was his only one",
+ "why_stop": "A confession in the first sentence.",
+ "why_stay": "It gets worse in every beat: only one, left the server, a kid, Christmas.",
+ "adds": "Both moments are 3 minutes apart in the stream. Together they are the story of somebody who slowly understands what she did. We show the friend who laughs at her at the same time.",
+ "quote": "Dude, you BULLIED a KID out of brainrot",
+ "send_to": "I would send this to the friend who takes games too seriously",
+ "music": {
+  "file": "Say Goodbye - Lodoni",
+  "why": "far too sad for a stolen meme in a game",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    4.75
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "She stole somebody's only brainrot, he makes $0 a second now.",
+   "question": "How does the other player take it?",
+   "new": "what she did",
+   "words": "I STOLE someone's ONLY BRAINROT. now he's $0 a SECOND. I feel BAD."
+  },
+  {
+   "t": [
+    4.75,
+    10.78
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Camera flash, 3 minutes later: she looks for him. \"Oh, he LEFT the server.\"",
+   "question": "Did he quit because of her?",
+   "new": "he is gone",
+   "words": "WAIT, wait, I STOLE from this DUDE. how... OH, he LEFT the SERVER. NO."
+  },
+  {
+   "t": [
+    10.78,
+    14.81
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "QuarterJade: \"Dude, you BULLIED a KID out of brainrot!\"",
+   "question": "Is she really that bad?",
+   "new": "her friend blames her",
+   "words": "oh my GOD. DUDE, you BULLIED a KID out of BRAINROT!"
+  },
+  {
+   "t": [
+    14.81,
+    19.83
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "She defends herself: he only had one, why would he go all in on one? \"I'm sorry.\"",
+   "question": "Does she forgive herself?",
+   "new": "excuses, then sorry",
+   "words": "NO, he only had ONE. WHY would he ALL IN on ONE? I'm SORRY."
+  },
+  {
+   "t": [
+    19.83,
+    21.94
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"Oh no. No no no.\"",
+   "question": "What did she think of now?",
+   "new": "it hits her",
+   "words": "oh NO. no no no."
+  },
+  {
+   "t": [
+    21.94,
+    24.5
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "\"I RUINED his CHRISTMAS BREAK.\" QuarterJade laughs.",
+   "question": "",
+   "new": "it is the Christmas holidays",
+   "words": "I RUINED his CHRISTMAS BREAK."
+  }
+ ],
+ "first_words": "\"I STOLE someone's ONLY BRAINROT. now he's $0\"",
+ "payoff": {
+  "t": 22.13,
+  "what": "she understands that she ruined a kid's Christmas break",
+  "words": "\"I RUINED his CHRISTMAS BREAK\""
+ },
+ "swipe": [
+  {
+   "t": 1.96,
+   "why": "nobody knows what $0 a second means",
+   "fix": "red flash on \"second\" and her \"I feel bad\""
+  },
+  {
+   "t": 15.76,
+   "why": "she explains herself",
+   "fix": "QuarterJade laughs in the other half"
+  },
+  {
+   "t": 19.83,
+   "why": "the same feeling again",
+   "fix": "pop-up, then the Christmas line right after it"
+  }
+ ],
+ "alone": [
+  {
+   "t": 18.63,
+   "what": "\"I'm SORRY\"",
+   "why": "she means it, no sound on top"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "shutter",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 2.73,
+   "what": "red flash",
+   "sound": "bell-miss",
+   "trigger": "words",
+   "on": "\"$0 a SECOND\"",
+   "reason": "he lost everything"
+  },
+  {
+   "t": 4.75,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "later in the stream",
+   "reason": "shows that time has passed"
+  },
+  {
+   "t": 8.36,
+   "what": "red flash",
+   "sound": "windows-error-sound_9PcNR0C",
+   "trigger": "words",
+   "on": "\"LEFT the server\"",
+   "reason": "the error sound: player gone"
+  },
+  {
+   "t": 12.38,
+   "what": "purple flash",
+   "sound": "slap-sound-effect-funny-memes",
+   "trigger": "words",
+   "on": "\"BULLIED\"",
+   "reason": "a verbal slap"
+  },
+  {
+   "t": 20.29,
+   "what": "pop-up speed trying not to scream",
+   "sound": "pop_7e9Is8L",
+   "trigger": "face",
+   "on": "\"no no no\", she panics",
+   "reason": "the feeling of a silent scream"
+  },
+  {
+   "t": 23.4,
+   "what": "sound only: studio-audience-awwww-sound-fx",
+   "sound": "studio-audience-awwww-sound-fx",
+   "trigger": "words",
+   "on": "after \"Christmas BREAK\"",
+   "reason": "the audience feels sorry for the kid"
+  }
+ ]
+}

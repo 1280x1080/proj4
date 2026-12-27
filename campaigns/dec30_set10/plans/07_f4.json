@@ -1,0 +1,204 @@
+{
+ "name": "07 QuarterJade: ALT + F4",
+ "campaign": "QuarterJade / Sydeon / Masayoshi Fortnite UEFN",
+ "source": "Sydeon VOD 2:03:24 and 2:22:43, QuarterJade VOD",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "Sydeon asked for help",
+  "QuarterJade said ALT + F4"
+ ],
+ "broll": [],
+ "premise": "Sydeon asks how to pick up her pets and does not trust QuarterJade's ALT + F4, BUT 19 minutes later F4 turns out to be true, SO QuarterJade tries it again with a bonus, and the next friend asks for it.",
+ "why_fun": "The oldest gaming prank, and the victim already half believes it because one part was true.",
+ "shape": "the same trick works twice",
+ "angles": [
+  {
+   "angle": "question",
+   "hook": "\"How do I pick up my pets?\"",
+   "pattern": "simple question, bad answer in the title"
+  },
+  {
+   "angle": "bonus",
+   "hook": "\"Press ALT F4 and you get a BONUS\"",
+   "pattern": "fake promise"
+  },
+  {
+   "angle": "trust",
+   "hook": "\"I DON'T TRUST you\"",
+   "pattern": "conflict"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The question and the title together tell the whole situation in two seconds. The bonus line must stay a surprise.",
+ "first_frame": "both facecams, Sydeon looks at the screen",
+ "on_mute": "the title says QuarterJade answered ALT + F4",
+ "why_stop": "A normal question and a title that says the answer is a trap.",
+ "why_stay": "First: does she press it? Then: F4 was real. Then the trap comes back.",
+ "adds": "Two moments that are 19 minutes apart become one story: the prank, the proof, the prank again. The label explains the trap for people who don't know it.",
+ "quote": "Press ALT F4 and you get a BONUS",
+ "send_to": "I would send this to the friend who fell for ALT F4 once",
+ "music": {
+  "file": "james doakes dexter meme",
+  "why": "somebody is very suspicious, and she is right",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    1.66
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "Sydeon asks how to pick up her pets.",
+   "question": "What does QuarterJade say?",
+   "new": "she needs help",
+   "words": "how do I pick up my PETS?"
+  },
+  {
+   "t": [
+    1.66,
+    9.52
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "QuarterJade: maybe F4? ... yeah, ALT F4. Just kidding. Label: ALT + F4 closes the game.",
+   "question": "Does she press it?",
+   "new": "the trap",
+   "words": "I don't know. maybe you have to click the F4? F4? yeah, ALT F4. just KIDDING. literally, no, but LITERALLY F4."
+  },
+  {
+   "t": [
+    9.52,
+    13.91
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"I DON'T TRUST you.\" QuarterJade points at the button: F4 is right there.",
+   "question": "Is it a prank or not?",
+   "new": "she does not believe anything any more",
+   "words": "I DON'T TRUST you. oh, I'm TELLING you, F4 is right there on the right. F4."
+  },
+  {
+   "t": [
+    13.91,
+    18.28
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "Camera flash, 19 minutes later: \"wow, you weren't kidding when you said F4\".",
+   "question": "So F4 was true?",
+   "new": "F4 really works",
+   "words": "WOW, that's CRAZY. you weren't KIDDING when you said F4. I thought that was a..."
+  },
+  {
+   "t": [
+    18.28,
+    21.78
+   ],
+   "role": "payoff",
+   "join": "but",
+   "what": "QuarterJade uses the trust at once: \"press ALT F4 and you get a BONUS\".",
+   "question": "Who falls for it?",
+   "new": "the same trap again, now with a prize",
+   "words": "oh, I KNOW. but press ALT F4 and you get a BONUS. uh huh."
+  },
+  {
+   "t": [
+    21.78,
+    23.98
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "The next friend: \"wait, we get a bonus?\" Sydeon hides her face.",
+   "question": "",
+   "new": "somebody bites",
+   "words": "wait, we get a BONUS?"
+  }
+ ],
+ "first_words": "\"how do I pick up my PETS? I don't know.\"",
+ "payoff": {
+  "t": 20.41,
+  "what": "she sells the same prank again with a bonus",
+  "words": "\"...and you get a BONUS\""
+ },
+ "swipe": [
+  {
+   "t": 2.9,
+   "why": "two people talk about keys",
+   "fix": "label on ALT F4 and the red alarm say that it is a trap"
+  },
+  {
+   "t": 12.08,
+   "why": "she explains the button",
+   "fix": "zoom on Sydeon who does not believe it"
+  },
+  {
+   "t": 15.0,
+   "why": "time jump",
+   "fix": "label \"19 minutes later\" and her \"wow, that's crazy\""
+  }
+ ],
+ "alone": [
+  {
+   "t": 22.31,
+   "what": "Sydeon hides her face with both hands",
+   "why": "the real reaction, no effect on her half"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "shutter",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 6.26,
+   "what": "red flash",
+   "sound": "metal-gear-solid-alert-sound-effect",
+   "trigger": "words",
+   "on": "\"ALT F4\"",
+   "reason": "alarm: this closes the game"
+  },
+  {
+   "t": 10.13,
+   "what": "purple flash",
+   "sound": "bell-miss",
+   "trigger": "words",
+   "on": "\"I don't TRUST you\"",
+   "reason": "the first try has failed"
+  },
+  {
+   "t": 13.91,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "later in the stream",
+   "reason": "shows that time has passed"
+  },
+  {
+   "t": 20.41,
+   "what": "green flash",
+   "sound": "kaching-sound-fx",
+   "trigger": "words",
+   "on": "\"BONUS\"",
+   "reason": "sounds like a prize, is a trap"
+  },
+  {
+   "t": 23.07,
+   "what": "pop-up speed try not to laugh",
+   "sound": "pop_7e9Is8L",
+   "trigger": "face",
+   "on": "QuarterJade must not laugh",
+   "reason": "she tries to keep a straight face"
+  }
+ ]
+}

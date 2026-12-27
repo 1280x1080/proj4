@@ -1,0 +1,184 @@
+{
+ "name": "01 BYB: dinosaur",
+ "campaign": "BYB / Backyard Breaks",
+ "source": "BYB_HOOKS \"i feel like a dinasour\" (only 360p exists)",
+ "limits": [
+  15.5,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "This is what 20 CASES of",
+  "NOTHING do to a man"
+ ],
+ "broll": [],
+ "premise": "A breaker opened 20 cases and found nothing big, BUT the 21st gives him a signed Victor Wembanyama that only 5 people can own, SO a grown man turns into a dinosaur.",
+ "why_fun": "He is so happy that he has no human words left and moves around the room like a dinosaur.",
+ "shape": "long drought, then the big one",
+ "angles": [
+  {
+   "angle": "strange behaviour",
+   "hook": "\"I feel like a DINOSAUR!\" and a man in a hat who dances",
+   "pattern": "strange behaviour without a cause"
+  },
+  {
+   "angle": "drought",
+   "hook": "\"we have not had a sweat of a card like this caliber. not one\"",
+   "pattern": "stakes first"
+  },
+  {
+   "angle": "card",
+   "hook": "the back of a card and a scream",
+   "pattern": "reaction first, cause hidden"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "Every card channel starts with a scream. A grown man who says he is a dinosaur makes everybody ask why, also people who know nothing about cards.",
+ "first_frame": "man in a hat with wide arms, close",
+ "on_mute": "a man goes crazy, and the title says 20 cases of nothing did this",
+ "why_stop": "A grown man says that he feels like a dinosaur.",
+ "why_stay": "The card is only shown from the back until second 10. First we hear that 20 cases were empty, so the next card matters.",
+ "adds": "The original starts with the talk and shows the dance at the end. We start with the strange behaviour, give the reason second (20 empty cases) and say what the card is and how rare, so somebody without card knowledge gets it.",
+ "quote": "I feel like a DINOSAUR!",
+ "send_to": "I would send this to the friend who gets way too excited about everything",
+ "music": {
+  "file": "joyful - chess (slowed)",
+  "why": "the song of the dancing rat: a happy animal dance for a human animal dance",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    3.13
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "He dances and yells that he feels like a dinosaur.",
+   "question": "Why is he acting like that?",
+   "new": "a grown man out of control",
+   "words": "I feel like a DINOSAUR!"
+  },
+  {
+   "t": [
+    3.13,
+    8.59
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Camera flash back in time. He tells chat that 20 cases brought nothing big. Pop-up: the 1 percent shot.",
+   "question": "Does the next one bring something?",
+   "new": "20 cases without one big card",
+   "words": "boys and girls, we have NOT had a sweat of a card like this caliber. not ONE. in 20 CASES."
+  },
+  {
+   "t": [
+    8.59,
+    10.26
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "Only the back of a card, silence, then he screams NO and jumps away.",
+   "question": "What is on the front?",
+   "new": "something is in this pack",
+   "words": "NO!"
+  },
+  {
+   "t": [
+    10.26,
+    12.26
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "The card is turned around on the green flash: signed Victor Wembanyama, only 5 exist.",
+   "question": "What does he do now?",
+   "new": "the name and how rare it is",
+   "words": ""
+  },
+  {
+   "t": [
+    12.26,
+    15.92
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "The full dinosaur walk with a dead serious face, a friend yells \"ride it, cowboy!\".",
+   "question": "",
+   "new": "the friends join in",
+   "words": "ride it, COWBOY!"
+  }
+ ],
+ "first_words": "\"I feel like a DINOSAUR!\"",
+ "payoff": {
+  "t": 10.26,
+  "what": "the card he screamed at is a signed Wembanyama, only 5 exist",
+  "words": "(shown) signed Victor Wembanyama"
+ },
+ "swipe": [
+  {
+   "t": 3.39,
+   "why": "the dance stops and he only talks",
+   "fix": "his words give the stake at once: 20 cases and nothing, pop-up on \"20\""
+  },
+  {
+   "t": 9.21,
+   "why": "only the back of a card is seen",
+   "fix": "music goes on, he screams after one second, the card turns right after it"
+  },
+  {
+   "t": 12.26,
+   "why": "the card is out, what now",
+   "fix": "camera flash straight into the dance, 3.7 seconds, then out"
+  }
+ ],
+ "alone": [
+  {
+   "t": 9.66,
+   "what": "his scream \"NO!\"",
+   "why": "a real scream is stronger than any sound"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "akward sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 3.13,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "jump back in time",
+   "reason": "shows that we go back to how it started"
+  },
+  {
+   "t": 7.63,
+   "what": "pop-up curry 1 percent shot",
+   "sound": "bell-miss",
+   "trigger": "words",
+   "on": "the word \"20\" cases",
+   "reason": "the 1 percent shot = the chance is tiny"
+  },
+  {
+   "t": 10.26,
+   "what": "green flash",
+   "sound": "ding sfx",
+   "trigger": "object",
+   "on": "the card is turned to the front",
+   "reason": "the prize is seen for the first time"
+  },
+  {
+   "t": 12.26,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "from the table to the dancing man",
+   "reason": "new scene: the hook is explained now"
+  }
+ ]
+}

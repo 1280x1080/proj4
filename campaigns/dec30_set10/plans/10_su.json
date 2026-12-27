@@ -1,0 +1,192 @@
+{
+ "name": "10 Nico: shut up & write",
+ "campaign": "NicoIsCold",
+ "source": "Nico 2022 compilation, 32:11 to 33:33",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "There's a writing group called",
+  "SHUT UP & WRITE"
+ ],
+ "broll": [],
+ "premise": "Nico hears about a program that is really called Shut Up & Write and acts insulted, BUT it is only a name and he says sorry, SO one minute later his friend tells Dorothy to shut up as if that belongs to the program.",
+ "why_fun": "The name gives the two trolls a permit to be rude to a nice old lady.",
+ "shape": "misunderstanding, then they use it",
+ "angles": [
+  {
+   "angle": "insult",
+   "hook": "\"DON'T tell us to SHUT UP!\"",
+   "pattern": "misunderstanding"
+  },
+  {
+   "angle": "Dorothy",
+   "hook": "\"Dorothy, SHUT UP. So basically...\"",
+   "pattern": "shock line"
+  },
+  {
+   "angle": "suspicion",
+   "hook": "\"People trying to CRASH this\"",
+   "pattern": "someone knows"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "The misunderstanding explains the name of the group while it is already funny. Dorothy must stay a surprise.",
+ "first_frame": "friend with a hood in the dark",
+ "on_mute": "the title says there is a group called Shut Up & Write",
+ "why_stop": "Somebody is insulted by the name of the group he joined.",
+ "why_stay": "The apology is too good, so everybody waits for the next step.",
+ "adds": "The name joke and the Dorothy line are a minute apart in a 48 minute video. We put them together as setup and payoff.",
+ "quote": "Dorothy, shut up. So basically...",
+ "send_to": "I would send this to the friend who gets muted in every meeting",
+ "music": {
+  "file": "sus (extended)",
+  "why": "somebody in this call is not here to write",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    4.99
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "Somebody says that he did \"shut up and write meetings\". Nico: don't tell us to shut up!",
+   "question": "Did he say that?",
+   "new": "a rude sentence, he thinks",
+   "words": "I've done like SHUT UP and WRITE meetings before. DON'T tell us to SHUT UP!"
+  },
+  {
+   "t": [
+    4.99,
+    9.43
+   ],
+   "role": "setup",
+   "join": "but",
+   "what": "No no, that is the NAME of the program.",
+   "question": "Does he believe it?",
+   "new": "it is the name",
+   "words": "NO, no, that's the that's the NAME of the... of the PROGRAM. it's called SHUT UP and WRITE."
+  },
+  {
+   "t": [
+    9.43,
+    11.62
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "\"Oh my gosh. SORRY!\"",
+   "question": "Is it over now?",
+   "new": "he plays ashamed",
+   "words": "OH... oh my GOSH. SORRY!"
+  },
+  {
+   "t": [
+    11.62,
+    15.2
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "Camera flash, 1 minute later. Dorothy explains the difference.",
+   "question": "What are they up to?",
+   "new": "Dorothy, a nice lady",
+   "words": "this is NOTHING like SHUT UP and WRITE. I've done that before. kind of the OPPOSITE."
+  },
+  {
+   "t": [
+    15.2,
+    18.19
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "The friend: \"DOROTHY, SHUT UP. So basically...\" Dorothy only looks, Nico hides his laugh in his hand.",
+   "question": "",
+   "new": "somebody really says it to her",
+   "words": "DOROTHY, SHUT UP. so BASICALLY"
+  }
+ ],
+ "first_words": "\"I've done like SHUT UP and WRITE meetings before. DON'T\"",
+ "payoff": {
+  "t": 15.81,
+  "what": "the friend tells Dorothy to shut up, and it is almost allowed",
+  "words": "\"DOROTHY, SHUT UP. so BASICALLY\""
+ },
+ "swipe": [
+  {
+   "t": 5.41,
+   "why": "he explains a name",
+   "fix": "green flash when the name is said again, only 4 seconds"
+  },
+  {
+   "t": 12.05,
+   "why": "an old lady explains something",
+   "fix": "label \"1 minute later\", music goes on, the line comes 3 seconds later"
+  },
+  {
+   "t": 16.91,
+   "why": "the joke is out",
+   "fix": "the friend goes on with \"so basically\", pop-up while Nico holds his laugh, then out"
+  }
+ ],
+ "alone": [
+  {
+   "t": 10.49,
+   "what": "his fake apology",
+   "why": "his acting is the joke"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "akward sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 2.73,
+   "what": "red flash",
+   "sound": "fahhh sfx",
+   "trigger": "words",
+   "on": "\"SHUT up\"",
+   "reason": "he feels attacked"
+  },
+  {
+   "t": 8.23,
+   "what": "green flash",
+   "sound": "ding sfx",
+   "trigger": "words",
+   "on": "\"shut UP\" as a name",
+   "reason": "solved: it is only a name"
+  },
+  {
+   "t": 11.62,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "one minute later",
+   "reason": "shows that time has passed"
+  },
+  {
+   "t": 16.3,
+   "what": "sound only: vine-boom",
+   "sound": "vine-boom",
+   "trigger": "words",
+   "on": "right after \"SHUT UP\"",
+   "reason": "the shock of the room"
+  },
+  {
+   "t": 17.34,
+   "what": "pop-up speed try not to laugh",
+   "sound": "pop_7e9Is8L",
+   "trigger": "face",
+   "on": "Nico holds his mouth",
+   "reason": "he must not laugh"
+  }
+ ]
+}

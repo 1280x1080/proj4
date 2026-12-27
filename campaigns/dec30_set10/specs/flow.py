@@ -7,11 +7,16 @@ import sys, os, json, hashlib
 sys.path.insert(0, '/home/user/proj4/.claude/skills/clean-cuts/scripts'); import cuts
 MARGIN = cuts.BREAK + .04   # a hair more than the rule, so the finished file never lands under it
 HQ = '/tmp/claude-0/s/601448848441/scratchpad/dec30/links/'; PAD = 0.6; SPD = 1.05; CACHE = '/tmp/claude-0/s/601448848441/scratchpad/dec30/cutcache.json'
+def _cache(new=None):   # safe when several builds run at once: a broken file is only an empty cache, a write is swapped in whole
+    try: C = json.load(open(CACHE))
+    except (OSError, ValueError): C = {}
+    if new: C.update(new); t = f'{CACHE}.{os.getpid()}'; json.dump(C, open(t, 'w')); os.replace(t, CACHE)
+    return C
 def piece(f, words, cams, limit=None, gamma=1.0, lead=0.0, tail=0.0, s0=None, s1=None, spd=None, mute=False):
     """s0 / s1 only for pieces without words, or to hold a picture longer (never shorter than the rule)"""
     if words:
-        k = hashlib.md5(json.dumps([f, words[0][0], words[-1][0], limit, spd or SPD, MARGIN]).encode()).hexdigest(); C = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
-        if k not in C: C[k] = cuts.fit(HQ + f + '.mkv', words[0][0], words[-1][0], limit, spd or SPD, brk=MARGIN); json.dump(C, open(CACHE, 'w'))
+        k = hashlib.md5(json.dumps([f, words[0][0], words[-1][0], limit, spd or SPD, MARGIN]).encode()).hexdigest(); C = _cache()
+        if k not in C: C[k] = cuts.fit(HQ + f + '.mkv', words[0][0], words[-1][0], limit, spd or SPD, brk=MARGIN); _cache({k: C[k]})
         r = C[k]; a, b, v = r['s0'] - lead, r['s1'] + tail, r['vend'] or (round(r['s1'] - MARGIN * (spd or SPD) + .02, 3) if mute else None)   # mute=True: somebody else is heard in the break, voice off
         if not r['sure']: print(f'  not sure where "{words[-1][1]}" ({f} {words[-1][0]}) ends: {b:.2f}', file=sys.stderr)
         a = s0 if s0 is not None else a; b = max(b, s1) if s1 is not None else b

@@ -1,0 +1,208 @@
+{
+ "name": "12 Nico: Susie's plus one",
+ "campaign": "NicoIsCold",
+ "source": "Nico 2023 compilation, 19:23 to 20:03",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "He said he's SUSIE'S PLUS ONE",
+  "Susie is in the call"
+ ],
+ "broll": [],
+ "premise": "Nico is not on the guest list and says he is Susie's plus one, BUT Susie is in the call, SO she says that she never saw him before.",
+ "why_fun": "He picks the one excuse that can be checked right away, because she sits in the same call.",
+ "shape": "lie with the witness in the room",
+ "angles": [
+  {
+   "angle": "check",
+   "hook": "\"Did you RSVP for the meeting?\"",
+   "pattern": "caught at the door"
+  },
+  {
+   "angle": "witness",
+   "hook": "\"I DON'T KNOW, JJ\"",
+   "pattern": "denial"
+  },
+  {
+   "angle": "begging",
+   "hook": "\"I was really LOOKING FORWARD to this\"",
+   "pattern": "fake sadness"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "Question and lie come in the first four seconds, and the title already says that Susie is there.",
+ "first_frame": "man with a hand on his mouth, very close",
+ "on_mute": "the title says he is Susie's plus one and Susie is in the call",
+ "why_stop": "A liar and the witness in the same call.",
+ "why_stay": "Every excuse gets smaller and Susie still has not said her last word.",
+ "adds": "One of many calls in a long compilation becomes a small trial: question, lie, witness, excuse, verdict. The title tells what the call itself never explains: Susie is there.",
+ "quote": "I was Susie's plus one",
+ "send_to": "I would send this to the friend who gets into every party without an invitation",
+ "music": {
+  "file": "Fairy Spring (Zelda Wind Waker)",
+  "why": "soft and holy for a big lie",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    4.83
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "\"Did you RSVP?\" \"I was SUSIE'S plus one.\"",
+   "question": "Does Susie know him?",
+   "new": "the lie",
+   "words": "JJ, Joe, did you RSVP for the MEETING here? because... I was SUSIE'S PLUS ONE."
+  },
+  {
+   "t": [
+    4.83,
+    6.72
+   ],
+   "role": "setup",
+   "join": "but",
+   "what": "Susie: \"I don't know JJ.\"",
+   "question": "What does he say now?",
+   "new": "she is there",
+   "words": "I DON'T KNOW, JJ."
+  },
+  {
+   "t": [
+    6.72,
+    8.32
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "Silence. Everybody looks at him.",
+   "question": "How does he get out?",
+   "new": "nobody helps him",
+   "words": ""
+  },
+  {
+   "t": [
+    8.32,
+    12.0
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "His friend: \"maybe Susie's pulling a leg\".",
+   "question": "Does that work?",
+   "new": "the friend helps with a joke",
+   "words": "I don't know, maybe SUSIE'S like pulling a LEG or like a JOKE."
+  },
+  {
+   "t": [
+    12.0,
+    15.25
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "The host: not on the list.",
+   "question": "Is he out?",
+   "new": "the list",
+   "words": "if I don't see RSVP in the meeting, I don't see in the LIST..."
+  },
+  {
+   "t": [
+    15.25,
+    18.49
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "\"I was really looking forward to this. I'd really like to stay.\"",
+   "question": "Do they feel sorry?",
+   "new": "now they try pity",
+   "words": "I was really LOOKING FORWARD to this. I'd really like to STAY."
+  },
+  {
+   "t": [
+    18.49,
+    22.81
+   ],
+   "role": "payoff",
+   "join": "but",
+   "what": "Susie ends it: \"never saw him before or heard of him\".",
+   "question": "",
+   "new": "the witness is sure",
+   "words": "I don't KNOW JJ. NEVER SAW him before or HEARD of him."
+  }
+ ],
+ "first_words": "\"JJ, Joe, did you RSVP for the\"",
+ "payoff": {
+  "t": 20.05,
+  "what": "Susie says that she never saw him before",
+  "words": "\"NEVER SAW him before or HEARD of him\""
+ },
+ "swipe": [
+  {
+   "t": 6.13,
+   "why": "she only says one sentence",
+   "fix": "his face right after it"
+  },
+  {
+   "t": 6.72,
+   "why": "nobody talks",
+   "fix": "only 1.6 seconds, the silence is the joke"
+  },
+  {
+   "t": 12.58,
+   "why": "the host talks about a list",
+   "fix": "3 seconds, then the begging starts"
+  }
+ ],
+ "alone": [
+  {
+   "t": 7.4,
+   "what": "the silence after \"I don't know JJ\"",
+   "why": "the pause is the joke"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "akward sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 5.09,
+   "what": "red flash",
+   "sound": "bell-miss",
+   "trigger": "words",
+   "on": "\"I DON'T know JJ\"",
+   "reason": "the lie breaks on this word"
+  },
+  {
+   "t": 17.43,
+   "what": "pop-up crying reading golden paper",
+   "sound": "studio-audience-awwww-sound-fx",
+   "trigger": "words",
+   "on": "after \"stay\"",
+   "reason": "he makes a tragedy out of a meeting"
+  },
+  {
+   "t": 20.08,
+   "what": "red flash",
+   "sound": "fahhh sfx",
+   "trigger": "words",
+   "on": "\"NEVER saw him\"",
+   "reason": "the witness has spoken"
+  },
+  {
+   "t": 21.79,
+   "what": "sound only: vine-boom",
+   "sound": "vine-boom",
+   "trigger": "words",
+   "on": "after \"heard of him\"",
+   "reason": "the last nail"
+  }
+ ]
+}

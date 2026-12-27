@@ -243,6 +243,8 @@ MP4, H.264, 1080x1920, 30 fps, CRF 16 (at most 14 Mbit/s), light noise removal, 
 | Mistake | Fix |
 |---|---|
 | 2nd person's lips half a second early | wrong number from `sync`. Use the lowest one (section 4, step 2) |
+| wrong person in the bottom half | the one who SAYS the best line must be seen. Not sure who talks: compare the loudness of the line in every recording (it is relatively louder in the speaker's own one) and look at the lips frame by frame |
+| facecam moved between two moments of one stream | look at every segment, not only the first one. Cut every part with its own crop and join them into one file per person |
 | Captions of the 2nd person up to 1 s early | they were quiet in recording A. Take their word times from recording B (step 3) |
 | Music not hearable | it was 20 dB under the voice. Use -11 |
 | Camera flash not hearable | keep it at +8 and never lower it when somebody talks |
@@ -345,7 +347,9 @@ Story: Sydeon catches John with a gun in murder mystery. The round starts, Sydeo
 | `top`, `bottom` | `file`, `crop`, `light` (1.1 to 1.3 for dark footage), for the second recording `offset`, and `mirror`: numbers of the segments in which this half is flipped left-right (against duplicate detection, never with text or logos in the picture) |
 | `audio` | `"top"` (normal) or `"bottom"`: whose sound is used |
 | `segments` | `[start, end]` or `[start, end, voice_off]` in the order they play. The first one is the hook |
-| `camera_flash`, `jumps` | numbers of the segments that start with a camera flash (a change) / with a plain cut (same talk). Segment 1 always gets the flash |
+| `camera_flash`, `jumps` | numbers of the segments that start with a camera flash (a change) / with a plain cut (same talk). Segment 1 gets riser + flash by itself |
+| `hook_flash` | `false` = the video starts with the story itself and the first cut is the same talk: no riser and no flash on segment 1 (put 1 into `jumps`) |
+| `labels` | `[{"seg": 2, "from": 11.0, "to": 13.3, "text": "*ALT + F4 closes the game*", "y": 88}]` short fixed text for one missing fact or a time jump ("*19 minutes later*"), at most about 28 letters. At the top (`y` 88): the bottom is covered by the Shorts title and buttons |
 | `zooms` | `half`, `from`, `to`, `crop` |
 | `words`, `caption_colors`, `seed` | word file, fixed colour for a word (write it in lowercase), another number = other random colours |
 | `title` | the two lines with `*` `^` `%` marks |
@@ -381,7 +385,7 @@ if sys.argv[1] == 'sync':
     for t in range(t0, t0 + 40):                                                # fine: every 2 s window, +-1.5 s around the rough result
         q = a[t * 8000:(t + 2) * 8000]; lo = int((t + c0 - 1.5) * 8000); w = b[max(0, lo):max(0, lo) + len(q) + 24000]
         if len(q) < 16000 or len(w) < len(q) + 24000 or lo < 0: continue
-        r = np.abs(np.correlate(w, q, 'valid')) / np.sqrt(np.convolve(w ** 2, np.ones(len(q)), 'valid') * (q ** 2).sum() + 1e-9); i = int(r.argmax())
+        m = 1 << 17; c2 = np.concatenate([[0], np.cumsum(w.astype(np.float64) ** 2)]); r = np.abs(np.fft.irfft(np.fft.rfft(w, m) * np.conj(np.fft.rfft(q, m)), m)[:len(w) - len(q) + 1]) / np.sqrt((c2[len(q):] - c2[:-len(q)]) * (q ** 2).sum() + 1e-9); i = int(r.argmax())
         print('second %d   offset %+.3f   match %.2f' % (t, lo / 8000 + i / 8000 - t, r[i])); got += [lo / 8000 + i / 8000 - t] if r[i] > .45 else []
     ok = [g for g in got if sum(abs(g - h) < .04 for h in got) > 1]             # seen in 2+ windows
     if ok: print('offset for the spec: %.3f  (lowest one)   other one: %.3f' % (np.median([g for g in ok if g < min(ok) + .04]), np.median([g for g in ok if g > max(ok) - .04])))
@@ -405,7 +409,8 @@ VEND = [s[2] if len(s) > 2 else None for s in SP['segments']]; SEG = [s[:2] for 
 E = list(np.cumsum([0] + [b - a for a, b in SEG])); LEN = E[-1] / SPEED; NF = int(LEN * FPS); SPLIT = SP['split']
 def out(at, seg): return (E[seg] + at - SEG[seg][0]) / SPEED                    # source time -> time in the finished video
 HOOK_CUT = out(SEG[1][0], 1); FLASH0 = HOOK_CUT - 0.15                          # camera flash: 0.15 s before the cut to 0.15 s after it
-CF = [FLASH0] + [out(SEG[i][0], i) - .15 for i in SP.get('camera_flash', [])]     # more camera flashes: segment numbers where the scene or the topic changes
+HF = SP.get('hook_flash', True)                                                 # false = the first cut is the same talk: no riser and no camera flash there
+CF = [FLASH0] * HF + [out(SEG[i][0], i) - .15 for i in SP.get('camera_flash', [])]     # more camera flashes: segment numbers where the scene or the topic changes
 EV = [dict(e, t=out(e['at'], e['seg'])) for e in SP['events']]
 A0 = max(0, min(a for a, _ in SEG) - 1); A1 = max(b for _, b in SEG) + 1
 
@@ -454,6 +459,9 @@ def captions():
             c = rng.choice([c for c in CAPC if not (len(last) > 1 and last[-1] == last[-2] == c)]); last.append(c)
             o.append((t0, max(t1, t0 + .11), txt, c))
     return o
+def labels():
+    """spec "labels": [{"seg": 1, "from": 20.0, "to": 21.4, "text": "*19 minutes later*", "y": 1700}]  short fixed text (a time jump, one missing fact), max about 28 letters"""
+    return [(out(l['from'], l['seg']), out(l['to'], l['seg']), l['text'], tuple(l.get('color', CAPC[2])), l.get('y', 1700)) for l in SP.get('labels', [])]
 CACHE = {}
 def word(txt, col, ms):
     if (txt, col) not in CACHE:
@@ -537,6 +545,8 @@ def frame(k, top, bot):
     can = np.vstack([top.get(st, t, i), bot.get(st, t, i)]); paste(can, TITLE, 0, TY)
     for a, b, txt, col in CAPS:
         if a <= t < b: w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS); paste(can, w, round(W / 2 - w.shape[1] / 2), round(SP['caption_y'] - w.shape[0] / 2)); break
+    for a, b, txt, col, y in LABS:
+        if a <= t < b: w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS); paste(can, w, round(W / 2 - w.shape[1] / 2), round(y - w.shape[0] / 2))
     return can
 def work(a, b, p):
     top, bot = Half('top', SPLIT), Half('bottom', H - SPLIT)
@@ -562,7 +572,7 @@ def sound(o):
     def put(x, t, lv):                                                          # lv = loudest 50 ms of the sound compared with the normal voice
         x = x.copy(); x *= 10 ** ((V + lv - rms(x).max()) / 20); i = int(t * SR); x = x[max(0, -i):]; i = max(0, i); x = x[:max(0, N - i)]; mix[i:i + len(x)] += x
     x = pcm(asset(SP['opening_sfx'])); put(x, .03 - points(x)[0], 2)                                                          # awkward or ding on the Swoosh IN
-    x = pcm(asset('riser sfx.mp3')); end = (np.where(np.abs(x).max(1) > .05)[0][-1] + 1) / SR; x = pcm(asset('riser sfx.mp3'), t=end, af=f'atempo={end / FLASH0:.5f}')[:int(FLASH0 * SR)]; put(x, FLASH0 - len(x) / SR, 0)   # stretched: its end = first frame of the camera flash
+    if HF: x = pcm(asset('riser sfx.mp3')); end = (np.where(np.abs(x).max(1) > .05)[0][-1] + 1) / SR; L = min(FLASH0, 1.95 * end); x = pcm(asset('riser sfx.mp3'), t=end, af=f'atempo={end / L:.5f}')[:int(L * SR)]; put(x, FLASH0 - len(x) / SR, 0)   # stretched (at most to double length): its end = first frame of the camera flash
     x = pcm(asset('camera flash sfx.mp3'), .10, .30); [put(x, f0, 8) for f0 in CF]
     for e in EV:
         if not e.get('sfx'): continue
@@ -577,12 +587,12 @@ if __name__ == '__main__':
     for n in ('top', 'bottom'):
         o = SP[n].get('offset', 0); LEAK[n] = [dict(s0=a + o, s1=b + o) for a, b in SEG]; cuts.hold(asset(SP[n]['file']), LEAK[n]); LEAK[n] = [{k: v - o for k, v in q.items()} for q in LEAK[n] if len(q) > 2]
     if sys.argv[1] in ('render', 'cuts'):
-        bad = cuts.check(asset(A['file']), [dict(s0=a + A.get('offset', 0), s1=b + A.get('offset', 0), vend=v and v + A.get('offset', 0)) for (a, b), v in zip(SEG, VEND)], [[w[0] + A.get('offset', 0), w[1] + A.get('offset', 0), w[2]] for w in json.load(open(asset(SP['words'])))], SPEED, flashes=[1] + SP.get('camera_flash', []), jumps=SP.get('jumps', []))
+        bad = cuts.check(asset(A['file']), [dict(s0=a + A.get('offset', 0), s1=b + A.get('offset', 0), vend=v and v + A.get('offset', 0)) for (a, b), v in zip(SEG, VEND)], [[w[0] + A.get('offset', 0), w[1] + A.get('offset', 0), w[2]] for w in json.load(open(asset(SP['words'])))], SPEED, flashes=[1] * HF + SP.get('camera_flash', []), jumps=SP.get('jumps', []))
         if bad: sys.exit('STOP, bad cuts:\n' + '\n'.join(bad))
         if sys.argv[1] == 'cuts': sys.exit('cuts ok, %.1f s' % LEN)
     if min(A0 + SP[n].get('offset', 0) for n in ('top', 'bottom')) < 0: sys.exit('one source starts too late for this offset: choose a later moment')
     ps = [Process(target=prepare, args=(n,)) for n in ('top', 'bottom')]; [p.start() for p in ps]; [p.join() for p in ps]
-    TITLE = title(); ys = np.where(TITLE[..., 3].any(1))[0]; TY = int(ys[0]); TITLE = TITLE[TY:ys[-1] + 1]; CAPS = captions(); print('length %.1f s, hook ends at %.2f s' % (LEN, HOOK_CUT))
+    TITLE = title(); ys = np.where(TITLE[..., 3].any(1))[0]; TY = int(ys[0]); TITLE = TITLE[TY:ys[-1] + 1]; CAPS = captions(); LABS = labels(); print('length %.1f s, hook ends at %.2f s' % (LEN, HOOK_CUT))
     if sys.argv[1] == 'still':
         top, bot = Half('top', SPLIT), Half('bottom', H - SPLIT)
         for s in sys.argv[3].split(','): cv2.imwrite(f'{HERE}/still_{s}.jpg', frame(int(float(s) * FPS), top, bot))

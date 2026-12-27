@@ -1,0 +1,212 @@
+{
+ "name": "11 Nico: book club",
+ "campaign": "NicoIsCold",
+ "source": "Nico 2022 compilation, 2:50 to 3:27",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "When you join a BOOK CLUB",
+  "but never READ the book"
+ ],
+ "broll": [],
+ "premise": "Nico is in a book club and has not read the book, BUT the host asks him to speak next, SO he says everything he can think of until his \"game\" freezes.",
+ "why_fun": "Everybody knows this from school: talk about a book you never opened.",
+ "shape": "bluff that falls apart",
+ "angles": [
+  {
+   "angle": "bad take",
+   "hook": "\"I think the book was LOW-KEY MID\"",
+   "pattern": "provocation"
+  },
+  {
+   "angle": "called out",
+   "hook": "\"JJ, you want to go next?\"",
+   "pattern": "fear everybody knows"
+  },
+  {
+   "angle": "excuse",
+   "hook": "\"Sorry, my GAME FROZE\"",
+   "pattern": "stupid excuse"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "A rude opinion in clean silence. The viewer knows from the title that he never read it, the people in the call don't.",
+ "first_frame": "Nico close, moves his hand",
+ "on_mute": "the title says he never read the book",
+ "why_stop": "A teenager tells a book club that their book is mid.",
+ "why_stay": "We know that he bluffs. Every sentence can be the one where they notice.",
+ "adds": "We put his opinion first and the task after it, so the viewer waits for the bluff to break. In the original it is one of many calls in a 48 minute video.",
+ "quote": "Sorry, my game froze",
+ "send_to": "I would send this to the friend who never read one book for school",
+ "music": {
+  "file": "Zelda Ocarina of Time title theme",
+  "why": "calm and wise like a book club, and from a game",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    3.41
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "\"I think the book was low-key mid.\" The lady stares.",
+   "question": "Which book?",
+   "new": "a rude opinion",
+   "words": "I think the BOOK was LOW-KEY MID. I'm not even gonna CAP right now."
+  },
+  {
+   "t": [
+    3.41,
+    5.6
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Camera flash back: the host names the book.",
+   "question": "Does he know anything about it?",
+   "new": "the book",
+   "words": "the BOOK was SEVEN HUSBANDS of EVELYN HUGO."
+  },
+  {
+   "t": [
+    5.6,
+    7.09
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"JJ, you want to go next?\"",
+   "question": "What will he say?",
+   "new": "now he must talk",
+   "words": "JJ, you want to GO NEXT?"
+  },
+  {
+   "t": [
+    7.09,
+    11.85
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "A lot of words without meaning. Pop-up: an IQ too high.",
+   "question": "Do they notice?",
+   "new": "he says nothing in many words",
+   "words": "well now looking at the book from a DIFFERENT PERSPECTIVE of course as a RETRO PERSPECTIVE"
+  },
+  {
+   "t": [
+    11.85,
+    19.6
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "\"Most characters were a W, but it became a walking L. Let's be TBH here.\" Then he only stares.",
+   "question": "Did he forget what to say?",
+   "new": "he runs out of words",
+   "words": "because like well MOST of the CHARACTERS were a W but towards the END it just became a WALKING L. like let's be TBH here, you know what I mean? and..."
+  },
+  {
+   "t": [
+    19.6,
+    23.26
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "\"Sorry, my GAME froze.\" The host: \"no worries\".",
+   "question": "",
+   "new": "the worst excuse for a book club",
+   "words": "SORRY, my GAME FROZE. my BAD. no, no WORRIES."
+  }
+ ],
+ "first_words": "\"I think the BOOK was LOW-KEY MID. I'm not even\"",
+ "payoff": {
+  "t": 20.88,
+  "what": "he says that his game froze, in a book club",
+  "words": "\"SORRY, my GAME FROZE\""
+ },
+ "swipe": [
+  {
+   "t": 3.41,
+   "why": "the host only says a title",
+   "fix": "camera flash and 2 seconds"
+  },
+  {
+   "t": 8.21,
+   "why": "he says nothing in many words",
+   "fix": "pop-up on \"retro perspective\" shows that it is nonsense"
+  },
+  {
+   "t": 18.5,
+   "why": "nothing happens",
+   "fix": "loading sound under his stare, the excuse comes right after it"
+  }
+ ],
+ "alone": [
+  {
+   "t": 22.44,
+   "what": "\"no worries\"",
+   "why": "her kindness is the last joke"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "ding sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, ding on his hand"
+  },
+  {
+   "t": 1.48,
+   "what": "red flash",
+   "sound": "fahhh sfx",
+   "trigger": "words",
+   "on": "\"MID\"",
+   "reason": "an insult for everybody in the room"
+  },
+  {
+   "t": 3.41,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "back to the start of the talk",
+   "reason": "shows how it started"
+  },
+  {
+   "t": 10.97,
+   "what": "pop-up an iq too high",
+   "sound": "pop_7e9Is8L",
+   "trigger": "words",
+   "on": "\"retro PERSPECTIVE\"",
+   "reason": "too smart to be true"
+  },
+  {
+   "t": 16.16,
+   "what": "sound only: bell-miss",
+   "sound": "bell-miss",
+   "trigger": "words",
+   "on": "\"walking L\"",
+   "reason": "a failed review"
+  },
+  {
+   "t": 18.65,
+   "what": "sound only: loading-meme",
+   "sound": "loading-meme",
+   "trigger": "face",
+   "on": "he stares and says nothing",
+   "reason": "his head is loading"
+  },
+  {
+   "t": 20.95,
+   "what": "red flash",
+   "sound": "windows-error-sound_9PcNR0C",
+   "trigger": "words",
+   "on": "\"game FROZE\"",
+   "reason": "the error is his excuse"
+  }
+ ]
+}

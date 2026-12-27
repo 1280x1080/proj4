@@ -1,0 +1,197 @@
+{
+ "name": "03 BYB: free box",
+ "campaign": "BYB / Backyard Breaks",
+ "source": "BYB_HOOKS \"it burns\"",
+ "limits": [
+  15.5,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "He gave a random viewer",
+  "a $1,850 BOX for FREE"
+ ],
+ "broll": [],
+ "premise": "A breaker gives a random viewer a $1,850 box for free, BUT the box he gives away has a card that exists only once, SO a stranger called Obi-Wan Kenobi gets the best card of the night for nothing.",
+ "why_fun": "He gives the box away for a joke, and exactly this box has the one card everybody wants.",
+ "shape": "kind for no reason, then rewarded",
+ "angles": [
+  {
+   "angle": "gift",
+   "hook": "\"Whoever lands on this is getting a FREE $1,850 box. Who cares?\"",
+   "pattern": "big offer"
+  },
+  {
+   "angle": "regret",
+   "hook": "a red card and \"that is one of one\"",
+   "pattern": "result first"
+  },
+  {
+   "angle": "name",
+   "hook": "\"that's going to OBI-WAN KENOBI\"",
+   "pattern": "odd detail"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "A free $1,850 box is clear to everybody in two seconds and gives a stake: what will be inside?",
+ "first_frame": "man at a laptop reads names",
+ "on_mute": "the title says a viewer gets a $1,850 box for free",
+ "why_stop": "Somebody gives away $1,850 and says \"who cares?\".",
+ "why_stay": "The card stays hidden for 16 seconds and the song drops exactly when it is seen.",
+ "adds": "We tell it as a story about a gift: the price first, then who gets it, then what was in it. The original is a long break where the gift is only one sentence.",
+ "quote": "Who CARES?",
+ "send_to": "I would send this to the friend who never wins anything",
+ "music": {
+  "file": "Subway Surfers",
+  "why": "happy and stupid like the gift. Its break is at 14 to 16 s and the drop at 16.1 s",
+  "drop_on": "the card",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    6.77
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "He says that whoever is next gets the box for free. Green flash on the price.",
+   "question": "Who gets it?",
+   "new": "a $1,850 box for free",
+   "words": "whoever lands on this is getting a FREE $1,850 BOX with potential SLABS. is that okay? why not? who CARES?"
+  },
+  {
+   "t": [
+    6.77,
+    10.26
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "The lucky name: Obi-Wan Kenobi.",
+   "question": "What is inside the box?",
+   "new": "the winner",
+   "words": "two... and that's going to OBI-WAN KENOBI!"
+  },
+  {
+   "t": [
+    10.26,
+    13.48
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "He holds a card back: \"we have a papa for free for actually no reason\". Label: papa = only 1 in the world.",
+   "question": "Which card can it be?",
+   "new": "it is a one of one",
+   "words": "we have a PAPA for FREE for actually NO REASON!"
+  },
+  {
+   "t": [
+    13.48,
+    16.1
+   ],
+   "role": "build",
+   "join": "so",
+   "what": "Quiet, only \"put a hurtin' on me\". The blue card is pushed away slowly, a red edge comes out.",
+   "question": "Who is on it?",
+   "new": "a red card comes out",
+   "words": "put a HURTIN' on me, put a HURTIN' on me"
+  },
+  {
+   "t": [
+    16.1,
+    18.81
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "The drop of the song: Chase Burns, 1 of 1.",
+   "question": "And what does he say?",
+   "new": "the only one in the world",
+   "words": "chase BURNS!"
+  },
+  {
+   "t": [
+    18.81,
+    21.49
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "\"Feel the burn! I got eczema!\"",
+   "question": "",
+   "new": "a stupid joke with the name",
+   "words": "FEEL the BURN! i got ECZEMA!"
+  }
+ ],
+ "first_words": "\"whoever lands on this is getting a FREE $1,850\"",
+ "payoff": {
+  "t": 16.12,
+  "what": "the free box had a card that exists only once",
+  "words": "(shown) Chase Burns, 1 of 1"
+ },
+ "swipe": [
+  {
+   "t": 3.61,
+   "why": "he only looks at the screen",
+   "fix": "the title and the price keep the question open, his \"who cares\" ends it"
+  },
+  {
+   "t": 10.4,
+   "why": "nobody knows what a papa is",
+   "fix": "label on the word: only 1 in the world"
+  },
+  {
+   "t": 14.24,
+   "why": "only two cards in the picture",
+   "fix": "the break of the song and a slow push-in, 2.6 s long"
+  }
+ ],
+ "alone": [
+  {
+   "t": 14.71,
+   "what": "the slow reveal",
+   "why": "no effect before the drop makes the card bigger"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "akward sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, moves the eye to the first face"
+  },
+  {
+   "t": 1.76,
+   "what": "green flash",
+   "sound": "kaching-sound-fx",
+   "trigger": "words",
+   "on": "the price \"$1,850\"",
+   "reason": "the price is the stake"
+  },
+  {
+   "t": 6.77,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "later: the wheel gives the name",
+   "reason": "shows that time has passed"
+  },
+  {
+   "t": 10.26,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "from the name to the cards",
+   "reason": "other camera, other moment",
+   "same_result": "owner rule: every change of scene gets the camera flash"
+  },
+  {
+   "t": 16.12,
+   "what": "green flash",
+   "sound": "ding sfx",
+   "trigger": "object",
+   "on": "the red card is seen, drop of the song",
+   "reason": "the prize is seen for the first time"
+  }
+ ]
+}

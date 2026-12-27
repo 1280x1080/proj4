@@ -1,0 +1,192 @@
+{
+ "name": "04 Clix: the charge",
+ "campaign": "Clix x Buffalo Wild Wings",
+ "source": "Clix stream 1:26:37 to 1:27:12",
+ "limits": [
+  15,
+  25
+ ],
+ "len_ok": "",
+ "title": [
+  "Clix learned how to STOP",
+  "the world's BEST DUNKER"
+ ],
+ "broll": [],
+ "premise": "Clix gets a secret trick against the world's best dunker, BUT the trick is to stand still while a man jumps at you, SO he gets dunked on again and begs the referee.",
+ "why_fun": "He learns a trick that \"works every time\", and it fails the first time.",
+ "shape": "confident plan, then humbled",
+ "angles": [
+  {
+   "angle": "dunk",
+   "hook": "the dunker flies over Clix after \"yeah, shoot it!\"",
+   "pattern": "stakes with a body"
+  },
+  {
+   "angle": "advice",
+   "hook": "\"How do you guard that?!\"",
+   "pattern": "question everybody has"
+  },
+  {
+   "angle": "floor",
+   "hook": "Clix on the floor: \"yo, CHARGE!\"",
+   "pattern": "result first"
+  }
+ ],
+ "picked": 0,
+ "picked_why": "A dunk over a man is clear without sound and without knowing Clix. It also makes the question \"how do you guard that\" real.",
+ "first_frame": "Clix in defence, the dunker runs at him",
+ "on_mute": "a man jumps over another man, the title says he learned how to stop him",
+ "why_stop": "A man flies over another man in the first two seconds.",
+ "why_stay": "We know the trick and we want to see if it works.",
+ "adds": "Three moments of a long stream become one test: problem, advice, result. The label explains what a charge is, so people without basketball knowledge get the joke.",
+ "quote": "It works EVERY TIME",
+ "send_to": "I would send this to the friend who argues every foul",
+ "music": {
+  "file": "Let Me Know on Melodica",
+  "why": "badly played music for a badly played defence",
+  "drop_on": "",
+  "level": "10 to 12 dB under the voice"
+ },
+ "beats": [
+  {
+   "t": [
+    0.0,
+    4.76
+   ],
+   "role": "hook",
+   "join": "start",
+   "what": "\"Yeah, SHOOT it!\" and the dunker flies over him. \"I don't need to shoot it.\"",
+   "question": "How do you stop that?",
+   "new": "the dunker does not even have to shoot",
+   "words": "yeah, SHOOT it! you're SHOOTING it! I don't NEED to shoot it."
+  },
+  {
+   "t": [
+    4.76,
+    11.06
+   ],
+   "role": "setup",
+   "join": "so",
+   "what": "Clix asks how to guard that. The advice: take the charge, stand like this, hands up. Label: charge = foul on the dunker.",
+   "question": "Does the trick work?",
+   "new": "the trick",
+   "words": "how do you GUARD that?! I don't know. you tell me. take the CHARGE. you gotta STAND like this. put your HANDS UP. it works EVERY TIME."
+  },
+  {
+   "t": [
+    11.06,
+    13.18
+   ],
+   "role": "build",
+   "join": "but",
+   "what": "Camera flash. Clix stands exactly like that, the dunker starts to run.",
+   "question": "Will he stop him?",
+   "new": "the test",
+   "words": ""
+  },
+  {
+   "t": [
+    13.18,
+    14.03
+   ],
+   "role": "payoff",
+   "join": "so",
+   "what": "Red flash: dunked on again.",
+   "question": "What does Clix say now?",
+   "new": "it did not work",
+   "words": ""
+  },
+  {
+   "t": [
+    14.03,
+    17.9
+   ],
+   "role": "reaction",
+   "join": "so",
+   "what": "From the floor he yells \"yo, charge!\", then \"red's ball!\" at the referee, the dunker laughs.",
+   "question": "",
+   "new": "he still argues",
+   "words": "YO! CHARGE! RED'S BALL! yo yo YO!"
+  }
+ ],
+ "first_words": "\"yeah, SHOOT it! you're SHOOTING it!\"",
+ "payoff": {
+  "t": 13.18,
+  "what": "he gets dunked on again",
+  "words": "(shown) the second dunk"
+ },
+ "swipe": [
+  {
+   "t": 2.76,
+   "why": "the dunk is over",
+   "fix": "his answer \"I don't need to shoot it\" lands right after it"
+  },
+  {
+   "t": 7.22,
+   "why": "two people talk",
+   "fix": "the camera is close, the label explains the trick, it is only 6 seconds"
+  },
+  {
+   "t": 15.65,
+   "why": "the dunk is over, only yelling",
+   "fix": "three short cuts: floor, referee, dunker who laughs, then out"
+  }
+ ],
+ "alone": [
+  {
+   "t": 8.56,
+   "what": "the friend shows how to stand",
+   "why": "the viewer must see the trick"
+  }
+ ],
+ "effects": [
+  {
+   "t": 0.0,
+   "what": "swoosh in",
+   "sound": "ding sfx",
+   "trigger": "story",
+   "on": "video starts",
+   "reason": "house opening, ding on the attack"
+  },
+  {
+   "t": 2.04,
+   "what": "red flash",
+   "sound": "fahhh sfx",
+   "trigger": "object",
+   "on": "the ball goes in",
+   "reason": "rule of the owner: dunked on = red flash and fah"
+  },
+  {
+   "t": 9.72,
+   "what": "sound only: correct sfx",
+   "sound": "correct sfx",
+   "trigger": "words",
+   "on": "\"hands UP\"",
+   "reason": "lesson learned, he thinks"
+  },
+  {
+   "t": 11.06,
+   "what": "camera flash",
+   "sound": "shutter",
+   "trigger": "cut",
+   "on": "from the advice to the test",
+   "reason": "the lesson is over, now the test"
+  },
+  {
+   "t": 13.18,
+   "what": "red flash",
+   "sound": "shock sfx",
+   "trigger": "object",
+   "on": "the ball goes in again",
+   "reason": "the trick failed on this frame"
+  },
+  {
+   "t": 16.77,
+   "what": "pop-up absolute cinema",
+   "sound": "mogged bp sfx",
+   "trigger": "face",
+   "on": "he yells at everybody",
+   "reason": "this much drama deserves a movie poster"
+  }
+ ]
+}
