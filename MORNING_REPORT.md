@@ -1,6 +1,6 @@
 # Morning report: human-clip-mastery
 
-Skill is done, tested and saved. One finished Short is in `output/`. The set of 12 (3 BYB, 3 Clix, 3 QuarterJade, 3 Nico) is made with it, see part 5. Everything is pushed.
+Skill is done, tested and saved. One finished Short is in `output/`. The set of 12 (3 BYB, 3 Clix, 3 QuarterJade, 3 Nico) is made partly with it (selection steps were skipped, see DECISIONS.md), see part 5. Everything is pushed.
 
 ## 1. The finished video
 `output/01 - BYB the last spot.mp4` (15.6 s, title and description next to it)
@@ -13,7 +13,7 @@ Skill is done, tested and saved. One finished Short is in `output/`. The set of 
 - Weak spot that is left: it is mostly yelling. A story with two people who want different things is stronger for a wide audience.
 
 ## 2. How to use the skill
-It works by itself in every new session of this repo. For claude.ai: upload `output/human-clip-mastery.zip`.
+It works by itself in sessions that run on the branch `claude/new-session-3vwr90`. `main` does not have it yet. For claude.ai: upload `output/human-clip-mastery.zip`.
 
 Example message:
 > Make a Short from the newest footage in my CAMPAIGNS folder with human-clip-mastery. Post the idea, then the finished video.
