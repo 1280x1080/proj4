@@ -61,3 +61,6 @@ Lessons from the last sets:
 ## New CapCut copies (2026-12-24)
 - `anims/capcut_nightview_sharpen/`: Night-view Color + Sharpen Edges as one ffmpeg filter (`--vf` prints it). In camp.py: `FILTER = 'nightview'` in the spec, only when the user asks (first used in `campaigns/dec24_clix`).
 - `anims/capcut_typewriter/`: typewriter text with fade out and `typing 2 sfx.mp3` (`--type` = typing seconds). It is not the same as the `typed` event in camp.py.
+
+## CapCut version (2026-12-28)
+`handoff/capcut/` = scripts, references and Part 1 for a chat that edits in CapCut on the owner's PC. Pack it into one MD: `python3 handoff/capcut/src/make_md.py deliver/CAPCUT_EDITOR.md`. Not tested on Windows or in CapCut itself yet (flash .mov, srt import, Camera Flash length).

@@ -1,0 +1,14 @@
+# learned.txt: read at every start. Newest line wins. One line per lesson.
+2026-12-28 | CapCut test: transparent flash .mov ...... (not tested yet)
+2026-12-28 | CapCut test: srt import .................. (not tested yet)
+2026-12-28 | CapCut test: Camera Flash keeps length ... (not tested yet)
+2026-12-28 | owner: the biggest problem was cuts that come too early. Last word complete, context clear, 0.25 s break
+2026-12-28 | owner: flash and the loudest point of its sound on the same frame, always
+2026-12-28 | owner: caption must vanish when the person stops talking
+2026-12-28 | what the title claims must be seen once in the video
+2026-12-28 | two people who talk over each other: keep the passage uncut or cut before / after it
+2026-12-28 | before writing "X said": check in the picture who really talks
+2026-12-28 | label stands on the right person or card, look at the picture of that second
+2026-12-28 | the same joke four times: keep the best and at most one more
+2026-12-28 | two weak viewer tests = take another moment, don't polish
+2026-12-28 | listen to 5 s after every b-roll shot: how did it end?
