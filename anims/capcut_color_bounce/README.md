@@ -5,7 +5,7 @@ python3 color_bounce.py in.mp4 out.mp4 words.json --preset stroke|shadow|shadow_
 python3 color_bounce.py --test          # one word per frame, same baseline
 ```
 `words.json` = `[[start, end, "word"], ...]` in seconds. Python: `cb = ColorBounce('shadow_stroke', font, 64, center=(540, 960)); cb.words(list); cb.draw(frame_rgb, t)`.
-Built into camp.py, byb.py (spec: `CAP_PRESET`, `CAP_FONT`, `CAP_SIZE`) and Streamer Half (`caption_preset`, `caption_font`, `caption_size`). Normal = `shadow_stroke`.
+Built into camp.py, byb.py (spec: `CAP_PRESET`, `CAP_FONT`, `CAP_SIZE`) and Streamer Half (`caption_preset`, `caption_font`, `caption_size`). Normal (user 2026-12-29): 1:1 videos = `shadow`, Streamer Half = `shadow_stroke`.
 
 | Preset | CapCut settings in the recording | Script |
 |---|---|---|

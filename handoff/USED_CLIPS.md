@@ -245,6 +245,12 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 
 ## dec33_qj
 
+## dec34_set12
+- **tu**: CoCo Jones tells girls what NOBODY in music TELLS them
+  - said: SOMETIMES the TRUTH HURTS what do you THINK GIRLS need MOST right NOW I feel like GIRLS need JUST the TRUTH ive seen a lot of GIRLS in my INDUSTRY and NO ones TELLING them the TRUTH ive had so MUCH GROWTH through those CONVERSATIONS that I didnt NECESSARILY wanna HEAR like HEY GIRL you MIGHT need to HUMBLE YOURSELF a little BIT
+- **wa**: CoCo Jones had to be a WARRIOR but she is TOO NICE
+  - said: sometimes I FORGET that im SUPPOSED to be a CHARACTER and im too much like HEY and then im like mm mm GRR I FORGET I have to be WARRIOR this week is about LEAGUE of LEGENDS so BASICALLY weve been REHEARSING this is the MOST REHEARSING ive EVER done NO im just KIDDING GIRL its SHOW TIME finally im gonna hit the STAGE after all of these FREAKING days of PREPARATION DAMN its a LOT of PEOPLE out THERE alright this has be
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards

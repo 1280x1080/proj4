@@ -202,7 +202,7 @@ def text_img(txt, fnt, fill, stroke=0, stroke_fill=(0, 0, 0), shadow=None, extra
     return im
 
 CAP_SIZE = spec.get('CAP_SIZE', 64)   # same size as before (user 2026-12-19: change style only, not size)
-CAP_PRESET = spec.get('CAP_PRESET', 'shadow_stroke')   # the user's 3 CapCut presets: 'stroke' | 'shadow' | 'shadow_stroke' (anims/capcut_color_bounce, user 2026-12-29). Stroke as before, every word on the same baseline
+CAP_PRESET = spec.get('CAP_PRESET', 'shadow')   # 1:1 videos = 'shadow' (user 2026-12-29), Streamer Half = 'shadow_stroke'. The user's 3 CapCut presets: 'stroke' | 'shadow' | 'shadow_stroke' (anims/capcut_color_bounce), every word on the same baseline
 CAPB = _cb.ColorBounce(CAP_PRESET, spec.get('CAP_FONT', CAPCUT), CAP_SIZE, max_width=0.94 * W)   # CAP_FONT = any .ttf / .otf
 def cap_frame(txt, col, ms):
     """Color Bounce of one word, ms after its start. The middle of the picture = the centre of the caption, for every word the same"""

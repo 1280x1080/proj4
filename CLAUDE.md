@@ -45,7 +45,7 @@ camp.py, byb.py and the Streamer Half script measure every cut and refuse to ren
 - **Night View + Sharpen filter** (`anims/capcut_nightview_sharpen/`) on ALL videos, all campaigns and BYB. Built in and ON by default. Dark footage: lift it a bit first with `GRADE = dict(..., g=1.1 to 1.3)`
   (Streamer Half: `"light"`), blocky stream footage: a light deblock in the source (`PRE`). The filter is only on the footage: titles, captions, flashes, logos and pop-ups keep their colours.
 - **Color Bounce captions: only white, cyan, yellow and green, random per word** (user 2026-12-29, white is allowed again; never red, also not to match a red flash). RGB read from the user's CapCut recording. Built into all 3 renderers through
-  `anims/capcut_color_bounce/` (README there): 3 presets `stroke`, `shadow`, `shadow_stroke` (normal), chosen with `CAP_PRESET` / `caption_preset`, any font with `CAP_FONT` / `caption_font`.
+  `anims/capcut_color_bounce/` (README there): 3 presets. **1:1 videos (camp.py, byb.py) = `shadow`, Streamer Half = `shadow_stroke`** (user 2026-12-29, built in as default). Other one: `CAP_PRESET` / `caption_preset`, any font: `CAP_FONT` / `caption_font`.
   **The stroke (outline of the letters) is perfect: never change it. Every word stands on the same baseline** (user 2026-12-29).
 - **Aggressive pop-ups: use them** (user 2026-12-24), 1 or 2 per video, on a reaction, a dumb or a crazy line, picked by the docx guide in IMAGE POP UPS. Works in camp.py, byb.py (`k='ipop'`) and Streamer Half (`"popup"`).
   Never on the word that carries the story, never while something important is seen.
