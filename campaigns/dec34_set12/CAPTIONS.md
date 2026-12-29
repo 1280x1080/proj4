@@ -8,6 +8,8 @@ CoCo Jones forgot she's supposed to be a WARRIOR 😭
 CoCo Jones performed at the League of Legends World Championship and had to play a character on stage: a warrior. Backstage, in the full green outfit, she admits that she keeps slipping back into being friendly. Instead of a growl it comes out as a hello. She says it was the most rehearsing she has ever done, and then takes it right back, because she rehearses a lot for tour too.
 
 Playing a character is harder than just singing, because the face, the walk and the voice all have to match the whole time. Artists run a show many times in full outfit, hair and makeup so that nothing surprises them later. Seconds before going on, CoCo looks out and sees how many people are really there. Would you stay in character or start waving? Comment!
+
+#cocojones
 ```
 
 ## 02 - CoCo the truth
@@ -18,6 +20,8 @@ CoCo Jones said what girls need MOST is the truth 🙏
 At an event for Girls Inc., CoCo Jones was asked what girls need most right now. Her answer was short: just the truth. She says she has seen a lot of girls in her industry, and no one is telling them the truth. Then she gets honest about herself as well.
 
 CoCo says she grew a lot through conversations that she did not want to hear at first. Honest feedback from people who care is one of the fastest ways to get better, even if it stings for a day. Her example is the kind of line only a real friend would say. Who in your life tells you the truth like that? Comment!
+
+#cocojones
 ```
 
 ## 03 - QuarterJade hears it from downstairs

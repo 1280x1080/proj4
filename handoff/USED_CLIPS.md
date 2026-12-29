@@ -251,6 +251,12 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **wa**: CoCo Jones had to be a WARRIOR but she is TOO NICE
   - said: sometimes I FORGET that im SUPPOSED to be a CHARACTER and im too much like HEY and then im like mm mm GRR I FORGET I have to be WARRIOR this week is about LEAGUE of LEGENDS so BASICALLY weve been REHEARSING this is the MOST REHEARSING ive EVER done NO im just KIDDING GIRL its SHOW TIME finally im gonna hit the STAGE after all of these FREAKING days of PREPARATION DAMN its a LOT of PEOPLE out THERE alright this has be
 
+## dec35_set13
+- **mi**: CoCo Jones has the best ADVICE before something SCARY
+  - said: SHT in the MIRROR
+- **ny**: CoCo Jones is so BUSY she FORGOT what day it is
+  - said: okay were in NEW YORK I LOOK CRAZY I just CAME from a PLANE we have to go to a FITTING right NOW REHEARSALS are OVER GRATEFUL GRATEFUL GRATEFUL we finished a little bit EARLY SAD SAD SAD TRAFFIC is BAD im going to make it to donovans thing so im just going to do the REST of my HAIR and MAKEUP in the CAR ANYWAY okay thats a WRAP for DAY ONE yall WELL I DONT know what DAY it is
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
