@@ -41,7 +41,7 @@ words = [w + ['low'] * any(t(a) <= w[0] < t(b) for a, b in X['LOW']) for w in wo
 X['labels'] = [dict(seg=s, text=x, y=y, **{'from': t(a), 'to': t(b)}) for s, x, y, a, b in X['labels']]; X['zooms'] = [dict(half=h, crop=c, **{'from': t(a), 'to': t(b)}) for h, a, b, c in X['zooms']]
 for e in X['events']: e['at'] = t(e['at'])
 words.sort(); json.dump(words, open(o + '/words.json', 'w'))
-json.dump(dict(out=n + '.mp4', assets=[S + '/res/fonts', S + '/res/sfx', S + '/res/songs', S + '/camp10/emoji', S + '/ipop', A + 'anims/capcut_nightview_sharpen', A + 'anims/capcut_popup_punch', A + '.claude/skills/clean-cuts/scripts', '/tmp/claude-0/s/601448848441/scratchpad/dec33/hq', o],
+json.dump(dict(out=n + '.mp4', assets=[S + '/res/fonts', S + '/res/sfx', S + '/res/songs', S + '/camp10/emoji', S + '/ipop', A + 'anims/capcut_nightview_sharpen', A + 'anims/capcut_color_bounce', A + 'anims/capcut_popup_punch', A + '.claude/skills/clean-cuts/scripts', '/tmp/claude-0/s/601448848441/scratchpad/dec33/hq', o],
     split=960, caption_y=835, caption_y_low=1118, top=dict(file=n + '.mkv', crop=[0, 0, 384, 342], light=1.0), bottom=dict(file=n + '_b.mkv', crop=[0, 0, 1080, 960], light=1.0 if n == 'ch' else 1.15), segments=[[p[1], p[2], p[6]] for p in P], words='words.json', **X), open(o + '/spec.json', 'w'), indent=1)
 for p in P: print(p[1], p[2], p[6], ' '.join(x[1] for x in p[5]))
 print('%.1f s' % (sum(p[2] - p[1] for p in P) / 1.05))

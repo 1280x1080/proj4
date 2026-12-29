@@ -104,7 +104,7 @@ More: `references/selection.md`, `references/niches.md` (streamer, Zoom trolls, 
 | Canvas | 1080x1920, 30 fps, 1:1 picture in the middle (y 420 to 1500), black bars |
 | Length | **15 to 25 s**, BYB at least 15.5 s |
 | Title | top bar, CapCut Montserrat, white, key words in max 3 colours: red, lime, cyan. Emoji (skull, or crying + praying hands) close behind the last word |
-| Captions | one word at a time, **all lowercase, no punctuation**, exactly in the centre of the square, Color Bounce, **only cyan, yellow, green**. Gone when nobody talks |
+| Captions | one word at a time, **all lowercase, no punctuation**, exactly in the centre of the square, Color Bounce, **only white, cyan, yellow, green**. Gone when nobody talks |
 | Look | Night-view Color + Sharpen Edges on the footage only, on every video. Dark footage: `gamma` 1.1 to 1.3 |
 | Opening | Swoosh In + awkward or ding sound at 0.0 (loud, +7 dB) |
 | Cuts | last word complete + **0.25 s break**, then cut. Same talk = plain cut without sound. New topic, time, place, or hook -> story = **Camera Flash** + its sound (+7 dB) |

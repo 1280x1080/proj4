@@ -12,7 +12,7 @@ Entertainment meme Shorts: a 1:1 picture in the middle of a 1080x1920 canvas, bl
 | Length | 15 to 25 s, only a campaign rule may change that. BYB at least 15.5 s |
 | Title | CapCut Montserrat, white, up to 3 colours for key words (red, lime, cyan), emojis close to the last word |
 | Title on a split screen (Streamer Half) | exactly on the border of the two pictures, Bebas Neue, line 1 white, line 2 yellow |
-| Word captions | all lowercase, no punctuation, one or two words, in the centre of the square, colours only cyan, yellow, green at random, bounce in. Gone when the person stops talking |
+| Word captions | all lowercase, no punctuation, exactly one word at a time, in the centre of the square, every word on the same baseline, colours only white, cyan, yellow, green at random, bounce in. Gone when the person stops talking |
 | Look | Night View + Sharpen filter on the footage only (not on titles, captions, flashes) |
 | Speaker | face in the centre, nose on the middle line. Another person answers in the same shot: move the crop, don't cut |
 | Pop-ups | aggressive image pop-up, 1 or 2 per video, on a reaction or a dumb line, whole image visible |

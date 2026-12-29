@@ -40,6 +40,7 @@ line  | YELLOW  LINE  2  :'( |   title line 2 starts just below the cut line
 | `kaching-sound-fx.mp3`, `money sfx.mp3`, `shock sfx.mp3`, `metal-gear-solid-alert-sound-effect.mp3`, `slap-sound-effect-funny-memes.mp3` | sounds for special moments | EDITING RESOURCES V2 > SFX |
 | `Ts Pmo.mp3` | background music | songs folder |
 | `capcut_nightview_sharpen.py` + `capcut_nightview.cube` | Night View + Sharpen filter, on every video | repo `anims/capcut_nightview_sharpen/` |
+| `color_bounce.py` | captions: CapCut Color Bounce, 3 presets | repo `anims/capcut_color_bounce/` |
 | `popup_punch.py` + the pop-up images | aggressive pop-ups | repo `anims/capcut_popup_punch/`, images: EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS |
 | `cuts.py` | measures every cut | repo `.claude/skills/clean-cuts/scripts/` |
 | `1f62d.png` | emoji in the title | Apple emoji as a square see-through PNG, named by its code (1f62d = 😭, 1f480 = 💀) |
@@ -156,12 +157,13 @@ still gets ^V-Bucks for Christmas {1f62d}
 ```
 
 ## 7. Captions
-- CapCut Montserrat, size 64. **One word at a time**, exactly when it is said.
-- Black outline 5 px and two soft shadows.
-- Colours change at random: yellow `rgb(253,254,27)`, cyan `rgb(7,253,253)`, green `rgb(130,255,20)`. Only these three, never red, never white (user 2026-12-24). Never the same one 3 times in a row.
+- CapCut Montserrat, size 64. **One word at a time**, exactly when it is said. Never two words in one frame.
+- 3 presets (`caption_preset`, user 2026-12-29): `stroke` (black outline 5 px), `shadow` (soft shadow), `shadow_stroke` (both, the default). Another font: `caption_font`.
+- Every word stands on the same baseline, only the font decides the height ("gym" and "tall" do not jump).
+- Colours change at random: white, cyan `rgb(7,255,255)`, yellow `rgb(255,255,28)`, green `rgb(71,255,20)`, read from the user's CapCut recording. Only these four, never red (user 2026-12-29). Never the same one 3 times in a row.
 - **All lowercase, no punctuation at all** (user 2026-12-23): no apostrophe, comma, point or star. `I'm` = `im`, `y'all` = `yall`, `f*ck` = `fck`. Names too. The script does it by itself. The title keeps its capitals.
 - A word stays until the next word. In a pause it leaves 0.14 s after it ends.
-- Animation "Color Bounce", 0.18 s: the word starts blurred sideways at 87 % width, grows to 109 % and settles at 100 %.
+- Animation "Color Bounce", 0.18 s: the word starts smeared sideways at 90 % width, grows to 109 % and settles at 100 %. The height never changes.
 
 ## 8. Structure
 **The whole video is 15 to 25 s** (user 2026-12-23), unless the campaign rules ask for another length. Keep only the most entertaining segments.
@@ -239,7 +241,7 @@ MP4, H.264, 1080x1920, 30 fps, CRF 16 (at most 14 Mbit/s), light noise removal, 
 - [ ] Every flash has its sound on the same frame, none before the word
 - [ ] Music can be heard, every word is clear
 - [ ] 1 or 2 pop-ups, never over something important
-- [ ] Captions only yellow, cyan, green
+- [ ] Captions only white, yellow, cyan, green, one word at a time, all on the same height
 
 **Mistakes that already happened**
 
@@ -320,7 +322,7 @@ Story: Sydeon catches John with a gun in murder mystery. The round starts, Sydeo
 ```json
 {
  "out": "md.mp4",
- "assets": ["/path/to/fonts", "/path/to/sfx", "/path/to/songs", "/path/to/emoji", "/path/to/popups", "anims/capcut_nightview_sharpen", "anims/capcut_popup_punch", ".claude/skills/clean-cuts/scripts"],
+ "assets": ["/path/to/fonts", "/path/to/sfx", "/path/to/songs", "/path/to/emoji", "/path/to/popups", "anims/capcut_nightview_sharpen", "anims/capcut_color_bounce", "anims/capcut_popup_punch", ".claude/skills/clean-cuts/scripts"],
  "split": 800,
  "top": {"file": "md.mkv", "crop": [0, 768, 419, 310], "light": 1.25},
  "bottom": {"file": "md.mkv", "crop": [450, 60, 900, 933], "light": 1.12},
@@ -355,7 +357,8 @@ Story: Sydeon catches John with a gun in murder mystery. The round starts, Sydeo
 | `hook_flash` | `false` = the video starts with the story itself and the first cut is the same talk: no riser and no flash on segment 1 (put 1 into `jumps`) |
 | `labels` | `[{"seg": 2, "from": 11.0, "to": 13.3, "text": "*ALT + F4 closes the game*", "y": 88}]` short fixed text for one missing fact or a time jump ("*19 minutes later*"), at most about 28 letters. At the top (`y` 88): the bottom is covered by the Shorts title and buttons |
 | `zooms` | `half`, `from`, `to`, `crop` |
-| `words`, `caption_colors`, `seed` | word file, fixed colour for a word (write it in lowercase), another number = other random colours |
+| `words`, `caption_colors`, `seed` | word file, fixed colour for a word `{"credit": "green"}` (word in lowercase; white, cyan, yellow or green), another number = other random colours |
+| `caption_preset`, `caption_font`, `caption_size` | `stroke`, `shadow` or `shadow_stroke` (normal), another font file, another size (64) |
 | `title` | the two lines with `*` `^` `%` marks |
 | `music` | `file`, `start`, `level` |
 | `opening_sfx` | awkward or ding |
@@ -376,7 +379,7 @@ Needs: ffmpeg, python3, numpy, opencv-python, pillow (words also needs faster-wh
 import sys, os, json, re, random, subprocess
 from multiprocessing import Process
 import numpy as np, cv2
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageDraw, ImageFont
 W, H, FPS, SPEED, SR = 1080, 1920, 30, 1.05, 48000
 ff = lambda *a, **k: subprocess.run(['ffmpeg', '-v', 'error', '-y', *map(str, a)], check=True, **k)
 def pcm(f, ss=0, t=None, sr=SR, ch=2, af='aresample=async=1:first_pts=0', pre=()):
@@ -446,7 +449,10 @@ def title():
     print('title size', size); return np.asarray(im)
 
 # ---------------------------------------------------------------- captions: CapCut Montserrat, one word at a time, "Color Bounce"
-CAPC = [(253, 254, 27), (7, 253, 253), (130, 255, 20)]                          # ONLY yellow, cyan, green, random per word (user 2026-12-24)
+sys.path.insert(0, os.path.dirname(FILES.get('color_bounce.py', '')) or os.path.join(os.path.dirname(asset('capcut_nightview_sharpen.py')), '..', 'capcut_color_bounce'))   # older specs do not list the folder
+from color_bounce import ColorBounce, COLORS
+CAPC = [COLORS[c] for c in ('yellow', 'cyan', 'green', 'white')]                # ONLY these 4, random per word, RGB from the user's CapCut recording (user 2026-12-29)
+CB = ColorBounce(SP.get('caption_preset', 'shadow_stroke'), asset(SP.get('caption_font', 'CapcutMontserrat.ttf')), SP.get('caption_size', 64), max_width=W - 60)   # presets: stroke, shadow, shadow_stroke
 def clean(w):
     """caption text (user 2026-12-23): all lowercase, no apostrophes, commas or any other punctuation. $ % and the point inside a number stay, a dash becomes a space."""
     w = re.sub(r'(?<=\d)\.(?=\d)', '\x00', re.sub(r'[-\u2013\u2014/]', ' ', str(w)))
@@ -473,26 +479,13 @@ def captions():
             if nx - t0 > .85: t1 = min(t1, t0 + .67)
             txt = clean(txt)
             if not txt: continue
-            c = rng.choice([c for c in CAPC if not (len(last) > 1 and last[-1] == last[-2] == c)]); last.append(c)
+            c = COLORS.get(SP.get('caption_colors', {}).get(txt)) or rng.choice([c for c in CAPC if not (len(last) > 1 and last[-1] == last[-2] == c)]); last.append(c)
             o.append((t0, max(t1, t0 + .11), txt, c, SP.get('caption_y_low', 1118) if low and low[0] else SP['caption_y']))
     return one_word(o, CAPC, SP.get('seed', 7))
 def labels():
     """spec "labels": [{"seg": 1, "from": 20.0, "to": 21.4, "text": "*19 minutes later*", "y": 1700}]  short fixed text (a time jump, one missing fact), max about 28 letters"""
     return [(out(l['from'], l['seg']), out(l['to'], l['seg']), l['text'], tuple(l.get('color', CAPC[2])), l.get('y', 1700)) for l in SP.get('labels', [])]
-CACHE = {}
-def word(txt, col, ms):
-    if (txt, col) not in CACHE:
-        f = ImageFont.truetype(asset('CapcutMontserrat.ttf'), 64); b = f.getbbox(txt, stroke_width=5); w, h = b[2] - b[0] + 80, b[3] - b[1] + 80
-        t = Image.new('RGBA', (w, h), (0, 0, 0, 0)); ImageDraw.Draw(t).text((40 - b[0], 40 - b[1]), txt, font=f, fill=col + (255,), stroke_width=5, stroke_fill=(0, 0, 0, 255)); o = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        for dx, dy, bl, al in ((1, 2, 4.2, .62), (0, 1, 1.9, .30)):             # two soft shadows
-            s = Image.new('L', (w, h), 0); s.paste(t.split()[3], (dx, dy)); z = Image.new('L', (w, h), 0); o = Image.alpha_composite(o, Image.merge('RGBA', (z, z, z, s.filter(ImageFilter.GaussianBlur(bl)).point(lambda v: int(v * al)))))
-        CACHE[txt, col] = Image.alpha_composite(o, t)
-    im = CACHE[txt, col]
-    sx = np.interp(ms, [0, 17, 33, 50, 67, 83, 100, 117, 133, 150, 167, 183], [.865, .88, .93, 1, 1.06, 1.088, 1.08, 1.06, 1.04, 1.02, 1.005, 1]); bl = np.interp(ms, [0, 33, 67, 100, 117], [22, 16, 8, 2, 0])
-    if abs(sx - 1) > 1e-3: im = im.resize((round(im.width * sx), im.height), Image.BICUBIC)
-    a = np.asarray(im).astype(np.float32)
-    if bl > .2: p = a.copy(); p[..., :3] *= a[..., 3:] / 255; p = cv2.GaussianBlur(p, (0, 0), sigmaX=float(bl), sigmaY=.01); p[..., :3] = np.clip(p[..., :3] * 255 / np.maximum(p[..., 3:], 1e-3), 0, 255); a = p
-    return a
+def word(txt, col, ms): return CB.rgba(txt, tuple(col), ms)                     # one word, ms after its start. The middle of the picture = the caption centre, same baseline for every word
 def paste(dst, a, x, y):
     h, w = a.shape[:2]; x0, y0 = max(0, x), max(0, y); x1, y1 = min(W, x + w), min(H, y + h); s = a[y0 - y:y1 - y, x0 - x:x1 - x].astype(np.float32); al = s[..., 3:] / 255
     dst[y0:y1, x0:x1] = (dst[y0:y1, x0:x1] * (1 - al) + s[..., 2::-1] * al).astype(np.uint8)
@@ -561,10 +554,10 @@ def frame(k, top, bot):
     t = k / FPS; te = t * SPEED; i = min(int(np.searchsorted(E, te + 1e-9, 'right')) - 1, len(SEG) - 1); st = SEG[i][0] + te - E[i]
     can = np.vstack([top.get(st, t, i), bot.get(st, t, i)]); paste(can, TITLE, 0, TY)
     for a, b, txt, col, cy in CAPS:
-        if a <= t < b: w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS); paste(can, w, round(W / 2 - w.shape[1] / 2), round(cy - w.shape[0] / 2)); break
+        if a <= t < b: w = word(txt, col, (t - a) * 1000); paste(can, w, round(W / 2 - w.shape[1] / 2), round(cy - w.shape[0] / 2)); break
     for a, b, txt, col, y in LABS:
         if a <= t < b:
-            w = word(txt, col, int((t - a) * FPS + 1e-6) * 1000 / FPS)
+            w = word(txt, col, (t - a) * 1000)
             if w.shape[1] > W - 20: w = cv2.resize(w, (W - 20, round(w.shape[0] * (W - 20) / w.shape[1])), interpolation=cv2.INTER_AREA)   # never wider than the screen
             paste(can, w, round(W / 2 - w.shape[1] / 2), round(y - w.shape[0] / 2))
     return can

@@ -11,7 +11,7 @@ Coordinates: full screen frame 1456x819, CapCut maximized. They move. Take a scr
 | Filter | Filters > Night-view Color, strength 100, one bar over all clips. Effect (or Adjustment) Sharpen Edges: Blur 0, Sharpen 25, Size 5, Range 100, Filters 0. Track order from the bottom: video, filter, sharpen, flashes, pop-ups, labels, title, captions. If the filter bar also changes the title, it is above it: move it down |
 | Colour flash | `KIT/flash_COLOUR_square.mov` starts on the frame before the hit: first frame empty, second frame 80 %, then fades to 0. Square size = picture window |
 | Zoom | Scale keyframes on the clip, 0.3 s for a punch, 1 to 2 s for a slow push. 100 -> 106 to 115, not more than 125 |
-| Captions | Montserrat, first preset, Shadow on, Position Y 0 (square), animation > Captions > Color Bounce, "Apply to all". Colours only cyan, yellow, green: if a red or white one shows up, change it |
+| Captions | Montserrat, first preset, Shadow on, Position Y 0 (square), animation > Captions > Color Bounce, "Apply to all". Colours only white, cyan, yellow, green: if a red one shows up, change it |
 | Typewriter text | text box, In animation Typewriter about 1.1 s, hold, Out Fade out about 0.3 s, `typing 2 sfx.mp3` from second 3.6 of the file while letters appear. Hide the word captions meanwhile |
 | Name tag on a head | `label_NN.png`, position keyframes about every 0.3 s, or Tracking on the image. Stays 40 px above the head |
 | BYB pop-up with removed background | Remove BG > Auto removal, In Swoosh 0.2 to 0.4 s, Adjust Saturation 30, Sharpen 100, Clarity 100 |

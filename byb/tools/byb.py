@@ -137,7 +137,8 @@ def one_word(caps, cols, seed=7):
     return [(c[0], min(max(c[1], c[0] + .1), o[i + 1][0]) if i + 1 < len(o) else c[1], *c[2:]) for i, c in enumerate(o)]
 caps = []
 rng = random.Random(spec.get('SEED', 7)); last = []; caps_prev = []
-CB_COLS = [(253, 254, 27), (7, 253, 253), (130, 255, 20)]   # Color Bounce (user 2026-12-24): ONLY yellow, cyan, green, random per word. No white, never red
+sys.path.insert(0, '/home/user/proj4/anims/capcut_color_bounce'); import color_bounce as _cb
+CB_COLS = [_cb.COLORS[c] for c in ('yellow', 'cyan', 'green', 'white')]   # Color Bounce: ONLY these 4, RGB read from the user's CapCut recording (user 2026-12-29), random per word, never red
 words = []
 for (a, b, w) in WORDS:
     k = round(a, 2)
@@ -190,45 +191,12 @@ def text_img(txt, fnt, fill, stroke=0, stroke_fill=(0, 0, 0), shadow=None, extra
             d.text((x + ox, y), sub, font=fnt, fill=col, stroke_width=stroke, stroke_fill=stroke_fill)
     return im
 
-CAP_SIZE = 64                      # same size as before (user 2026-12-19: change style only, not size)
-CAPF = cc(CAP_SIZE)
-cap_cache = {}
-def cap_img(txt, col):
-    """CapCut Color Bounce look (src/captions/StretchPopCaption.tsx scaled to 64 px): round black outline,
-    two soft drop shadows (3,5 px blur 22 a.62 + 0,2 px blur 10 a.30 at 167 px)"""
-    k = (txt, col)
-    if k not in cap_cache:
-        r = CAP_SIZE / 167.0
-        st = max(2, round(13 * r))
-        pad = 40
-        bb = CAPF.getbbox(txt, stroke_width=st)
-        w, h = bb[2] - bb[0] + 2 * pad, bb[3] - bb[1] + 2 * pad
-        x, y = pad - bb[0], pad - bb[1]
-        txt_l = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        ImageDraw.Draw(txt_l).text((x, y), txt, font=CAPF, fill=col + (255,), stroke_width=st, stroke_fill=(0, 0, 0, 255))
-        a = txt_l.split()[3]
-        out = Image.new('RGBA', (w, h), (0, 0, 0, 0))
-        for (dx, dy, blur, alpha) in [(3 * r, 5 * r, 22 * r, 0.62), (0, 2 * r, 22 * r * 0.45, 0.30)]:
-            sh = Image.new('L', (w, h), 0); sh.paste(a, (round(dx), round(dy)))
-            sh = sh.filter(ImageFilter.GaussianBlur(blur / 2)).point(lambda v: int(v * alpha))
-            out = Image.alpha_composite(out, Image.merge('RGBA', (Image.new('L', (w, h), 0),) * 3 + (sh,)))
-        cap_cache[k] = Image.alpha_composite(out, txt_l)
-    return cap_cache[k]
-CB_ST = [0, 17, 33, 50, 67, 83, 100, 117, 133, 150, 167, 183]
-CB_SV = [0.865, 0.88, 0.93, 1.0, 1.06, 1.088, 1.08, 1.06, 1.04, 1.02, 1.005, 1.0]
-CB_BT = [0, 33, 67, 100, 117]; CB_BV = [22, 16, 8, 2, 0]
+CAP_SIZE = spec.get('CAP_SIZE', 64)   # same size as before (user 2026-12-19: change style only, not size)
+CAP_PRESET = spec.get('CAP_PRESET', 'shadow_stroke')   # the user's 3 CapCut presets: 'stroke' | 'shadow' | 'shadow_stroke' (anims/capcut_color_bounce, user 2026-12-29). Stroke as before, every word on the same baseline
+CAPB = _cb.ColorBounce(CAP_PRESET, spec.get('CAP_FONT', CAPCUT), CAP_SIZE, max_width=0.94 * W)   # CAP_FONT = any .ttf / .otf
 def cap_frame(txt, col, ms):
-    """Color Bounce motion: horizontal stretch 0.865 -> 1.088 -> 1.0 in 183 ms + horizontal motion blur 22 -> 0 px in 117 ms"""
-    im = cap_img(txt, col)
-    sx = float(np.interp(ms, CB_ST, CB_SV)); bl = float(np.interp(ms, CB_BT, CB_BV))
-    if abs(sx - 1) > 1e-3: im = im.resize((max(1, round(im.width * sx)), im.height), Image.BICUBIC)
-    if bl > 0.2:
-        arr = np.asarray(im).astype(np.float32)
-        pm = arr.copy(); pm[..., :3] *= arr[..., 3:4] / 255.0
-        pm = cv2.GaussianBlur(pm, (0, 0), sigmaX=bl, sigmaY=0.01)
-        al = np.maximum(pm[..., 3:4], 1e-3); pm[..., :3] = np.clip(pm[..., :3] * 255.0 / al, 0, 255)
-        im = Image.fromarray(pm.clip(0, 255).astype(np.uint8), 'RGBA')
-    return im
+    """Color Bounce of one word, ms after its start. The middle of the picture = the centre of the caption, for every word the same"""
+    return Image.fromarray(CAPB.rgba(txt, tuple(col), ms), 'RGBA')
 
 # ---------------------------------------------------------------- title
 RED_T = (240, 30, 40, 255); GREEN_T = (60, 235, 60, 255); YEL_T = (255, 222, 0, 255)
@@ -481,9 +449,7 @@ def render(k, src):
     for (t0, t1, txt, col) in caps:
         if t0 <= t < t1:
             d = t - t0
-            # CapCut Color Bounce (user 2026-12-19), same 64 px size and position as before
-            fi = int(d * FPS + 1e-6)
-            blit(win, cap_frame(txt, col, fi * 1000.0 / FPS), W / 2, (WB - WT) / 2, 1.0, 1.0)   # exactly the centre of the square (user 2026-12-23)
+            blit(win, cap_frame(txt, col, d / SPD * 1000), W / 2, (WB - WT) / 2, 1.0, 1.0)   # exactly the centre of the square (user 2026-12-23)
             break
     # canvas + borders + title (V7, V8)
     can = np.zeros((H, W, 3), np.uint8)

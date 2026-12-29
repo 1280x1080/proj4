@@ -60,6 +60,7 @@ Lessons from the last sets:
 
 ## New CapCut copies (2026-12-24)
 - `anims/capcut_nightview_sharpen/`: Night-view Color + Sharpen Edges as one ffmpeg filter (`--vf` prints it). In camp.py: `FILTER = 'nightview'` in the spec, only when the user asks (first used in `campaigns/dec24_clix`).
+- `anims/capcut_color_bounce/`: word captions, 3 presets (`stroke`, `shadow`, `shadow_stroke`), any font, one word per frame, same baseline. Used by camp.py, byb.py and Streamer Half.
 - `anims/capcut_typewriter/`: typewriter text with fade out and `typing 2 sfx.mp3` (`--type` = typing seconds). It is not the same as the `typed` event in camp.py.
 
 ## CapCut version (2026-12-28)
