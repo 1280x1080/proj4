@@ -105,6 +105,7 @@ Every video gets a bg song, Nico too (the old "no music, the source already has 
 
 ## On-screen word captions (ALWAYS, every edit, user 2026-12-23)
 - **All lowercase, no punctuation at all**: no apostrophes, commas, points, stars. `I'm` = `im`, `y'all` = `yall`, `f*ck` = `fck`, `20,000$` = `20000$`. Typed captions too. Built into camp.py, byb.py and the Streamer Half script (`cap_clean`), so specs can keep normal words. Titles keep their capitals.
+- **Exactly ONE word on screen at a time, never two** (user 2026-12-29). camp.py, byb.py, the Streamer Half script and `ce.py` split longer captions by themselves (`one_word`), and a caption ends when the next one starts.
 - **1:1 videos: exactly the centre of the square** (y 960). Tim (facecam + gameplay inside the square): exactly on the split between facecam and gameplay. The renderers do it by themselves, a spec does not set `CAP_Y`.
 - Somebody gets dunked on (basketball): red Colour Flash + fah on the frame the ball goes in, every dunk, also in the hook. Make the hook long enough: 1 s between that flash and the camera flash.
 

@@ -126,6 +126,19 @@ def cap_clean(w):
     """caption text (user 2026-12-23): all lowercase, no apostrophes, commas or any other punctuation. $ % and the point inside a number stay, a dash becomes a space."""
     w = re.sub(r'(?<=\d)\.(?=\d)', '\x00', re.sub(r'[-\u2013\u2014/]', ' ', str(w)))
     return re.sub(r'\s+', ' ', re.sub(r'[^\w\s$%\x00]|_', '', w)).strip().replace('\x00', '.').lower()
+def one_word(caps, cols, seed=7):
+    """user 2026-12-29: never two words at once. A caption with several words is split (time shared by word length), and every caption ends when the next one starts"""
+    r = random.Random(seed); caps = sorted(caps, key=lambda c: c[0]); o = []; last = []
+    for i, c in enumerate(caps):
+        t0, t1, ws = c[0], c[1], c[2].split(); nx = caps[i + 1][0] if i + 1 < len(caps) else 1e9
+        if nx > t0: t1 = min(max(t1, t0 + .14 * len(ws)) if len(ws) > 1 else t1, nx)
+        n = [len(w) + 2 for w in ws]; t = t0
+        for k, w in enumerate(ws):
+            e = t0 + (t1 - t0) * sum(n[:k + 1]) / sum(n); col = c[3] if k == 0 else r.choice([x for x in cols if x != last[-1]]); last.append(col); o.append((t, e, w, col, *c[4:])); t = e
+    for i in range(1, len(o)):                                                  # very fast talk: every word stays at least 0.1 s, the next one comes a moment later
+        a, b = o[i - 1], o[i]
+        if b[0] - a[0] < .1: o[i] = (a[0] + .1, max(b[1], a[0] + .2), *b[2:])
+    return [(c[0], min(max(c[1], c[0] + .1), o[i + 1][0]) if i + 1 < len(o) else c[1], *c[2:]) for i, c in enumerate(o)]
 caps = []
 rng = random.Random(spec.get('SEED', 7)); last = []; caps_prev = []
 CB_COLS = [(253, 254, 27), (7, 253, 253), (130, 255, 20)]   # Color Bounce (user 2026-12-24): ONLY yellow, cyan, green, random per word. No white, never red
@@ -159,7 +172,7 @@ for i, sg in enumerate(SEGS):
         caps.append((t0, t1, txt, col))
 for ex in spec.get('EXTRA_CAPS', []):     # e.g. ("hahaha", t0, t1)
     col = rng.choice(CB_COLS); caps.append((ex[1], ex[2], cap_clean(ex[0]), col))
-caps.sort()
+caps = one_word(caps, CB_COLS, spec.get('SEED', 7))
 # caption position (user 2026-12-23): 1:1 video = exactly the centre of the square, facecam + gameplay in a square (Tim) = exactly on the split. A spec only sets CAP_Y for the other layouts.
 CAP_CAN = LAYOUT == 'split' and spec.get('SPLIT_T', 0) > 0 or spec.get('CAP_CANVAS', False)
 CAP_Y = WT if LAYOUT == 'split' and spec.get('SPLIT_T', 0) > 0 else (WT + WB) / 2 if LAYOUT == 'win' else spec.get('CAP_Y', 955)

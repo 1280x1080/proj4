@@ -18,7 +18,7 @@ if n == 'pl':
         LOW=[(22.3, 28.5), (52.8, 54.2), (76.5, 81), (87.6, 89.5)], labels=[(0, '*QuarterJade*', 88, 72.8, 74.5), (1, '*Masayoshi*', 1540, 22.4, 24.6), (1, '*goal: steal an egg*', 88, 22.4, 25.2), (3, '*1st try*', 88, 64.5, 65.5)],
         zooms=[('bottom', 26.1, 28.5, [100, 90, 886, 788]), ('top', 85.5, 87.3, [30, 14, 315, 280])],
         events=[dict(at=25.52, seg=1, flash='red', sfx='metal-gear-solid-alert-sound-effect.mp3', level=-5), dict(at=52.32, seg=2, sfx='ceeday-huh-sound-effect (1).mp3', level=-6), dict(at=65.22, seg=3, flash='red', sfx='fahhh sfx.mp3', level=-5, length=.9),
-                dict(at=79.24, seg=4, popup='an iq too high.jpeg', half='top', sfx='pop_7e9Is8L.mp3', level=-5), dict(at=89.0, seg=5, flash='purple', sfx='bell-miss.mp3', level=-6)])
+                dict(at=79.24, seg=4, popup='iq no logo.jpeg', half='top', sfx='pop_7e9Is8L.mp3', level=-5), dict(at=89.0, seg=5, flash='purple', sfx='bell-miss.mp3', level=-6)])
 else:
     P = [p_("we@8.48 have@8.64 someone@8.78 in@9.04 here@9.20 called@9.34 I@9.56 HUSS@9.82 HUSS@10.10 HUSS.@10.30 wait@10.70 Jodi,@10.86 do@11.14 you@11.26 KNOW@11.32 that@11.46 one?@11.72 NO.@12.42", limit=13.15, s1=13.5),
          p_("it@17.32 just@17.50 goes@17.76 to@18.66 SHOW@18.98 how@19.28 NOT@19.56 CHRONICALLY@20.10 ONLINE@20.75 you@21.36 ARE.@21.74", limit=22.05),

@@ -24,5 +24,4 @@ def events(et):
         lab(1, '*bridesmaid dresses*', 95, SEGS[1]['s0'], SEGS[1]['s1']),
         dict(k='flash', c='green', t=t(5, 58.32), sfx='ding sfx.mp3', rel=-7.0),
         dict(k='flash', c='red', t=t(6, 66.18), sfx='fahhh sfx.mp3', rel=-7.0),
-        dict(k='ipop', img='speed trying not to scream.jpeg', t=t(6, 68.2), sfx='shock sfx.mp3', rel=-8.0),
         dict(k='cflash', t=c(7))]

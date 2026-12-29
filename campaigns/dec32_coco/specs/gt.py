@@ -21,5 +21,4 @@ def events(et):
     return [
         dict(k='sfx', f='ding sfx.mp3', t=0.0, start=True), dict(k='riser', t=c(1)), dict(k='cflash', t=c(1)),
         lab(1, '*earlier at LoL Worlds*', 95, SEGS[1]['s0'], SEGS[1]['s1']), lab(2, '*earlier at LoL Worlds*', 95, SEGS[2]['s0'], SEGS[2]['s1']),
-        dict(k='cflash', t=c(4)), dict(k='flash', c='red', t=t(4, 14.2), sfx='metal-gear-solid-alert-sound-effect.mp3', rel=-7.0),
-        dict(k='ipop', img='speed try not to laugh.jpeg', t=t(5, 20.75), sfx='shock sfx.mp3', rel=-8.0)]
+        dict(k='cflash', t=c(4)), dict(k='flash', c='red', t=t(4, 14.2), sfx='metal-gear-solid-alert-sound-effect.mp3', rel=-7.0)]

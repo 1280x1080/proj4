@@ -451,6 +451,19 @@ def clean(w):
     """caption text (user 2026-12-23): all lowercase, no apostrophes, commas or any other punctuation. $ % and the point inside a number stay, a dash becomes a space."""
     w = re.sub(r'(?<=\d)\.(?=\d)', '\x00', re.sub(r'[-\u2013\u2014/]', ' ', str(w)))
     return re.sub(r'\s+', ' ', re.sub(r'[^\w\s$%\x00]|_', '', w)).strip().replace('\x00', '.').lower()
+def one_word(caps, cols, seed=7):
+    """user 2026-12-29: never two words at once. A caption with several words is split (time shared by word length), and every caption ends when the next one starts"""
+    r = random.Random(seed); caps = sorted(caps, key=lambda c: c[0]); o = []; last = []
+    for i, c in enumerate(caps):
+        t0, t1, ws = c[0], c[1], c[2].split(); nx = caps[i + 1][0] if i + 1 < len(caps) else 1e9
+        if nx > t0: t1 = min(max(t1, t0 + .14 * len(ws)) if len(ws) > 1 else t1, nx)
+        n = [len(w) + 2 for w in ws]; t = t0
+        for k, w in enumerate(ws):
+            e = t0 + (t1 - t0) * sum(n[:k + 1]) / sum(n); col = c[3] if k == 0 else r.choice([x for x in cols if x != last[-1]]); last.append(col); o.append((t, e, w, col, *c[4:])); t = e
+    for i in range(1, len(o)):                                                  # very fast talk: every word stays at least 0.1 s, the next one comes a moment later
+        a, b = o[i - 1], o[i]
+        if b[0] - a[0] < .1: o[i] = (a[0] + .1, max(b[1], a[0] + .2), *b[2:])
+    return [(c[0], min(max(c[1], c[0] + .1), o[i + 1][0]) if i + 1 < len(o) else c[1], *c[2:]) for i, c in enumerate(o)]
 def captions():
     o = []; last = []; rng = random.Random(SP.get('seed', 7)); wd = json.load(open(asset(SP['words'])))
     for i, (a, b) in enumerate(SEG):
@@ -462,7 +475,7 @@ def captions():
             if not txt: continue
             c = rng.choice([c for c in CAPC if not (len(last) > 1 and last[-1] == last[-2] == c)]); last.append(c)
             o.append((t0, max(t1, t0 + .11), txt, c, SP.get('caption_y_low', 1118) if low and low[0] else SP['caption_y']))
-    return o
+    return one_word(o, CAPC, SP.get('seed', 7))
 def labels():
     """spec "labels": [{"seg": 1, "from": 20.0, "to": 21.4, "text": "*19 minutes later*", "y": 1700}]  short fixed text (a time jump, one missing fact), max about 28 letters"""
     return [(out(l['from'], l['seg']), out(l['to'], l['seg']), l['text'], tuple(l.get('color', CAPC[2])), l.get('y', 1700)) for l in SP.get('labels', [])]

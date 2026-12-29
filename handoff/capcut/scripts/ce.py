@@ -159,7 +159,12 @@ def words(P):
         for j, (s, e, w) in enumerate(p['w']):
             c = clean(w)
             if not c: continue
-            n = p['w'][j + 1][0] if j + 1 < len(p['w']) else (p['v'] or p['b'] - .3); g = lambda z: p['t0'] + (z - p['a']) / P['speed']; O.append([round(g(s), 3), round(min(g(min(n, max(e, s + .15))), g(s) + .6), 3), c])
+            c = c.split()
+            n = p['w'][j + 1][0] if j + 1 < len(p['w']) else (p['v'] or p['b'] - .3); g = lambda z: p['t0'] + (z - p['a']) / P['speed']; a, b = g(s), min(g(min(n, max(e, s + .15))), g(s) + .6); L = [len(x) + 2 for x in c]
+            for k, x in enumerate(c): O.append([round(a + (b - a) * sum(L[:k]) / sum(L), 3), round(a + (b - a) * sum(L[:k + 1]) / sum(L), 3), x])   # one word per caption, always
+    for i in range(1, len(O)):   # fast talk: at least 0.1 s per word
+        if O[i][0] - O[i - 1][0] < .1: O[i][0] = round(O[i - 1][0] + .1, 3); O[i][1] = max(O[i][1], round(O[i][0] + .1, 3))
+    for x, y in zip(O, O[1:]): x[1] = min(x[1], y[0])
     return O
 def events(P):
     E = [dict(t=0, what='opening', file=P.get('opening', 'akward sfx.mp3'), db=7)]
