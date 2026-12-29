@@ -237,6 +237,12 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **omg**: He pulled a 1 OF 1 then he did it AGAIN
   - said: ICE! it's COLD when you FEEL the HEAT. TWO papas in one CASE is so DISGUSTING. there's a TECTONIC SHIFT. the shift is SHIFTING in the AIR. CEDRIC DISGUSTING! we can't be HOTTER! it's like FRIED RICE with extra YUM YUM SAUCE! how's your YUM YUM?
 
+## dec32_coco
+- **dr**: CoCo Jones "fixed" her BRIDESMAID'S dress HERSELF
+  - said: if I want something DONE I've got to do it MYSELF I brought them all to a TAILOR he was like this is TOO MUCH WORK I was like EVEN I can do it I did SEW my maid of honors DRESS I just happened to use LIME GREEN thread because I didnt want to use all my GOOD thread the SHEER TERROR on everyones FACE when she came upstairs and her dress was ALL LIME GREEN sometimes you DONT need to do things on your OWN
+- **gt**: CoCo Jones tries to understand the POINT of GTA
+  - said: the ONLY thing that I feel like I DONT get about GTA is what is the what is the GOAL lets go LEAGUE of LEGENDS I need to KNOW more about GAMING what do you get OUT of it youre STEALING CARS so is the WINNER somebody who ACCUMULATES the MOST huh so its BASICALLY just like an ALTERNATE REALITY theres no REAL OBJECTIVE
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
@@ -253,4 +259,4 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - BYB103: 1 BYB broken table; 2 BYB free box 1 of 1
 - BYB104: 1 BYB blue piece of paper; 2 BYB only Mexico
 - BYB105: 1 BYB dinosaur; 2 BYB twice; 3 BYB free box
-- BYB106: 
+- BYB106: 1 BYB hug me brother; 2 BYB yum yum sauce

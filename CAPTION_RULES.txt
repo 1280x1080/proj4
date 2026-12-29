@@ -53,3 +53,6 @@ Only footage from NicoIsCold's long-form YouTube videos. Campaign allows 15-60 s
 
 ## Clix x Buffalo Wild Wings (Reach, 2026-12-23)
 Hashtag #bwwpartner is required. BWW logo visible the whole video, no other logos. Nothing negative about Clix or BWW. Details: campaigns/dec23_clix/STUDY.md
+
+## CoCo Jones x ClipFarm, new footage (2026-12-29)
+No required # or @. Own words, must match the video, nothing negative. ONLY the new vlog from the brief. Details: campaigns/dec32_coco/STUDY.md
