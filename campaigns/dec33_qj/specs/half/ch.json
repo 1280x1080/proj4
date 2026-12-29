@@ -1,0 +1,177 @@
+{
+ "out": "ch.mp4",
+ "assets": [
+  "/tmp/claude-0/s/873993270388/scratchpad/res/fonts",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/sfx",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/songs",
+  "/tmp/claude-0/s/873993270388/scratchpad/camp10/emoji",
+  "/tmp/claude-0/s/873993270388/scratchpad/ipop",
+  "/home/user/proj4/anims/capcut_nightview_sharpen",
+  "/home/user/proj4/anims/capcut_popup_punch",
+  "/home/user/proj4/.claude/skills/clean-cuts/scripts",
+  "/tmp/claude-0/s/601448848441/scratchpad/dec33/hq",
+  "/tmp/claude-0/s/601448848441/scratchpad/dec33/half/ch"
+ ],
+ "split": 960,
+ "caption_y": 835,
+ "caption_y_low": 1118,
+ "top": {
+  "file": "ch.mkv",
+  "crop": [
+   0,
+   0,
+   384,
+   342
+  ],
+  "light": 1.0
+ },
+ "bottom": {
+  "file": "ch_b.mkv",
+  "crop": [
+   0,
+   0,
+   1080,
+   960
+  ],
+  "light": 1.0
+ },
+ "segments": [
+  [
+   3.25,
+   8.5,
+   7.855
+  ],
+  [
+   12.26,
+   17.3,
+   17.015
+  ],
+  [
+   18.39,
+   21.395,
+   21.11
+  ],
+  [
+   87.34,
+   94.29,
+   94.005
+  ],
+  [
+   95.96,
+   99.16,
+   null
+  ],
+  [
+   99.39,
+   101.75,
+   101.39
+  ]
+ ],
+ "words": "words.json",
+ "title": [
+  "%QuarterJade found out she's",
+  "not *CHRONICALLY *ONLINE anymore {1f480}"
+ ],
+ "seed": 96,
+ "music": {
+  "file": "Fairy Spring - The Legend of Zelda The Wind Waker OST.mp3",
+  "start": 0,
+  "level": -11
+ },
+ "opening_sfx": "ding sfx.mp3",
+ "hook_flash": false,
+ "camera_flash": [
+  3
+ ],
+ "jumps": [
+  1,
+  2,
+  4,
+  5
+ ],
+ "labels": [
+  {
+   "seg": 0,
+   "text": "*Sydeon*",
+   "y": 1540,
+   "from": 3.5,
+   "to": 5.6
+  },
+  {
+   "seg": 0,
+   "text": "*QuarterJade*",
+   "y": 88,
+   "from": 3.5,
+   "to": 5.6
+  },
+  {
+   "seg": 0,
+   "text": "*a joke name in the game*",
+   "y": 1720,
+   "from": 4.6,
+   "to": 7.0
+  },
+  {
+   "seg": 3,
+   "text": "*later, to her chat*",
+   "y": 88,
+   "from": 87.5,
+   "to": 89.6
+  }
+ ],
+ "zooms": [
+  {
+   "half": "top",
+   "crop": [
+    30,
+    14,
+    315,
+    280
+   ],
+   "from": 18.7,
+   "to": 20.9
+  },
+  {
+   "half": "top",
+   "crop": [
+    30,
+    14,
+    315,
+    280
+   ],
+   "from": 91.4,
+   "to": 94.0
+  }
+ ],
+ "events": [
+  {
+   "at": 7.5,
+   "seg": 0,
+   "popup": "patrick star water jug head.jpeg",
+   "half": "bottom",
+   "sfx": "windows-error-sound_9PcNR0C.mp3",
+   "level": -6
+  },
+  {
+   "at": 15.1,
+   "seg": 1,
+   "flash": "purple",
+   "sfx": "slap-sound-effect-funny-memes.mp3",
+   "level": -7
+  },
+  {
+   "at": 20.62,
+   "seg": 2,
+   "sfx": "studio-audience-awwww-sound-fx.mp3",
+   "level": -7,
+   "length": 1.0
+  },
+  {
+   "at": 99.9,
+   "seg": 5,
+   "flash": "green",
+   "sfx": "ding sfx.mp3",
+   "level": -6
+  }
+ ]
+}

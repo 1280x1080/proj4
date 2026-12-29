@@ -1,0 +1,182 @@
+{
+ "out": "pl.mp4",
+ "assets": [
+  "/tmp/claude-0/s/873993270388/scratchpad/res/fonts",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/sfx",
+  "/tmp/claude-0/s/873993270388/scratchpad/res/songs",
+  "/tmp/claude-0/s/873993270388/scratchpad/camp10/emoji",
+  "/tmp/claude-0/s/873993270388/scratchpad/ipop",
+  "/home/user/proj4/anims/capcut_nightview_sharpen",
+  "/home/user/proj4/anims/capcut_popup_punch",
+  "/home/user/proj4/.claude/skills/clean-cuts/scripts",
+  "/tmp/claude-0/s/601448848441/scratchpad/dec33/hq",
+  "/tmp/claude-0/s/601448848441/scratchpad/dec33/half/pl"
+ ],
+ "split": 960,
+ "caption_y": 835,
+ "caption_y_low": 1118,
+ "top": {
+  "file": "pl.mkv",
+  "crop": [
+   0,
+   0,
+   384,
+   342
+  ],
+  "light": 1.0
+ },
+ "bottom": {
+  "file": "pl_b.mkv",
+  "crop": [
+   0,
+   0,
+   1080,
+   960
+  ],
+  "light": 1.15
+ },
+ "segments": [
+  [
+   54.84,
+   56.749,
+   null
+  ],
+  [
+   4.34,
+   10.855,
+   10.57
+  ],
+  [
+   31.54,
+   36.174,
+   35.89
+  ],
+  [
+   46.94,
+   48.45,
+   47.575
+  ],
+  [
+   58.54,
+   63.294,
+   63.01
+  ],
+  [
+   66.6,
+   72.2,
+   null
+  ]
+ ],
+ "words": "words.json",
+ "title": [
+  "%Masayoshi had the ^PERFECT plan",
+  "but QuarterJade had *QUESTIONS {1f62d}"
+ ],
+ "seed": 95,
+ "music": {
+  "file": "Subway Surfers.mp3",
+  "start": 0,
+  "level": -11
+ },
+ "opening_sfx": "akward sfx.mp3",
+ "camera_flash": [
+  3
+ ],
+ "jumps": [
+  2,
+  4,
+  5
+ ],
+ "labels": [
+  {
+   "seg": 0,
+   "text": "*QuarterJade*",
+   "y": 88,
+   "from": 54.8,
+   "to": 56.5
+  },
+  {
+   "seg": 1,
+   "text": "*Masayoshi*",
+   "y": 1540,
+   "from": 4.4,
+   "to": 6.6
+  },
+  {
+   "seg": 1,
+   "text": "*goal: steal an egg*",
+   "y": 88,
+   "from": 4.4,
+   "to": 7.2
+  },
+  {
+   "seg": 3,
+   "text": "*1st try*",
+   "y": 88,
+   "from": 46.5,
+   "to": 47.5
+  }
+ ],
+ "zooms": [
+  {
+   "half": "bottom",
+   "crop": [
+    100,
+    90,
+    886,
+    788
+   ],
+   "from": 8.1,
+   "to": 10.5
+  },
+  {
+   "half": "top",
+   "crop": [
+    30,
+    14,
+    315,
+    280
+   ],
+   "from": 67.5,
+   "to": 69.3
+  }
+ ],
+ "events": [
+  {
+   "at": 7.52,
+   "seg": 1,
+   "flash": "red",
+   "sfx": "metal-gear-solid-alert-sound-effect.mp3",
+   "level": -5
+  },
+  {
+   "at": 34.32,
+   "seg": 2,
+   "sfx": "ceeday-huh-sound-effect (1).mp3",
+   "level": -6
+  },
+  {
+   "at": 47.22,
+   "seg": 3,
+   "flash": "red",
+   "sfx": "fahhh sfx.mp3",
+   "level": -5,
+   "length": 0.9
+  },
+  {
+   "at": 61.24,
+   "seg": 4,
+   "popup": "an iq too high.jpeg",
+   "half": "top",
+   "sfx": "pop_7e9Is8L.mp3",
+   "level": -5
+  },
+  {
+   "at": 71.0,
+   "seg": 5,
+   "flash": "purple",
+   "sfx": "bell-miss.mp3",
+   "level": -6
+  }
+ ]
+}

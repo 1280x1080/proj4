@@ -243,6 +243,8 @@ Made by `python3 handoff/used_clips.py` from the specs. Rerun after every batch.
 - **gt**: CoCo Jones tries to understand the POINT of GTA
   - said: the ONLY thing that I feel like I DONT get about GTA is what is the what is the GOAL lets go LEAGUE of LEGENDS I need to KNOW more about GAMING what do you get OUT of it youre STEALING CARS so is the WINNER somebody who ACCUMULATES the MOST huh so its BASICALLY just like an ALTERNATE REALITY theres no REAL OBJECTIVE
 
+## dec33_qj
+
 ## BYB (byb/BYB90 and up)
 - BYB90: 1 Trevor said THIS was his NBA GOAT; 2 Nobody saw this GOAT answer coming; 3 This card went from 20000 to 500; 4 Trevor found out the truth about redemptions
 - BYB91: 1 Trevor picked the wildest NBA GOAT; 2 Trevor took forever to pick his NBA GOAT; 3 His card went from 20000 to 500; 4 Trevor learned the truth about redemption cards
