@@ -147,7 +147,7 @@ White social media post: round profile picture, display name, @username, black t
 **Before every job in this style ask the user which caption animation from whop ai v2 to use.** Profile picture and names stay default until the user sends them. Emoji always iOS.
 Font: Drive whop ai v2 > SF Pro > `SF-Pro-Display-Medium.otf`, into scratchpad `res/fonts` (never commit it).
 
-- Cloud Girl (user 2026-12-30): Profile Post with Color Bounce Shadow + Stroke (do not ask again), no song and no sfx: `campaigns/cloud_girl/STUDY.md`. Modo Rips = Black Bars MEME Style, no pop-ups: `campaigns/dec36_modo/STUDY.md`.
+- Cloud Girl (user 2026-12-30): Profile Post with Color Bounce Shadow + Stroke (do not ask again), no song, no sfx, no Night View: `campaigns/cloud_girl/STUDY.md`. Modo Rips = Black Bars MEME Style, no pop-ups: `campaigns/dec36_modo/STUDY.md`.
 
 ## Campaign clips (CoCo Jones / TimTheTatman / NicoIsCold / other clipping campaigns)
 - Bad Taste is DROPPED (user 2026-12-22): make no more of it, also not in "another set".
