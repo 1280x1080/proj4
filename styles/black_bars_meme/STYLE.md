@@ -25,7 +25,7 @@ The BYB / campaign look: black canvas, short title with coloured words on the to
 | `~word` | yellow | 255, 230, 0 | #FFE600 | funny, surprising, fourth choice |
 
 ## Picture look
-**No Night View here.** Saturation **+40 %** (brightness stays the same) and Sharpen **60 %** (edges 60 % stronger, radius 1.6 px at 1080). Other amount: `"saturation"` / `"sharpen"` in the spec. Rough scale: 30 soft, 60 normal, 100 strong, over 130 white edges. Only on the video, never on title, captions, flashes or pop-ups.
+**No Night View here.** Saturation **+40 %** (brightness stays the same) and Sharpen **80 %** (edges 80 % stronger, radius 1.6 px at 1080). Other amount: `"saturation"` / `"sharpen"` in the spec. Rough scale: 30 soft, 60 normal, 80 = the user's choice (2026-12-30), 100 strong, over 130 white edges. Only on the video, never on title, captions, flashes or pop-ups.
 
 ## What moves (everything stays INSIDE the square, title and bars never move)
 - **Swoosh IN** on the first 0.5 s of the video, with awkward (funny, fail) or ding (nice) heard 0.03 s after the start, a bit louder than the voice.
