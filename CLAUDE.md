@@ -29,7 +29,7 @@ Read `RENDER_NOTES_XS.md` before ANY XS build or render (build -> re-key -> crop
   `/dev/shm` -> `/dev/shm/k/*.mp4` missing -> workers die and the audio ffmpeg hangs), `free -m`, `df -h /`.
   Rebuild `/dev/shm/k` and rerun; don't wait on a dead render.
 - Every BYB must be 15+ seconds long (user 2026-12-20). Check the length before delivering.
-- BYB look = Night View + Sharpen like all other videos (user 2026-12-24, see "Look"). It REPLACED the old "4K" + "Rich Color": sources are keyed
+- BYB look = Black Bars MEME Style: saturation +40 %, sharpen 60 %, no Night View (user 2026-12-30, see "Look"). It REPLACED the old "4K" + "Rich Color": sources are keyed
   without any filter (`/dev/shm/k/<name>_k.mp4` or `.mkv`), byb.py refuses the old `_f.mp4` ones, because two filters on top of each other look burnt.
 - Colour flashes = CapCut colour flash replica (`anims/capcut_color_flash`): `dict(k='flash', c='green'|'red', t=<hit>)`,
   t = the 80% frame; byb.py adds the synced sfx itself (green -> ding, red -> fah, first loud point on the 80% frame).
@@ -42,7 +42,8 @@ Conversation changes / scene changes / something major happens = Camera Flash on
 camp.py, byb.py and the Streamer Half script measure every cut and refuse to render a bad one. Check first: `python3 bin/camp.py SPEC.py OUT.mp4 cuts`.
 
 ## Look (ALWAYS, every video, user 2026-12-24)
-- **Night View + Sharpen filter** (`anims/capcut_nightview_sharpen/`) on ALL videos, all campaigns and BYB. Built in and ON by default. Dark footage: lift it a bit first with `GRADE = dict(..., g=1.1 to 1.3)`
+- **1:1 videos (camp.py, byb.py) = Black Bars MEME Style look since 2026-12-30: NO Night View, saturation +40 %, sharpen 60 %** (built in; `SATURATION` / `SHARPEN` in the spec). Everything about Night View in this file now counts for Streamer Half and Profile Post only.
+- **Night View + Sharpen filter** (`anims/capcut_nightview_sharpen/`) on Streamer Half and Profile Post. Built in and ON by default. Dark footage: lift it a bit first with `GRADE = dict(..., g=1.1 to 1.3)`
   (Streamer Half: `"light"`), blocky stream footage: a light deblock in the source (`PRE`). The filter is only on the footage: titles, captions, flashes, logos and pop-ups keep their colours.
 - **Color Bounce captions: only white, cyan, yellow and green, random per word** (user 2026-12-29, white is allowed again; never red, also not to match a red flash). RGB read from the user's CapCut recording. Built into all 3 renderers through
   `anims/capcut_color_bounce/` (README there): 3 presets. **1:1 videos (camp.py, byb.py) = `shadow`, Streamer Half = `shadow_stroke`** (user 2026-12-29, built in as default). Other one: `CAP_PRESET` / `caption_preset`, any font: `CAP_FONT` / `caption_font`.
@@ -52,7 +53,7 @@ camp.py, byb.py and the Streamer Half script measure every cut and refuse to ren
 - Informative pop-ups: NOT YET. The user will train the 1:1 animation first.
 
 ## Anti duplicate (ALWAYS, user 2026-12-25, guide = whop ai v2 > AVOID DUPE VIEWJAIL)
-- Every video: Night View filter, dynamic zooms that follow the speaker, 1 or 2 fitting pop-ups, a song not used in the same set, no repeated editing pattern.
+- Every video: its style's look (see "Look"), dynamic zooms that follow the speaker, 1 or 2 fitting pop-ups, a song not used in the same set, no repeated editing pattern.
 - PAUSED since 2026-12-27 until the user decides: YouTube's spam policy now names "mirrored horizontally to avoid detection" (answer/2801973), so new videos are not mirrored. Old rule: **Mirror SELECTED cuts, never the whole video**, only from cut to cut and never where text, signs, logos, directions or demonstrations are seen: `setup(name, PIECES, mirror=(2,))` in flow.py, `"mirror": [2]` inside `top` / `bottom` in Streamer Half.
 - A known moment is only used again when the user asks for it: new story, new order, new crops. Fixed label at the top: `dict(k='track', seg=, text='*pay the ref*', at=(540, 95), keys=[(t0,0,0),(t1,0,0)])`.
 
@@ -133,6 +134,10 @@ NO zip. Send the videos in chat, in order:
 "Streamer Half" = two POVs split top / bottom with the title on the cut line. Follow `STREAMER_HALF.md` (complete: rules, numbers, script): title font **Bebas Neue**,
 line 1 white, line 2 yellow, red / lime / cyan highlights. Render with the script inside that file, not camp.py. Sync the 2nd person by the LOWEST offset (their own voice), else their lips are early.
 
+## Black Bars MEME Style (style name, user 2026-12-30)
+The BYB / campaign 1:1 look: black bars, short title on top, square video, Swoosh IN + awkward / ding, Color Bounce captions. Follow `styles/black_bars_meme/STYLE.md` (rules, numbers, script).
+**Never ask about the caption here:** Color Bounce Shadow unless the user names another. Title one line, two only when the hook needs the context. Title highlights only lime (81,255,0), light cyan (42,232,255), red (255,36,46), yellow (255,230,0). iOS emoji only. No Night View.
+
 ## Profile Post (style name, user 2026-12-30)
 White social media post: round profile picture, display name, @username, black title in SF Pro Display Medium, 1:1 video below. Follow `styles/profile_post/STYLE.md` (rules, numbers, script), render with the script there.
 **Before every job in this style ask the user which caption animation from whop ai v2 to use.** Profile picture and names stay default until the user sends them. Emoji always iOS.
@@ -155,7 +160,7 @@ Font: Drive whop ai v2 > SF Pro > `SF-Pro-Display-Medium.otf`, into scratchpad `
 - Riser under a big hit (dunk, shot): camp.py `dict(k='riser', end='flash', t=<flash>, t0=<start>)`, it ends exactly on the first frame of the colour flash (user 2026-12-24).
 - CapCut typewriter text in byb.py: `dict(k='tw', text='*Release Day*', t=, type=, hold=, fade=)`, adds `typing 2 sfx` and hides the word captions meanwhile.
 - Name tag that follows a head: camp.py `k='track'`, green CapCut Montserrat `*The Professor*`, keys from `campaigns/dec23_clix/specs/head.py`. Campaign logo: `WM = (png, cx, cy, width)`, below the square.
-- Night View + Sharpen filter on every campaign video and on BYB (see "Look"). The old 4K + Rich Color filter is not used any more.
+- Saturation +40 % + sharpen 60 % on every 1:1 campaign video and on BYB (see "Look"). The old 4K + Rich Color filter is not used any more.
 
 ## Talking to the user
 Reply caveman style. Never call the user "Gaylord master".

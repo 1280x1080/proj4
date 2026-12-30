@@ -199,7 +199,7 @@ def cap_frame(txt, col, ms):
     return Image.fromarray(CAPB.rgba(txt, tuple(col), ms), 'RGBA')
 
 # ---------------------------------------------------------------- title
-RED_T = (240, 30, 40, 255); GREEN_T = (60, 235, 60, 255); YEL_T = (255, 222, 0, 255)
+RED_T = (255, 36, 46, 255); GREEN_T = (81, 255, 0, 255); CYAN_T = (42, 232, 255, 255); YEL_T = (255, 230, 0, 255)   # the only 4 title colours (user 2026-12-30)
 def make_title(lines):
     # OLD BYB title: CapCut Montserrat 58 px, line pitch 58, white; the ALL CAPS word
     # (or a word wrapped in *stars*) is RED; skull emoji 60 px right after the text.
@@ -208,12 +208,13 @@ def make_title(lines):
     im = Image.new('RGBA', (W, pitch * len(lines) + 20), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
     for i, ln in enumerate(lines):
         skull = ln.endswith('💀'); t = ln.replace('💀', '').rstrip()
-        words = t.split(' '); plain = ' '.join(w.strip('*^~') for w in words)
+        words = t.split(' '); plain = ' '.join(w.strip('*^~%') for w in words)
         gap = f.getlength(' ') + 4; tw = f.getlength(plain) + (50 + gap if skull else 0)
         x = (W - tw) / 2; y = i * pitch
         for j, w in enumerate(words):
-            core = w.strip('*^~')
+            core = w.strip('*^~%')
             if w.startswith('^'): col = GREEN_T
+            elif w.startswith('%'): col = CYAN_T
             elif w.startswith('~'): col = YEL_T
             elif w.startswith('*') or (len(core.strip('$,.!?')) > 1 and core.strip('$,.!?').isupper() and core.strip('$,.!?').isalpha()): col = RED_T
             else: col = (255, 255, 255, 255)
@@ -295,11 +296,19 @@ def blit_at(dst, a, x0, y0, alpha=1.0):
     dst[Y0:Y1, X0:X1] = (d * (1 - al) + rgb * al).astype(np.uint8)
 
 G = spec.get('GRADE', dict(c=1.10, s=1.16, warm=0.02))
-NV = spec.get('FILTER', 'nightview') == 'nightview'   # CapCut Night-view Color + Sharpen Edges, ON for every video (user 2026-12-24). It replaces 4K + Rich Color: use a source WITHOUT that filter
+NV = spec.get('FILTER', 'meme') == 'nightview'   # CapCut Night-view Color + Sharpen Edges, ON for every video (user 2026-12-24). It replaces 4K + Rich Color: use a source WITHOUT that filter
 if NV: sys.path.insert(0, '/home/user/proj4/anims/capcut_nightview_sharpen'); import capcut_nightview_sharpen as _nv
-nv = lambda im: _nv.apply(im, W, line=spec.get('NV_LINE', True)) if NV else im
+MEME = spec.get('FILTER', 'meme') == 'meme'   # Black Bars MEME Style (user 2026-12-30): saturation +40 %, sharpen 60 % instead of Night View. Old look: FILTER = 'nightview'
+if MEME: G = dict(c=1.0, s=1.0, warm=0.0, **({'g': G['g']} if 'g' in G else {}))
+def _meme(im):
+    a = np.asarray(im); f = a[..., :3].astype(np.float32); y = f @ np.array([.0722, .7152, .2126], np.float32)   # BGR
+    g = y + (y - cv2.GaussianBlur(y, (0, 0), 1.6)) * spec.get('SHARPEN', 60) / 100
+    o = np.clip((f - y[..., None]) * (1 + spec.get('SATURATION', 40) / 100) + g[..., None] + .5, 0, 255).astype(np.uint8)
+    if a.shape[2] == 4: o = np.dstack([o, a[..., 3]])
+    return Image.fromarray(o) if isinstance(im, Image.Image) else o
+nv = lambda im: _nv.apply(im, W, line=spec.get('NV_LINE', True)) if NV else _meme(im) if MEME else im
 if NV and spec.get('KSRC', '').endswith(('_f.mp4', '_f.mkv')): sys.exit('KSRC already has the 4K + Rich Color filter baked in: use the plain keyed source for Night View')
-SHARP = 0.0 if NV or spec.get('KSRC', '').endswith(('_f.mp4', '_f.mkv')) else 0.6
+SHARP = 0.0 if NV or MEME or spec.get('KSRC', '').endswith(('_f.mp4', '_f.mkv')) else 0.6
 def grade(img):
     f = img.astype(np.float32)
     if 'g' in G: f = 255 * (f / 255) ** (1 / G['g'])   # g > 1 lifts the light (dark footage under the Night-view filter)

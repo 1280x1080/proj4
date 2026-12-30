@@ -1,0 +1,51 @@
+# Editing style "Black Bars MEME Style"
+The BYB / campaign look: black canvas, short title with coloured words on the top bar, 1:1 video in the middle, meme song, bouncing captions.
+**Do not ask about the caption:** it is Color Bounce Shadow. Only change it when the user names another one (Color Bounce Stroke, Color Bounce Shadow + Stroke, none).
+
+## The look (canvas 1080 x 1920, all numbers in `layout.json`)
+| Part | Where | How |
+|---|---|---|
+| Background | top and bottom bar | pure black, bottom bar (y 1500 to 1920) stays EMPTY |
+| Title | centred, baseline y 386 (34 px above the video) | CapCut Montserrat 78, white, no outline, no box |
+| Emoji | right behind the last word, gap 12 px, 86 px | always iOS (Apple) picture, never Windows, never alone on a line |
+| Video | x 0 to 1080, y 420 to 1500 | exactly 1:1, full width, sharp corners |
+| Captions | exactly the centre of the square (y 960) | Color Bounce Shadow, Montserrat 64, one word at a time, lowercase, no punctuation, white / cyan / yellow / green |
+
+## Title
+- **One line. As short as possible** ("This movie is peak 😭"). The letters shrink from 78 to 62 by themselves so it stays one line.
+- Two lines only when a short title would lose VERY IMPORTANT context that is needed to hook the viewer. Then the last line stays at y 386 and the first goes above it. Letters get small with more than about 45 letters: cut words.
+- The title gives the situation, never the ending. The campaign's rules win (required name on screen).
+- Highlight 1 to 3 words that carry the emphasis, the rest stays white. Only these four colours, bright on black, never paler or darker:
+
+| Mark | Colour | RGB | Hex | For |
+|---|---|---|---|---|
+| `^word` | lime green | 81, 255, 0 | #51FF00 | win, money, good, the key word |
+| `%word` | light cyan | 42, 232, 255 | #2AE8FF | who, names, second key word |
+| `*word` | red | 255, 36, 46 | #FF242E | bad, crazy, danger, fail |
+| `~word` | yellow | 255, 230, 0 | #FFE600 | funny, surprising, fourth choice |
+
+## Picture look
+**No Night View here.** Saturation **+40 %** (brightness stays the same) and Sharpen **60 %** (edges 60 % stronger, radius 1.6 px at 1080). Other amount: `"saturation"` / `"sharpen"` in the spec. Rough scale: 30 soft, 60 normal, 100 strong, over 130 white edges. Only on the video, never on title, captions, flashes or pop-ups.
+
+## What moves (everything stays INSIDE the square, title and bars never move)
+- **Swoosh IN** on the first 0.5 s of the video, with awkward (funny, fail) or ding (nice) heard 0.03 s after the start, a bit louder than the voice.
+- **Camera flash** + its sound on a cut where topic, scene or time changes, starts 0.15 s before the cut. Same talk goes on = plain cut, no sound.
+- **Colour flash** on the first syllable of the key word: green + ding / kaching = good, money; red + fah / shock = bad; purple + slap = funny hit. About one per 5 s.
+- **Aggressive pop-up** picture, 1 or 2 per video on a reaction, only if the campaign allows foreign pictures.
+- Slow zoom or crop that follows the face (`crop_keys`), mouth above the caption.
+
+## Sound and length
+1.05x speed, voice clear, meme song 11 dB under it (another one for every video), sounds 6 dB under the voice, opening sound +2, camera flash +8. 15 to 25 s. Start on the first word, last word completely heard, then 0.25 s, then the end or the cut. Shape: strongest line, how it started, payoff, stop.
+
+## Make a video
+1. Pick the moment, write the title. 2. Copy `example_spec.json`, change it. 3. `python3 black_bars_meme.py still spec.json 0.2,2,4`, look at the pictures. 4. `python3 black_bars_meme.py render spec.json`.
+- `clips`: `in` / `out` = seconds in the source; `crop` [centre x, centre y, size] + `crop_end`, or `crop_keys` [[second, x, y, size], ...]; `voice_off` = an unwanted next word starts; `gamma` 1.1 to 1.3 for dark footage; `words` [start, end, word].
+- `camera_flash`: numbers of the clips that start with one, e.g. [1, 3]. `events`: `clip`, `at` (source second) and `flash` (green, red, purple), `popup` (picture file), `sfx`, `level`, `length`.
+- Only the template for CapCut: `python3 black_bars_meme.py template "This ^movie is %peak 😭" out.png`
+
+## Files
+`STYLE.md` rules, `layout.json` numbers, `black_bars_meme.py` script, `example_spec.json`.
+Only in the user's zip (private): fonts, `emoji/`, `sfx/`, `songs/`, `reference.png` (the user's screenshot), `reference_vs_script.png` (left the screenshot, right the script). Animation scripts `color_bounce.py`, `swoosh_in.py`, `color_flash.py`, `camera_flash.py`, `popup_punch.py` (in the repo they are in `anims/`).
+
+## Check before sending
+- [ ] title short, one line if possible - [ ] only the 4 colours - [ ] iOS emoji - [ ] no Night View - [ ] video is a full square y 420 to 1500 - [ ] one caption word at a time, not on a mouth - [ ] flashes only inside the square

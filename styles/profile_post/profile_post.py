@@ -78,7 +78,9 @@ class Post:
         c0 = q.get('crop', [w / 2, h / 2, min(w, h)]); c1 = q.get('crop_end', c0); m = s.N[i]                 # crop = [centre x, centre y, size] of the square in the source
         for k in range(k0, k0 + 1 if only is not None else m):
             b = r.stdout.read(w2 * h2 * 3); last = np.frombuffer(b, np.uint8).reshape(h2, w2, 3) if len(b) == w2 * h2 * 3 else last
-            e = k / max(1, m - 1); e = e * e * (3 - 2 * e); cx, cy, z = [(a + (b_ - a) * e) * sc for a, b_ in zip(c0, c1)]; g = V['size'] / z
+            e = k / max(1, m - 1); e = e * e * (3 - 2 * e); cx, cy, z = [(a + (b_ - a) * e) * sc for a, b_ in zip(c0, c1)]
+            if q.get('crop_keys'): K = q['crop_keys']; now = q['in'] + k * s.sp / FPS; cx, cy, z = [float(np.interp(now, [w[0] for w in K], [w[j] for w in K])) * sc for j in (1, 2, 3)]      # [[second in the source, centre x, centre y, size], ...] follows a face
+            g = V['size'] / z
             sq = cv2.warpAffine(last, np.float32([[g, 0, V['size'] / 2 - g * cx], [0, g, V['size'] / 2 - g * cy]]), (V['size'],) * 2, flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
             if q.get('gamma'): sq = cv2.LUT(sq, (255 * (np.arange(256) / 255) ** (1 / q['gamma'])).astype(np.uint8))
             yield k, (s.nv(sq, V['size']) if s.nv else sq)
@@ -99,7 +101,7 @@ class Post:
         for e in p.get('sfx', []): i += ['-i', need(e['file'])]; f += f'[{n}:a]aresample={SR},aformat=channel_layouts=stereo,volume={e.get("db", -8)}dB,adelay={int(e["t"] * 1000)}:all=1[s{n}];'; mix += f'[s{n}]'; n += 1
         ff(*i, '-filter_complex', f + f'{mix}amix=inputs={mix.count("[")}:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]', '-map', '[a]', '-ar', SR, out)
     def render(s):
-        out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); q = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', out + '.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'fast', '-crf', '16', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+        out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); q = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', out + '.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         for i in range(len(s.C)):
             for k, sq in s.frames(i): q.stdin.write(s.compose(sq, (s.E[i] + k) / FPS).tobytes())
         q.stdin.close(); q.wait(); os.remove(out + '.wav'); print('done', out, f'{s.n / FPS:.1f} s')

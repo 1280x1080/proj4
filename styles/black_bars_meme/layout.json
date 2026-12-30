@@ -1,0 +1,12 @@
+{
+ "about": "Black Bars MEME Style. Numbers are px on a 1080 x 1920 canvas, measured from the user's CapCut screenshot (2026-12-30)",
+ "canvas": [1080, 1920], "background": [0, 0, 0],
+ "video": {"x": 0, "y": 420, "size": 1080},
+ "title": {"size": 78, "min_size": 62, "two_line_size": 66, "pitch": 1.1, "last_baseline_y": 386, "max_width": 1000},
+ "emoji": {"size": 86, "gap": 12, "center_above_baseline": 26},
+ "highlight": {"lime": [81, 255, 0], "cyan": [42, 232, 255], "red": [255, 36, 46], "yellow": [255, 230, 0]},
+ "font": "CapcutMontserrat.ttf",
+ "look": {"saturation": 40, "sharpen": 60, "sharpen_radius": 1.6},
+ "flash": {"green": [170, 247, 0, 0.5], "red": [255, 0, 0, 0.417], "purple": [161, 20, 222, 0.5]},
+ "caption_center": [540, 960], "caption_size": 64
+}

@@ -1,0 +1,141 @@
+#!/usr/bin/env python3
+"""Black Bars MEME Style: black 9:16 canvas, short title with coloured words, 1:1 video in the middle. Everything it needs is in this folder (STYLE.md first).
+
+  python3 black_bars_meme.py render spec.json      the video          python3 black_bars_meme.py still spec.json 0.5,2      single frames to check first
+  python3 black_bars_meme.py template "This ^movie is %peak 😭" out.png      only the black template with a see-through hole for the video (to drop into CapCut)
+spec.json: see example_spec.json. Title marks in front of a word: ^lime %cyan *red ~yellow. Captions: Color Bounce Shadow, do not ask the user."""
+import sys, os, json, glob, re, subprocess, urllib.request
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont
+HERE = os.path.dirname(os.path.abspath(__file__)); L = json.load(open(HERE + '/layout.json')); W, H = L['canvas']; V = L['video']; FPS = 30
+CAPTIONS = {'color bounce shadow': 'shadow', 'color bounce stroke': 'stroke', 'color bounce shadow + stroke': 'shadow_stroke', 'none': None}
+def find(n, extra=()):
+    for d in (HERE, HERE + '/emoji', HERE + '/sfx', HERE + '/songs', *extra, *glob.glob(HERE + '/../../anims/*'), *glob.glob('/tmp/claude-0/*/*/scratchpad/res/*'), *glob.glob('/tmp/claude-0/*/*/scratchpad/camp10/emoji')):
+        if os.path.exists(f'{d}/{n}'): return f'{d}/{n}'
+    return n if os.path.isabs(n) and os.path.exists(n) else None
+def need(n, *a): return find(n, *a) or sys.exit(f'missing file: {n} (put it into this folder)')
+font = lambda s: ImageFont.truetype(need(L['font']), s)
+# ---- emoji: always iOS (Apple) pictures, never the font of the computer
+EMO = re.compile('[\U0001F1E6-\U0001F1FF\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF][\uFE0F\U0001F3FB-\U0001F3FF]*(?:\u200D[\U0001F300-\U0001FAFF\u2600-\u27BF][\uFE0F\U0001F3FB-\U0001F3FF]*)*')
+def emoji(e):
+    names = ['-'.join(f'{ord(c):x}' for c in e), '-'.join(f'{ord(c):x}' for c in e if c != '\uFE0F')]
+    for n in names:
+        if find(n + '.png'): return Image.open(find(n + '.png')).convert('RGBA')
+    for n in names:                                                             # not in the folder yet: Apple set of the open emoji-data project
+        try:
+            os.makedirs(HERE + '/emoji', exist_ok=True); b = urllib.request.urlopen(f'https://cdn.jsdelivr.net/gh/iamcal/emoji-data@master/img-apple-160/{n}.png', timeout=20).read(); open(f'{HERE}/emoji/{n}.png', 'wb').write(b); return Image.open(f'{HERE}/emoji/{n}.png').convert('RGBA')
+        except Exception: pass
+    sys.exit(f'iOS emoji {e} ({names[0]}.png) is missing: put the picture into the folder "emoji"')
+def tokens(t):
+    """[('text', 'hello '), ('emoji', '😭'), ...]"""
+    o = []; p = 0
+    for m in EMO.finditer(t): o += [('text', t[p:m.start()])] * (m.start() > p) + [('emoji', m.group())]; p = m.end()
+    return o + [('text', t[p:])] * (p < len(t))
+def width(t, f): return sum(f.getlength(x) if k == 'text' else L['emoji']['size'] for k, x in tokens(t))
+def words(t):
+    """[[(kind, text, colour), ...] per word]: an emoji sticks to the word before it"""
+    o = []
+    for w in t.split():
+        c = {'^': 'lime', '%': 'cyan', '*': 'red', '~': 'yellow'}.get(w[0]); q = [(k, x, tuple(L['highlight'][c]) if c else (255, 255, 255)) for k, x in tokens(w[1:] if c else w)]
+        if o and q[0][0] == 'emoji': o[-1] += q
+        else: o.append(q)
+    return o
+def wlen(w, f, z): return sum(f.getlength(x) if k == 'text' else z * (L['emoji']['size'] + L['emoji']['gap']) for k, x, _ in w)
+def layout(t):
+    """one line whenever it fits (letters may shrink from 78 to 62), else 2 lines"""
+    T = L['title']; rows = [words(x) for x in t.split('\n')]; mx = T['max_width']
+    for size in range(T['size'], T['min_size'] - 1, -1):
+        f = font(size); z = size / T['size']; sp = f.getlength(' '); tot = lambda r: sum(wlen(w, f, z) for w in r) + sp * (len(r) - 1)
+        if all(tot(r) <= mx for r in rows): return rows, f, z, sp, tot
+    if len(rows) > 1: sys.exit('title is too long: make it shorter')
+    w = rows[0]; n = min(range(1, len(w)), key=lambda n: max(tot(w[:n]), tot(w[n:]))); rows = [w[:n], w[n:]]           # 2 even lines
+    for size in range(T['two_line_size'], 47, -1):
+        f = font(size); z = size / T['size']; sp = f.getlength(' '); tot = lambda r: sum(wlen(w, f, z) for w in r) + sp * (len(r) - 1)
+        if all(tot(r) <= mx for r in rows): return rows, f, z, sp, tot
+    sys.exit('title is too long for 2 lines: make it shorter')
+def template(title):
+    """RGBA picture 1080 x 1920, see-through where the video goes"""
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 255)); d = ImageDraw.Draw(im); rows, f, z, sp, tot = layout(title); print(len(rows), 'title line(s), size', round(f.size))
+    for i, r in enumerate(rows):
+        y = L['title']['last_baseline_y'] - round((len(rows) - 1 - i) * f.size * L['title']['pitch']); x = W / 2 - tot(r) / 2
+        for w in r:
+            for k, t, c in w:
+                if k == 'text': d.text((x, y), t, font=f, fill=c + (255,), anchor='ls'); x += f.getlength(t)
+                else: e = round(z * L['emoji']['size']); x += z * L['emoji']['gap']; im.alpha_composite(emoji(t).resize((e, e), Image.LANCZOS), (round(x), round(y - z * L['emoji']['center_above_baseline'] - e / 2))); x += e
+            x += sp
+    n = np.asarray(im).copy(); n[V['y']:V['y'] + V['size'], V['x']:V['x'] + V['size'], 3] = 0; return n
+# ---- look: more colour + sharpen (NO Night View in this style)
+def look(bgr, sat=None, sharp=None):
+    """sat 40 = every colour 40 % stronger, brightness stays. sharp 100 = every edge 100 % stronger (unsharp mask on the brightness, soft radius 1.6 px)"""
+    sat = L['look']['saturation'] if sat is None else sat; sharp = L['look']['sharpen'] if sharp is None else sharp
+    f = bgr.astype(np.float32); y = f @ np.array([.0722, .7152, .2126], np.float32); g = y + (y - cv2.GaussianBlur(y, (0, 0), L['look']['sharpen_radius'])) * sharp / 100
+    return np.clip((f - y[..., None]) * (1 + sat / 100) + g[..., None] + .5, 0, 255).astype(np.uint8)
+def loud(file):
+    """(seconds until it is heard, loudest 0.1 s in dB)"""
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', file, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); p = np.abs(x); q = np.sqrt(np.convolve(x[:480000] ** 2, np.ones(4800) / 4800, 'same')).max()
+    return float(np.argmax(p > p.max() * .5)) / 48000, 20 * np.log10(q + 1e-6)
+# ---- video
+ff = lambda *a: subprocess.run(['ffmpeg', '-v', 'error', '-y', *map(str, a)], check=True)
+class Post:
+    def __init__(s, spec):
+        s.p = p = json.load(open(spec)); s.dir = os.path.dirname(os.path.abspath(spec)); c = str(p.get('caption', 'color bounce shadow')).lower()
+        if c not in CAPTIONS: sys.exit('caption? there are: ' + ', '.join(CAPTIONS))
+        s.cap = CAPTIONS[c]; s.sp = p.get('speed', 1.05); s.T = template(p['title']); s.C = p['clips']; s.N = [round((q['out'] - q['in']) / s.sp * FPS) for q in s.C]; s.E = np.cumsum([0] + s.N); s.n = int(s.E[-1])
+        s.src = lambda q: q['file'] if os.path.isabs(q['file']) else os.path.join(s.dir, q['file'])
+        w = [[s.at(i, a), s.at(i, b), t] for i, q in enumerate(s.C) for a, b, t in q.get('words', [])]
+        if s.cap: sys.path.insert(0, os.path.dirname(need('color_bounce.py'))); from color_bounce import ColorBounce; s.cb = ColorBounce(s.cap, need('CapcutMontserrat.ttf'), L['caption_size'], tuple(L['caption_center']), seed=p.get('seed', 7)); s.cb.words(w)
+        s.look = dict(sat=p.get('saturation'), sharp=p.get('sharpen')); s.ev = [dict(e, t=s.at(e.get('clip', 0), e['at'])) for e in p.get('events', [])]      # events: "clip" number + "at" second in the source
+        for a in ('swoosh_in', 'color_flash', 'camera_flash', 'popup_punch'): sys.path.insert(0, os.path.dirname(need(a + '.py')))
+        import swoosh_in, color_flash, camera_flash, popup_punch; s.a = (swoosh_in, color_flash, camera_flash, popup_punch); s.cf = [s.E[i] / FPS for i in p.get('camera_flash', [])]; s.pop = {}
+    def at(s, i, t): return (s.E[i] / FPS) + (t - s.C[i]['in']) / s.sp
+    def frames(s, i, only=None):
+        q = s.C[i]; w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', s.src(q)], text=True).strip().split(',')[:2]); sc = min(1, 1440 / h); w2, h2 = round(w * sc / 2) * 2, round(h * sc / 2) * 2
+        k0 = only or 0; r = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{q["in"] + k0 * s.sp / FPS:.4f}', '-i', s.src(q), '-vf', f'setpts=(PTS-STARTPTS)/{s.sp},fps={FPS},scale={w2}:{h2}', '-frames:v', str(1 if only is not None else s.N[i]), '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE); last = None
+        c0 = q.get('crop', [w / 2, h / 2, min(w, h)]); c1 = q.get('crop_end', c0); m = s.N[i]                 # crop = [centre x, centre y, size] of the square in the source
+        for k in range(k0, k0 + 1 if only is not None else m):
+            b = r.stdout.read(w2 * h2 * 3); last = np.frombuffer(b, np.uint8).reshape(h2, w2, 3) if len(b) == w2 * h2 * 3 else last
+            e = k / max(1, m - 1); e = e * e * (3 - 2 * e); cx, cy, z = [(a + (b_ - a) * e) * sc for a, b_ in zip(c0, c1)]
+            if q.get('crop_keys'): K = q['crop_keys']; now = q['in'] + k * s.sp / FPS; cx, cy, z = [float(np.interp(now, [w[0] for w in K], [w[j] for w in K])) * sc for j in (1, 2, 3)]      # [[second in the source, centre x, centre y, size], ...] follows a face
+            g = V['size'] / z
+            sq = cv2.warpAffine(last, np.float32([[g, 0, V['size'] / 2 - g * cx], [0, g, V['size'] / 2 - g * cy]]), (V['size'],) * 2, flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            if q.get('gamma'): sq = cv2.LUT(sq, (255 * (np.arange(256) / 255) ** (1 / q['gamma'])).astype(np.uint8))
+            yield k, look(sq, **s.look)
+        r.stdout.close(); r.wait()
+    def compose(s, sq, t):
+        """everything that moves stays inside the square: swoosh in, camera flash, colour flash, pop-up. Captions on top"""
+        z = V['size']; sw, cf, kf, pp = s.a; q = sq[..., ::-1]
+        if s.p.get('swoosh', True) and t < .5: q = sw.apply(np.ascontiguousarray(q), t)
+        for c in s.cf: q = kf.apply(q, t - c + .15)
+        for e in s.ev:
+            if e.get('flash'): c = L['flash'][e['flash']]; q = cf.apply(q, t - e['t'] + cf.KF, tuple(c[:3]), c[3])
+            if e.get('popup') and 0 <= t - e['t'] < 1:
+                if e['popup'] not in s.pop: s.pop[e['popup']] = pp.prepare(np.asarray(Image.open(need(e['popup'])).convert('RGB')), z, z)
+                q = pp.frame_at(np.ascontiguousarray(q), s.pop[e['popup']], t - e['t'])
+        o = s.T[..., 2::-1].copy(); o[V['y']:V['y'] + z, V['x']:V['x'] + z] = q[..., ::-1]
+        if s.cap: s.cb.draw(o, t, bgr=True)
+        return o
+    def audio(s, out):
+        i = []; f = ''; p = s.p; SR = 48000
+        for k, q in enumerate(s.C):
+            d = s.N[k] / FPS; mute = f",volume=0:enable='gte(t,{q['voice_off'] - q['in']:.3f})'" if q.get('voice_off') else ''      # voice_off: the next word starts here, only the picture goes on
+            i += ['-ss', f'{q["in"]:.4f}', '-t', f'{q["out"] - q["in"]:.4f}', '-i', s.src(q)]; f += f'[{k}:a]aresample={SR},aformat=channel_layouts=stereo{mute},atempo={s.sp},afade=t=in:d=0.01,afade=t=out:st={d - .02:.3f}:d=0.02,apad=whole_dur={d:.4f},atrim=0:{d:.4f}[v{k}];'
+        f += ''.join(f'[v{k}]' for k in range(len(s.C))) + f'concat=n={len(s.C)}:v=0:a=1,highpass=f=80,loudnorm=I=-15:TP=-2:LRA=7,aresample={SR}[voice];'; mix = '[voice]'; n = len(s.C); T = s.n / FPS
+        if p.get('music'): u = p['music']; i += ['-ss', u.get('start', 0), '-stream_loop', '-1', '-i', need(u['file'])]; f += f'[{n}:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{T:.3f},loudnorm=I={-15 + u.get("level", -11)}:TP=-3,aresample={SR},afade=t=out:st={T - .4:.3f}:d=0.4[m];'; mix += '[m]'; n += 1
+        P = [(p.get('opening_sfx', 'akward sfx.mp3'), .03, 2, None)] * p.get('swoosh', True) + [('camera flash sfx.mp3', c - .15, 8, None) for c in s.cf] + [(e['sfx'], e['t'], e.get('level', -6), e.get('length')) for e in s.ev if e.get('sfx')]
+        for file, t, level, ln in P:                                             # level = loudness against the voice in dB. The sound is HEARD at t, silence at its start is cut
+            g = need(file); a0, db = loud(g); st = max(0, a0 - .02); cut = f',atrim=0:{ln},afade=t=out:st={ln - .1}:d=0.1' if ln else ''; i += ['-ss', f'{st:.3f}', '-i', g]; f += f'[{n}:a]aresample={SR},aformat=channel_layouts=stereo{cut},volume={-15 + level - db:.1f}dB,adelay={int(max(0, t - a0 + st) * 1000)}:all=1[s{n}];'; mix += f'[s{n}]'; n += 1
+        ff(*i, '-filter_complex', f + f'{mix}amix=inputs={mix.count("[")}:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]', '-map', '[a]', '-ar', SR, out)
+    def render(s):
+        out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); q = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', out + '.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+        for i in range(len(s.C)):
+            for k, sq in s.frames(i): q.stdin.write(s.compose(sq, (s.E[i] + k) / FPS).tobytes())
+        q.stdin.close(); q.wait(); os.remove(out + '.wav'); print('done', out, f'{s.n / FPS:.1f} s')
+    def still(s, T):
+        for t in T:
+            n = min(int(t * FPS), s.n - 1); i = int(np.searchsorted(s.E, n, 'right')) - 1
+            for k, sq in s.frames(i, n - int(s.E[i])): cv2.imwrite(os.path.join(s.dir, f'still_{t}.png'), s.compose(sq, n / FPS))
+if __name__ == '__main__':
+    if len(sys.argv) < 3: sys.exit(__doc__)
+    if sys.argv[1] == 'template': Image.fromarray(template(sys.argv[2])).save(sys.argv[3])
+    elif sys.argv[1] == 'still': Post(sys.argv[2]).still([float(x) for x in sys.argv[3].split(',')])
+    else: Post(sys.argv[2]).render()
