@@ -23,3 +23,27 @@ The answer is "burn down the city", so the next pack has a lot of pressure on it
 
 @modorips
 ```
+
+## 03
+```
+They dressed as this Modo Rips card 😭
+```
+```
+A movie theater full of people in yellow costumes opens a pack on Modo Rips. The cards roll over the big screen, and the longer it takes, the louder the room gets. Everybody is on their feet when the cards start to slow down.
+
+Then it stops on the one card that half the room is dressed as. The guy with the gold chain screams right into the camera, and the man in the orange costume can not stop laughing. It is a funny pull because the costume and the card match. Which card would you dress up as? Comment!
+
+@modorips
+```
+
+## 04
+```
+One Modo Rips pull broke this whole theater 😭
+```
+```
+This man is laughing so hard because of one card pull on Modo Rips. It starts with "spin it" and "here we go", and then the cards roll slower and slower on the big screen. Nobody in the room is sitting quietly any more.
+
+The pull is a graded card with a 10 on it, which is the highest grade a card can get. People scream, jump and grab each other while the gold frame lights up. Ripping cards together makes one pull feel like a goal in the last minute. Who in this video had the best reaction? Comment!
+
+@modorips
+```
