@@ -74,6 +74,13 @@ def loud(file):
     """(seconds until it is heard, loudest 0.1 s in dB)"""
     x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', file, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); p = np.abs(x); q = np.sqrt(np.convolve(x[:480000] ** 2, np.ones(4800) / 4800, 'same')).max()
     return float(np.argmax(p > p.max() * .5)) / 48000, 20 * np.log10(q + 1e-6)
+# ---- moving bars (only when layout.json has "moving_bars"): both bars start closer together and slide open. The title is part of the upper bar
+def bar_shift(t):
+    """px the bars still stand inside the square at second t (t = 0: the full start value, t >= seconds: 0). Curve = cubic bezier ease out"""
+    m = L.get('moving_bars')
+    if not m or t >= m['seconds']: return 0
+    x1, y1, x2, y2 = m['curve']; u = np.linspace(0, 1, 2001); x = 3 * u * (1 - u) ** 2 * x1 + 3 * u * u * (1 - u) * x2 + u ** 3; y = 3 * u * (1 - u) ** 2 * y1 + 3 * u * u * (1 - u) * y2 + u ** 3
+    return int(round(m['start_shift'] * (1 - np.interp(max(t, 0) / m['seconds'], x, y))))
 # ---- video
 ff = lambda *a: subprocess.run(['ffmpeg', '-v', 'error', '-y', *map(str, a)], check=True)
 class Post:
@@ -112,6 +119,8 @@ class Post:
                 if e['popup'] not in s.pop: s.pop[e['popup']] = pp.prepare(np.asarray(Image.open(need(e['popup'])).convert('RGB')), z, z)
                 q = pp.frame_at(np.ascontiguousarray(q), s.pop[e['popup']], t - e['t'])
         o = s.T[..., 2::-1].copy(); o[V['y']:V['y'] + z, V['x']:V['x'] + z] = q[..., ::-1]
+        d = bar_shift(t)
+        if d: y = V['y']; o[d:y + d] = s.T[:y, :, 2::-1]; o[:d] = 0; o[y + z - d:] = 0      # title + upper bar are one picture, so they can never drift apart
         if s.cap: s.cb.draw(o, t, bgr=True)
         return o
     def audio(s, out):

@@ -138,6 +138,10 @@ line 1 white, line 2 yellow, red / lime / cyan highlights. Render with the scrip
 The BYB / campaign 1:1 look: black bars, short title on top, square video, Swoosh IN + awkward / ding, Color Bounce captions. Follow `styles/black_bars_meme/STYLE.md` (rules, numbers, script).
 **Never ask about the caption here:** Color Bounce Shadow unless the user names another. Title one line, two only when the hook needs the context. Title highlights only lime (81,255,0), light cyan (42,232,255), red (255,36,46), yellow (255,230,0). iOS emoji only. No Night View.
 
+## MOVING BLACK BARS MEME STYLE (style name, user 2026-12-30)
+Black Bars MEME Style + in the first second both bars slide open to the full 1:1 square (1.0 s, ease out, 188 px each, title locked to the upper bar). Follow `styles/moving_black_bars_meme/STYLE.md`, render with the script there.
+Never ask about the caption here either. Only use it when the user names it, plain Black Bars MEME Style stays the normal one.
+
 ## Profile Post (style name, user 2026-12-30)
 White social media post: round profile picture, display name, @username, black title in SF Pro Display Medium, 1:1 video below. Follow `styles/profile_post/STYLE.md` (rules, numbers, script), render with the script there.
 **Before every job in this style ask the user which caption animation from whop ai v2 to use.** Profile picture and names stay default until the user sends them. Emoji always iOS.
