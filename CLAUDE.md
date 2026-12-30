@@ -29,7 +29,7 @@ Read `RENDER_NOTES_XS.md` before ANY XS build or render (build -> re-key -> crop
   `/dev/shm` -> `/dev/shm/k/*.mp4` missing -> workers die and the audio ffmpeg hangs), `free -m`, `df -h /`.
   Rebuild `/dev/shm/k` and rerun; don't wait on a dead render.
 - Every BYB must be 15+ seconds long (user 2026-12-20). Check the length before delivering.
-- BYB look = Black Bars MEME Style: saturation +40 %, sharpen 80 %, no Night View (user 2026-12-30, see "Look"). It REPLACED the old "4K" + "Rich Color": sources are keyed
+- BYB look = Black Bars MEME Style: saturation +40 %, sharpen 130 %, no Night View (user 2026-12-30, see "Look"). It REPLACED the old "4K" + "Rich Color": sources are keyed
   without any filter (`/dev/shm/k/<name>_k.mp4` or `.mkv`), byb.py refuses the old `_f.mp4` ones, because two filters on top of each other look burnt.
 - Colour flashes = CapCut colour flash replica (`anims/capcut_color_flash`): `dict(k='flash', c='green'|'red', t=<hit>)`,
   t = the 80% frame; byb.py adds the synced sfx itself (green -> ding, red -> fah, first loud point on the 80% frame).
@@ -42,7 +42,7 @@ Conversation changes / scene changes / something major happens = Camera Flash on
 camp.py, byb.py and the Streamer Half script measure every cut and refuse to render a bad one. Check first: `python3 bin/camp.py SPEC.py OUT.mp4 cuts`.
 
 ## Look (ALWAYS, every video, user 2026-12-24)
-- **1:1 videos (camp.py, byb.py) = Black Bars MEME Style look since 2026-12-30: NO Night View, saturation +40 %, sharpen 80 %** (built in; `SATURATION` / `SHARPEN` in the spec). Everything about Night View in this file now counts for Streamer Half and Profile Post only.
+- **1:1 videos (camp.py, byb.py) = Black Bars MEME Style look since 2026-12-30: NO Night View, saturation +40 %, sharpen 130 %** (built in; `SATURATION` / `SHARPEN` in the spec). Everything about Night View in this file now counts for Streamer Half and Profile Post only.
 - **Night View + Sharpen filter** (`anims/capcut_nightview_sharpen/`) on Streamer Half and Profile Post. Built in and ON by default. Dark footage: lift it a bit first with `GRADE = dict(..., g=1.1 to 1.3)`
   (Streamer Half: `"light"`), blocky stream footage: a light deblock in the source (`PRE`). The filter is only on the footage: titles, captions, flashes, logos and pop-ups keep their colours.
 - **Color Bounce captions: only white, cyan, yellow and green, random per word** (user 2026-12-29, white is allowed again; never red, also not to match a red flash). RGB read from the user's CapCut recording. Built into all 3 renderers through
@@ -160,7 +160,7 @@ Font: Drive whop ai v2 > SF Pro > `SF-Pro-Display-Medium.otf`, into scratchpad `
 - Riser under a big hit (dunk, shot): camp.py `dict(k='riser', end='flash', t=<flash>, t0=<start>)`, it ends exactly on the first frame of the colour flash (user 2026-12-24).
 - CapCut typewriter text in byb.py: `dict(k='tw', text='*Release Day*', t=, type=, hold=, fade=)`, adds `typing 2 sfx` and hides the word captions meanwhile.
 - Name tag that follows a head: camp.py `k='track'`, green CapCut Montserrat `*The Professor*`, keys from `campaigns/dec23_clix/specs/head.py`. Campaign logo: `WM = (png, cx, cy, width)`, below the square.
-- Saturation +40 % + sharpen 80 % on every 1:1 campaign video and on BYB (see "Look"). The old 4K + Rich Color filter is not used any more.
+- Saturation +40 % + sharpen 130 % on every 1:1 campaign video and on BYB (see "Look"). The old 4K + Rich Color filter is not used any more.
 
 ## Talking to the user
 Reply caveman style. Never call the user "Gaylord master".

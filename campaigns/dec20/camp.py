@@ -343,11 +343,11 @@ def blit_at(dst, a, x0, y0, alpha=1.0):
 G = spec.get('GRADE', dict(c=1.10, s=1.16, warm=0.02))
 NV = spec.get('FILTER', 'meme') == 'nightview'   # ON for every video (user 2026-12-24)   # CapCut Night-view Color + Sharpen Edges on the picture (anims/capcut_nightview_sharpen), under captions, title, logo and colour flashes. NV_LINE = True: CapCut's bright border line
 if NV: sys.path.insert(0, '/home/user/proj4/anims/capcut_nightview_sharpen'); import capcut_nightview_sharpen as _nv
-MEME = spec.get('FILTER', 'meme') == 'meme'   # Black Bars MEME Style (user 2026-12-30): saturation +40 %, sharpen 80 % instead of Night View. Old look: FILTER = 'nightview'
+MEME = spec.get('FILTER', 'meme') == 'meme'   # Black Bars MEME Style (user 2026-12-30): saturation +40 %, sharpen 130 % instead of Night View. Old look: FILTER = 'nightview'
 if MEME: G = dict(c=1.0, s=1.0, warm=0.0, **({'g': G['g']} if 'g' in G else {}))
 def _meme(im):
     a = np.asarray(im); f = a[..., :3].astype(np.float32); y = f @ np.array([.0722, .7152, .2126], np.float32)   # BGR
-    g = y + (y - cv2.GaussianBlur(y, (0, 0), 1.6)) * spec.get('SHARPEN', 80) / 100
+    g = y + (y - cv2.GaussianBlur(y, (0, 0), 1.6)) * spec.get('SHARPEN', 130) / 100
     o = np.clip((f - y[..., None]) * (1 + spec.get('SATURATION', 40) / 100) + g[..., None] + .5, 0, 255).astype(np.uint8)
     if a.shape[2] == 4: o = np.dstack([o, a[..., 3]])
     return Image.fromarray(o) if isinstance(im, Image.Image) else o
