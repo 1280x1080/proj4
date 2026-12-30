@@ -144,7 +144,7 @@ Never ask about the caption here either. Only use it when the user names it, pla
 
 ## Profile Post (style name, user 2026-12-30)
 White social media post: round profile picture, display name, @username, black title in SF Pro Display Medium, 1:1 video below. Follow `styles/profile_post/STYLE.md` (rules, numbers, script), render with the script there.
-**Before every job in this style ask the user which caption animation from whop ai v2 to use.** Profile picture and names stay default until the user sends them. Emoji always iOS.
+**Before every job in this style ask the user which caption animation from whop ai v2 to use.** The user sent profile picture, name and username on 2026-12-30: use them from scratchpad `res/profile/` (`profile.json` + `pfp.jpg`, private, never commit). Files gone: ask for them again. Emoji always iOS.
 Font: Drive whop ai v2 > SF Pro > `SF-Pro-Display-Medium.otf`, into scratchpad `res/fonts` (never commit it).
 
 - Cloud Girl (user 2026-12-30): Profile Post with Color Bounce Shadow + Stroke (do not ask again), no song, no sfx, no Night View: `campaigns/cloud_girl/STUDY.md`. Modo Rips = Black Bars MEME Style, no pop-ups: `campaigns/dec36_modo/STUDY.md`.
