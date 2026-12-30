@@ -133,6 +133,11 @@ NO zip. Send the videos in chat, in order:
 "Streamer Half" = two POVs split top / bottom with the title on the cut line. Follow `STREAMER_HALF.md` (complete: rules, numbers, script): title font **Bebas Neue**,
 line 1 white, line 2 yellow, red / lime / cyan highlights. Render with the script inside that file, not camp.py. Sync the 2nd person by the LOWEST offset (their own voice), else their lips are early.
 
+## Profile Post (style name, user 2026-12-30)
+White social media post: round profile picture, display name, @username, black title in SF Pro Display Medium, 1:1 video below. Follow `styles/profile_post/STYLE.md` (rules, numbers, script), render with the script there.
+**Before every job in this style ask the user which caption animation from whop ai v2 to use.** Profile picture and names stay default until the user sends them. Emoji always iOS.
+Font: Drive whop ai v2 > SF Pro > `SF-Pro-Display-Medium.otf`, into scratchpad `res/fonts` (never commit it).
+
 ## Campaign clips (CoCo Jones / TimTheTatman / NicoIsCold / other clipping campaigns)
 - Bad Taste is DROPPED (user 2026-12-22): make no more of it, also not in "another set".
 - Tfue tournament: read `campaigns/tfue/STUDY.md` first.

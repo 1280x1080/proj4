@@ -1,0 +1,13 @@
+{
+ "about": "Profile Post style. All numbers are px on a 1080 x 1920 canvas, measured from the user's CapCut screenshot (2026-12-30) and lined up",
+ "canvas": [1080, 1920], "background": [255, 255, 255], "text_color": [0, 0, 0],
+ "video": {"x": 0, "y": 420, "size": 1080},
+ "left": 64, "right": 1016,
+ "pfp": {"diameter": 110, "center_y": 183, "gap_to_text": 20},
+ "name": {"size": 46.5, "baseline_y": 174}, "username": {"size": 34.5, "baseline_y": 225},
+ "title": {"size": 68, "line_pitch": 68, "last_baseline_y": 387, "max_lines": 3},
+ "emoji": {"size": 80, "center_above_baseline": 24},
+ "font": "SF-Pro-Display-Medium.otf",
+ "default": {"name": "My Display Name", "username": "@MYUSERNAME", "pfp": "default_pfp.png"},
+ "caption_center": [540, 960], "caption_size": 64
+}

@@ -1,0 +1,14 @@
+{
+ "out": "sample.mp4",
+ "title": "CoCo Jones found the easiest way to wear heels 😭",
+ "name": "My Display Name", "username": "@MYUSERNAME", "pfp": "default_pfp.png",
+ "caption": "color bounce shadow",
+ "clips": [
+  {"file": "/dev/shm/dl/coco.mp4", "in": 23.48, "out": 25.09, "crop": [1580, 900, 1500], "crop_end": [1500, 860, 1380], "gamma": 1.3,
+   "words": [[23.54, 23.68, "i"], [23.68, 23.84, "need to"], [23.84, 23.92, "start"], [23.92, 24.12, "wearing"], [24.12, 24.42, "boots"], [24.42, 24.62, "more"], [24.62, 24.95, "often"]]},
+  {"file": "/dev/shm/dl/coco.mp4", "in": 25.31, "out": 29.634, "voice_off": 29.35, "crop": [1380, 880, 1500], "crop_end": [1330, 830, 1660], "gamma": 1.3,
+   "words": [[25.38, 25.48, "cause"], [25.48, 25.7, "its"], [25.7, 25.92, "giving"], [25.92, 26.18, "me a"], [26.18, 26.6, "heel"], [26.6, 27.0, "without"], [27.0, 27.27, "me"], [27.27, 27.62, "feeling"], [27.62, 27.82, "like"], [27.82, 28.13, "im"], [28.13, 28.55, "walking"], [28.55, 28.82, "on a"], [28.82, 29.35, "tightrope"]]}],
+ "speed": 1.05, "nightview": true, "seed": 21,
+ "music": {"file": "joyful - chess (slowed).mp3", "start": 2.0, "level": -11},
+ "sfx": []
+}
