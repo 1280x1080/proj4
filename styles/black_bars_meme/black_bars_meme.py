@@ -95,19 +95,31 @@ class Post:
         for a in ('swoosh_in', 'color_flash', 'camera_flash', 'popup_punch'): sys.path.insert(0, os.path.dirname(need(a + '.py')))
         import swoosh_in, color_flash, camera_flash, popup_punch; s.a = (swoosh_in, color_flash, camera_flash, popup_punch); s.cf = [s.E[i] / FPS for i in p.get('camera_flash', [])]; s.pop = {}
     def at(s, i, t): return (s.E[i] / FPS) + (t - s.C[i]['in']) / s.sp
-    def frames(s, i, only=None):
-        q = s.C[i]; w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', s.src(q)], text=True).strip().split(',')[:2]); sc = min(1, 1440 / h); w2, h2 = round(w * sc / 2) * 2, round(h * sc / 2) * 2
-        k0 = only or 0; r = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{q["in"] + k0 * s.sp / FPS:.4f}', '-i', s.src(q), '-vf', f'setpts=(PTS-STARTPTS)/{s.sp},fps={FPS},scale={w2}:{h2}', '-frames:v', str(1 if only is not None else s.N[i]), '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE); last = None
-        c0 = q.get('crop', [w / 2, h / 2, min(w, h)]); c1 = q.get('crop_end', c0); m = s.N[i]                 # crop = [centre x, centre y, size] of the square in the source
-        for k in range(k0, k0 + 1 if only is not None else m):
+    def pics(s, q, m, k0=0, n=None):
+        """square pictures number k0.. of a piece that is m frames long. q = clip or b-roll shot: file, in, crop / crop_end / crop_keys, gamma, speed"""
+        sp = q.get('speed', s.sp); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', s.src(q)], text=True).strip().split(',')[:2]); sc = min(1, 1440 / h) if w > h else 1; w2, h2 = round(w * sc / 2) * 2, round(h * sc / 2) * 2
+        n = m - k0 if n is None else n; r = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', f'{q["in"] + k0 * sp / FPS:.4f}', '-i', s.src(q), '-vf', f'setpts=(PTS-STARTPTS)/{sp},fps={FPS},scale={w2}:{h2}', '-frames:v', str(n), '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-'], stdout=subprocess.PIPE); last = None
+        c0 = q.get('crop', [w / 2, h / 2, min(w, h)]); c1 = q.get('crop_end', c0)                 # crop = [centre x, centre y, size] of the square in the source
+        for k in range(k0, k0 + n):
             b = r.stdout.read(w2 * h2 * 3); last = np.frombuffer(b, np.uint8).reshape(h2, w2, 3) if len(b) == w2 * h2 * 3 else last
             e = k / max(1, m - 1); e = e * e * (3 - 2 * e); cx, cy, z = [(a + (b_ - a) * e) * sc for a, b_ in zip(c0, c1)]
-            if q.get('crop_keys'): K = q['crop_keys']; now = q['in'] + k * s.sp / FPS; cx, cy, z = [float(np.interp(now, [w[0] for w in K], [w[j] for w in K])) * sc for j in (1, 2, 3)]      # [[second in the source, centre x, centre y, size], ...] follows a face
+            if q.get('crop_keys'): K = q['crop_keys']; now = q['in'] + k * sp / FPS; cx, cy, z = [float(np.interp(now, [w[0] for w in K], [w[j] for w in K])) * sc for j in (1, 2, 3)]      # [[second in the source, centre x, centre y, size], ...] follows a face
             g = V['size'] / z
             sq = cv2.warpAffine(last, np.float32([[g, 0, V['size'] / 2 - g * cx], [0, g, V['size'] / 2 - g * cy]]), (V['size'],) * 2, flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
             if q.get('gamma'): sq = cv2.LUT(sq, (255 * (np.arange(256) / 255) ** (1 / q['gamma'])).astype(np.uint8))
-            yield k, look(sq, **s.look)
-        r.stdout.close(); r.wait()
+            yield look(sq, **s.look)
+        r.stdout.close(); r.kill(); r.wait()
+    def frames(s, i, only=None):
+        """pictures of clip i. "broll" = [{at, to: seconds of THIS clip's source, file, in, crop...}]: the picture goes away, the sound of the clip runs on"""
+        q = s.C[i]; m = s.N[i]; B = [(round((b['at'] - q['in']) / s.sp * FPS), min(m, round((b['to'] - q['in']) / s.sp * FPS)), b) for b in q.get('broll', [])]
+        if only is not None:
+            for a, z, b in B:
+                if a <= only < z: yield only, next(s.pics(b, z - a, only - a, 1)); return
+            yield only, next(s.pics(q, m, only, 1)); return
+        k = 0
+        while k < m:
+            on = next(((a, z, b) for a, z, b in B if a <= k < z), None); end = on[1] if on else min([a for a, z, b in B if a > k] + [m])
+            for sq in (s.pics(on[2], on[1] - on[0]) if on else s.pics(q, m, k, end - k)): yield k, sq; k += 1
     def compose(s, sq, t):
         """everything that moves stays inside the square: swoosh in, camera flash, colour flash, pop-up. Captions on top"""
         z = V['size']; sw, cf, kf, pp = s.a; q = sq[..., ::-1]

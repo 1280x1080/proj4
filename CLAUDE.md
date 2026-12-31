@@ -72,6 +72,11 @@ Cutting and look stay with this repo: camp.py / byb.py / the Streamer Half scrip
 Keep `campaigns/clip-log.csv` (one row per delivered clip) and `campaigns/results.csv` (`results.py`) up to date.
 **Never the same moment twice:** `python3 handoff/tools/is_used.py "words that are said"` for every candidate before the plan (set 5 video 06 was a repeat, NicoIsCold forbids it).
 
+## B-roll (ALWAYS, every video, every campaign, user 2026-12-31)
+Follow `.claude/skills/b-roll-mastery/SKILL.md` (learned from 6 edits the user made by hand): the voice never stops, the picture leaves exactly on the word it shows, about 1.3 s, and is back on the face for the punchline. Works with one source file too.
+Every b-roll needs a word and a job. Run `broll_check.py` before the render. Only footage the campaign allows. New edits from the user: learn with `edit_map.py`, add them to `shot-log.csv`.
+In the style scripts: `"broll"` in a clip (Black Bars MEME Style). camp.py / byb.py do not have it yet: use the style script when a video needs b-roll.
+
 ## Rate BEFORE editing (ALWAYS, user 2026-12-21) - one linear workflow, no takebacks / reruns
 Before editing ANY clip: imagine the finished edit beat by beat (hook, story, payoff, what the viewer sees and hears) and
 rate it as a HUMAN viewer would (not me): is it actually funny / entertaining to a normal person scrolling? Only edit clips
@@ -147,6 +152,7 @@ White social media post: round profile picture, display name, @username, black t
 **Before every job in this style ask the user which caption animation from whop ai v2 to use.** The user sent profile picture, name and username on 2026-12-30: use them from scratchpad `res/profile/` (`profile.json` + `pfp.jpg`, private, never commit). Files gone: ask for them again. Emoji always iOS.
 Font: Drive whop ai v2 > SF Pro > `SF-Pro-Display-Medium.otf`, into scratchpad `res/fonts` (never commit it).
 
+- My Mini Pregnant Doll = Black Bars MEME Style: `campaigns/pregnant_doll/STUDY.md`.
 - Cloud Girl (user 2026-12-30): Profile Post with Color Bounce Shadow + Stroke (do not ask again), no song, no sfx, no Night View: `campaigns/cloud_girl/STUDY.md`. Modo Rips = Black Bars MEME Style, no pop-ups: `campaigns/dec36_modo/STUDY.md`.
 
 ## Campaign clips (CoCo Jones / TimTheTatman / NicoIsCold / other clipping campaigns)
