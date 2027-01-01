@@ -47,7 +47,7 @@ Style specs stay in `styles/`, b-roll details in `b-roll-mastery`. If something 
 | T1 | **Title voice** | see "Titles" |
 | T2 | **Title look** | one line, two only for context that hooks. 1 to 3 bright words. iOS emoji close to the last word |
 | P1 | **1 or 2 aggressive pop-ups** | reaction pictures, only if the campaign allows foreign pictures |
-| D2 | **A set = 3 videos per campaign** | Modo, XSHOT, doll = 3 + 3 + 3. Footage nearly used up is no reason for fewer: new format, and tell them |
+| D2 | **A set = 3 videos per running campaign** | Modo + doll = 3 + 3 (XSHOT paused 2027-01-01). Footage nearly used up is no reason for fewer: new format, and tell them |
 | D1 | **One change = the whole batch again** | the user changes something in one video: send ALL videos of that batch again, in order, with all titles and descriptions, so the newest set is in one place |
 | L1 | **Crisp and colourful** | saturation +40 %, sharpen 130 % |
 

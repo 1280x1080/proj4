@@ -1,4 +1,5 @@
 # XSHOT V4 (Clip Influence, ZURU), studied 2027-01-01. Style: MOVING BLACK BARS MEME STYLE + b-roll-mastery (user)
+**PAUSED since 2027-01-01 (user). No new videos until the user says it runs again.**
 Goal: everybody knows "XSHOT" and "Dart Storm". Hero = **Insanity Dart Storm** (big blue + orange blaster on a tripod, 6 turning barrels, belt or drums). Then new AW26: Pro Longshot 2.0, Motorized Thrasher, Break Barrel, Blitz Hammer. Most videos show or end on a hero blaster.
 
 ## Must

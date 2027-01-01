@@ -12,7 +12,8 @@ This repo is PUBLIC: never commit private links, fonts, music or source footage.
 - **Captions = exactly what is said, word for word. NEVER type words nobody says** (no "3 2 1", "which card", "watch the popcorn"). **And EVERY spoken word gets a caption**, also screams in Modo Rips ("spin it", "come on", "let's go"). Check with two speech models on short windows before the render, then once more on the finished video.
 - **NO PAUSES.** Every gap between two lines is cut out ("cut directly"), also inside one sentence, also suspense pauses. The viewer is entertained every second. Stop on the punchline, nothing after it. This beats the 0.25 s break and the 15 s minimum when the user says where to cut.
 - **The last word is ALWAYS complete** (said many times, "it's pissing me off"). Black Bars scripts measure every cut and refuse (`cuts spec.json`). "No pauses" never means "cut the word". After the render listen to the finished file with two speech models, clip by clip.
-- **A set = 3 videos per campaign** (XSHOT + doll + Modo = 9). Comments on single videos: keep the commented ones, fix them, fill up to 3 per campaign, send all.
+- **XSHOT is PAUSED (user 2027-01-01): make no XSHOT videos until the user says it is back.**
+- **A set = 3 videos per running campaign** (now doll + Modo = 6). Comments on single videos: keep the commented ones, fix them, fill up to 3 per campaign, send all.
 - **PURPLE FLASH IS DEAD, never use it again.** Somebody gets hit / blasted / loses = **red flash + boom (`vine-boom`) + fah**. Win / first best time / good news = green flash + sound. A sound on a result never comes without its flash. No slap / smack sound on hits.
 - **Boom must be HEARD**: at voice level (level 0), never under -2.
 - Hook is never a plain screen recording or app screen: show the PEOPLE watching it.
