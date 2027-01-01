@@ -121,7 +121,7 @@ class Post:
         bad = {e['flash'] for e in p.get('events', []) if e.get('flash')} - set(L['flash'])
         if bad: sys.exit(f'flash {bad}? only: ' + ', '.join(L['flash']) + '. Purple is dead (user 2027-01-01): a hit = red + vine-boom + fah')
         if p.get('tag'): im = Image.fromarray(s.T); f = font(L['tag']['size']); w = sum(f.getlength(v) for q in words(p['tag']) for k, v, _ in q) + f.getlength(' ') * (len(p['tag'].split()) - 1); line(ImageDraw.Draw(im), (W - w) / 2, L['tag']['y'], p['tag'], L['tag']['size']); s.T = np.asarray(im)      # campaign name that must be on screen, below the square
-        s.rank = {int(n): ranking(p['ranking'], int(n)) for n in p['ranking']['titles']} if p.get('ranking') else {}
+        s.rank = {n: ranking(p['ranking'], n) for n in {*map(int, p['ranking']['titles']), *p['ranking']['clips']}} if p.get('ranking') else {}      # a clip with rank 6 (or any number that is not in the list) = hook: only the dim numbers
         s.look = dict(sat=p.get('saturation'), sharp=p.get('sharpen')); s.ev = [dict(e, t=s.at(e.get('clip', 0), e['at'])) for e in p.get('events', [])]      # events: "clip" number + "at" second in the source
         for a in ('swoosh_in', 'color_flash', 'camera_flash', 'popup_punch'): sys.path.insert(0, os.path.dirname(need(a + '.py')))
         import swoosh_in, color_flash, camera_flash, popup_punch; s.a = (swoosh_in, color_flash, camera_flash, popup_punch); s.cf = [s.E[i] / FPS for i in p.get('camera_flash', [])]; s.pop = {}

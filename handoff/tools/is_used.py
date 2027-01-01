@@ -18,6 +18,10 @@ for f in glob.glob(R + '/campaigns/*/specs/**/*.json', recursive=True) + glob.gl
 for p in glob.glob(R + '/campaigns/*/specs/*.py') + glob.glob(R + '/byb/*/specs/*.py'):   # words typed into the spec itself
     w = N(' '.join(b or c for b, c in re.findall(r"\([\d.]+, (?:[\d.]+, )?(?:'([^']*)'|\"([^\"]*)\")\)", open(p).read())))
     if len(w) > 5: DB[os.path.relpath(p, R)] = G(w) - STOP
+for p in glob.glob(R + '/campaigns/*/specs/build.py'):                            # sets since 2026-12-31: one file per set, V['name'] = ..., words as "word@second"
+    for name, t in re.findall(r"^V\['(\w+)'\] = (.*?)(?=^V\[|^if __name__|\Z)", open(p).read(), re.M | re.S):
+        w = N(' '.join(re.sub(r'@[\d.]+', '', x) for x in re.findall(r'[^\s"\[(]+@[\d.]+', t)))
+        if len(w) > 5: DB[os.path.relpath(p, R) + ' ' + name] = G(w) - STOP
 def check(t):
     g = G(N(t)) - STOP; return sorted(((len(g & d), f, sorted(g & d)[:4]) for f, d in DB.items() if len(g & d) > 0), reverse=True)
 if __name__ == '__main__':
