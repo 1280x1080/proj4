@@ -33,17 +33,17 @@ Is OLD allowed? It is inside the asset pack and nothing forbids it, but the brie
 | My Movie | real **Dart Storm**: "it's really mine", "faster", "dance, grandma!" | **used, 02** |
 | XSHOT_ROBOX_GRANNYHOLDEN1 (= 55) | plays Blitz FPS, feels him behind her, "that was a warning", "pick them up" | **used, 03** |
 | Aydon 10sec | clock challenge, 9.36 then 11.33, Pro Longshot 2.0 | **used, 04** |
-| holden video 1 | "get my phone": a trick, the phone is in his pocket | next, very good |
+| holden video 1 | "get my phone": a trick, the phone is in his pocket | **used, jan01_mix9 07** |
 | Holdie vid 2 | "You like to blast a lot of darts at me" "I really do", he gets her back | next. Look at the aim first |
-| GRANNYHOLDEN 53, 51, 0, 4 | Blitz Hammer, "you're too competitive", "I think mine's bigger", Dart Storm in her hands (4, 24 to 31 s) | next |
+| GRANNYHOLDEN 53 (**used, 08**), 51, 0, 4 | Blitz Hammer, "you're too competitive", "I think mine's bigger" (0: next), Dart Storm in her hands (4, 24 to 31 s) | next |
 | My Movie 1 | target practice, "you made the granny team" | next |
-| raw obstacle course | whoever wins keeps the blaster, "psych!" | next |
+| raw obstacle course | whoever wins keeps the blaster, "psych!" | **used, 09** |
 | Aydon Reload, Hide, Best Blaster, Franko Dizzy, Smaller | clean challenges without people as target (Hide: check) | ok |
 | **Trust, Guess, Guess The Xshot, Triva, copy_93F3BDE7** | cup on a head, "hit me in the head", blaster in the face | **never: head rule** |
 | RPS, RPS-02 | they say "shoot" in every round | **never: banned word** |
 | copy_1C65E8C5 | Dart Storm close: darts fall, drum, two barrels | best b-roll |
 | e7d8oob8, 6ij4o0bv, 9h7pw110, k2r8smwp, blxzb0sk | Mega Barrel setup is built | b-roll |
-| copy_44E587F4, mpr3xor3, mq7dhz2e, mpco7w9c | AW26 blasters close, boxes | b-roll |
+| copy_44E587F4, mpr3xor3, mq7dhz2e, mpco7w9c | AW26 blasters close, boxes. mq7dhz2e: a neon sign with the forbidden word in the back, only 8.5 to 9.8 s is clean | b-roll |
 Which blaster is which: **Dart Storm** = blue, clear red drum, short thick barrels, often two on one tripod. Blue and orange with a dart belt ring = Mega Barrel / Insanity combo, not the Dart Storm. Teal, white, pink = AW26 Pro series.
 The word "XSHOT" comes out of the transcript as exhaust, egg shot, ex-shot: always fix it. "Am I good" in Aydon 10sec is heard as "my gun" by programs: leave it out.
 

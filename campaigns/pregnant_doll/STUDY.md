@@ -5,4 +5,5 @@
 - Must: #myminipregnantdoll. Tag @mymini_official (TikTok, Instagram), @mymini (YouTube). Recommended: #pregnantdoll #pregnancydoll #mymini #myminibaby #myminiunhinged. Never use Barbie, Bratz or other doll brands in text or hashtags.
 - Account: toy page (can start from 0), doll page, or theme page with 10,000 followers / admin permission. 30 %+ US, 0.20 % engagement. No length rule.
 - Drive blocks big downloads often ("Quota exceeded"): files under 10 MB come through the connector, the rest from a copy in the user's own Drive.
+- jan01_mix9: d4 = yay / nay (tryagainparents ..6861514, from 38 s), d5 = "skinny right away" + "put the belly back on" (..8025751), d6 = silent studio clips IMG_6366 (belly), 6369 (baby, towel), 6371 (mom holds baby), 8008 (push-up). In that talk the lines "not appropriate", "adult thing" stay out. Not used yet: IMG_6357 (box), 6370, Latina unboxing 47 s, Kmart store walk.
 - Used talks: dec31_broll d1 = "it does what" (red shirt), d2 = "married with three kids", d3 = "my FOMO ... for my girls". By the user: "better life decisions", "this is gross" (car), "ready to be a grandma".
