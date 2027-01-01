@@ -98,7 +98,7 @@ V['x6'] = dict(X, title='Grandma wanted to *1v1 ^IRL 😭🙏', tag='^XSHOT', se
     clip('rb53', 17.86, 18.72, [(17.86, (700, 900, 900)), (18.45, (700, 900, 860)), (18.72, (560, 900, 900))], "okay@17.88 you@18.15 win@18.45"),
     clip('rb53', 19.5, 20.6, [(19.5, (680, 880, 920)), (20.2, (680, 880, 860))], "I@19.65 win@19.89", [b(19.84, 20.6, 'win', WA, 'rb53', 20.5, (700, 900, 900), (740, 880, 820), free=True)], voice_off=20.19, gain=8)],
     events=[dict(clip=1, at=6.62, flash='red'), dict(clip=1, at=6.8, sfx='vine-boom.mp3', level=2), dict(clip=4, at=20.16, flash='green', sfx='ding sfx.mp3', level=1)])
-V['x7'] = dict(X, title='Watch who you call your *homie 😭🥀', seed=99, opening_sfx='ding sfx.mp3', camera_flash=[1, 4, 6], music=dict(file='Subway Surfers.mp3', start=0, level=-11), clips=[
+V['x7'] = dict(X, title='Watch who you call your *homie 😭🥀', seed=99, opening_sfx='ding sfx.mp3', camera_flash=[1, 4, 6], music=dict(file='one_piece_mother_sea_even.wav', start=0, level=-10), clips=[
     clip('obst', 0.0, 4.6, [(0, (560, 960, 1040)), (1.4, (500, 940, 900)), (2.4, (500, 940, 860)), (4.6, (540, 900, 900))], "whoever@0.0 can@0.31 complete@0.47 the@0.71 obstacle@0.79 course@1.19 the@1.51 fastest@1.59 gets@2.15 to@2.39 keep@2.47 the@2.63 XSHOT@2.79 Pro@3.35 Motorized@3.59 Thrasher@4.07", [b(3.35, 4.6, 'Motorized Thrasher', T, 'cmq7dh', 8.5, (540, 720, 1040))]),
     clip('obst', 8.0, 8.85, [(8.0, (540, 1000, 1080)), (8.85, (560, 1000, 980))], "here@8.12 he@8.31 goes@8.42"),
     clip('obst', 12.1, 13.5, [(12.1, (560, 1100, 1060)), (13.5, (620, 1020, 960))], "under@12.27 under@12.59 under@12.99"),
