@@ -12,7 +12,7 @@ Goal: everybody knows "XSHOT" and "Dart Storm". Hero = **Insanity Dart Storm** (
 - The words **gun, bullet, shoot, shooting** (title, captions, voice, description). Say blaster, blasting, dart. Somebody in the clip says one: cut it out, also from the sound.
 - A dart or blaster at a head or an animal, also by accident. Look at every frame before a clip is used. Nothing dangerous.
 - Names or tags of other blaster brands. Something bad about XSHOT.
-- **Phonk or brainrot songs.** OK from our folder: Zelda title theme, Fairy Spring, One Piece Mother Sea, joyful - chess, Subway Surfers, kai-cenat-suspense, sus. Not: FUNK ABNORMAL, MONTAGEM, both Ogryzek, Sentamento Agressivo, sinking tung, chud song, Say Walahi, Ts Pmo, wtf u tryna say, Let Me Know.
+- **Phonk or brainrot songs.** Since 2027-01-01 only songs of the Drive folder MEME BGSONGS, and of those for XSHOT: Zelda Ocarina title theme, One Piece Mother Sea, kai-cenat-suspense, james doakes dexter, Let Me Know on Melodica. Not: Ts Pmo, Say Goodbye ("the brainrot national anthem").
 - AI pictures or AI video, watermarks, reposts of the main pages, **any clip from the Clip Examples list (instant ban)**.
 - Foreign creator clip: only changed and with a tag for the creator. We use the asset pack.
 
@@ -59,7 +59,7 @@ The word "XSHOT" comes out of the transcript as exhaust, egg shot, ex-shot: alwa
 ## Corrections 2027-01-01 (user)
 - Title without the word XSHOT: put `"tag": "^XSHOT"` under the square, the brief wants the name on screen.
 - Cut on the word, no pauses, one red flash + boom + fah when somebody is hit. `hv1` = "can you go get my thing first, my phone over there" then the blast at 19.6. `rb53` = "I love the Blitz Hammer" to "I win" at 19.65. `obst` 42.99 psych.
-- Ts Pmo is a meme / brainrot song, the brief says "No phonk/brainrot audios": make a second version with a calm song (Fairy Spring) every time the user asks for it.
+- Ts Pmo is a meme / brainrot song, the brief says "No phonk/brainrot audios": make a second version with a calm song (Zelda Ocarina title theme) every time the user asks for it.
 
 ## Set jan01_set13 (2027-01-01), 5 grandma stories
 Used now: `Holdie vid 2` (32 to 58.6), `holden video 2` (8 to 43.5), `My Movie-2` (0 to 31.3), `GRANNYHOLDEN_` (all), `My Movie 1` (5 to 38.2). "Target practice" is heard as "hard to practice" by programs, "XSHOT Insanity Rage Fire" as "sanity rage fire". `My Movie-2` 8.6 to 9.3 is not understandable: cut out.

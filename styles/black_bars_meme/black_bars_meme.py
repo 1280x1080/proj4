@@ -112,9 +112,11 @@ class Post:
         if c not in CAPTIONS: sys.exit('caption? there are: ' + ', '.join(CAPTIONS))
         s.cap = CAPTIONS[c]; s.sp = p.get('speed', 1.05); s.T = template(p['title']); s.C = p['clips']; s.N = [round((q['out'] - q['in']) / s.sp * FPS) for q in s.C]; s.E = np.cumsum([0] + s.N); s.n = int(s.E[-1])
         s.src = lambda q: q['file'] if os.path.isabs(q['file']) else os.path.join(s.dir, q['file'])
-        w = [[s.at(i, a), s.at(i, b), t] for i, q in enumerate(s.C) for a, b, t in q.get('words', [])]
+        w = [[s.at(i, a), s.at(i, min(b, q.get('voice_off', 1e9) + .05)), t] for i, q in enumerate(s.C) for a, b, t in q.get('words', [])]      # no caption stays when the voice is off
         said = ' '.join(re.sub(r'[\^%*~]', '', x) for x in [p['title'], p.get('tag', ''), *p.get('ranking', {}).get('titles', {}).values(), *(t for _, _, t in w)]); bad = [x for x in p.get('banned', []) if re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', said, re.I)]      # words the campaign forbids / demands on screen
         if bad: sys.exit('the campaign forbids on screen: ' + ', '.join(bad))
+        song = os.path.basename((p.get('music') or {}).get('file', ''))
+        if song and not p.get('song_ok') and not any(x in song.lower() for x in L['songs']): sys.exit(f'song "{song}" is not in the folder MEME BGSONGS. Allowed (user 2027-01-01): ' + ', '.join(L['songs']) + '. Only if the user names another song: "song_ok": "why"')
         gone = [x for x in p.get('must', []) if x not in said]
         if gone: sys.exit('the campaign wants this on screen: ' + ', '.join(gone))
         if s.cap: sys.path.insert(0, os.path.dirname(need('color_bounce.py'))); from color_bounce import ColorBounce, keep; keep(p.get('caption_keep', [])); s.cb = ColorBounce(s.cap, need('CapcutMontserrat.ttf'), L['caption_size'], tuple(L['caption_center']), seed=p.get('seed', 7)); s.cb.words(w)

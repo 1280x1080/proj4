@@ -119,6 +119,8 @@ Every video gets a bg song, Nico too (the old "no music, the source already has 
 - Two songs never at once: `handoff/tools/sepv.py IN OUTPREFIX` shows how loud the source's own music is. Under about -30 dB it does not matter, louder: use the `_voc.wav`, or voice off (`vend`) where nobody talks.
 - Silent reaction at the end: `dict(k='mup', t=, end=, db=8)` lifts the song while nobody talks.
 
+- **Black Bars MEME Style and MOVING BLACK BARS (user 2027-01-01): ONLY the songs that are in the Drive folder MEME BGSONGS right now, nothing else.** 7 songs: Ts Pmo, One Piece Mother Sea, Zelda Ocarina title theme, kai-cenat-suspense, Say Goodbye, james doakes dexter, Let Me Know on Melodica. No longer in it = not allowed: `sus`, `joyful - chess`, `Fairy Spring`, `wtf u tryna say`, `Leaving`, `QKThr`, Subway Surfers, all phonk. This beats the lines above. Look into the folder before every set, the list in `layout.json` (`songs`) makes the script refuse others. XSHOT: of these no Ts Pmo and no Say Goodbye (brief: no brainrot audio).
+
 ## Video length (ALWAYS, every edit, user 2026-12-23)
 - **Every finished video is 15 to 25 seconds long.** Only exception: the campaign's own rules ask for another length. Check the brief first and write the reason in the spec.
 - Too much good material: keep only the MOST ENTERTAINING segments (hook, the one setup line it needs, the best beats, payoff) and drop the rest. Never speed it up or cut inside a sentence to fit. The story must still make sense.

@@ -7,5 +7,5 @@
    "words": [[91.55, 91.79, "let"], [91.79, 92.03, "me"], [92.03, 92.27, "not"], [92.27, 92.51, "be"], [92.51, 92.67, "too"], [92.67, 93.07, "prideful"], [93.07, 93.23, "about"], [93.23, 93.39, "it"], [93.39, 93.47, "i"], [93.47, 93.55, "think"], [93.55, 93.87, "im just"], [93.87, 94.03, "gonna"], [94.03, 94.19, "beat"], [94.19, 94.45, "this up"], [94.45, 94.67, "like a"], [94.67, 95.12, "one two"], [95.12, 95.39, "but im"], [95.39, 95.55, "gonna"], [95.55, 95.79, "you know"], [95.79, 96.03, "be very"], [96.03, 96.43, "humble"], [96.43, 96.67, "because you"], [96.67, 96.83, "never"], [96.83, 97.1, "know"]]}],
  "speed": 1.05, "seed": 5, "opening_sfx": "akward sfx.mp3", "camera_flash": [],
  "events": [{"clip": 0, "at": 96.03, "flash": "green", "sfx": "ding sfx.mp3", "level": -6}],
- "music": {"file": "joyful - chess (slowed).mp3", "start": 2.0, "level": -11}
+ "music": {"file": "The Legend of Zelda Ocarina of Time Title Theme 近藤浩治 [Koji Kondo].mp3", "start": 0, "level": -11}
 }

@@ -14,7 +14,7 @@ boom = lambda c, t, level=1: [dict(clip=c, at=t, sfx='vine-boom.mp3', level=leve
 X = dict(caption_keep=['XSHOT', '2.0', "don't", "it's", "they're", "I'm", "that's", "you're", "can't", "where's", "what's", "let's", "mine's", "she's", "there's", "I'd", "wasn't", "isn't", "I've"], banned=['gun', 'guns', 'bullet', 'bullets', 'shoot', 'shoots', 'shooting'], must=['XSHOT'], tag='^XSHOT')
 V = {}
 # ------------------------------------------------ XSHOT
-V['x8'] = dict(X, title="Rules don't apply to *grandma 😭🙏", seed=131, opening_sfx='akward sfx.mp3', camera_flash=[4], music=dict(file='Subway Surfers.mp3', start=0, level=-11), clips=[
+V['x8'] = dict(X, title="Rules don't apply to *grandma 😭🙏", seed=131, opening_sfx='akward sfx.mp3', camera_flash=[4], music=dict(file='dexter_loop.wav', start=0, level=-11), clips=[
     clip('hold2', 32.15, 34.42, [(500, 860, 1060), (500, 820, 900)], "yeah@32.20 you@32.45 like@32.61 to@32.69 blast@32.77 a@33.09 lot@33.17 of@33.25 darts@33.41 at@33.73 me@33.81 for@33.97 some@34.05 reason@34.21", [b(33.05, 33.75, 'a lot of darts', T, 'storm', 1.3, (540, 1000, 1080))]),
     clip('hold2', 34.56, 35.08, [(760, 760, 640), (780, 740, 540)], "I@34.60 really@34.69 do@34.85"),
     clip('hold2', 39.24, 42.1, [(540, 1040, 1080), (560, 1000, 960)], "hey@39.28 there's@39.60 some@39.76 darts@39.93 over@40.38 there@40.53 could@40.80 you@40.97 mind@41.13 picking@41.37 those@41.73 up@41.89"),
@@ -28,7 +28,7 @@ V['x8'] = dict(X, title="Rules don't apply to *grandma 😭🙏", seed=131, open
     clip('hold2', 56.56, 57.35, [(520, 880, 880), (520, 880, 840)], "what's@56.62 the@56.78 difference@56.94"),
     clip('hold2', 57.56, 59.1, [(700, 930, 560), (700, 920, 420)], "big@57.63 difference@57.95", [b(58.5, 59.1, '(her face)', WA, 'hold2', 51.9, (700, 920, 400), (700, 915, 370), free=True)], voice_off=58.45)],
     events=[*hit(5, 47.72), dict(clip=8, at=54.62, flash='green'), dict(clip=8, at=54.86, sfx='ding sfx.mp3', level=-8, length=.45), *hit(11, 58.3, 2, -5)])
-V['x9'] = dict(X, title='Maybe ^later means *NOW to grandma 😭🙏', seed=132, opening_sfx='akward sfx.mp3', camera_flash=[2], music=dict(file='@mistfulplays “sus” EXTENDED version ｜ start from 0.00.mp3', start=0, level=-11), clips=[
+V['x9'] = dict(X, title='Maybe ^later means *NOW to grandma 😭🙏', seed=132, opening_sfx='akward sfx.mp3', camera_flash=[2], music=dict(file='melodica_loop.wav', start=0, level=-10), clips=[
     clip('holdv2', 8.15, 10.45, [(640, 840, 1080), (700, 760, 860)], "I@8.23 am@8.55 really@8.95 going@9.27 to@9.43 have@9.59 fun@9.75 with@9.91 this@10.07"),
     clip('holdv2', 10.52, 11.8, [(560, 860, 1080), (600, 820, 960)], "oh@10.55 I@10.79 know@10.87 you@11.03 will@11.11 grandma@11.43"),
     clip('holdv2', 25.85, 27.5, [(520, 1040, 1080), (600, 1060, 940)], "I@25.89 am@26.29 so@26.45 proud@26.69 of@27.01 you@27.17"),
@@ -39,7 +39,7 @@ V['x9'] = dict(X, title='Maybe ^later means *NOW to grandma 😭🙏', seed=132,
     clip('holdv2', 41.3, 41.86, [(420, 1120, 1000), (400, 1120, 960)], "I'm@41.35 sorry@41.53"),
     clip('holdv2', 41.88, 43.45, [(400, 1120, 960), (760, 760, 860)], "I@41.93 just@42.17 had@42.33 to@42.49 try@42.65 that@43.00")],
     events=[*hit(5, 34.98), *boom(6, 41.0, 1), dict(clip=8, at=43.02, flash='green', sfx='ding sfx.mp3', level=-2)])
-V['x10'] = dict(X, title='Bro thought he had a *chance 😭🙏', seed=133, opening_sfx='ding sfx.mp3', camera_flash=[5], music=dict(file='joyful - chess (slowed).mp3', start=2.0, level=-11), clips=[
+V['x10'] = dict(X, title='Bro thought he had a *chance 😭🙏', seed=133, opening_sfx='ding sfx.mp3', camera_flash=[5], music=dict(file='one_piece_mother_sea_even.wav', start=0, level=-10), clips=[
     clip('mm2', 0.0, 3.86, [(0, 540, 880, 1080), (1.3, 560, 860, 1000), (2.0, 420, 900, 760), (3.0, 420, 900, 740), (3.86, 560, 860, 1000)], "hey@0.03 grandma@0.31 are@0.71 you@0.87 excited@0.95 I@1.35 got@1.43 the@1.59 XSHOT@1.69 Insanity@2.15 Manic@2.63 we're@3.11 about@3.27 to@3.40 battle@3.51"),
     clip('mm2', 3.95, 6.35, [(480, 940, 1080), (460, 900, 760)], "well@3.99 you@4.15 know@4.23 that's@4.47 really@4.71 cute@4.87 but@5.17 could@5.31 you@5.47 give@5.55 me@5.63 just@5.79 a@5.95 second@6.03"),
     clip('mm2', 9.34, 10.5, [(520, 760, 1040), (480, 760, 940)], "tell@9.39 me@9.55 when@9.65 you're@9.76 ready@9.90 okay@10.34"),
@@ -94,7 +94,7 @@ V['d7'] = dict(title='His doll thinks she can *change him 😭🥀', seed=136, o
     clip('tap1886', 28.3, 29.25, [(760, 940, 800), (820, 900, 600)], "is@28.35 that@28.51 how@28.67 it@28.83 works@28.91"),
     clip('tap1886', 29.52, 31.75, [(700, 960, 900), (820, 900, 560)], "there's@29.57 no@29.79 there's@30.13 no@30.37 baby@30.53 weight@30.93", voice_off=31.2)],
     events=[*hit(1, 17.58, 1, -4), *good(3, 21.27, 'correct sfx.mp3', -5), *good(5, 26.19, 'ding sfx.mp3', -5), *hit(9, 31.14, 2, -4)])
-V['d8'] = dict(title='Girls day was just an *EXCUSE 😭🙏', seed=137, opening_sfx='ding sfx.mp3', camera_flash=[1], music=dict(file='Fairy Spring - The Legend of Zelda The Wind Waker OST.mp3', start=0, level=-11), clips=[
+V['d8'] = dict(title='Girls day was just an *EXCUSE 😭🙏', seed=137, opening_sfx='ding sfx.mp3', camera_flash=[1], music=dict(file='The Legend of Zelda Ocarina of Time Title Theme 近藤浩治 [Koji Kondo].mp3', start=0, level=-11), clips=[
     clip('savan', 5.38, 7.12, [(540, 760, 1080), (540, 700, 960)], "so@5.41 we@5.52 headed@5.65 out@5.97 for@6.07 a@6.21 girls@6.31 day@6.69 out@6.91", [b(5.95, 7.12, 'girls day', SW, 'savan', 8.3, (540, 760, 1080))]),
     clip('savan', 7.2, 9.05, [(540, 560, 1080), (540, 560, 960)], "and@7.25 of@7.41 course@7.57 we@7.81 had@7.97 to@8.05 pop@8.13 into@8.37 Kmart@8.61", [b(7.2, 8.3, '(walking)', SW, 'savan', 6.0, (700, 1260, 1000), (700, 1300, 900), free=True), b(8.3, 9.05, 'into Kmart', T, 'savan', 7.75, (540, 540, 1080), (540, 480, 800))]),
     clip('savan', 9.12, 12.5, [(9.12, 540, 700, 1080), (9.5, 540, 700, 1040), (9.7, 560, 640, 1080), (11.4, 620, 620, 860), (11.9, 540, 900, 1080), (12.5, 540, 860, 900)], "we@9.17 saw@9.33 the@9.55 toy@9.73 sign@10.04 so@10.44 we@10.54 made@10.63 a@10.76 beeline@10.90 straight@11.56 to@11.72 the@11.80 toys@11.96 area@12.36"),
@@ -120,7 +120,7 @@ V['d9'] = dict(title='Dad still has *FLASHBACKS 😭🥀', seed=138, opening_sfx
     events=[*boom(1, 3.5, 0), dict(clip=4, at=17.81, flash='red', sfx='fahhh sfx.mp3', level=-4), *good(6, 33.79, 'rizz sfx.mp3', -5, length=.5), *boom(7, 34.62, 1), *good(9, 47.34, 'ding sfx.mp3', -4), *hit(10, 5.1, 2, -4)])
 # ------------------------------------------------ MODO
 O = lambda x, z=1400, y=720: (x, y, z)
-V['m10'] = dict(title='5 people at *EVERY card rip 😭🙏', seed=139, opening_sfx='ding sfx.mp3', camera_flash=[2, 3, 4, 5, 6], music=dict(file='wtf_loop.wav', start=0, level=-8), gamma=1.25,
+V['m10'] = dict(title='5 people at *EVERY card rip 😭🙏', seed=139, opening_sfx='ding sfx.mp3', camera_flash=[2, 3, 4, 5, 6], music=dict(file='say_goodbye_loop.wav', start=0, level=-10), gamma=1.25,
     ranking=dict(titles={'1': 'popcorn *guy', '2': 'the ^hype man', '3': 'card %lover', '4': 'the *lost guy', '5': 'the ~singer'}, clips=[6, 6, 5, 4, 3, 2, 1]), clips=[
     clip('modo', 28.0, 29.75, [O(1650, 1300, 790), O(1650, 1200, 800)], 'here@28.31 we@28.47 go@28.63 here@29.03 we@29.27 go@29.43'),
     clip('modo', 82.35, 83.75, [O(1480), O(1475, 1300)]),
