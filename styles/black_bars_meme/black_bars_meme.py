@@ -90,7 +90,11 @@ class Post:
         s.cap = CAPTIONS[c]; s.sp = p.get('speed', 1.05); s.T = template(p['title']); s.C = p['clips']; s.N = [round((q['out'] - q['in']) / s.sp * FPS) for q in s.C]; s.E = np.cumsum([0] + s.N); s.n = int(s.E[-1])
         s.src = lambda q: q['file'] if os.path.isabs(q['file']) else os.path.join(s.dir, q['file'])
         w = [[s.at(i, a), s.at(i, b), t] for i, q in enumerate(s.C) for a, b, t in q.get('words', [])]
-        if s.cap: sys.path.insert(0, os.path.dirname(need('color_bounce.py'))); from color_bounce import ColorBounce; s.cb = ColorBounce(s.cap, need('CapcutMontserrat.ttf'), L['caption_size'], tuple(L['caption_center']), seed=p.get('seed', 7)); s.cb.words(w)
+        said = ' '.join(re.sub(r'[\^%*~]', '', x) for x in [p['title'], *(t for _, _, t in w)]); bad = [x for x in p.get('banned', []) if re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', said, re.I)]      # words the campaign forbids / demands on screen
+        if bad: sys.exit('the campaign forbids on screen: ' + ', '.join(bad))
+        gone = [x for x in p.get('must', []) if x not in said]
+        if gone: sys.exit('the campaign wants this on screen: ' + ', '.join(gone))
+        if s.cap: sys.path.insert(0, os.path.dirname(need('color_bounce.py'))); from color_bounce import ColorBounce, keep; keep(p.get('caption_keep', [])); s.cb = ColorBounce(s.cap, need('CapcutMontserrat.ttf'), L['caption_size'], tuple(L['caption_center']), seed=p.get('seed', 7)); s.cb.words(w)
         s.look = dict(sat=p.get('saturation'), sharp=p.get('sharpen')); s.ev = [dict(e, t=s.at(e.get('clip', 0), e['at'])) for e in p.get('events', [])]      # events: "clip" number + "at" second in the source
         for a in ('swoosh_in', 'color_flash', 'camera_flash', 'popup_punch'): sys.path.insert(0, os.path.dirname(need(a + '.py')))
         import swoosh_in, color_flash, camera_flash, popup_punch; s.a = (swoosh_in, color_flash, camera_flash, popup_punch); s.cf = [s.E[i] / FPS for i in p.get('camera_flash', [])]; s.pop = {}

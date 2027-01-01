@@ -50,7 +50,10 @@ def find_font(name=FONT):
     for d in (HERE, os.environ.get('FONT_DIR', HERE), *glob.glob('/tmp/claude-0/*/*/scratchpad/res/fonts')):
         if os.path.exists(os.path.join(d, name)): return os.path.join(d, name)
     raise SystemExit(f'font {name} is missing: put it next to color_bounce.py or give --font')
-def clean(s): return re.sub(r"[^\w\s$%+@#&]", '', str(s).replace('-', ' ')).lower().strip()      # captions: lowercase, no punctuation
+KEEP = {}      # exact spelling a campaign demands, e.g. {'xshot': 'XSHOT', 'dont': "don't"}. Filled by keep(), empty = normal rule
+def _plain(s): return re.sub(r"[^\w\s$%+@#&]", '', str(s).replace('-', ' ')).lower().strip()
+def keep(names): KEEP.update({_plain(n): n for n in names})
+def clean(s): return ' '.join(KEEP.get(w, w) for w in _plain(s).split())      # captions: lowercase, no punctuation (except KEEP)
 
 class ColorBounce:
     def __init__(self, preset='shadow_stroke', font=None, size=64, center=(540, 960), colors=('white', 'cyan', 'yellow', 'green'), seed=7, max_width=1000, lower=True):

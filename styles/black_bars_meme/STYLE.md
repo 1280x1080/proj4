@@ -41,6 +41,7 @@ The BYB / campaign look: black canvas, short title with coloured words on the to
 1. Pick the moment, write the title. 2. Copy `example_spec.json`, change it. 3. `python3 black_bars_meme.py still spec.json 0.2,2,4`, look at the pictures. 4. `python3 black_bars_meme.py render spec.json`.
 - `clips`: `in` / `out` = seconds in the source; `crop` [centre x, centre y, size] + `crop_end`, or `crop_keys` [[second, x, y, size], ...]; `voice_off` = an unwanted next word starts; `gamma` 1.1 to 1.3 for dark footage; `words` [start, end, word].
 - `broll` in a clip = other pictures while its voice runs on: `[{"at", "to": seconds of this clip, "file", "in": second of the other file, "crop", "word", "job"}]`. When, which and how long: skill `b-roll-mastery`, check with its `broll_check.py`.
+- Campaign words: `caption_keep` ["XSHOT", "don't"] = captions keep exactly this spelling; `banned` ["..."] = the script stops when a forbidden word is on screen; `must` ["XSHOT"] = it stops when a required word is missing.
 - `camera_flash`: numbers of the clips that start with one, e.g. [1, 3]. `events`: `clip`, `at` (source second) and `flash` (green, red, purple), `popup` (picture file), `sfx`, `level`, `length`.
 - Only the template for CapCut: `python3 black_bars_meme.py template "This ^movie is %peak 😭" out.png`
 

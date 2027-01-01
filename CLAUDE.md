@@ -153,6 +153,7 @@ White social media post: round profile picture, display name, @username, black t
 Font: Drive whop ai v2 > SF Pro > `SF-Pro-Display-Medium.otf`, into scratchpad `res/fonts` (never commit it).
 
 - My Mini Pregnant Doll = Black Bars MEME Style: `campaigns/pregnant_doll/STUDY.md`.
+- XSHOT = MOVING BLACK BARS MEME STYLE + b-roll-mastery: `campaigns/xshot/STUDY.md` (banned words, XSHOT always in capitals, no phonk / brainrot song).
 - Cloud Girl (user 2026-12-30): Profile Post with Color Bounce Shadow + Stroke (do not ask again), no song, no sfx, no Night View: `campaigns/cloud_girl/STUDY.md`. Modo Rips = Black Bars MEME Style, no pop-ups: `campaigns/dec36_modo/STUDY.md`.
 
 ## Campaign clips (CoCo Jones / TimTheTatman / NicoIsCold / other clipping campaigns)
