@@ -55,3 +55,8 @@ The word "XSHOT" comes out of the transcript as exhaust, egg shot, ex-shot: alwa
 
 ## Spec lines for every video here
 `"caption_keep": ["XSHOT", "don't", "it's", "I'm", ...]`, `"banned": ["gun", "guns", "bullet", "bullets", "shoot", "shoots", "shooting"]`, `"must": ["XSHOT"]` (the script stops when a word is wrong or missing).
+
+## Corrections 2027-01-01 (user)
+- Title without the word XSHOT: put `"tag": "^XSHOT"` under the square, the brief wants the name on screen.
+- Cut on the word, no pauses, one red flash + boom + fah when somebody is hit. `hv1` = "can you go get my thing first, my phone over there" then the blast at 19.6. `rb53` = "I love the Blitz Hammer" to "I win" at 19.65. `obst` 42.99 psych.
+- Ts Pmo is a meme / brainrot song, the brief says "No phonk/brainrot audios": make a second version with a calm song (Fairy Spring) every time the user asks for it.

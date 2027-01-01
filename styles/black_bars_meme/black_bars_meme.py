@@ -2,6 +2,7 @@
 """Black Bars MEME Style: black 9:16 canvas, short title with coloured words, 1:1 video in the middle. Everything it needs is in this folder (STYLE.md first).
 
   python3 black_bars_meme.py render spec.json      the video          python3 black_bars_meme.py still spec.json 0.5,2      single frames to check first
+  python3 black_bars_meme.py sound spec.json       only the sound new, picture stays (after changing music, sfx, levels, not times)
   python3 black_bars_meme.py template "This ^movie is %peak 😭" out.png      only the black template with a see-through hole for the video (to drop into CapCut)
 spec.json: see example_spec.json. Title marks in front of a word: ^lime %cyan *red ~yellow. Captions: Color Bounce Shadow, do not ask the user."""
 import sys, os, json, glob, re, subprocess, urllib.request
@@ -71,9 +72,31 @@ def look(bgr, sat=None, sharp=None):
     f = bgr.astype(np.float32); y = f @ np.array([.0722, .7152, .2126], np.float32); g = y + (y - cv2.GaussianBlur(y, (0, 0), L['look']['sharpen_radius'])) * sharp / 100
     return np.clip((f - y[..., None]) * (1 + sat / 100) + g[..., None] + .5, 0, 255).astype(np.uint8)
 def loud(file):
-    """(seconds until it is heard, loudest 0.1 s in dB)"""
-    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', file, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); p = np.abs(x); q = np.sqrt(np.convolve(x[:480000] ** 2, np.ones(4800) / 4800, 'same')).max()
+    """(seconds until it is heard, loudest 0.1 s in dB, counted from 180 Hz up: a phone plays nothing below, a boom is 10 dB quieter there)"""
+    x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', file, '-af', 'highpass=f=180:p=2', '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); p = np.abs(x); q = np.sqrt(np.convolve(x[:480000] ** 2, np.ones(4800) / 4800, 'same')).max()
     return float(np.argmax(p > p.max() * .5)) / 48000, 20 * np.log10(q + 1e-6)
+def line(d, x, y, t, size, base=(255, 255, 255), a=255):
+    """one line of text with ^ % * ~ marks, soft dark edge, left at x, baseline y. Returns the end x"""
+    f = font(size); sp = f.getlength(' ')
+    for w in words(t):
+        for k, v, c in w:
+            if k != 'text': continue
+            d.text((x, y), v, font=f, fill=(*(base if c == (255, 255, 255) else c), a), anchor='ls', stroke_width=5, stroke_fill=(0, 0, 0, a)); x += f.getlength(v)
+        x += sp
+    return x - sp
+def ranking(p, now):
+    """RGBA 1080 x 1080 over the video: list 1 to 5 on the left. now = current rank (100 %), the others 30 %. A title appears when its rank is reached, so number 1 stays a surprise"""
+    R = L['ranking']; im = Image.new('RGBA', (V['size'],) * 2, (0, 0, 0, 0))
+    for n in sorted(map(int, p['titles'])):
+        t = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(t); y = R['y'] + R['row'] * (n - 1); x = line(d, R['x'], y, f'{n}.', R['number_size'], tuple(R['colors'][n - 1]))
+        if n >= now: line(d, x + 12, y, p['titles'][str(n)], R['size'])
+        if n != now: t.putalpha(t.getchannel('A').point(lambda v: int(v * R['dim'])))
+        im = Image.alpha_composite(im, t)
+    return np.asarray(im).astype(np.float32)
+def riser(sec):
+    """the user's riser, cut at its peak and stretched to sec seconds: the sound stops exactly at its end"""
+    import tempfile; src = need('riser sfx.mp3'); x = np.abs(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)); end = (np.where(x > .05)[0][-1] + 1) / 48000
+    o = os.path.join(tempfile.gettempdir(), f'riser_{sec:.3f}.wav'); ff('-i', src, '-af', f'atrim=0:{end:.4f},asetpts=PTS-STARTPTS,aresample=48000,atempo={end / sec:.5f},apad,atrim=0:{sec:.4f},afade=t=out:st={sec - .01:.4f}:d=0.01', o); return o
 # ---- moving bars (only when layout.json has "moving_bars"): both bars start closer together and slide open. The title is part of the upper bar
 def bar_shift(t):
     """px the bars still stand inside the square at second t (t = 0: the full start value, t >= seconds: 0). Curve = cubic bezier ease out"""
@@ -90,11 +113,15 @@ class Post:
         s.cap = CAPTIONS[c]; s.sp = p.get('speed', 1.05); s.T = template(p['title']); s.C = p['clips']; s.N = [round((q['out'] - q['in']) / s.sp * FPS) for q in s.C]; s.E = np.cumsum([0] + s.N); s.n = int(s.E[-1])
         s.src = lambda q: q['file'] if os.path.isabs(q['file']) else os.path.join(s.dir, q['file'])
         w = [[s.at(i, a), s.at(i, b), t] for i, q in enumerate(s.C) for a, b, t in q.get('words', [])]
-        said = ' '.join(re.sub(r'[\^%*~]', '', x) for x in [p['title'], *(t for _, _, t in w)]); bad = [x for x in p.get('banned', []) if re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', said, re.I)]      # words the campaign forbids / demands on screen
+        said = ' '.join(re.sub(r'[\^%*~]', '', x) for x in [p['title'], p.get('tag', ''), *p.get('ranking', {}).get('titles', {}).values(), *(t for _, _, t in w)]); bad = [x for x in p.get('banned', []) if re.search(r'(?<!\w)' + re.escape(x) + r'(?!\w)', said, re.I)]      # words the campaign forbids / demands on screen
         if bad: sys.exit('the campaign forbids on screen: ' + ', '.join(bad))
         gone = [x for x in p.get('must', []) if x not in said]
         if gone: sys.exit('the campaign wants this on screen: ' + ', '.join(gone))
         if s.cap: sys.path.insert(0, os.path.dirname(need('color_bounce.py'))); from color_bounce import ColorBounce, keep; keep(p.get('caption_keep', [])); s.cb = ColorBounce(s.cap, need('CapcutMontserrat.ttf'), L['caption_size'], tuple(L['caption_center']), seed=p.get('seed', 7)); s.cb.words(w)
+        bad = {e['flash'] for e in p.get('events', []) if e.get('flash')} - set(L['flash'])
+        if bad: sys.exit(f'flash {bad}? only: ' + ', '.join(L['flash']) + '. Purple is dead (user 2027-01-01): a hit = red + vine-boom + fah')
+        if p.get('tag'): im = Image.fromarray(s.T); f = font(L['tag']['size']); w = sum(f.getlength(v) for q in words(p['tag']) for k, v, _ in q) + f.getlength(' ') * (len(p['tag'].split()) - 1); line(ImageDraw.Draw(im), (W - w) / 2, L['tag']['y'], p['tag'], L['tag']['size']); s.T = np.asarray(im)      # campaign name that must be on screen, below the square
+        s.rank = {int(n): ranking(p['ranking'], int(n)) for n in p['ranking']['titles']} if p.get('ranking') else {}
         s.look = dict(sat=p.get('saturation'), sharp=p.get('sharpen')); s.ev = [dict(e, t=s.at(e.get('clip', 0), e['at'])) for e in p.get('events', [])]      # events: "clip" number + "at" second in the source
         for a in ('swoosh_in', 'color_flash', 'camera_flash', 'popup_punch'): sys.path.insert(0, os.path.dirname(need(a + '.py')))
         import swoosh_in, color_flash, camera_flash, popup_punch; s.a = (swoosh_in, color_flash, camera_flash, popup_punch); s.cf = [s.E[i] / FPS for i in p.get('camera_flash', [])]; s.pop = {}
@@ -135,22 +162,32 @@ class Post:
             if e.get('popup') and 0 <= t - e['t'] < 1:
                 if e['popup'] not in s.pop: s.pop[e['popup']] = pp.prepare(np.asarray(Image.open(need(e['popup'])).convert('RGB')), z, z)
                 q = pp.frame_at(np.ascontiguousarray(q), s.pop[e['popup']], t - e['t'])
+        if s.rank: i = int(np.searchsorted(s.E, round(t * FPS), 'right')) - 1; m = s.rank[s.p['ranking']['clips'][min(i, len(s.C) - 1)]]; a = m[..., 3:] / 255; q = (q * (1 - a) + m[..., :3] * a).astype(np.uint8)
         o = s.T[..., 2::-1].copy(); o[V['y']:V['y'] + z, V['x']:V['x'] + z] = q[..., ::-1]
         d = bar_shift(t)
-        if d: y = V['y']; o[d:y + d] = s.T[:y, :, 2::-1]; o[:d] = 0; o[y + z - d:] = 0      # title + upper bar are one picture, so they can never drift apart
+        if d: y = V['y']; o[d:y + d] = s.T[:y, :, 2::-1]; o[:d] = 0; o[y + z - d:H - d] = s.T[y + z:, :, 2::-1]; o[H - d:] = 0      # title + upper bar are one picture, so they can never drift apart
         if s.cap: s.cb.draw(o, t, bgr=True)
         return o
+    def level(s, q):
+        """how loud people talk in this clip (dB, loudest fifth)"""
+        x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-ss', f'{q["in"]:.3f}', '-t', f'{q.get("voice_off", q["out"]) - q["in"]:.3f}', '-i', s.src(q), '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); x = x[:len(x) // 800 * 800].reshape(-1, 800); return float(np.percentile(20 * np.log10(np.sqrt((x ** 2).mean(1)) + 1e-5), 80)) if len(x) else -30
     def audio(s, out):
-        i = []; f = ''; p = s.p; SR = 48000
+        i = []; f = ''; p = s.p; SR = 48000; lv = [s.level(q) for q in s.C]; G = np.clip((np.median(lv) - lv) * .8, -10, 14)      # every clip equally loud: a quiet clip is lifted, a screaming one comes down a bit. Own value: "gain" in the clip
         for k, q in enumerate(s.C):
             d = s.N[k] / FPS; mute = f",volume=0:enable='gte(t,{q['voice_off'] - q['in']:.3f})'" if q.get('voice_off') else ''      # voice_off: the next word starts here, only the picture goes on
-            i += ['-ss', f'{q["in"]:.4f}', '-t', f'{q["out"] - q["in"]:.4f}', '-i', s.src(q)]; f += f'[{k}:a]aresample={SR},aformat=channel_layouts=stereo{mute},atempo={s.sp},afade=t=in:d=0.01,afade=t=out:st={d - .02:.3f}:d=0.02,apad=whole_dur={d:.4f},atrim=0:{d:.4f}[v{k}];'
+            i += ['-ss', f'{q["in"]:.4f}', '-t', f'{q["out"] - q["in"]:.4f}', '-i', s.src(q)]; f += f'[{k}:a]aresample={SR},aformat=channel_layouts=stereo{mute},volume={q.get("gain", G[k]):.1f}dB,atempo={s.sp},afade=t=in:d=0.01,afade=t=out:st={d - .02:.3f}:d=0.02,apad=whole_dur={d:.4f},atrim=0:{d:.4f}[v{k}];'
         f += ''.join(f'[v{k}]' for k in range(len(s.C))) + f'concat=n={len(s.C)}:v=0:a=1,highpass=f=80,loudnorm=I=-15:TP=-2:LRA=7,aresample={SR}[voice];'; mix = '[voice]'; n = len(s.C); T = s.n / FPS
         if p.get('music'): u = p['music']; i += ['-ss', u.get('start', 0), '-stream_loop', '-1', '-i', need(u['file'])]; f += f'[{n}:a]aresample={SR},aformat=channel_layouts=stereo,atrim=0:{T:.3f},loudnorm=I={-15 + u.get("level", -11)}:TP=-3,aresample={SR},afade=t=out:st={T - .4:.3f}:d=0.4[m];'; mix += '[m]'; n += 1
         P = [(p.get('opening_sfx', 'akward sfx.mp3'), .03, 2, None)] * p.get('swoosh', True) + [('camera flash sfx.mp3', c - .15, 8, None) for c in s.cf] + [(e['sfx'], e['t'], e.get('level', -6), e.get('length')) for e in s.ev if e.get('sfx')]
+        for e in s.ev:                                                            # riser = seconds: ends on the first frame of the colour flash at the same time
+            if e.get('riser'): t1 = max(.1, e['t'] - s.a[1].KF); ln = min(e['riser'], t1); g = riser(ln); _, db = loud(g); i += ['-i', g]; f += f'[{n}:a]aresample={SR},aformat=channel_layouts=stereo,volume={-15 + e.get("riser_level", -3) - db:.1f}dB,adelay={int((t1 - ln) * 1000)}:all=1[s{n}];'; mix += f'[s{n}]'; n += 1
         for file, t, level, ln in P:                                             # level = loudness against the voice in dB. The sound is HEARD at t, silence at its start is cut
-            g = need(file); a0, db = loud(g); st = max(0, a0 - .02); cut = f',atrim=0:{ln},afade=t=out:st={ln - .1}:d=0.1' if ln else ''; i += ['-ss', f'{st:.3f}', '-i', g]; f += f'[{n}:a]aresample={SR},aformat=channel_layouts=stereo{cut},volume={-15 + level - db:.1f}dB,adelay={int(max(0, t - a0 + st) * 1000)}:all=1[s{n}];'; mix += f'[s{n}]'; n += 1
+            g = need(file); a0, db = loud(g); st = max(0, a0 - .02); cut = f',atrim=0:{ln},afade=t=out:st={ln - .1}:d=0.1' if ln else ''; i += ['-ss', f'{st:.3f}', '-i', g]; f += f'[{n}:a]aresample={SR},aformat=channel_layouts=stereo,highpass=f=110:p=2{cut},volume={-15 + level - db:.1f}dB,adelay={int(max(0, t - a0 + st) * 1000)}:all=1[s{n}];'; mix += f'[s{n}]'; n += 1
         ff(*i, '-filter_complex', f + f'{mix}amix=inputs={mix.count("[")}:duration=first:normalize=0,alimiter=limit=0.89:level=0[a]', '-map', '[a]', '-ar', SR, out)
+        I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', out, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1]); ff('-i', out, '-af', f'volume={-14 - I:.2f}dB,alimiter=limit=0.82:level=0:release=60', '-ar', SR, out + '.m.wav'); os.replace(out + '.m.wav', out)      # whole mix to -14 LUFS, peaks under -1 dB
+    def sound(s):
+        """only the sound of a finished video is made again, the picture stays (fast)"""
+        out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); ff('-i', out, '-i', out + '.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out + '.n.mp4'); os.replace(out + '.n.mp4', out); os.remove(out + '.wav'); print('sound done', out)
     def render(s):
         out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); q = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', out + '.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         for i in range(len(s.C)):
@@ -164,4 +201,5 @@ if __name__ == '__main__':
     if len(sys.argv) < 3: sys.exit(__doc__)
     if sys.argv[1] == 'template': Image.fromarray(template(sys.argv[2])).save(sys.argv[3])
     elif sys.argv[1] == 'still': Post(sys.argv[2]).still([float(x) for x in sys.argv[3].split(',')])
+    elif sys.argv[1] == 'sound': Post(sys.argv[2]).sound()
     else: Post(sys.argv[2]).render()

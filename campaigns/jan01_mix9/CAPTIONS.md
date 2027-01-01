@@ -1,4 +1,4 @@
-# 9 videos, 2027-01-01 (send order)
+# 9 videos, 2027-01-01, version 2 after the corrections (send order)
 Tags in the blocks are for Instagram. TikTok / YouTube: Modo = delete `@modorips`. Doll = TikTok the same, YouTube `@mymini`. XSHOT = TikTok `@xshot`, YouTube `@XSHOT`.
 
 # MODO RIPS
@@ -7,9 +7,9 @@ Tags in the blocks are for Instagram. TikTok / YouTube: Modo = delete `@modorips
 Guess the Modo Rips pull before it lands 👀
 ```
 ```
-Three packs open on Modo Rips, and you have about two seconds to guess each card. The cards roll slower and slower on the screen, and the one that stops on the line is the pull. Everybody in the theater is guessing too.
+Three packs open on Modo Rips, and you have about two seconds to guess each card. The whole theater watches the screen and yells at it. The cards roll slower and slower, and the one that stops on the line is the pull.
 
-The first one is easy, because you can see it coming. The second one is harder, and the last one makes this guy scream that it is exactly what he wanted. Stop the video before the card lands if you want to play fair. How many did you get right, 1, 2 or 3? Comment!
+The first one is easy, because you can see it coming. The second one is a graded 10, and the last one makes this guy scream that it is exactly what he wanted. Stop the video before the card lands if you want to play fair. How many did you get right, 1, 2 or 3? Comment!
 
 @modorips
 ```
@@ -21,7 +21,7 @@ Ranking the loudest Modo Rips pulls 🔥
 ```
 A whole theater rips cards on Modo Rips, and every pull gets a different scream. I measured how loud the first three seconds after each card are in this video. Then I ranked all five pulls from quiet to loud.
 
-Number five already makes people jump in front of the screen. Number one is a graded 10, and you can hear why it won. All five pulls come from the same room with the same crowd. Would you put another pull at number one? Comment!
+Number five already makes it rain popcorn. Number two is the guy who got his wish, and number one is a graded 10. All five pulls come from the same room with the same crowd. Would you put another pull at number one? Comment!
 
 @modorips
 ```
@@ -33,7 +33,7 @@ No popcorn survives a Modo Rips pull 😭
 ```
 This theater is ripping cards on Modo Rips, and the popcorn pays for it. The card lands in the gold frame, and the first popcorn flies in front of the screen. After that it does not stop.
 
-It flies through an interview about student loans, and the man in the orange costume shakes his cup at the camera. The last guy says he loves this game and pours the whole bucket over his own head. That is how a big pull looks when you open cards with a full theater. Would you share your popcorn with him? Comment!
+One guy sings that he wants to be the very best, and the man in the orange costume yells go six times in a row. The last guy says he loves this game, and then a whole bucket lands on his head. That is how a big pull looks when you open cards with a full theater. Would you share your popcorn with him? Comment!
 
 @modorips
 ```
@@ -63,51 +63,51 @@ Can you take the baby out and put the belly back on? You can, because the belly 
 #myminipregnantdoll #pregnantdoll #mymini #myminibaby @mymini_official
 ```
 
-## 06 - on screen: She did push-ups at 9 MONTHS 😭
+## 06 - on screen: His doll has ZERO responsibility 😭
 ```
-She did push-ups at 9 months pregnant 😭
+They made their dolls roast each other 😭
 ```
 ```
-The My Mini Pregnant Doll does two push-ups and a leg day, and then the baby comes. Her belly opens, and it is the fastest birth ever. The tiny baby gets a pink towel with bunny ears.
+Two dolls, two owners and one fight about who has the better one. He says that you can get his doll anywhere. She believes that, because her My Mini Pregnant Doll is really hard to find right now.
 
-A moment later she is skinny again and holds her baby. Then she goes right back to training. The belly, the baby and the towel all come with the doll. How many push-ups can you do? Comment!
+Kids actually get to deliver the baby with her doll. He says his doll has zero responsibility, but it also has only one shoe. So the pregnant doll gets the last word, and it is a good one. Who won this fight, his doll or her doll? Comment!
 
 #myminipregnantdoll #pregnantdoll #mymini #myminibaby @mymini_official
 ```
 
 # XSHOT
-## 07 - on screen: Grandma's XSHOT phone trick 😭
+## 07 - on screen: Grandma gotta chill 😭🙏
 ```
-Grandma's phone trick with her XSHOT blaster 😭
+Grandma tricked him with her XSHOT blaster 😭
 ```
 ```
-Grandma sits behind her XSHOT Insanity blasters and asks for one thing: her phone. He goes over to look for it, and that is when the darts start to fly. It was a trick.
+Grandma sits behind her XSHOT Insanity blasters and asks for one thing first: her phone over there. He walks over and can't find it. That is the moment the darts start to fly.
 
-Then she asks where his phone is, because she wants to show him how the blaster works. It is in his pocket, and he already knows how it works. Grandma says she proved it. Get your own XSHOT blaster at Walmart or Target! Would you fall for this trick? Comment!
-
-#XSHOT #blaster #blasterbattle #outdoortoy #bigblaster @zuru.xshot
-```
-
-## 08 - on screen: Grandma is TOO competitive with XSHOT 😭
-```
-Grandma is way too competitive with XSHOT 😭
-```
-```
-Grandma plays Blitz FPS on Roblox and says that she loves the Blitz Hammer. Then she picks up her real XSHOT blaster and goes after her grandson. He puts his hands up and says please.
-
-He tells her twice that she wins, and that she is too competitive. She says you have to be competitive if you want to win. Then she gives him one more for good measure. Grab yours at Walmart or Target for the next family battle! Who is the most competitive in your family? Comment!
+He covers his head and asks if she is kidding. Grandma has a very calm answer: she proved that it works. Get your own XSHOT blaster at Walmart or Target! Would you fall for this trick? Comment!
 
 #XSHOT #blaster #blasterbattle #outdoortoy #bigblaster @zuru.xshot
 ```
 
-## 09 - on screen: Fastest one KEEPS the XSHOT blaster 👀
+## 08 - on screen: Grandma wanted to 1v1 IRL 😭🙏
 ```
-The fastest one keeps the XSHOT blaster 👀
+Grandma wanted to 1v1 in real life with her XSHOT 😭
 ```
 ```
-Two friends race through the same obstacle course in the house. The fastest one gets to keep the XSHOT Pro Motorized Thrasher. The first run stops the clock at 9.48 seconds.
+Grandma plays Blitz FPS on Roblox and says that she loves the Blitz Hammer. Then she puts the controller away and picks up her real XSHOT blaster. He asks what she is doing, but it is too late.
 
-The second one runs the same way and ends at 9.94, so he is less than half a second too slow. The winner comes to get his prize, and then he hears one word: psych. Now he has to run again, this time from the darts. Grab your own XSHOT at Walmart or Target! Could you beat 9.48? Comment!
+He puts his hands up and says please. A moment later he gives up and tells her that she wins. Grab yours at Walmart or Target for the next family battle! Who would win this 1v1 in your family? Comment!
+
+#XSHOT #blaster #blasterbattle #outdoortoy #bigblaster @zuru.xshot
+```
+
+## 09 - on screen: Watch who you call your homie 😭🥀
+```
+He won the XSHOT race and then his homie said psych 😭
+```
+```
+Two friends race through the same obstacle course in the house. The fastest one gets to keep the XSHOT Pro Motorized Thrasher. The first run stops the clock at 9.48 seconds, so that is the time to beat.
+
+The second one runs the same way and ends at 9.94, less than half a second too slow. He says that Dylan wins, and then he says one more word: psych. Now the winner has to run again, this time from the darts. Grab your own XSHOT at Walmart or Target! Would you still call him your homie? Comment!
 
 #XSHOT #blaster #blasterbattle #modularblaster #outdoortoy @zuru.xshot
 ```

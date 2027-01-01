@@ -3,6 +3,15 @@
 New session or new machine: read `HANDOFF.md` and run `handoff/setup.py` first. Check `handoff/USED_CLIPS.md` before picking clips.
 This repo is PUBLIC: never commit private links, fonts, music or source footage.
 
+## User corrections 2027-01-01 (ALWAYS, stronger than anything below)
+- **Captions = exactly what is said, word for word. NEVER type words nobody says** (no "3 2 1", "which card", "watch the popcorn"). **And EVERY spoken word gets a caption**, also screams in Modo Rips ("spin it", "come on", "let's go"). Check with two speech models on short windows before the render, then once more on the finished video.
+- **NO PAUSES.** Every gap between two lines is cut out ("cut directly"), also inside one sentence, also suspense pauses. The viewer is entertained every second. Stop on the punchline, nothing after it. This beats the 0.25 s break and the 15 s minimum when the user says where to cut.
+- **PURPLE FLASH IS DEAD, never use it again.** Somebody gets hit / blasted / loses = **red flash + boom (`vine-boom`) + fah**. Win / first best time / good news = green flash + sound. A sound on a result never comes without its flash. No slap / smack sound on hits.
+- **Boom must be HEARD**: at voice level (level 0), never under -2.
+- Hook is never a plain screen recording or app screen: show the PEOPLE watching it.
+- A video without anybody speaking is not good enough: always pick footage with a voice.
+- Ranking videos: list 1 to 5 on the left (`"ranking"` in the style script), every number another colour, title with highlighted words, only the current rank at 100 %, the others at 30 %. It never covers what you should see.
+
 ## Rendering (ALWAYS, every video, every batch)
 Follow `RENDER_OPTIMIZATION_PROMPT.txt` on every render, no exceptions (user 2026-12-08:
 "always use the render optimization prompt from now on"). Also follow `RENDER_RULES.txt`.
@@ -167,7 +176,7 @@ Font: Drive whop ai v2 > SF Pro > `SF-Pro-Display-Medium.otf`, into scratchpad `
   replica `anims/capcut_popup_punch` (swoosh in 0.3 + fade out 0.6, sfx on frame 1). The WHOLE image must stay visible
   (fit auto: contain when cover would crop >15 %, e.g. 'an iq too high' keeps the raven; never stretch); camp.py event `dict(k='ipop', img=..., t=..., sfx=...)`.
 - Animations: ONLY the CapCut replicas (Swoosh IN + ding/awkward sfx at start, Camera Flash with its sfx on key cuts,
-  green/red Colour Flash, purple rgb(161, 20, 222) Colour Flash for a funny smack/hit (user 2026-12-23, `c='purple'`), Color Bounce captions in CapCut Montserrat). Never invent own animations.
+  green/red Colour Flash (purple is dead since 2027-01-01), Color Bounce captions in CapCut Montserrat). Never invent own animations.
 - Good FLOW (user 2026-12-23): do not just cut one moment. Combine moments of the stream into a story: hook = the strongest moment, then how it started, then the payoff,
   and a callback line at the end. Example: Clix gets faked out -> the waiter who served his wings is The Professor -> 1v1 -> "I thought you were a worker". See `campaigns/dec23_clix/`.
 - Riser under a big hit (dunk, shot): camp.py `dict(k='riser', end='flash', t=<flash>, t0=<start>)`, it ends exactly on the first frame of the colour flash (user 2026-12-24).

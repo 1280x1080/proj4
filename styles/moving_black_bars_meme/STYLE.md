@@ -47,7 +47,7 @@ Everything else is the same as Black Bars MEME Style. Measured frame by frame fr
 ## What moves (everything stays INSIDE the opening. After the first second title and bars never move)
 - **Swoosh IN** on the first 0.5 s of the video, with awkward (funny, fail) or ding (nice) heard 0.03 s after the start, a bit louder than the voice.
 - **Camera flash** + its sound on a cut where topic, scene or time changes, starts 0.15 s before the cut. Same talk goes on = plain cut, no sound.
-- **Colour flash** on the first syllable of the key word: green + ding / kaching = good, money; red + fah / shock = bad; purple + slap = funny hit. About one per 5 s.
+- **Colour flash** on the first syllable of the key word: green + ding / kaching = good, money; red + boom + fah = hit, lost, bad. Purple is not used any more (user 2027-01-01). About one per 5 s.
 - **Aggressive pop-up** picture, 1 or 2 per video on a reaction, only if the campaign allows foreign pictures.
 - Slow zoom or crop that follows the face (`crop_keys`), mouth above the caption.
 
@@ -59,7 +59,11 @@ Everything else is the same as Black Bars MEME Style. Measured frame by frame fr
 - `clips`: `in` / `out` = seconds in the source; `crop` [centre x, centre y, size] + `crop_end`, or `crop_keys` [[second, x, y, size], ...]; `voice_off` = an unwanted next word starts; `gamma` 1.1 to 1.3 for dark footage; `words` [start, end, word].
 - `broll` in a clip = other pictures while its voice runs on, same as in Black Bars MEME Style (skill `b-roll-mastery`).
 - Campaign words: `caption_keep` ["XSHOT", "don't"] = captions keep exactly this spelling; `banned` ["..."] = the script stops when a forbidden word is on screen; `must` ["XSHOT"] = it stops when a required word is missing.
-- `camera_flash`: numbers of the clips that start with one, e.g. [1, 3]. `events`: `clip`, `at` (source second) and `flash` (green, red, purple), `popup` (picture file), `sfx`, `level`, `length`.
+- `camera_flash`: numbers of the clips that start with one, e.g. [1, 3]. `events`: `clip`, `at` (source second) and `flash` (green, red), `popup` (picture file), `sfx`, `level`, `length`.
+- **Ranking list** (ranking videos, user 2027-01-01): `ranking` = {"titles": {"1": "graded ^10", ..., "5": "^popcorn rain"}, "clips": [5, 4, 3, 3, 2, 1]} (rank of every clip). Small list top left, every number its own colour, current rank 100 %, the others 30 %, a title shows up when its rank is reached. Titles 1 to 3 words. Frame the action in the middle or right, so the list covers nothing (faces under y 360 of the square).
+- **Riser**: `"riser": 1.9` in an event with a flash = the riser ends on the first frame of that flash. **Tag**: `"tag": "^XSHOT"` = small line under the square, for a name the campaign wants on screen when the title does not have it.
+- **Booms are heard** (user 2027-01-01): `vine-boom` at level 0, in a screaming room +5. Put it right AFTER the word, never on it. Last clip ends with a boom: `voice_off` after the last word and 0.4 to 0.7 s of picture for the boom.
+- Sound: every clip is brought to the same loudness by itself (own value: `gain` in dB in the clip), whole mix -14 LUFS. Only sound changed: `python3 <script>.py sound spec.json` (4 s, picture stays).
 - Only the template for CapCut: `python3 moving_black_bars_meme.py template "This ^movie is %peak 😭" out.png`
 
 ## Files

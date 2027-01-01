@@ -60,7 +60,7 @@ Skip filler words, calm explanation, and the middle of sentences.
    - **red:** impact, conflict, "no", danger, anger, a confrontational claim
    - **green:** yes, hype, a name reveal, a win, agreement
    - **yellow:** shock, confusion, loud chaos
-   - **purple / pink:** weird, sus, flirty
+   - **purple / pink: NEVER** (user 2027-01-01). Hit, blasted, lost = red + boom + fah
    - **blue / cyan:** cool, cold, calm surprise
    - **white:** scene, time or place jumps, and the biggest reveals. About 58% of reference
      flashes were white, so it's the default for transitions.
