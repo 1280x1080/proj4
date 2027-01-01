@@ -45,6 +45,7 @@ Style specs stay in `styles/`, b-roll details in `b-roll-mastery`. If something 
 | T1 | **Title voice** | see "Titles" |
 | T2 | **Title look** | one line, two only for context that hooks. 1 to 3 bright words. iOS emoji close to the last word |
 | P1 | **1 or 2 aggressive pop-ups** | reaction pictures, only if the campaign allows foreign pictures |
+| D1 | **One change = the whole batch again** | the user changes something in one video: send ALL videos of that batch again, in order, with all titles and descriptions, so the newest set is in one place |
 | L1 | **Crisp and colourful** | saturation +40 %, sharpen 130 % |
 
 Dead: purple flash, smack / slap sound on hits, red captions, Night View on 1:1, 0.25 s of air before a cut inside the same talk.
@@ -88,5 +89,5 @@ Right after the videos (also after a fixed version): `handoff/review_form/README
 1. Read all of them (form: database + comment thread, README), also the ones marked "Post it": good is information too.
 2. **Log every single one first**, in their words: `python3 scripts/comments.py add DATE BATCH VIDEO WHERE "words" "what they do" RULE`. A new kind of comment = new row in the table above.
 3. Seen once = do it in this video and try it in the next batch. Seen twice, or said with "always / every / stop" = a rule for everything, also into CLAUDE.md and if possible into the script.
-4. Fix the videos. Say per number what changed. Unclear comment: take the most likely meaning, say which one.
+4. Fix the videos, then **send the whole batch again, not only the changed ones** (D1). Say per number what changed. Unclear comment: take the most likely meaning, say which one.
 5. `comments.py count`, then tell them in one or two lines what was learned.

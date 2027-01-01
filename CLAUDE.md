@@ -151,6 +151,8 @@ NO zip. Send the videos in chat, in order:
 3. Paste titles + descriptions in the SAME numbered order, each as copyable code blocks, and write a numbered
    `CAPTIONS.md` inside `deliver/<batch>/` too.
 
+4. **Something changes in one video of a batch = send the WHOLE batch again** (user 2027-01-01: "resend all"), 01 to the last, all titles and descriptions too, never only the changed ones. Update the comment form as well.
+
 ## Streamer Half (style name, user 2026-12-23)
 "Streamer Half" = two POVs split top / bottom with the title on the cut line. Follow `STREAMER_HALF.md` (complete: rules, numbers, script): title font **Bebas Neue**,
 line 1 white, line 2 yellow, red / lime / cyan highlights. Render with the script inside that file, not camp.py. Sync the 2nd person by the LOWEST offset (their own voice), else their lips are early.
