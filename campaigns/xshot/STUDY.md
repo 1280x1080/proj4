@@ -25,18 +25,27 @@ TikTok, Instagram, YouTube Shorts only. Toy / unboxing page (may start at 0 foll
 - Roblox (Blitz FPS): granny in real life, then the rematch in the game. Their event runs until 4 January, Christmas is over: no Christmas titles any more.
 - Example 10 (53,984 views on 2027-01-01) is nearly our style: black bar on top, coloured title "Grandma went from 0 to XSHOT BLASTER in 2 seconds", granny at the door. Example 3 (6,183 views) is an advert with text cards: weak. Examples 4, 5, 9 (17,000 to 88,000 views): only title and views seen, the videos are behind a bot check.
 
-## Footage (campaign Drive, 67 files, seen as thumbnails)
-| File | What | Use |
+## Footage (campaign Drive, 67 files, all watched and heard 2027-01-01 from a copy in the user's own Drive)
+Is OLD allowed? It is inside the asset pack and nothing forbids it, but the brief does not say it in words.
+| File | What happens | State |
 |---|---|---|
-| holden video 1 | granny in the armchair, giant Dart Storm with dart ring in front of her | A, video 1 |
-| Holdie vid 2 | granny takes the Dart Storm at the dining table, grandson comes in | A, video 2 |
-| My Movie | granny with the twin Dart Storm | A or b-roll |
-| Holden 1 | granny and grandson side by side, both with a blaster | A, duel |
-| Holdie vid 1, holden video 2, e7d8oob8, 9h7pw110, 6ij4o0bv | hands build and load the Dart Storm, close | b-roll |
-| XSHOT_ROBOX_GRANNYHOLDEN 1 to 55 | granny plays Blitz FPS with a controller | b-roll, rematch |
-| Aydon 10sec / Hide / Trust / Reload / Guess, Franko Dizzy / Smaller, obstacle course | two friends, challenges | A, challenge videos |
-| copy_980989B3 | the range in front of a garage. File is broken after 2.5 s | 2.5 s of b-roll |
-Download: all files "Quota exceeded" on 2027-01-01. Over 10 MB does not come through the connector. A copy in the user's own Drive folder works (like the doll footage).
+| Holdie vid 1 | "Did you just touch my XSHOT?", fingerprints, "one time please", she blasts him | **used, 01** |
+| My Movie | real **Dart Storm**: "it's really mine", "faster", "dance, grandma!" | **used, 02** |
+| XSHOT_ROBOX_GRANNYHOLDEN1 (= 55) | plays Blitz FPS, feels him behind her, "that was a warning", "pick them up" | **used, 03** |
+| Aydon 10sec | clock challenge, 9.36 then 11.33, Pro Longshot 2.0 | **used, 04** |
+| holden video 1 | "get my phone": a trick, the phone is in his pocket | next, very good |
+| Holdie vid 2 | "You like to blast a lot of darts at me" "I really do", he gets her back | next. Look at the aim first |
+| GRANNYHOLDEN 53, 51, 0, 4 | Blitz Hammer, "you're too competitive", "I think mine's bigger", Dart Storm in her hands (4, 24 to 31 s) | next |
+| My Movie 1 | target practice, "you made the granny team" | next |
+| raw obstacle course | whoever wins keeps the blaster, "psych!" | next |
+| Aydon Reload, Hide, Best Blaster, Franko Dizzy, Smaller | clean challenges without people as target (Hide: check) | ok |
+| **Trust, Guess, Guess The Xshot, Triva, copy_93F3BDE7** | cup on a head, "hit me in the head", blaster in the face | **never: head rule** |
+| RPS, RPS-02 | they say "shoot" in every round | **never: banned word** |
+| copy_1C65E8C5 | Dart Storm close: darts fall, drum, two barrels | best b-roll |
+| e7d8oob8, 6ij4o0bv, 9h7pw110, k2r8smwp, blxzb0sk | Mega Barrel setup is built | b-roll |
+| copy_44E587F4, mpr3xor3, mq7dhz2e, mpco7w9c | AW26 blasters close, boxes | b-roll |
+Which blaster is which: **Dart Storm** = blue, clear red drum, short thick barrels, often two on one tripod. Blue and orange with a dart belt ring = Mega Barrel / Insanity combo, not the Dart Storm. Teal, white, pink = AW26 Pro series.
+The word "XSHOT" comes out of the transcript as exhaust, egg shot, ex-shot: always fix it. "Am I good" in Aydon 10sec is heard as "my gun" by programs: leave it out.
 
 ## B-roll plan (skill b-roll-mastery)
 - A = granny or the challenge, her voice never stops. First 0.5 s her face AND the Dart Storm.
