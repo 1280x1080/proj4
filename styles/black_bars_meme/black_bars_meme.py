@@ -2,6 +2,7 @@
 """Black Bars MEME Style: black 9:16 canvas, short title with coloured words, 1:1 video in the middle. Everything it needs is in this folder (STYLE.md first).
 
   python3 black_bars_meme.py render spec.json      the video          python3 black_bars_meme.py still spec.json 0.5,2      single frames to check first
+  python3 black_bars_meme.py cuts spec.json        only the cut check: is every last word complete? (render and sound run it too and refuse a bad cut)
   python3 black_bars_meme.py sound spec.json       only the sound new, picture stays (after changing music, sfx, levels, not times)
   python3 black_bars_meme.py template "This ^movie is %peak 😭" out.png      only the black template with a see-through hole for the video (to drop into CapCut)
 spec.json: see example_spec.json. Title marks in front of a word: ^lime %cyan *red ~yellow. Captions: Color Bounce Shadow, do not ask the user."""
@@ -85,14 +86,28 @@ def line(d, x, y, t, size, base=(255, 255, 255), a=255):
         x += sp
     return x - sp
 def ranking(p, now):
-    """RGBA 1080 x 1080 over the video: list 1 to 5 on the left. now = current rank (100 %), the others 30 %. A title appears when its rank is reached, so number 1 stays a surprise"""
-    R = L['ranking']; im = Image.new('RGBA', (V['size'],) * 2, (0, 0, 0, 0))
-    for n in sorted(map(int, p['titles'])):
-        t = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(t); y = R['y'] + R['row'] * (n - 1); x = line(d, R['x'], y, f'{n}.', R['number_size'], tuple(R['colors'][n - 1]))
-        if n >= now: line(d, x + 12, y, p['titles'][str(n)], R['size'])
+    """RGBA 1080 x 1080 over the video: list on the left, centred in height (user 2027-01-01). now = current rank (100 %), the others 30 %. A title appears when its rank is reached, so number 1 stays a surprise"""
+    R = L['ranking']; N = sorted(map(int, p['titles'])); im = Image.new('RGBA', (V['size'],) * 2, (0, 0, 0, 0)); y0 = V['size'] / 2 - R['row'] * (len(N) - 1) / 2 + R['number_size'] * .36
+    for j, n in enumerate(N):
+        t = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(t); y = round(y0 + R['row'] * j); x = line(d, R['x'], y, f'{n}.', R['number_size'], tuple(R['colors'][j % len(R['colors'])])) + 14
+        if n >= now:
+            e = line(d, x, y, p['titles'][str(n)], R['size'])
+            if abs(y - R['number_size'] * .36 - V['size'] / 2) < 60 and e > R['middle_end']: sys.exit(f'ranking title "{p["titles"][str(n)]}" runs into the captions ({e:.0f} px, the middle row may end at {R["middle_end"]}): use a shorter one')
         if n != now: t.putalpha(t.getchannel('A').point(lambda v: int(v * R['dim'])))
         im = Image.alpha_composite(im, t)
     return np.asarray(im).astype(np.float32)
+# ---- cut check: the last word of every clip must be over before the cut (user 2027-01-01: "the pronunciation needs to be clear. I've said this many times")
+def energy(file, a, b):
+    """loudness every 10 ms of the voice band, from second a to b"""
+    a = max(0, a); x = np.frombuffer(subprocess.run(['ffmpeg', '-v', 'quiet', '-ss', f'{a:.3f}', '-i', file, '-t', f'{b - a:.3f}', '-vn', '-af', 'aresample=async=1:first_pts=0,highpass=130,lowpass=7000', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32); n = len(x) // 160
+    return a, (10 * np.log10(np.convolve((x[:n * 160].reshape(n, 160) ** 2).mean(1), np.ones(3) / 3, 'same') + 1e-10) if n > 3 else np.full(1, -100.))
+def quiet_from(file, w, quiet=.08):
+    """second where the word that starts at w is really over: 20 dB under its loudest part (or as quiet as the room) for 0.08 s"""
+    a, e = energy(file, w - 2, w + 3); i = int((w - a) * 100); pk = e[i:i + 60].max(); thr = max(np.percentile(e, 5) + 6, pk - 20); q = int(quiet * 100); k = i + int(np.argmax(e[i:i + 40]))
+    while k + q < len(e):
+        if e[k:k + q].max() < thr: return a + k / 100, pk
+        k += 1
+    return None, pk
 def riser(sec):
     """the user's riser, cut at its peak and stretched to sec seconds: the sound stops exactly at its end"""
     import tempfile; src = need('riser sfx.mp3'); x = np.abs(np.frombuffer(subprocess.run(['ffmpeg', '-v', 'error', '-i', src, '-ac', '1', '-ar', '48000', '-f', 'f32le', '-'], capture_output=True).stdout, np.float32)); end = (np.where(x > .05)[0][-1] + 1) / 48000
@@ -128,6 +143,27 @@ class Post:
         for a in ('swoosh_in', 'color_flash', 'camera_flash', 'popup_punch'): sys.path.insert(0, os.path.dirname(need(a + '.py')))
         import swoosh_in, color_flash, camera_flash, popup_punch; s.a = (swoosh_in, color_flash, camera_flash, popup_punch); s.cf = [s.E[i] / FPS for i in p.get('camera_flash', [])]; s.pop = {}
     def at(s, i, t): return (s.E[i] / FPS) + (t - s.C[i]['in']) / s.sp
+    def cuts(s):
+        """list of cuts that slice a word. A clip that goes on in the next clip without a hole (same file, next "in" = this "out") can not slice anything. Exception with a reason: "cut_ok": "why" in the clip. "listen" = clean voice file of the source, only for measuring"""
+        P = []
+        for i, q in enumerate(s.C):
+            end = min(q.get('voice_off', 1e9), q['out']); ws = [x for x in q.get('words', []) if x[0] < end - .02]; f = q.get('listen') or s.src(q)
+            if not ws or q.get('cut_ok'): continue
+            go = lambda a, b: a['file'] == b['file'] and abs(a['out'] - b['in']) < .034 and not a.get('voice_off')
+            if not (i + 1 < len(s.C) and go(q, s.C[i + 1])):
+                v, pk = quiet_from(f, ws[-1][0]); a, e = energy(f, end - .05, end + .25); here = e[:8].max()
+                if e[2:9].min() < pk - 13: continue                               # the cut sits in the gap between two words
+                if v is None or v > end - .03:
+                    if here > pk - 13: P.append(f'clip {i}: "{ws[-1][2]}" still sounds at the cut ({here - pk:.0f} dB against the word). ' + (f'It is over at {v:.2f}: out {v + .08:.2f}' if v else 'No quiet moment after it: cut before the next word and write "cut_ok"'))
+                    elif v is not None and v - end < .25 and here > pk - 17: P.append(f'clip {i}: the end of "{ws[-1][2]}" is clipped: out {v + .08:.2f}')
+            if not (i and go(s.C[i - 1], q)):
+                a, e = energy(f, ws[0][0] - .3, ws[0][0] + .5); pk = e.max(); k = int((q['in'] - a) * 100)
+                if 0 <= k < len(e) - 3 and e[max(0, k - 3):k + 4].min() > pk - 11 and ws[0][0] - q['in'] < .25: P.append(f'clip {i}: starts inside "{ws[0][2]}" ({e[k] - pk:.0f} dB): start earlier')
+        return P
+    def check(s):
+        P = s.cuts()
+        if P: sys.exit('STOP, a word is cut off:\n  ' + '\n  '.join(P))
+        print('cuts ok: every first and last word is complete')
     def pics(s, q, m, k0=0, n=None):
         """square pictures number k0.. of a piece that is m frames long. q = clip or b-roll shot: file, in, crop / crop_end / crop_keys, gamma, speed"""
         sp = q.get('speed', s.sp); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', s.src(q)], text=True).strip().split(',')[:2]); sc = min(1, 1440 / h) if w > h else 1; w2, h2 = round(w * sc / 2) * 2, round(h * sc / 2) * 2
@@ -189,9 +225,9 @@ class Post:
         I = float(re.findall(r'I:\s+(-?[\d.]+) LUFS', subprocess.run(['ffmpeg', '-hide_banner', '-i', out, '-af', 'ebur128', '-f', 'null', '-'], capture_output=True, text=True).stderr)[-1]); ff('-i', out, '-af', f'volume={-14 - I:.2f}dB,alimiter=limit=0.82:level=0:release=60', '-ar', SR, out + '.m.wav'); os.replace(out + '.m.wav', out)      # whole mix to -14 LUFS, peaks under -1 dB
     def sound(s):
         """only the sound of a finished video is made again, the picture stays (fast)"""
-        out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); ff('-i', out, '-i', out + '.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out + '.n.mp4'); os.replace(out + '.n.mp4', out); os.remove(out + '.wav'); print('sound done', out)
+        s.check(); out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); ff('-i', out, '-i', out + '.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out + '.n.mp4'); os.replace(out + '.n.mp4', out); os.remove(out + '.wav'); print('sound done', out)
     def render(s):
-        out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); q = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', out + '.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
+        s.check(); out = os.path.join(s.dir, s.p['out']); s.audio(out + '.wav'); q = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', out + '.wav', '-vf', 'scale=out_color_matrix=bt709:out_range=tv,format=yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'fast', '-crf', '17', '-maxrate', '14M', '-bufsize', '28M', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
         for i in range(len(s.C)):
             for k, sq in s.frames(i): q.stdin.write(s.compose(sq, (s.E[i] + k) / FPS).tobytes())
         q.stdin.close(); q.wait(); os.remove(out + '.wav'); print('done', out, f'{s.n / FPS:.1f} s')
@@ -204,4 +240,5 @@ if __name__ == '__main__':
     if sys.argv[1] == 'template': Image.fromarray(template(sys.argv[2])).save(sys.argv[3])
     elif sys.argv[1] == 'still': Post(sys.argv[2]).still([float(x) for x in sys.argv[3].split(',')])
     elif sys.argv[1] == 'sound': Post(sys.argv[2]).sound()
+    elif sys.argv[1] == 'cuts': Post(sys.argv[2]).check()
     else: Post(sys.argv[2]).render()

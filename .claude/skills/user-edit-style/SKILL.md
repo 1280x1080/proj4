@@ -21,7 +21,7 @@ Style specs stay in `styles/`, b-roll details in `b-roll-mastery`. If something 
 |---|---|---|
 | K1 | **Cut directly, no pauses** | also inside one sentence, also suspense pauses. "can you go get my / thing first / my phone over there" = 3 clips, no air |
 | K2 | **Each line once, end on the punchline** | a repeated line stays one time. After the last word at most the tail of the boom |
-| K3 | **Words complete, context clear** | the last word is fully spoken, a stranger knows what is going on |
+| K3 | **Words complete, context clear** | the last word is heard until its very end, THEN the cut. Said many times, our worst mistake: the script measures every cut and refuses (`cuts` in the style script). "No pauses" never means "cut the word". A stranger knows what is going on |
 | K4 | **Camera flash only on a change** | new place, new topic, hook into the main video. Same talk = plain cut |
 | H1 | **Hook = people reacting** | never the plain screen. The crowd WATCHING the screen is fine |
 | H2 | **Riser under the hook, camera flash at its end** | when the hook is a preview and then the story starts |
@@ -30,21 +30,24 @@ Style specs stay in `styles/`, b-roll details in `b-roll-mastery`. If something 
 | M3 | **Flow: strongest moment, who and why, it goes wrong, worse** | one sentence why it is funny, mostly an irony: the waiter destroys him, he rigged it and still lost |
 | M4 | **New story from known moments** | combine scenes of the same day in a new order |
 | M5 | **15 to 25 s of the best parts** | campaign rules first. Shorter only when K1 and K2 make it shorter |
-| R1 | **Ranking = list on the left** | number + 1 to 3 words with a highlight, own colour per number, others 30 %, covers nothing |
+| R1 | **Ranking = list on the left, middle of the height, BIG** | number + 1 to 3 words with a highlight, own colour per number, others 30 %. The people stand on the right side of the picture, so the list covers nothing |
 | C1 | **Captions = exactly what is said, all of it** | never typed words, screamed words too. Check with two speech models |
 | C2 | **Caption look** | lowercase, no punctuation, one word, centre of the square, same height, never red |
 | F1 | **Red flash + boom + fah on a hit** | dunk, blast, threat, betrayal, diss. On the frame it lands, a diss on its last word. Boom alone for a small one ("cut the sack", she points) |
 | F2 | **Green flash + happy sound on good news** | money, a point = kaching. Entrance of the big character, a yes, first best time = ding / correct. Love, flirt = rizz |
+| F6 | **Shock sound on something crazy** | "about to give birth", "deliver her own baby": `shock sfx` + flash on the wild word |
 | F4 | **Riser into the big moment** | ends exactly on the first frame of the flash, red or green |
 | F5 | **Cut and zoom on the face when he loses** | same frame as the red flash, the viewer must laugh at him |
 | S1 | **Every sound must be heard** | boom at voice level, camera flash and opening sound louder. Flash without sound or sound without flash does not exist |
 | S2 | **Meme song on everything** | see "Songs" |
 | S3 | **Opening sound fits the mood** | ding = happy, hype. Awkward = fail, weird |
-| B1 | **B-roll shows exactly the thing of the sentence** | "she's going to love it" = girl with the doll. "give it to her" = mom and daughter with the doll |
+| B1 | **B-roll shows exactly the thing of the sentence** | "she's going to love it" = girl with the doll. "our children were born" = a child. "she always blasts me" = grandma blasting him. Said twice = two DIFFERENT clips. Explaining something: 1.5 s or longer |
+| S4 | **Only one song at a time** | the source has its own music: take it out first (`handoff/tools/sepv.py`), then our song |
 | B2 | **Move good b-roll, do not delete it** | wrong word = find the line where it fits |
 | T1 | **Title voice** | see "Titles" |
 | T2 | **Title look** | one line, two only for context that hooks. 1 to 3 bright words. iOS emoji close to the last word |
 | P1 | **1 or 2 aggressive pop-ups** | reaction pictures, only if the campaign allows foreign pictures |
+| D2 | **A set = 3 videos per campaign** | Modo, XSHOT, doll = 3 + 3 + 3. Footage nearly used up is no reason for fewer: new format, and tell them |
 | D1 | **One change = the whole batch again** | the user changes something in one video: send ALL videos of that batch again, in order, with all titles and descriptions, so the newest set is in one place |
 | L1 | **Crisp and colourful** | saturation +40 %, sharpen 130 % |
 
@@ -67,6 +70,10 @@ Suspense music was tried once and taken out again. Campaign bans phonk / brainro
 | Grandma is TOO competitive with XSHOT 😭 | Grandma wanted to 1v1 IRL 😭🙏 |
 | Fastest one KEEPS the XSHOT blaster 👀 | Watch who you call your homie 😭🥀 |
 | (own title) | Clix rigged the game and still got COOKED 😭🙏 |
+| Rules don't apply to grandma 😭🙏 | Did Grandma deserve that? 😭🙏 |
+| Maybe later means NOW to grandma 😭🙏 | Grandma needs to chill 😭🙏 |
+| Bro thought he had a chance 😭🙏 | Bro underestimated grandma so she pulled this 😭🙏 |
+| Girls day was just an EXCUSE 😭🙏 | No way they have these at stores 😭🥀 |
 Pattern: 4 to 9 words. A person + slang (gotta, IRL, 1v1, homie, cooked) or the lesson of the story. It judges, it does not describe. No product name (put a name the campaign wants into `tag`). Ends with TWO emojis: 😭🙏 funny fail, 😭🥀 betrayal.
 Before the render write 3 titles like this and take the one a friend would comment.
 

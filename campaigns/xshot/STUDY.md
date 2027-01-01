@@ -64,3 +64,6 @@ The word "XSHOT" comes out of the transcript as exhaust, egg shot, ex-shot: alwa
 ## Set jan01_set13 (2027-01-01), 5 grandma stories
 Used now: `Holdie vid 2` (32 to 58.6), `holden video 2` (8 to 43.5), `My Movie-2` (0 to 31.3), `GRANNYHOLDEN_` (all), `My Movie 1` (5 to 38.2). "Target practice" is heard as "hard to practice" by programs, "XSHOT Insanity Rage Fire" as "sanity rage fire". `My Movie-2` 8.6 to 9.3 is not understandable: cut out.
 Left with a voice: Holden 1 (product talk), GRANNYHOLDEN 51 / 52 / 2 / 3 / 4, Reload (two people race), Hide (blindfold), Best Blaster, Dizzy, Smaller, sneak attacks (0 to 4 s).
+
+## Set jan01_set14 (2027-01-01) = 3 of set 13 after the user's comments
+x1 starts on "hey there's some darts over there" (the lines before were boring), grandma blasting him as b-roll on "she's always blasting me" (g4 26.9) and another one on "you always do it to me" (g3 16.1). x3: green flash + sound exactly on "XSHOT Insanity Manic" (1.69), "okay" complete (10.86). User titles: Did Grandma deserve that? / Grandma needs to chill / Bro underestimated grandma so she pulled this.
