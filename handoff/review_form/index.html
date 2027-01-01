@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Video comments</title>
+<meta name="claude:search" content="A review form for a batch of short vertical videos. Each video plays next to a comment box. You pause where something is off, tap a quick note such as red flash, cut directly or change song, and the time is added for you. Mark every video as post it, fix it or new video, then send all comments to Claude at once. Yellow header, black video panels, Montserrat.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111);--ink:light-dark(#0b0b0b,#f5f5f5);--soft:light-dark(#555,#b5b5b5);--line:light-dark(#d4d4d4,#3a3a3a);--field:light-dark(#f4f4f4,#1d1d1d);--yes:#51ff00;--fix:#ffe600;--no:#e0101b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:110px}
+header{background:var(--fix);color:#0b0b0b;padding:26px 16px 22px}
+header>*,main>section{max-width:1040px;margin-inline:auto}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;font-weight:800;margin:0 auto 8px}
+header p{margin:0 auto;max-width:1040px}header p span{display:block;max-width:62ch}
+main>section{display:grid;grid-template-columns:300px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.film{background:#000;display:grid;place-items:center}
+video{width:100%;aspect-ratio:9/16;display:block;background:#000}
+.side{padding:22px 20px 26px;display:flex;flex-direction:column;gap:14px}
+h2{font-size:22px;line-height:1.2;font-weight:800;margin:0}
+.side p{margin:0;color:var(--soft);font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+button{font:700 15px/1.2 Montserrat,system-ui,sans-serif;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--ink)}
+:focus-visible{outline:3px solid #0a84ff;outline-offset:2px}
+.v button{flex:1 1 110px}
+.v [aria-pressed=true][data-v=post]{background:var(--yes);border-color:var(--yes);color:#0b0b0b}
+.v [aria-pressed=true][data-v=fix]{background:var(--fix);border-color:var(--fix);color:#0b0b0b}
+.v [aria-pressed=true][data-v=new]{background:var(--no);border-color:var(--no);color:#fff}
+.q button{font-weight:500;font-size:14px;padding:8px 12px;background:var(--field);border-color:transparent}
+.q .at{font-weight:800;background:var(--ink);color:var(--bg)}
+textarea{width:100%;min-height:150px;resize:vertical;font:500 16px/1.5 Montserrat,system-ui,sans-serif;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:12px}
+.st{font-size:13px;color:var(--soft);min-height:20px}
+.all{display:block!important;padding:24px 20px}.all h2{margin-bottom:10px}
+footer{position:fixed;inset:auto 0 0;background:#0b0b0b;color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));z-index:2}
+footer div{max-width:1040px;margin:auto;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#msg{flex:1 1 220px;font-size:14px}
+footer button{background:#0b0b0b;color:#fff;border-color:#666}footer #send{background:var(--yes);border-color:var(--yes);color:#0b0b0b}
+footer button:disabled{opacity:.5;cursor:default}
+@media(max-width:700px){body{padding-bottom:150px}main>section{grid-template-columns:minmax(0,1fr)}.film{padding:0 18%}.side{padding:18px 16px 26px}.q{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.q button{flex:none}#msg{flex-basis:100%}footer button{flex:1}}
+</style></head><body>
+<header><h1>Video comments</h1><p><b id="name">Loading the videos</b><span>Pause where something is off, then tap a note or type. The time is added for you. Everything saves by itself.</span></p></header>
+<main id="list"></main>
+<footer><div><span id="msg" role="status" aria-live="polite"></span><button id="copy" type="button">Copy all</button><button id="send" type="button">Send to Claude</button></div></footer>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+// quick notes in the user's own words. [text, adds the time, leaves room to type]
+const QUICK=[['red flash + boom + fah',1],['green flash + ding',1],['green flash + kaching',1],['boom',1],['riser into this',1],['camera flash',1],['cut directly to ',1,1],['cut this out',1],['zoom on the face',1],['b-roll of ',1,1],['caption missing: ',1,1],['caption wrong: ',1,1],['song: ',0,1],['title: ',0,1]];
+const VERD=[['post','Post it'],['fix','Fix it'],['new','New video']];
+let B={id:'',videos:[]},S={},db=null,talk=null,loaded=false;const ui={},timer={},chain={};
+const clock=t=>`${Math.floor(t/60)}:${(t%60).toFixed(1).padStart(4,'0')}`, say=t=>{$('#msg').textContent=t};
+const key=()=>'video-comments-'+B.id, get=n=>S[n]||(S[n]={verdict:'',text:''});
+function local(){try{localStorage.setItem(key(),JSON.stringify(S))}catch{}}
+function paint(n){const u=ui[n],s=get(n);if(!u)return;if(document.activeElement!==u.ta&&u.ta.value!==s.text)u.ta.value=s.text;u.v?.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===s.verdict)))}
+function count(){const d=B.videos.filter(v=>get(v.n).verdict||get(v.n).text.trim()).length;say(`${d} of ${B.videos.length} videos have your answer`)}
+function save(n){local();count();clearTimeout(timer[n]);ui[n].st.textContent='Saving';timer[n]=setTimeout(()=>push(n),600)}
+function push(n){clearTimeout(timer[n]);timer[n]=0;if(!db||!loaded){ui[n].st.textContent='Saved on this device';return Promise.resolve()}
+  const s=get(n),v=B.videos.find(x=>x.n===n);
+  return chain[n]=(chain[n]||Promise.resolve()).then(()=>db.doc(`comments/${B.id}-${n}`).set({batch:B.id,n,title:v?v.title:'For all videos',verdict:s.verdict,text:s.text,saved:new Date().toISOString()})).then(()=>{ui[n].st.textContent='Saved'},()=>{ui[n].st.textContent='Saved on this device only'})}
+function add(n,line,type){const u=ui[n],s=get(n);s.text=(s.text.trim()?s.text.replace(/\s+$/,'')+'\n':'')+line;if(n!=='all'&&!s.verdict)s.verdict='fix';u.ta.value=s.text;paint(n);save(n);if(type){u.ta.focus();u.ta.setSelectionRange(s.text.length,s.text.length)}u.ta.scrollTop=u.ta.scrollHeight}
+function box(n,label){const ta=el('textarea',{id:'t-'+n,placeholder:n==='all'?'Things that count for every video':'0:07.5 red flash when he falls'}),st=el('span',{className:'st'});ta.setAttribute('aria-label',label);ta.addEventListener('input',()=>{get(n).text=ta.value;save(n)});ta.addEventListener('blur',()=>{if(timer[n])push(n)});return{ta,st}}
+function card(v){
+  const vid=el('video',{controls:true,playsInline:true,preload:'none',poster:v.poster}),{ta,st}=box(v.n,'Comments for video '+v.n);vid.setAttribute('aria-label','Video '+v.n+', '+v.title);
+  const at=el('button',{type:'button',className:'at',textContent:'Comment at 0:00.0'});at.onclick=()=>{vid.pause();add(v.n,clock(vid.currentTime)+' ',1)};
+  for(const e of['timeupdate','seeked'])vid.addEventListener(e,()=>{at.textContent='Comment at '+clock(vid.currentTime)});
+  const q=el('div',{className:'row q'},at,...QUICK.map(([t,w,more])=>{const b=el('button',{type:'button',textContent:t.trim().replace(/:$/,'')});b.onclick=()=>{vid.pause();add(v.n,(w?clock(vid.currentTime)+' ':'')+t,more)};return b}));
+  const vb=VERD.map(([k,t])=>{const b=el('button',{type:'button',textContent:t});b.dataset.v=k;b.onclick=()=>{const s=get(v.n);s.verdict=s.verdict===k?'':k;paint(v.n);save(v.n)};return b});
+  ui[v.n]={ta,st,v:vb};
+  const side=el('div',{className:'side'},el('h2',{textContent:`${v.n}. ${v.title}`}));if(v.note)side.append(el('p',{textContent:v.note}));
+  side.append(el('div',{className:'row v'},...vb),q,ta,st);
+  new IntersectionObserver((x,o)=>{if(!x.some(i=>i.isIntersecting))return;o.disconnect();fetch(v.file).then(r=>r.ok?r.blob():Promise.reject()).then(b=>{vid.src=URL.createObjectURL(b.type?b:new Blob([b],{type:'video/mp4'}))},()=>{vid.src=v.file})},{rootMargin:'700px'}).observe(vid);
+  return el('section',{id:'v'+v.n},el('div',{className:'film'},vid),side)}
+function text(){const w={post:'POST IT',fix:'FIX IT',new:'NEW VIDEO','':'no mark'};const a=get('all').text.trim();
+  return[`Comments for ${B.name} (${B.id})`,...B.videos.filter(v=>get(v.n).verdict||get(v.n).text.trim()).map(v=>`${v.n} [${w[get(v.n).verdict]}] ${v.title}\n${get(v.n).text.trim()}`.trim()),...(a?['ALL VIDEOS\n'+a]:[])].join('\n\n')}
+const cut=(t,max)=>{const e=new TextEncoder(),tail='\n\n(Cut here. Everything is in the database, collection comments.)';if(e.encode(t).length<=max)return t;while(e.encode(t+tail).length>max)t=t.slice(0,-60);return t+tail};
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch{return false}}
+$('#copy').onclick=async()=>say(await copy(text())?'Copied. Paste it in the chat.':'Copy is blocked here. Your comments are saved, write done in the chat.');
+$('#send').onclick=async()=>{const t=text();if(!/\[|ALL VIDEOS/.test(t)){say('Nothing to send yet. Mark a video or type a comment.');return}
+  const b=$('#send');b.disabled=true;say('Sending');const saves=Object.keys(ui).filter(n=>timer[n]).map(push);let ok=false;
+  try{if(talk&&await talk.canSendToClaude()==='available'){await talk.sendToClaude({anchor:await talk.anchorFor(b),text:cut(t,3900)});ok=true}}catch{}
+  await Promise.allSettled(saves);if(ok)say('Sent. Claude reads it in the chat.');else say(await copy(t)?'Saved and copied. Paste it in the chat, or write done.':'Saved. Write done in the chat.');b.disabled=false};
+async function start(hot){
+  try{B=await(await fetch('batch.json')).json()}catch{$('#name').textContent='The videos did not load. Reload the page.';return}
+  $('#name').textContent=B.name;try{S=JSON.parse(localStorage.getItem(key()))||{}}catch{}
+  if(hot&&hot.id===B.id)S=hot.S;
+  const g=box('all','Comments for all videos');ui.all={ta:g.ta,st:g.st};
+  $('#list').append(...B.videos.map(card),el('section',{className:'all'},el('h2',{textContent:'For all videos'}),g.ta,g.st));
+  for(const n in ui)paint(n);count();
+  const use=n=>window.claude?.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+  use('comments').then(c=>{talk=c});
+  db=await use('db');if(!db)return;
+  try{const r=await db.collection('comments').where('batch','==',B.id).get();
+    for(const d of r.docs){const x=d.data(),s=get(x.n),old=String(x.text||'');if(!ui[x.n])continue;
+      if(!s.text.trim())s.text=old;else if(old.trim()&&!s.text.includes(old.trim())&&!old.includes(s.text.trim()))s.text=old+'\n'+s.text;
+      if(!s.verdict)s.verdict=String(x.verdict||'');ui[x.n].ta.value=s.text;paint(x.n)}
+    loaded=true;for(const n in S)if(ui[n]&&(S[n].text||S[n].verdict)&&!r.docs.some(d=>d.data().n===n&&d.data().text===S[n].text&&d.data().verdict===S[n].verdict))push(n)}
+  catch{}count()}
+const h=window.claude?.hot;h?.snapshot?.(()=>({id:B.id,S}));h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>

@@ -3,6 +3,11 @@
 New session or new machine: read `HANDOFF.md` and run `handoff/setup.py` first. Check `handoff/USED_CLIPS.md` before picking clips.
 This repo is PUBLIC: never commit private links, fonts, music or source footage.
 
+## The user's comments teach how they edit (ALWAYS, every batch, user 2027-01-01)
+- Before the plan and before the render read `.claude/skills/user-edit-style/SKILL.md`: how the user edits, learned from every comment they made.
+- **After every batch of videos send the comment form** (`handoff/review_form/README.md`): one private page, a comment box per video. No need to ask.
+- **Comments come in (form or chat): log every one word for word first** (`user-edit-style/scripts/comments.py add`), then fix the videos, then say in one line what was learned.
+
 ## User corrections 2027-01-01 (ALWAYS, stronger than anything below)
 - **Captions = exactly what is said, word for word. NEVER type words nobody says** (no "3 2 1", "which card", "watch the popcorn"). **And EVERY spoken word gets a caption**, also screams in Modo Rips ("spin it", "come on", "let's go"). Check with two speech models on short windows before the render, then once more on the finished video.
 - **NO PAUSES.** Every gap between two lines is cut out ("cut directly"), also inside one sentence, also suspense pauses. The viewer is entertained every second. Stop on the punchline, nothing after it. This beats the 0.25 s break and the 15 s minimum when the user says where to cut.

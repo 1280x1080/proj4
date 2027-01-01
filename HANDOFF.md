@@ -27,6 +27,8 @@ python3 handoff/setup.py /path/to/private_pack.zip
 | BYB sources (keyed, NO filter: byb.py puts Night View on) | `kenc3.sh` style: libx264 fast crf 12 -g 30 -> `/dev/shm/k/<name>_k.mkv` |
 | Clip editor skill (find moments, clean cut points) | `bash .claude/skills/campaign-clip-editor/scripts/setup.sh` (speech models in `/opt/clip-editor`, about 1 minute; the Default cloud environment does it by itself) |
 | Pop-up images (10) | Drive: whop ai v2 > EDITING RESOURCES V2 > IMAGES > IMAGE POP UPS -> `<scratchpad>/ipop/` (never commit them) |
+| Comment form for a batch | `python3 handoff/review_form/build.py deliver/<batch> OUT "name" notes.json`, then `handoff/review_form/README.md` |
+| How the user edits, log a comment | `python3 .claude/skills/user-edit-style/scripts/comments.py count / add` |
 | Queue example | `queue_example.sh` (one linear queue, background) |
 | Drive file / folder listing | `bash bin/gdl.sh ID OUT` / `python3 bin/lsdrive.py FOLDERID 3` |
 | Transcribe with word times | `python3 bin/trw.py FILE OUT.json` |

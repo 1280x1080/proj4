@@ -1,0 +1,71 @@
+date,batch,video,where,words_of_the_user,what_the_user_does,rule
+2026-12-23,sydeon (2),all,whole video,why no bg music is it not allowed,every video gets a song,S2
+2026-12-23,sydeon (2),all,hook into main video,"after the hook add a camera flash transition to the main video, during the hook do a riser, the end of the riser the camera flash immediately starts","riser under the hook, it ends on the first frame of the camera flash",H2
+2026-12-23,sydeon (2),all,whole video,do tspmo song for both,Ts Pmo,S2
+2026-12-23,sydeon (2),all,camera flash,"camera flashes cant be heard, at +7dB",camera flash louder than the voice,S1
+2026-12-23,sydeon (2),01,hit,replace the minecraft hit with the smack funny sfx and give it a flash so that it can be more emphasized,a hit gets a funny sound AND a flash (smack was replaced by boom + fah on 2027-01-01),F1
+2026-12-23,sydeon (2),all,first frame,"akward timing is good but needs more volume, the ding timing is too late and needs more volume",opening sound right on the first frame and loud,S1
+2026-12-23,clix story,01,hook,Hook (Clix being misdirected / faked out during his 1v1),strongest moment first,M3
+2026-12-23,clix story,01,second clip,"Show that the waiter is the professor, put a *The Profressor* green with keyframes that track his head",explain WHO somebody is with a name tag that follows the head,M3
+2026-12-23,clix story,01,1v1,zoom in clix face and add funny sfx (laughing at him must be intent),zoom on the face of the loser on the frame he loses,F5
+2026-12-23,clix story,01,idea,Reason of good flow: The waiter of his food is unexpectedly good at basketball and DESTROYS HIM,one sentence why it is funny: an irony,M3
+2026-12-23,clix story,02,song,replace 02s background with kai cenat suspense / nvm replace it with tspmo,"tried suspense, went back to Ts Pmo",S2
+2026-12-23,set 3,clix,dunk,when he gets dunked on there must be red flash + fah,red + fah on the frame the ball goes in,F1
+2026-12-23,set 3,all 1:1,captions,the captions must be exactly at the center,centre of the square,C2
+2026-12-23,set 3,all,captions,do not add ' and commas or any punctuations and no caps it must be lowercase,plain lowercase words,C2
+2026-12-23,set 3,all,length,the length of the video must be 15-25seconds prioritize the most entertaining segments,keep only the best segments,M5
+2026-12-24,clix rigged game,01,flow,"Hook: him talking to the ref to rig the game, then he 1v1s professor and he gets faked out, then the clip where he gets dunked on","plan first, then it goes wrong, then it gets worse",M3
+2026-12-24,clix rigged game,01,faked out,when he gets faked out cut and zoom into his face and add a fah + red flash,cut + zoom on the face + red + fah on the same frame,F5
+2026-12-24,clix rigged game,01,title,Clix rigged the game and still got COOKED,says the irony in slang,T1
+2026-12-24,clix rigged game,01,title,for onscreen title add sob + pray emoji combo,two emojis together,T1
+2026-12-24,clix rigged game,01,title,fix the spacing between the text and emoji its too far away,emoji sits close to the last word,T2
+2026-12-24,clix rigged game,01,he says credit,add a green flash + kaching sfx during when he says credit,money word = green + kaching,F2
+2026-12-24,clix rigged game,01,professor walks in,add a green flash + ding sfx when professor goes into frame for introduction impact,the big character gets an entrance,F2
+2026-12-24,clix rigged game,01,shot goes in,add a green flash + kaching sfx when professor shoots his shot inside (from rim camera),a point scored = green + kaching,F2
+2026-12-24,clix rigged game,01,i dont think the ref can save you,when the you comes add red flash + fah sfx,a threat or diss: red + fah on the LAST word of the line,F1
+2026-12-24,clix rigged game,01,dunk,add riser during the dunk it should end exactly when the red flash starts,riser into the hit,F4
+2026-12-24,set 4,all,pop-ups,Make use of agressive popups,1 or 2 reaction pictures,P1
+2026-12-24,set 4,all,captions,"only the 3 colors are allowed: cyan, yellow, green, no red",(white allowed again since 2026-12-29),C2
+2026-12-24,set 4,all,cuts,Your cuts sometimes are too early. this is the biggest problem yet. FULL PRONOUNCIATION of that last word AND the CONTEXT is clearly presented,"never cut a word, a stranger understands it",K3
+2026-12-24,set 4,all,cuts,Do camera flash transition when the conversation context changes / scene changes / major change happens,camera flash only on a change,K4
+2026-12-25,sets 6 to 8,nico,song,add bgsongs for nico refer to MEME SONGS,"song from the meme folder, also for streamers",S2
+2026-12-25,sets 6 to 8,clix,idea,prioritize being creative in making stories with these clips,new stories from known moments,M4
+2026-12-29,coco set,all,captions,sometimes it shows two words at once,one word at a time,C2
+2026-12-29,coco set,all,captions,some text gets offset in terms of y position it must be constant,every word on the same line,C2
+2026-12-29,coco set,1:1,captions,"for streamer half shadow + stroke, for the 1:1 thing shadow",Color Bounce Shadow,C2
+2026-12-30,black bars style,all,title,Try to keep the onscreen text short (one liner) but if it loses VERY IMPORTANT CONTEXT that is NEEDED to HOOK you may make it longer,"one line, two only for context",T2
+2026-12-30,black bars style,all,title,"HIGHLIGHT / EMPHASIZE using Lime Green, Light Cyan, Red, Yellow, make sure the colors dont look dead",1 to 3 bright words,T2
+2026-12-30,black bars style,all,look,saturate by 40% and add sharpened filter / Use sharpen 130,crisp and colourful,L1
+2026-12-30,black bars style,modo,song,kindly use meme bgsongs,"meme song, not a mood song",S2
+2026-12-31,6 edits made by hand,all,b-roll,"analyze how it was used, why it was used","22 b-roll moments, see b-roll-mastery/references/shot-log.csv",B1
+2027-01-01,jan01_mix9 version 1,all,captions,u add captions that arent even there,no typed words,C1
+2027-01-01,jan01_mix9 version 1,all,captions,u sometimes miss captions especially in modo rips u gotta caption every thing theyre saying,"every word, screams too",C1
+2027-01-01,jan01_mix9 version 1,01,hook,the hook must NOT be the screen but it can be the recording where the people are WATCHING the screen,people watching it,H1
+2027-01-01,jan01_mix9 version 1,02,whole video,"make a list at the side when ur gonna do ranking at the left, 1. then title here (has word highlights), dont block the view","list on the left, number + short title",R1
+2027-01-01,jan01_mix9 version 1,02,each rank,"make the ranks that are NOT 4 opacity like 30%, for list 1-5 make it different color",only the current rank is bright,R1
+2027-01-01,jan01_mix9 version 1,03,first frame,change beginning sfx to ding,ding for a happy video,S3
+2027-01-01,jan01_mix9 version 1,03,song,bg audio to ts pmo,Ts Pmo,S2
+2027-01-01,jan01_mix9 version 1,03,card lands,add riser before the green thing,riser into the good news,F4
+2027-01-01,jan01_mix9 version 1,03,"student loans, alakazam",change student loans and alakazam celebration to another more entertaining,"off-topic talk and weak joy go out, louder people go in",M2
+2027-01-01,jan01_mix9 version 1,04,i think shes gonna love it,"add a broll there of the doll, pick a video where its showing the doll and add a green + rizz sfx","b-roll shows the thing, love = green + rizz",B1
+2027-01-01,jan01_mix9 version 1,04,you cut the sack,add boom sfx when he says cut,boom on the verb that hurts,F1
+2027-01-01,jan01_mix9 version 1,04,i have to decide by tomorrow,the broll u used when she says u were gonna give it to her put that where she says i have to decide by tomorrow,"a good b-roll is moved, not thrown away",B2
+2027-01-01,jan01_mix9 version 1,04,give it to her,replace the b-roll with the broll where theres a mom and her daughter bringing the doll,the picture shows exactly the people of the sentence,B1
+2027-01-01,jan01_mix9 version 1,05,song,change bgmusic to one piece OST,One Piece Mother Sea,S2
+2027-01-01,jan01_mix9 version 1,05,skinny,when theres red + boom sfx i cant hear boom,boom at voice level,S1
+2027-01-01,jan01_mix9 version 1,05,you know ... shes got some baby weight,"cut it directly because theres no use of the pause, we want audience to be fully entertained every second",pause inside a sentence goes out,K1
+2027-01-01,jan01_mix9 version 1,05,end,cut directly to let us know what u think in the comments then CUT OFF thats it,"last line, then nothing",K2
+2027-01-01,jan01_mix9 version 1,06,whole video,change the video it isnt even good since theres no one speaking,somebody must talk,M1
+2027-01-01,jan01_mix9 version 1,07,start,can u go get my CUT DIRECTLY to thing first. NO PAUSES! my phone over there,a request in 4 fast pieces,K1
+2027-01-01,jan01_mix9 version 1,07,he walks away,then camera flash transition to wheres it at i cant find it,new place = camera flash,K4
+2027-01-01,jan01_mix9 version 1,07,grandma starts,"CUT directly to where she starts then add RED + boom + fah, idk why u put purple",the attack comes right after the innocent line,F1
+2027-01-01,jan01_mix9 version 1,07,are u kidding me,CUT DIRECTLY to now i proved that it works + boom sfx,"answer directly after the question, boom after the last word, end",K2
+2027-01-01,jan01_mix9 version 1,07,title,Grandma gotta chill + sob and pray emoji,a comment a friend would write,T1
+2027-01-01,jan01_mix9 version 1,08,song,change the bgmusic to ts pmo,Ts Pmo,S2
+2027-01-01,jan01_mix9 version 1,08,title,Grandma wanted to 1v1 IRL + cry and pray emoji,gaming slang for a real life thing,T1
+2027-01-01,jan01_mix9 version 1,08,she points,when she points add boom sfx then DIRECTLY CUT TO ok cmon,"boom on the threat, then his reaction",F1
+2027-01-01,jan01_mix9 version 1,08,ok you win,ok you win ONE TIME ONLY then dc to ok i win then END VIDEO,"a repeated line stays once, the winner has the last word",K2
+2027-01-01,jan01_mix9 version 1,09,title,Watch who you call your homie + cry and dying rose emoji,"the lesson of the story, in slang",T1
+2027-01-01,jan01_mix9 version 1,09,9.48 on the clock,"u put a sfx but did not put green flash, its common sense its a win, he got the time and it was the first one so its currently the shortest",colour = what it means in the story at that second,F2
+2027-01-01,jan01_mix9 version 1,09,he hits his friend,"change the flash to a red one instead of purple, add boom + fah sfx not the smack one",betrayal = red + boom + fah,F1
+2027-01-01,jan01_mix9 version 2,09,song,replace 09 with one piece ost,One Piece Mother Sea on a betrayal,S2
