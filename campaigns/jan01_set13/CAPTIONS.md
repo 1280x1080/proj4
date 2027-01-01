@@ -7,7 +7,7 @@ Tags in the blocks are for Instagram. TikTok / YouTube: XSHOT = TikTok `@xshot`,
 Grandma found out how her XSHOT feels 😭
 ```
 ```
-Grandma loves to blast her grandson with the XSHOT Dart Storm setup, and she says so herself. This time he asks her to pick up some darts on the other side of the room. Then he sits down behind the blaster.
+Grandma loves to blast her grandson with her big XSHOT Insanity setup, and she says so herself. This time he asks her to pick up some darts on the other side of the room. Then he sits down behind the blaster.
 
 Now the darts come back to her, and she is not okay with it. He says that she always does the same thing to him. Her answer is short: she is the grandma and he is the grandson, and that is a big difference. Get your own XSHOT at Walmart or Target! Is she right, yes or no? Comment!
 
