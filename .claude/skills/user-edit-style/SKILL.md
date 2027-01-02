@@ -60,7 +60,7 @@ Dead: purple flash, smack / slap sound on hits, red captions, Night View on 1:1,
 | **One Piece OST, Mother Sea** | sad-funny: dad and the doll, betrayed by a friend (2 times) |
 | meme song of the folder | Modo Rips, Nico |
 
-**Black bar styles: only the 7 songs of the Drive folder MEME BGSONGS** (said 2027-01-01, list in `styles/black_bars_meme/STYLE.md`), the script refuses others.
+**Black bar styles: only the songs that are in the Drive folder MEME BGSONGS now** (said 2027-01-01, updated 2027-01-02: 4 songs, Ts Pmo, One Piece, kai suspense, Say Goodbye; Zelda, dexter, melodica out; list in `styles/black_bars_meme/STYLE.md`), the script refuses others.
 Suspense music was tried once and taken out again. Campaign bans phonk / brainrot: Ts Pmo only as a second version, tell them.
 
 ## Titles

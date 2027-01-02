@@ -12,5 +12,5 @@
  "moving_bars": {"start_shift": 188, "seconds": 1.0, "curve": [0, 0, 0.58, 1]},
  "tag": {"y": 1590, "size": 58},
  "ranking": {"x": 30, "row": 112, "number_size": 70, "size": 60, "middle_end": 430, "dim": 0.3, "colors": [[255, 230, 0], [42, 232, 255], [81, 255, 0], [255, 36, 46], [255, 255, 255]]},
- "songs": ["ts pmo", "ts_pmo", "one piece", "one_piece", "ocarina of time title theme", "kai-cenat-suspense", "kai_loop", "say goodbye", "say_goodbye", "dexter", "melodica"]
+ "songs": ["ts pmo", "ts_pmo", "one piece", "one_piece", "kai-cenat-suspense", "kai_loop", "say goodbye", "say_goodbye"]
 }

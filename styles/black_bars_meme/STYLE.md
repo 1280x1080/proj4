@@ -35,17 +35,14 @@ The BYB / campaign look: black canvas, short title with coloured words on the to
 - Slow zoom or crop that follows the face (`crop_keys`), mouth above the caption.
 
 ## Sound and length
-1.05x speed, voice clear, meme song 11 dB under it (another one for every video), sounds 6 dB under the voice, opening sound +2, camera flash +8 (only on a clip where nobody talks in the first 0.25 s, else it hides the word: the script warns). 15 to 25 s. Start on the first word, last word completely heard, then 0.25 s, then the end or the cut. Shape: strongest line, how it started, payoff, stop.
+1.05x speed, voice clear, meme song 11 dB under it (another one for every video), sounds 6 dB under the voice, opening sound +2, camera flash +8 (only on a clip where nobody talks in the first 0.25 s, else it hides the word: the script warns). No sound and no pop-up on the punch word (a name, a price): the word first, then picture + sound. Two ear models have to understand every clip of the FINISHED video, `gain` (dB) lifts a clip that is said very quiet. Word ends without a gap: `handoff/tools/word_end.py`. 15 to 25 s. Start on the first word, last word completely heard, then 0.25 s, then the end or the cut. Shape: strongest line, how it started, payoff, stop.
 
-**Songs: ONLY the 7 of the Drive folder `BGSONGS > MEME BGSONGS` (user 2027-01-01, the script refuses every other one; list = `songs` in `layout.json`):**
+**Songs: ONLY the 4 of the Drive folder `BGSONGS > MEME BGSONGS` (user 2027-01-01, folder changed 2027-01-02, the script refuses every other one; list = `songs` in `layout.json`):**
 | Song | Feeling | Start / loop |
 |---|---|---|
 | Ts Pmo | fail, chaos, dumb answer | 0:00 to 0:15, `ts_pmo_loop.wav` |
 | One Piece, Mother Sea | fake tragedy, he loses, betrayal | `one_piece_mother_sea_even.wav` |
-| Zelda Ocarina title theme | calm, cute, deadpan | 0:00 |
 | kai-cenat-suspense | tension before a hit, short videos | 0:00 to 0:15, `kai_loop.wav` (has quiet holes) |
-| james doakes dexter meme | secret plan, revenge, "I know what you did" | 11 s, `dexter_loop.wav` |
-| Let Me Know on Melodica | clumsy, embarrassing | 13 s, `melodica_loop.wav` |
 | Say Goodbye | goofy sad, has a voice | 0:00 to 0:15, 10 to 12 dB under, `say_goodbye_loop.wav` |
 The folder changes: look into it before a set (`EDITING GUIDELINE v2` in it: a song that is not in the folder is not used, even if the guide names it). Another song only when the user names it: `"song_ok": "why"`. `*_loop.wav` and `*_even.wav` are made by us, they are in the scratchpad `res/songs`.
 
