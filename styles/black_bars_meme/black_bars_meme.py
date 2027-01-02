@@ -90,10 +90,10 @@ def ranking(p, now):
     R = L['ranking']; N = sorted(map(int, p['titles'])); im = Image.new('RGBA', (V['size'],) * 2, (0, 0, 0, 0)); y0 = V['size'] / 2 - R['row'] * (len(N) - 1) / 2 + R['number_size'] * .36
     for j, n in enumerate(N):
         t = Image.new('RGBA', im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(t); y = round(y0 + R['row'] * j); x = line(d, R['x'], y, f'{n}.', R['number_size'], tuple(R['colors'][j % len(R['colors'])])) + 14
-        if n >= now:
+        if now == 99 or (n <= now if p.get('up') else n >= now):                # "up": true = a list that counts 1, 2, 3 ... (lesson, steps). clip rank 99 = everything at 100 %
             e = line(d, x, y, p['titles'][str(n)], R['size'])
             if abs(y - R['number_size'] * .36 - V['size'] / 2) < 60 and e > R['middle_end']: sys.exit(f'ranking title "{p["titles"][str(n)]}" runs into the captions ({e:.0f} px, the middle row may end at {R["middle_end"]}): use a shorter one')
-        if n != now: t.putalpha(t.getchannel('A').point(lambda v: int(v * R['dim'])))
+        if n != now and now != 99: t.putalpha(t.getchannel('A').point(lambda v: int(v * R['dim'])))
         im = Image.alpha_composite(im, t)
     return np.asarray(im).astype(np.float32)
 # ---- cut check: the last word of every clip must be over before the cut (user 2027-01-01: "the pronunciation needs to be clear. I've said this many times")
@@ -164,6 +164,9 @@ class Post:
         P = s.cuts()
         if P: sys.exit('STOP, a word is cut off:\n  ' + '\n  '.join(P))
         print('cuts ok: every first and last word is complete')
+        for i in s.p.get('camera_flash', []):       # its sound is louder than the voice: it hides a word that starts right on it
+            w = s.C[i].get('words', []) if i < len(s.C) else []
+            if w and w[0][0] - s.C[i]['in'] < .22: print(f'WARNING: camera flash on clip {i} hides the word "{w[0][2]}": put it on a clip where nobody talks in the first 0.25 s')
     def pics(s, q, m, k0=0, n=None):
         """square pictures number k0.. of a piece that is m frames long. q = clip or b-roll shot: file, in, crop / crop_end / crop_keys, gamma, speed"""
         sp = q.get('speed', s.sp); w, h = map(int, subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of', 'csv=p=0', s.src(q)], text=True).strip().split(',')[:2]); sc = min(1, 1440 / h) if w > h else 1; w2, h2 = round(w * sc / 2) * 2, round(h * sc / 2) * 2
