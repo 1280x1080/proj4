@@ -9,14 +9,14 @@ Nobody can agree on this pregnant doll 😭
 ```
 The My Mini Pregnant Doll has a belly that opens, and there is a tiny baby inside. Everybody who opens the box feels something else. One does not know how to feel about this, and one couple cannot even agree on it at home.
 
-Then somebody says that it is kind of weird, but so fun, and would have loved it as a little girl. Another one only wants to know where this doll was when she was a kid. So now it is your turn, would you put one under the tree? Comment!
+Then somebody says that it is kind of weird, but so fun, and would have loved it as a little girl. Another one only wants to know where this doll was when she was a kid. So now it is your turn, would you get one or not? Comment!
 
 #myminipregnantdoll #pregnantdoll #mymini #myminibaby @mymini_official
 ```
 
 ## 02 - on screen: GRANDMA speedrun 😭🙏
 ```
-This doll makes you a grandma by Christmas 😭
+This doll makes you a grandma in 15 seconds 😭
 ```
 ```
 Get your kid the My Mini Pregnant Doll, and you could become a grandma in your own living room. The delivery is quick, and it is complete with slime. The belly comes off, the baby comes out, and the doll is flat again right away.
